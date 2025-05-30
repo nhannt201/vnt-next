@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const Header: React.FC = () => {
   return (
-    <header className="w-full py-[17px] h-auto bg-white shadow-[0px_2px_3px_0px_#00000026]">
+    <header className="w-full py-[17px] h-auto bg-white shadow-md">
       {/* Top header with gradient background */}
       <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[75px] rounded-[50px] relative mx-[50px]">        {/* Left side: Logo and Search */}
         <div className="h-full relative">

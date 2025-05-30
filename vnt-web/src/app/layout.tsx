@@ -34,7 +34,9 @@ export default function RootLayout({
         className={`${roboto.variable} ${hahmlet.variable} font-roboto antialiased`}
       >
         <Header />
-        {children}
+        <main>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
