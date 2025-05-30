@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Roboto, Hahmlet } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Base/Header";
-import Footer from "@/components/Base/Footer";
+import Header from "@/components/base/Header";
+import Footer from "@/components/base/Footer";
 
 const roboto = Roboto({
   subsets: ['latin'],
