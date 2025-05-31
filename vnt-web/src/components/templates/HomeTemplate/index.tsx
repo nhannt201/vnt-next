@@ -6,6 +6,7 @@ import PromotionBanner from './PromotionBanner';
 import AboutSection from './AboutSection';
 import FlightCatalogSection from './FlightCatalogSection';
 import AirlinesSection from './AirlinesSection';
+import DestinationSection from './DestinationSection';
 
 
 const HomeTemplate = () => {
@@ -19,6 +20,7 @@ const HomeTemplate = () => {
         <AboutSection />      
         <FlightCatalogSection />
         <AirlinesSection />
+        <DestinationSection />
       </div>
     </div>
   );

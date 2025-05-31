@@ -1,0 +1,518 @@
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+
+// Define interfaces for our component
+interface Country {
+  id: string;
+  name: string;
+}
+
+interface CountryCollection {
+  [key: string]: Country[];
+}
+
+interface ImageItem {
+  id: string;
+  image: string;
+}
+
+// New interface for flight info
+interface FlightInfo {
+  price: string;
+  departureDate: string;
+  returnDate: string;
+}
+
+const DestinationSection = () => {
+  // State for selected continent and country
+  const [activeContinent, setActiveContinent] = useState('asia');
+  const [activeCountry, setActiveCountry] = useState('korea');
+
+  // List of continents
+  const continents: { id: string; name: string }[] = [
+    { id: 'asia', name: 'Châu Á' },
+    { id: 'europe', name: 'Châu Âu' },
+    { id: 'america', name: 'Châu Mỹ' },
+    { id: 'africa', name: 'Châu Phi' },
+    { id: 'oceania', name: 'Châu Đại Dương' },
+  ];
+  
+  // Countries by continent
+  const countriesByContinent: CountryCollection = {
+   asia: [
+  { id: 'afghanistan', name: 'Afghanistan' },
+  { id: 'armenia', name: 'Armenia' },
+  { id: 'azerbaijan', name: 'Azerbaijan' },
+  { id: 'bahrain', name: 'Bahrain' },
+  { id: 'bangladesh', name: 'Bangladesh' },
+  { id: 'bhutan', name: 'Bhutan' },
+  { id: 'brunei', name: 'Brunei' },
+  { id: 'cambodia', name: 'Campuchia' },
+  { id: 'china', name: 'Trung Quốc' },
+  { id: 'cyprus', name: 'Síp' },
+  { id: 'georgia', name: 'Georgia' },
+  { id: 'india', name: 'Ấn Độ' },
+  { id: 'indonesia', name: 'Indonesia' },
+  { id: 'iran', name: 'Iran' },
+  { id: 'iraq', name: 'Iraq' },
+  { id: 'israel', name: 'Israel' },
+  { id: 'japan', name: 'Nhật Bản' },
+  { id: 'jordan', name: 'Jordan' },
+  { id: 'kazakhstan', name: 'Kazakhstan' },
+  { id: 'kuwait', name: 'Kuwait' },
+  { id: 'kyrgyzstan', name: 'Kyrgyzstan' },
+  { id: 'laos', name: 'Lào' },
+  { id: 'lebanon', name: 'Liban' },
+  { id: 'malaysia', name: 'Malaysia' },
+  { id: 'maldives', name: 'Maldives' },
+  { id: 'mongolia', name: 'Mông Cổ' },
+  { id: 'myanmar', name: 'Myanmar' },
+  { id: 'nepal', name: 'Nepal' },
+  { id: 'north-korea', name: 'Triều Tiên' },
+  { id: 'oman', name: 'Oman' },
+  { id: 'pakistan', name: 'Pakistan' },
+  { id: 'palestine', name: 'Palestine' },
+  { id: 'philippines', name: 'Philippines' },
+  { id: 'qatar', name: 'Qatar' },
+  { id: 'saudi-arabia', name: 'Ả Rập Xê Út' },
+  { id: 'singapore', name: 'Singapore' },
+  { id: 'south-korea', name: 'Hàn Quốc' },
+  { id: 'sri-lanka', name: 'Sri Lanka' },
+  { id: 'syria', name: 'Syria' },
+  { id: 'taiwan', name: 'Đài Loan' },
+  { id: 'tajikistan', name: 'Tajikistan' },
+  { id: 'thailand', name: 'Thái Lan' },
+  { id: 'timor-leste', name: 'Đông Timor' },
+  { id: 'turkmenistan', name: 'Turkmenistan' },
+  { id: 'uae', name: 'Các Tiểu Vương quốc Ả Rập Thống nhất' },
+  { id: 'uzbekistan', name: 'Uzbekistan' },
+  { id: 'vietnam', name: 'Việt Nam' },
+  { id: 'yemen', name: 'Yemen' }
+],
+
+   europe: [
+  { id: 'albania', name: 'Albania' },
+  { id: 'andorra', name: 'Andorra' },
+  { id: 'armenia', name: 'Armenia' },
+  { id: 'austria', name: 'Áo' },
+  { id: 'azerbaijan', name: 'Azerbaijan' },
+  { id: 'belarus', name: 'Belarus' },
+  { id: 'belgium', name: 'Bỉ' },
+  { id: 'bosnia', name: 'Bosnia và Herzegovina' },
+  { id: 'bulgaria', name: 'Bulgaria' },
+  { id: 'croatia', name: 'Croatia' },
+  { id: 'cyprus', name: 'Síp' },
+  { id: 'czechia', name: 'Séc' },
+  { id: 'denmark', name: 'Đan Mạch' },
+  { id: 'estonia', name: 'Estonia' },
+  { id: 'finland', name: 'Phần Lan' },
+  { id: 'france', name: 'Pháp' },
+  { id: 'georgia', name: 'Georgia' },
+  { id: 'germany', name: 'Đức' },
+  { id: 'greece', name: 'Hy Lạp' },
+  { id: 'hungary', name: 'Hungary' },
+  { id: 'iceland', name: 'Iceland' },
+  { id: 'ireland', name: 'Ireland' },
+  { id: 'italy', name: 'Ý' },
+  { id: 'kazakhstan', name: 'Kazakhstan' },
+  { id: 'kosovo', name: 'Kosovo' },
+  { id: 'latvia', name: 'Latvia' },
+  { id: 'liechtenstein', name: 'Liechtenstein' },
+  { id: 'lithuania', name: 'Lithuania' },
+  { id: 'luxembourg', name: 'Luxembourg' },
+  { id: 'malta', name: 'Malta' },
+  { id: 'moldova', name: 'Moldova' },
+  { id: 'monaco', name: 'Monaco' },
+  { id: 'montenegro', name: 'Montenegro' },
+  { id: 'netherlands', name: 'Hà Lan' },
+  { id: 'north-macedonia', name: 'Bắc Macedonia' },
+  { id: 'norway', name: 'Na Uy' },
+  { id: 'poland', name: 'Ba Lan' },
+  { id: 'portugal', name: 'Bồ Đào Nha' },
+  { id: 'romania', name: 'Rumani' },
+  { id: 'russia', name: 'Nga' },
+  { id: 'san-marino', name: 'San Marino' },
+  { id: 'serbia', name: 'Serbia' },
+  { id: 'slovakia', name: 'Slovakia' },
+  { id: 'slovenia', name: 'Slovenia' },
+  { id: 'spain', name: 'Tây Ban Nha' },
+  { id: 'sweden', name: 'Thụy Điển' },
+  { id: 'switzerland', name: 'Thụy Sĩ' },
+  { id: 'turkey', name: 'Thổ Nhĩ Kỳ' },
+  { id: 'ukraine', name: 'Ukraina' },
+  { id: 'united-kingdom', name: 'Vương quốc Anh' },
+  { id: 'vatican', name: 'Vatican' }
+],
+
+   america: [
+  // Bắc Mỹ
+  { id: 'canada', name: 'Canada' },
+  { id: 'united-states', name: 'Hoa Kỳ' },
+  { id: 'mexico', name: 'Mexico' },
+
+  // Trung Mỹ và Caribe
+  { id: 'belize', name: 'Belize' },
+  { id: 'costa-rica', name: 'Costa Rica' },
+  { id: 'el-salvador', name: 'El Salvador' },
+  { id: 'guatemala', name: 'Guatemala' },
+  { id: 'honduras', name: 'Honduras' },
+  { id: 'nicaragua', name: 'Nicaragua' },
+  { id: 'panama', name: 'Panama' },
+  { id: 'cuba', name: 'Cuba' },
+  { id: 'dominican-republic', name: 'Cộng hòa Dominica' },
+  { id: 'haiti', name: 'Haiti' },
+  { id: 'jamaica', name: 'Jamaica' },
+  { id: 'trinidad-and-tobago', name: 'Trinidad và Tobago' },
+  { id: 'bahamas', name: 'Bahamas' },
+  { id: 'barbados', name: 'Barbados' },
+
+  // Nam Mỹ
+  { id: 'argentina', name: 'Argentina' },
+  { id: 'bolivia', name: 'Bolivia' },
+  { id: 'brazil', name: 'Brazil' },
+  { id: 'chile', name: 'Chile' },
+  { id: 'colombia', name: 'Colombia' },
+  { id: 'ecuador', name: 'Ecuador' },
+  { id: 'guyana', name: 'Guyana' },
+  { id: 'paraguay', name: 'Paraguay' },
+  { id: 'peru', name: 'Peru' },
+  { id: 'suriname', name: 'Suriname' },
+  { id: 'uruguay', name: 'Uruguay' },
+  { id: 'venezuela', name: 'Venezuela' }
+],
+
+   africa: [
+  { id: 'algeria', name: 'Algeria' },
+  { id: 'angola', name: 'Angola' },
+  { id: 'benin', name: 'Benin' },
+  { id: 'botswana', name: 'Botswana' },
+  { id: 'burkina-faso', name: 'Burkina Faso' },
+  { id: 'burundi', name: 'Burundi' },
+  { id: 'cabo-verde', name: 'Cabo Verde' },
+  { id: 'cameroon', name: 'Cameroon' },
+  { id: 'central-african-republic', name: 'Cộng hòa Trung Phi' },
+  { id: 'chad', name: 'Chad' },
+  { id: 'comoros', name: 'Comoros' },
+  { id: 'congo', name: 'Cộng hòa Congo' },
+  { id: 'dr-congo', name: 'Cộng hòa Dân chủ Congo' },
+  { id: 'djibouti', name: 'Djibouti' },
+  { id: 'egypt', name: 'Ai Cập' },
+  { id: 'equatorial-guinea', name: 'Guinea Xích đạo' },
+  { id: 'eritrea', name: 'Eritrea' },
+  { id: 'eswatini', name: 'Eswatini' },
+  { id: 'ethiopia', name: 'Ethiopia' },
+  { id: 'gabon', name: 'Gabon' },
+  { id: 'gambia', name: 'Gambia' },
+  { id: 'ghana', name: 'Ghana' },
+  { id: 'guinea', name: 'Guinea' },
+  { id: 'guinea-bissau', name: 'Guinea-Bissau' },
+  { id: 'ivory-coast', name: 'Bờ Biển Ngà' },
+  { id: 'kenya', name: 'Kenya' },
+  { id: 'lesotho', name: 'Lesotho' },
+  { id: 'liberia', name: 'Liberia' },
+  { id: 'libya', name: 'Libya' },
+  { id: 'madagascar', name: 'Madagascar' },
+  { id: 'malawi', name: 'Malawi' },
+  { id: 'mali', name: 'Mali' },
+  { id: 'mauritania', name: 'Mauritania' },
+  { id: 'mauritius', name: 'Mauritius' },
+  { id: 'morocco', name: 'Maroc' },
+  { id: 'mozambique', name: 'Mozambique' },
+  { id: 'namibia', name: 'Namibia' },
+  { id: 'niger', name: 'Niger' },
+  { id: 'nigeria', name: 'Nigeria' },
+  { id: 'rwanda', name: 'Rwanda' },
+  { id: 'sao-tome-and-principe', name: 'São Tomé và Príncipe' },
+  { id: 'senegal', name: 'Senegal' },
+  { id: 'seychelles', name: 'Seychelles' },
+  { id: 'sierra-leone', name: 'Sierra Leone' },
+  { id: 'somalia', name: 'Somalia' },
+  { id: 'south-africa', name: 'Nam Phi' },
+  { id: 'south-sudan', name: 'Nam Sudan' },
+  { id: 'sudan', name: 'Sudan' },
+  { id: 'tanzania', name: 'Tanzania' },
+  { id: 'togo', name: 'Togo' },
+  { id: 'tunisia', name: 'Tunisia' },
+  { id: 'uganda', name: 'Uganda' },
+  { id: 'zambia', name: 'Zambia' },
+  { id: 'zimbabwe', name: 'Zimbabwe' }
+],
+
+  oceania: [
+  { id: 'australia', name: 'Úc' },
+  { id: 'new-zealand', name: 'New Zealand' },
+  { id: 'fiji', name: 'Fiji' },
+  { id: 'kiribati', name: 'Kiribati' },
+  { id: 'marshall-islands', name: 'Quần đảo Marshall' },
+  { id: 'micronesia', name: 'Micronesia' },
+  { id: 'nauru', name: 'Nauru' },
+  { id: 'palau', name: 'Palau' },
+  { id: 'papua-new-guinea', name: 'Papua New Guinea' },
+  { id: 'samoa', name: 'Samoa' },
+  { id: 'solomon-islands', name: 'Quần đảo Solomon' },
+  { id: 'tonga', name: 'Tonga' },
+  { id: 'tuvalu', name: 'Tuvalu' },
+  { id: 'vanuatu', name: 'Vanuatu' }
+],
+
+  };
+  
+  // Mock flight information for each destination
+  const flightInfos: FlightInfo[] = [
+    { price: '2.300.000đ', departureDate: '15/06/2024', returnDate: '20/06/2024' },
+    { price: '2.850.000đ', departureDate: '18/06/2024', returnDate: '25/06/2024' },
+    { price: '3.100.000đ', departureDate: '22/06/2024', returnDate: '29/06/2024' },
+    { price: '2.650.000đ', departureDate: '25/06/2024', returnDate: '01/07/2024' },
+  ];
+
+  // Mock destination cities
+  const destinationCities: { [key: string]: string } = {
+    'Afghanistan': 'Kabul',
+    'Armenia': 'Yerevan',
+    'Azerbaijan': 'Baku',
+    'Bahrain': 'Manama',
+    'Bangladesh': 'Dhaka',
+    'Bhutan': 'Thimphu',
+    'Brunei': 'Bandar Seri Begawan',
+    'Campuchia': 'Phnom Penh',
+    'Trung Quốc': 'Bắc Kinh',
+    'Síp': 'Nicosia',
+    'Georgia': 'Tbilisi',
+    'Ấn Độ': 'New Delhi',
+    'Indonesia': 'Jakarta',
+    'Iran': 'Tehran',
+    'Iraq': 'Baghdad',
+    'Israel': 'Jerusalem',
+    'Nhật Bản': 'Tokyo',
+    'Jordan': 'Amman',
+    'Kazakhstan': 'Nur-Sultan',
+    'Kuwait': 'Kuwait City',
+    'Kyrgyzstan': 'Bishkek',
+    'Lào': 'Vientiane',
+    'Liban': 'Beirut',
+    'Malaysia': 'Kuala Lumpur',
+    'Maldives': 'Malé',
+    'Mông Cổ': 'Ulaanbaatar',
+    'Myanmar': 'Naypyidaw',
+    'Nepal': 'Kathmandu',
+    'Triều Tiên': 'Bình Nhưỡng',
+    'Oman': 'Muscat',
+    'Pakistan': 'Islamabad',
+    'Palestine': 'Ramallah',
+    'Philippines': 'Manila',
+    'Qatar': 'Doha',
+    'Ả Rập Xê Út': 'Riyadh',
+    'Singapore': 'Singapore',
+    'Hàn Quốc': 'Seoul',
+    'Sri Lanka': 'Colombo',
+    'Syria': 'Damascus',
+    'Đài Loan': 'Đài Bắc',
+    'Tajikistan': 'Dushanbe',
+    'Thái Lan': 'Bangkok',
+    'Đông Timor': 'Dili',
+    'Turkmenistan': 'Ashgabat',
+    'Các Tiểu Vương quốc Ả Rập Thống nhất': 'Abu Dhabi',
+    'Uzbekistan': 'Tashkent',
+    'Việt Nam': 'Hà Nội',
+    'Yemen': 'Sana\'a',
+  };
+
+  // Fixed destination images for all countries
+  const destinationImages: ImageItem[] = [
+    { id: 'dest1', image: '/images/thumbnails/han-quoc-1.png' },
+    { id: 'dest2', image: '/images/thumbnails/han-quoc-2.png' },
+    { id: 'dest3', image: '/images/thumbnails/han-quoc-3.png' },
+    { id: 'dest4', image: '/images/thumbnails/han-quoc-4.png' },
+  ];
+  
+  // Set active country when changing continent
+  const handleContinentChange = (continentId: string) => {
+    setActiveContinent(continentId);
+    // Set active country to the first country in this continent
+    if (countriesByContinent[continentId] && countriesByContinent[continentId].length > 0) {
+      setActiveCountry(countriesByContinent[continentId][0].id);
+    }
+  };
+
+  // Get countries for the current active continent
+  const countries = countriesByContinent[activeContinent] || [];
+  
+  // Find the active country name for display
+  const activeCountryName = countries.find(country => country.id === activeCountry)?.name || "";
+  return (
+    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mb-[95px]">
+      {/* Section Title */}
+      <div className="flex items-center mb-[20px]">
+        <h2 className="text-[24px] font-bold mr-3">ĐIỂM ĐẾN DU LỊCH</h2>
+        <span
+          style={{
+            fontFamily: 'Roboto',
+            fontWeight: 400,
+            fontSize: '16px',
+            lineHeight: '100%',
+            letterSpacing: '0%',
+            color: '#696969'
+          }}
+        >
+          Khám phá các điểm đến hấp dẫn trên toàn thế giới
+        </span>
+      </div>      {/* Continent Filter Buttons */}
+      <div className="flex flex-wrap gap-[15px] mb-[25px] relative">
+        {continents.map((continent) => (
+          <button
+            key={continent.id}
+            onClick={() => handleContinentChange(continent.id)}
+            className={`
+              h-[33px] rounded-[15px] text-[14px] font-medium px-4
+              transition-colors duration-300 flex items-center justify-center
+              ${activeContinent === continent.id 
+                ? 'bg-[#1D4DE1] text-white relative' 
+                : 'bg-[#F5F5F5] text-[#1D4DE1]'}
+            `}
+          >
+            {continent.name}            {activeContinent === continent.id && (
+              <div className="absolute bottom-[-33px] left-1/2 transform -translate-x-1/2">
+                <Image
+                  src="/images/common/arrow-up.svg"
+                  alt="Selected continent"
+                  width={37}
+                  height={37}
+                />
+              </div>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Country Filter Container */}
+      <div 
+        className="w-full mb-[30px] rounded-[5px] bg-[#F5F5F5] p-[20px] relative"
+        style={{
+          height: "220px",
+          borderRadius: "5px"
+        }}
+      >
+        {/* Country Filter Buttons */}
+        <div className="flex flex-wrap gap-[15px] overflow-hidden" style={{ maxHeight: "180px" }}>
+          {countries.map((country) => (
+            <button
+              key={country.id}
+              onClick={() => setActiveCountry(country.id)}
+              className={`
+                h-[33px] rounded-[15px] text-[14px] font-medium px-4
+                transition-colors duration-300 flex items-center justify-center
+                ${activeCountry === country.id 
+                  ? 'bg-[#F94C86] text-white' 
+                  : 'bg-white text-[#505050]'}
+              `}
+            >
+              {country.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Destination Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px]">
+        {destinationImages.map((image, index) => (
+          <div key={image.id} className="relative group cursor-pointer">
+            {/* Destination Image */}
+            <div className="w-full h-[400px] relative rounded-lg overflow-hidden">
+              <Image
+                src={image.image}
+                alt={activeCountryName}
+                width={300}
+                height={400}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              {/* Country Tag */}
+              <div 
+                className="absolute top-[15px] left-[15px] bg-white rounded-[5px] py-[5px] px-[10px] flex items-center justify-center"
+                style={{
+                  height: "30px",
+                  gap: "10px",
+                  fontWeight: 500,
+                  fontSize: "16px",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  color: "black"
+                }}
+              >
+                {activeCountryName}
+              </div>                {/* Flight Info Overlay (visible on hover) */}         
+                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">                  <div 
+                  className="rounded-lg p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)]"               
+        
+                >                  <div 
+                    className="text-black mb-2"
+                    style={{
+                      fontFamily: 'Roboto',
+                      fontWeight: 500,
+                      fontSize: '16px',
+                
+                    }}
+                  >
+                    Chuyến bay từ Hà Nội
+                  </div><div className="flex items-center mb-3">
+                    <div className="w-8 h-8 mr-2">
+                      <Image
+                        src="/images/common/plane-hoz.svg"
+                        alt="Plane"
+                        width={32}
+                        height={32}
+                        className="text-black"
+                      />
+                    </div>                    <div 
+                      className="text-black whitespace-nowrap overflow-hidden text-ellipsis"
+                      style={{ 
+                        maxWidth: "calc(100% - 40px)",
+                        fontFamily: 'Roboto',
+                        fontWeight: 700,
+                        fontSize: '18px',
+                      
+                      }}
+                    >
+                      {destinationCities[activeCountryName] || 'Thành phố'}, {activeCountryName}
+                    </div>
+                  </div>
+                  
+                  <div className="text-gray-700 text-sm mb-1">
+                    Chỉ từ:
+                  </div>
+                  <div className="text-black font-bold text-xl mb-3">
+                    {flightInfos[index].price}
+                  </div>
+                  
+                  <div className="flex justify-center">                    <button 
+                      className="bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm"
+                      style={{
+                        width: "240px",
+                        height: "35px",
+                        borderRadius: "15px",
+                        fontFamily: 'Roboto',
+                        fontWeight: 500,
+                        fontSize: '16px',
+                      }}
+                    >
+                      Đặt vé ngay
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      {/* View More Button */}
+     <div className="flex justify-center mt-[30px]">
+        <button className="text-[#1D4DE1] font-medium hover:underline">
+          Xem thêm chuyến bay
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default DestinationSection;
