@@ -8,6 +8,7 @@ import FlightCatalogSection from './FlightCatalogSection';
 import AirlinesSection from './AirlinesSection';
 import DestinationSection from './DestinationSection';
 import FlightImagesCarousel, { FlightImageProps } from './FlightImagesCarousel';
+import BookingBanner from './BookingBanner';
 
 const HomeTemplate = () => {
   // International flights from Vietnam data
@@ -84,12 +85,14 @@ const HomeTemplate = () => {
           seeMoreText="Xem thêm vé máy bay đi quốc tế"
         />
         
-        {/* International flights to Vietnam */}
-        <FlightImagesCarousel 
+        {/* International flights to Vietnam */}        <FlightImagesCarousel 
           title="Vé máy bay Quốc tế về Việt Nam" 
           images={flightsToVietnamImages}
           seeMoreText="Xem thêm vé máy bay về Việt Nam"
         />
+        
+        {/* Booking Banner Section */}
+        <BookingBanner />
       </div>
     </div>
   );
