@@ -1,0 +1,186 @@
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface AboutBanner {
+  image: string;
+  title: string;
+  description: string;
+}
+
+const AboutSection = () => {
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
+
+  // Banner data with different titles and descriptions
+  const banners: AboutBanner[] = [
+    {
+      image: '/images/banner/about-why-1.png',
+      title: 'UY TÍN VÀ KINH NGHIỆM',
+      description: 'Với hơn 15 năm kinh nghiệm, Vietnam Tickets đã tạo dựng được lòng tin và sự yêu mến của khách hàng trên khắp trong và ngài nước'
+    },
+    {
+      image: '/images/banner/about-why-2.png',
+      title: 'PHƯƠNG THỨC THANH TOÁN',
+      description: 'Vietnam Tickets cung cấp đa dạng phương thức thanh toán an toàn và tiện lợi, giúp quý khách dễ dàng đặt vé mọi lúc mọi nơi'
+    },
+    {
+      image: '/images/banner/about-why-3.png',
+      title: 'TỰ HÀO THƯƠNG HIỆU VIỆT 2022',
+      description: 'Vietnam Tickets tự hào là thương hiệu Việt được tin cậy, với chất lượng dịch vụ xuất sắc và tiêu chuẩn quốc tế trong ngành du lịch'
+    }
+  ];
+  const nextBanner = () => {
+    setCurrentBannerIndex((prev) => (prev + 1) % banners.length);
+  };  return (
+    <div className="w-full bg-[#EBF0FF] py-[40px]">
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
+        <div className="bg-white p-[25px_30px] rounded-[25px] relative">
+          {/* About Us Top Button */}
+          <div className="flex items-center gap-2 bg-[#1D4DE1] rounded-[38.89px] w-[158px] h-[35px] absolute left-[30px] shadow-md px-3">
+            <Image
+              src="/images/common/globe.svg"
+              alt="Globe"
+              width={20}
+              height={20}
+            />
+            <span className="text-white font-medium">Về chúng tôi</span>
+          </div>
+
+          <div className="flex flex-col lg:flex-row pt-15">
+            {/* Left column - content */}
+            <div className="w-full">
+              {/* Heading */}
+              <h2 className="text-[#1D4DE1] font-medium text-[32px] leading-[100%] mb-[20px]">
+                WE ARE PIONEERS IN THE WORLD OF DIGITAL MARKETING PERSONALIZATION
+              </h2>                {/* Description */}
+              <div className="max-w-[500px]">
+                <p className="text-[18px] leading-[150%] text-justify mb-[25px]">
+                  Vietnam Tickets là công ty lữ hành được thành lập với tiêu chí &quot;Luôn Đồng Hành Cùng Bạn Trên Mọi Chuyến Bay&quot;, có trụ sở tại TP Hồ Chí Minh. Với 15 năm kinh nghiệm, Vietnam Tickets đã tạo dựng được lòng tin và sự yêu mến của khách hàng trên khắp trong và ngoài nước.
+                </p>
+                <p className="text-[18px] leading-[150%] text-justify">
+                  Hiểu rằng việc đặt vé và lên kế hoạch du lịch có thể gây khó khăn cho nhiều người, Vietnam Tickets đã tận dụng sự phát triển của công nghệ, nhằm xây dựng một hệ thống đặt vé tiện lợi và dễ sử dụng
+                </p>
+              </div>
+            </div>
+
+            {/* Right column - image */}
+            <div className="w-full relative lg:mt-0">
+              {/* Rectangle shape */}
+              <div className="absolute right-0 top-0 z-0 pr-10 pt-0">
+                <Image
+                  src="/images/common/rectangle-about.svg"
+                  alt="Rectangle shape"
+                  width={212.5}
+                  height={189.5}
+                  className="rounded-[25px]"
+                />
+              </div>
+              
+              {/* About image */}
+              <div className="relative ml-auto mt-25">
+                <Image
+                  src="/images/banner/about.png"
+                  alt="About Vietnam Tickets"
+                  width={585}
+                  height={424}
+                  className="rounded-[15px]"
+                />
+              </div>
+            </div>          </div>         
+           {/* Why Choose Us Banner */}         
+            <div className="relative mt-[-85] ml-20">            {/* Background shape */}            <div className="absolute left-0 top-0 z-0">
+              <Image
+                src="/images/common/rectangle-about-bg.svg"
+                alt="Background shape"
+                width={572}
+                height={420}
+                className="rounded-[25px]"
+              />
+            </div>
+              <div className="relative z-10 p-[25px_25px_25px_25px]">
+                   {/* Circle with number and Navigation dots in the same row */}
+              <div className="flex justify-between items-center mb-[20px] max-w-[572px]">
+                {/* Circle with number - left aligned */}
+                <div className="flex items-center">
+                  <div className="w-[43px] h-[43px] rounded-full border-2 border-[#333333] flex items-center justify-center">
+                    <span className="text-[18px] font-semibold leading-[100%]">{`0${currentBannerIndex + 1}`}</span>
+                  </div>
+                </div>               
+                 {/* Navigation dots - right aligned */}
+                <div className="flex items-center pr-15">                  <div className="flex space-x-2 mr-2">
+                    {banners.map((_, index) => (
+                      <div
+                        key={index}
+                        onClick={() => setCurrentBannerIndex(index)}
+                        className={`w-[15px] h-[15px] rounded-full cursor-pointer ${
+                          index === currentBannerIndex ? 'bg-black' : 'border-1 border-black'
+                        }`}
+                      />
+                    ))}
+                  </div>                  
+                  {/* Right arrow navigation */}
+                  <div className="cursor-pointer" onClick={nextBanner}>
+                    <Image 
+                      src="/images/common/arrow-right-nav.svg"
+                      alt="Next"
+                      width={30}
+                      height={30}
+                    />
+                  </div>
+                </div>
+              </div>
+                {/* Title */}
+              <h3 className="text-[23px] font-semibold leading-[100%] mb-[25px]">
+                TẠI SAO PHẢI CHỌN VIETNAM TICKETS?
+              </h3>
+                {/* Banner Content */}
+              <div className="flex flex-col lg:flex-row">
+                {/* Banner Image */}
+                <div className="w-full lg:w-3/5 pr-[25px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentBannerIndex}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <Image
+                        src={banners[currentBannerIndex].image}
+                        alt="Why choose Vietnam Tickets"
+                        width={470}
+                        height={263}
+                        className="rounded-[15px]"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+                  {/* Description */}
+                <div className="w-full lg:w-2/5 pt-30 lg:pt-0">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentBannerIndex}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -20 }}
+                      transition={{ duration: 0.5 }}
+                    >                      <h4 className="text-[23px] font-semibold leading-[100%] text-[#1D4DE1] mb-[20px] mt-[15px]">
+                        {banners[currentBannerIndex].title}
+                      </h4>
+                      <p className="text-[18px] leading-[150%] text-justify pr-0">
+                        {banners[currentBannerIndex].description}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AboutSection;

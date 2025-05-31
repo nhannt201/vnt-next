@@ -206,7 +206,7 @@ const PassengerSelector = () => {
           
           <div className="flex justify-end mt-3">
             <button 
-              className="bg-[#1D4DE1] text-white font-normal py-1 px-5 rounded-full text-base leading-none tracking-[0%] cursor-pointer"
+              className="bg-[#1D4DE1] text-white font-normal py-2 px-5 rounded-full text-base leading-none tracking-[0%] cursor-pointer"
               onClick={handleDone}
             >
               Xong
