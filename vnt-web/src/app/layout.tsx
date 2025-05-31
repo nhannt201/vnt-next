@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body
-        className={`${roboto.variable} ${hahmlet.variable} font-roboto antialiased`}
+        className={`${roboto.variable} ${hahmlet.variable} antialiased`}
       >
         <Header />
         <main>

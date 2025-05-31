@@ -1,11 +1,14 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, useAnimationControls } from "framer-motion";
 
 function Footer() {
-  const airlineLogosRef = useRef<HTMLDivElement>(null);
-  const airlineLogosWrapperRef = useRef<HTMLDivElement>(null);
+  const controls = useAnimationControls();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [contentWidth, setContentWidth] = useState(0);
 
   // List of airline logos
   const airlineLogos = [
@@ -30,65 +33,51 @@ function Footer() {
     { src: "/images/socials/pinterest.svg", alt: "Pinterest", href: "#" },
     { src: "/images/socials/x.svg", alt: "X", href: "#" },
   ];
-
-  // Animation for airline logos
+  // Calculate widths for the animation
   useEffect(() => {
-    if (!airlineLogosRef.current || !airlineLogosWrapperRef.current) return;
-    
-    const container = airlineLogosRef.current;
-    const wrapper = airlineLogosWrapperRef.current;
-    
-    // Clone the logos for seamless infinite scroll effect
-    const cloneLogos = () => {
-      const items = container.querySelectorAll('.airline-logo');
-      items.forEach(item => {
-        const clone = item.cloneNode(true);
-        container.appendChild(clone);
-      });
-    };
-    
-    cloneLogos();
-      // Get the width of the container after cloning
-    const scrollWidth = container.scrollWidth;    
-    
-    // Create infinite scroll animation with CSS
-    const startAnimation = () => {
-      container.style.setProperty('--scroll-width', `-${scrollWidth / 2}px`);
-      container.style.animation = 'scrollEffect 60s linear infinite';
+    if (containerRef.current) {
+      const containerWidth = containerRef.current.offsetWidth;
+      setContainerWidth(containerWidth);
       
-      // Add keyframes if not already in document
-      if (!document.querySelector('#airlineLogosAnimation')) {
-        const style = document.createElement('style');
-        style.id = 'airlineLogosAnimation';
-        style.textContent = `
-          @keyframes scrollEffect {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(var(--scroll-width)); }
-          }
-        `;
-        document.head.appendChild(style);
+      // Calculate logos content width - all logos plus gaps
+      const logoElements = containerRef.current.querySelectorAll('.airline-logo');
+      let totalWidth = 0;
+      
+      logoElements.forEach(logo => {
+        const element = logo as HTMLElement;
+        // Width + gap (24px equivalent to gap-6)
+        totalWidth += element.offsetWidth + 24;
+      });
+      
+      setContentWidth(totalWidth);
+    }
+  }, []);
+  const startScrollAnimation = () => {
+    controls.start({
+      x: -contentWidth / 2,
+      transition: {
+        duration: 30,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop"
       }
-    };
-    
-    startAnimation();
-    
-    // Pause animation on hover
-    const handleMouseEnter = () => {
-      container.style.animationPlayState = 'paused';
-    };
-    
-    const handleMouseLeave = () => {
-      container.style.animationPlayState = 'running';
-    };
-    
-    wrapper.addEventListener('mouseenter', handleMouseEnter);
-    wrapper.addEventListener('mouseleave', handleMouseLeave);
-    
-    return () => {
-      wrapper.removeEventListener('mouseenter', handleMouseEnter);
-      wrapper.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, []);  return (
+    });
+  };
+
+  // Start the animation
+  useEffect(() => {
+    if (contentWidth > 0 && containerWidth > 0) {
+      startScrollAnimation();
+    }
+  }, [containerWidth, contentWidth, startScrollAnimation]);
+
+  const handleMouseEnter = () => {
+    controls.stop();
+  };
+
+  const handleMouseLeave = () => {
+    startScrollAnimation();
+  };return (
     <footer 
       className="relative w-full bg-cover bg-center text-white" 
       style={{ backgroundImage: "url('/images/common/footer-bg.png')" }}
@@ -215,19 +204,19 @@ function Footer() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Airlines Logo Carousel */}
+        </div>        {/* Airlines Logo Carousel */}
         <div 
-          ref={airlineLogosWrapperRef} 
           className="overflow-hidden mb-0"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         >
-          <div 
-            ref={airlineLogosRef} 
+          <motion.div 
+            ref={containerRef}
             className="flex gap-6"
+            animate={controls}
             style={{ width: "max-content" }}
           >
-            {airlineLogos.map((logo, index) => (
+            {[...airlineLogos, ...airlineLogos].map((logo, index) => (
               <div key={index} className="airline-logo flex-shrink-0">
                 <Image 
                   src={logo.src} 
@@ -238,7 +227,7 @@ function Footer() {
                 />
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>     
        {/* Copyright Section */}
