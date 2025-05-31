@@ -51,12 +51,11 @@ function Footer() {
       
       setContentWidth(totalWidth);
     }
-  }, []);
-  const startScrollAnimation = () => {
+  }, []);  const startScrollAnimation = () => {
     controls.start({
       x: -contentWidth / 2,
       transition: {
-        duration: 30,
+        duration: 60, // Slower animation (60 seconds per cycle)
         ease: "linear",
         repeat: Infinity,
         repeatType: "loop"
@@ -69,15 +68,7 @@ function Footer() {
     if (contentWidth > 0 && containerWidth > 0) {
       startScrollAnimation();
     }
-  }, [containerWidth, contentWidth, startScrollAnimation]);
-
-  const handleMouseEnter = () => {
-    controls.stop();
-  };
-
-  const handleMouseLeave = () => {
-    startScrollAnimation();
-  };return (
+  }, [containerWidth, contentWidth, startScrollAnimation]);return (
     <footer 
       className="relative w-full bg-cover bg-center text-white" 
       style={{ backgroundImage: "url('/images/common/footer-bg.png')" }}
@@ -207,8 +198,6 @@ function Footer() {
         </div>        {/* Airlines Logo Carousel */}
         <div 
           className="overflow-hidden mb-0"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
         >
           <motion.div 
             ref={containerRef}

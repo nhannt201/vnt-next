@@ -52,12 +52,11 @@ const PartnersSection: React.FC = () => {
       
       setContentWidth(totalWidth);
     }
-  }, []);
-  const startScrollAnimation = () => {
+  }, []);  const startScrollAnimation = () => {
     controls.start({
       x: -contentWidth / 2,
       transition: {
-        duration: 30,
+        duration: 60, // Slower animation (60 seconds per cycle)
         ease: "linear",
         repeat: Infinity,
         repeatType: "loop"
@@ -70,15 +69,7 @@ const PartnersSection: React.FC = () => {
     if (contentWidth > 0 && containerWidth > 0) {
       startScrollAnimation();
     }
-  }, [containerWidth, contentWidth, startScrollAnimation]);
-
-  const handleMouseEnter = () => {
-    controls.stop();
-  };
-
-  const handleMouseLeave = () => {
-    startScrollAnimation();
-  };  return (
+  }, [containerWidth, contentWidth, startScrollAnimation]);return (
     <section className="w-full bg-white pb-[95px] relative">
       {/* Background image at top of section */}     
        <div className="absolute top-0 left-0 right-0 w-full">
@@ -103,11 +94,8 @@ const PartnersSection: React.FC = () => {
           </h2>
           <p className="text-white text-[16px] font-semibold mb-10 mx-auto" style={{ fontFamily: 'Roboto', lineHeight: '100%', letterSpacing: '0%' }}>
             Chúng tôi hợp tác với nhiều hàng không trông nước và ngoài nước. Sẽ chắp cánh đưa bạn đến mọi địa điểm trên thế giới
-          </p>
-          <div 
+          </p>          <div 
             className="overflow-hidden"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
           >
             <motion.div 
               ref={containerRef}
