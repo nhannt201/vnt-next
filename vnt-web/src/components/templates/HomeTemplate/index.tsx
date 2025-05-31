@@ -5,6 +5,7 @@ import AwardsBanner from './AwardsBanner';
 import PromotionBanner from './PromotionBanner';
 import AboutSection from './AboutSection';
 import FlightCatalogSection from './FlightCatalogSection';
+import AirlinesSection from './AirlinesSection';
 
 
 const HomeTemplate = () => {
@@ -15,10 +16,10 @@ const HomeTemplate = () => {
         <BookingForm />
         <AwardsBanner />
         <PromotionBanner />
-        <AboutSection />
+        <AboutSection />      
         <FlightCatalogSection />
+        <AirlinesSection />
       </div>
-      {/* Nội dung khác của trang Home */}
     </div>
   );
 };
