@@ -17,11 +17,9 @@ const Banner = () => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % bannerImages.length);
     }, 5000); // Chuyển ảnh sau 5 giây
 
-    return () => clearInterval(interval);
-  }, []);
-  
-  return (
-    <div className="relative w-full h-[650px] overflow-hidden">
+    return () => clearInterval(interval);  }, []);
+    return (
+    <div className="relative w-full h-[40vh] min-h-[300px] sm:h-[50vh] sm:min-h-[400px] md:h-[60vh] md:min-h-[500px] lg:h-[70vh] lg:min-h-[600px] xl:h-[650px] overflow-hidden">
       <AnimatePresence initial={false}>
         <motion.div
           key={currentIndex}
@@ -35,8 +33,8 @@ const Banner = () => {
             src={bannerImages[currentIndex]}
             alt={`Banner image ${currentIndex + 1}`}
             fill
-            sizes="100vw"
-            style={{ objectFit: 'cover' }}
+            sizes="100vw"            
+            style={{ objectFit: 'cover', objectPosition: 'center top' }}
             priority
           />
         </motion.div>

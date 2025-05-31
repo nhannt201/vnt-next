@@ -94,28 +94,28 @@ function Footer() {
       style={{ backgroundImage: "url('/images/common/footer-bg.png')" }}
     >
       {/* Main Footer Content */}
-      <div className="mx-[330px] pt-10 pb-6">
-        {/* Newsletter Section */}
-        <div className="flex justify-between items-center mb-10">
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pt-10 pb-6">        {/* Newsletter Section */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div>
             <Image 
               src="/images/common/footer-logo.svg" 
               alt="Vietnam Tickets Logo" 
               width={250} 
               height={80} 
+              className="w-auto h-auto"
             />
           </div>
           
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 w-full md:w-auto">
             <div>
               <h3 className="font-bold text-xl mb-1">Join our newsletter</h3>
               <p className="text-sm">Subscribe to get deal & update in your email</p>
             </div>
-            <div className="relative">
+            <div className="relative w-full lg:w-auto">
               <input 
                 type="email" 
                 placeholder="Nhập email/số điện của bạn" 
-                className="px-4 py-2 w-[352px] h-[45px] bg-white text-[#5F5F5F] rounded-[5px] focus:outline-none" 
+                className="px-4 py-2 w-full lg:w-[352px] h-[45px] bg-white text-[#5F5F5F] rounded-[5px] focus:outline-none" 
               />
               <button className="bg-[#FE9900] text-white w-[93px] h-[32px] rounded-[50px] hover:bg-yellow-600 transition absolute right-2 top-1/2 transform -translate-y-1/2">
                 GỬI
@@ -123,18 +123,17 @@ function Footer() {
             </div>
           </div>
         </div>
-        
-        {/* Information Columns */}
-        <div className="grid grid-cols-12 gap-10 mb-12">
-          {/* Office Info */}          <div className="col-span-6">
+          {/* Information Columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-12">
+          {/* Office Info */}          <div className="lg:col-span-6">
             <h3 className="text-lg font-bold uppercase mb-4">VĂN PHÒNG TẠI TP HỒ CHÍ MINH</h3>            <div className="text-sm space-y-3">              <p><span className="font-bold">Trụ sở chính:</span> 69 Võ Thị Sáu, P.6, Q.3, TP Hồ Chí Minh</p>
               <p><span className="font-bold">Chi nhánh:</span> 173 Nguyễn Thị Minh Khai, P.Phạm Ngũ Lão, Q.1, TP Hồ Chí Minh</p>
-              <p><span className="font-bold">Điện thoại:</span> <span className="text-[#FFD83B] font-semibold text-[20px]">1900 3173 - (028) 3936 2020 - (028) 3925 9950</span></p>              <p><span className="font-bold">Email:</span> info@vietnam-tickets.com</p>              <p><span className="font-bold">Website:</span> vietnam-tickets.com</p>
+              <p><span className="font-bold">Điện thoại:</span> <span className="text-[#FFD83B] font-semibold text-base md:text-lg lg:text-[20px]">1900 3173 - (028) 3936 2020 - (028) 3925 9950</span></p>              <p><span className="font-bold">Email:</span> info@vietnam-tickets.com</p>              <p><span className="font-bold">Website:</span> vietnam-tickets.com</p>
               <p><span className="font-bold">GPKD:</span> 0314558363</p>            </div>
           </div>
 
           {/* Right columns */}
-          <div className="col-span-6 grid grid-cols-3 gap-4">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
             {/* About Column */}
             <div>
               <h3 className="text-lg font-bold uppercase mb-4">GIỚI THIỆU</h3>
@@ -184,9 +183,8 @@ function Footer() {
             </div>
           </div>
         </div>
-        
-        {/* Payment Methods and Social Media Row */}
-        <div className="flex justify-between items-center mb-8">
+          {/* Payment Methods and Social Media Row */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-8">
           {/* Payment Methods */}
           <div>
             <p className="font-bold mb-2">Hình thức thanh toán</p>
@@ -195,11 +193,12 @@ function Footer() {
               alt="Payment Methods" 
               width={342} 
               height={33} 
+              className="w-full max-w-[342px] h-auto"
             />
           </div>
             {/* Social Media Follow */}
           <div>
-            <div className="flex flex-col items-end">
+            <div className="flex flex-col items-start sm:items-end">
               <span className="mb-2 font-bold">Theo dõi chúng tôi</span>
               <div className="flex gap-3">
                 {socialMedia.map((social, index) => (
@@ -209,6 +208,7 @@ function Footer() {
                       alt={social.alt} 
                       width={30} 
                       height={30} 
+                      className="w-auto h-auto"
                     />
                   </Link>
                 ))}
@@ -240,11 +240,10 @@ function Footer() {
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Copyright Section */}
-      <div className="border-t border-[#0577CA] mx-[330px]">
-        <div className="py-5">
+      </div>     
+       {/* Copyright Section */}
+      <div className="border-t border-[#0577CA] max-w-[1260px] mx-auto">
+        <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-5">
           <p className="text-center text-sm">
             © Copyright {new Date().getFullYear()}. Bản quyền thuộc về CÔNG TY CỔ PHẦN VIỆT NAM TICKETS
           </p>
