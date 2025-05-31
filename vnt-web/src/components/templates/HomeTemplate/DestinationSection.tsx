@@ -27,7 +27,7 @@ interface FlightInfo {
 const DestinationSection = () => {
   // State for selected continent and country
   const [activeContinent, setActiveContinent] = useState('asia');
-  const [activeCountry, setActiveCountry] = useState('korea');
+  const [activeCountry, setActiveCountry] = useState('south-korea');
 
   // List of continents
   const continents: { id: string; name: string }[] = [
