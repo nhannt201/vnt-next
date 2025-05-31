@@ -122,7 +122,7 @@ const AboutSection = () => {
                   {/* Right arrow navigation */}
                   <div className="cursor-pointer" onClick={nextBanner}>
                     <Image 
-                      src="/images/common/arrow-right-nav.svg"
+                      src="/images/common/arrow-nav.svg"
                       alt="Next"
                       width={30}
                       height={30}
