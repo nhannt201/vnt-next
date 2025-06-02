@@ -9,7 +9,7 @@ const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   return (
-    <header className="w-full py-0 xss:py-[17px] h-auto bg-white shadow-md">
+    <header className="w-full py-0 xss:py-[17px]  h-[50px] xss:h-auto bg-white shadow-md">
       <TopBar searchOpen={searchOpen} setSearchOpen={setSearchOpen} />
       <NavBar 
         mobileMenuOpen={mobileMenuOpen} 

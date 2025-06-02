@@ -9,12 +9,12 @@ interface TopBarProps {
 
 const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
   return (
-    <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px]">
+    <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px]">
       {/* Left side: Logo and Search */}
       <div className="h-full relative">
          {/* Logo with text - always show */}
-        <div className="absolute" style={{ width: '357px', height: '52px', left: '20px', top: '12px', bottom: '12px' }}>
-          <div className="absolute" style={{ width: '52px', height: '52px', left: '0px', top: '0px' }}>
+        <div className="absolute w-[250px] xs:w-[300px] xss:w-[357px] h-[35px] xs:h-[40px] xss:h-[52px] left-[10px] xs:left-[15px] xss:left-[20px] top-[7px] xs:top-[5px] xss:top-[12px]">
+          <div className="absolute w-[30px] xs:w-[35px] xss:w-[52px] h-[30px] xs:h-[35px] xss:h-[52px] left-[0px] top-[0px]">
             <Image
               src="/images/common/award.png"
               alt="Award"
@@ -25,13 +25,35 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
               priority
             />
           </div>
-          <div className="absolute flex flex-col justify-center" style={{ width: '295px', left: '62px', top: '0', bottom: '0' }}>
-            <span className="font-hahmlet font-bold text-[20px] leading-[100%] tracking-[1%] text-[#EFCA7A] w-full text-left">
+          <div className="absolute flex flex-col justify-center w-[210px] xs:w-[250px] xss:w-[295px] left-[35px] xs:left-[40px] xss:left-[62px] top-[0] bottom-[0]">
+            <span className="font-hahmlet font-bold text-[12px] xs:text-[14px] xss:text-[20px] leading-[100%] tracking-[1%] text-[#EFCA7A] w-full text-left">
               CTCP VIETNAM TICKETS
             </span>
-            <span className="font-roboto font-medium text-[14px] leading-[18px] text-white w-full text-left mt-1.5">
+            <span className="font-roboto font-medium text-[9px] xs:text-[10px] xss:text-[14px] leading-[10px] xs:leading-[12px] xss:leading-[18px] text-white w-full text-left mt-[1px] xs:mt-[2px] xss:mt-1.5">
               Chuyên Nghiệp - Tận Tâm - Uy Tín - Giá Rẻ
             </span>
+          </div>
+        </div>
+
+        {/* Mobile Support - nằm ngang hàng với logo */}
+        <div className="xss:hidden absolute top-[7px] xs:top-[5px] right-[10px] xs:right-[15px]">
+          <div className="flex items-center justify-center border border-white rounded-full h-[35px] xs:h-[40px] w-[100px] xs:w-[110px]">
+            <div className="flex-shrink-0 mr-[5px] xs:mr-[7px]">
+              <Image
+            src="/images/common/support.png"
+            alt="Support 24/7"
+            width={22}
+            height={22}
+            className="xs:w-[25px] xs:h-[25px]"
+            style={{ width: 'auto', height: 'auto' }}
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white text-[9px] xs:text-[10px] whitespace-nowrap leading-[10px] xs:leading-[11px]">Hỗ trợ 24/7</span>
+              <span className="text-[#FFD67D] font-extrabold text-[11px] xs:text-[13px] tracking-[1%] whitespace-nowrap leading-[12px] xs:leading-[14px]">
+            1900 3173
+              </span>
+            </div>
           </div>
         </div>
 
@@ -72,7 +94,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
       </div>
       
       {/* Right side elements */}
-      <div className="absolute right-6" style={{ top: '15px' }}>
+      <div  className="absolute right-3 xss:right-6 top-[2px] xss:top-[15px]">
         <div className="flex items-center gap-2">
           {/* Login/Register - hidden on mobile */}
           <div className="hidden xss:flex items-center gap-2 text-white">
@@ -117,25 +139,6 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
           </div>
 
 
-      {/* Hiển thị riêng cho màn hình xss */}
-<div className="flex xss:hidden items-center justify-center border border-white rounded-full h-[45px] w-[45px] xs:w-[160px]">
-  <div className="flex-shrink-0 mx-0 xs:mr-[10px] flex items-center justify-center h-full">
-    <Image
-      src="/images/common/support.png"
-      alt="Support 24/7"
-      width={35}
-      height={35}
-      style={{ width: 'auto', height: 'auto' }}
-    />
-  </div>
-  <div className="hidden xs:flex flex-col ml-2 mr-1">
-    <span className="text-white text-xs whitespace-nowrap">Hỗ trợ 24/7</span>
-    <span className="text-[#FFD67D] font-extrabold text-base tracking-[1%] whitespace-nowrap">
-      1900 3173
-    </span>
-  </div>
-</div>
-          
           {/* Book Flight Button - hidden on mobile */}
           <div className="hidden xss:flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
             <div className="flex-shrink-0 mx-auto 2xl:mx-0 2xl:ml-[5px] 2xl:mr-[10px]">
