@@ -1,15 +1,15 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import LocationSelector from './LocationSelector';
 import DateSelector from './DateSelector';
 import FilterOptions from './FilterOptions';
 import { Search, RefreshCw } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
+import LocationSelector from './LocationSelector';
 
 
-const BookingForm = () => {
+const BookingFormDesktop = () => {
   const [activeTab, setActiveTab] = useState('flight');
   const [fromLocation, setFromLocation] = useState('Tp.Hồ Chí Minh');
   const [toLocation, setToLocation] = useState('Hàn Quốc');
@@ -243,4 +243,4 @@ const BookingForm = () => {
 };
 
 
-export default BookingForm;
+export default BookingFormDesktop;
