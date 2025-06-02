@@ -12,7 +12,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
     <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px]">
       {/* Left side: Logo and Search */}
       <div className="h-full relative">
-        {/* Logo with text - always show */}
+         {/* Logo with text - always show */}
         <div className="absolute" style={{ width: '357px', height: '52px', left: '20px', top: '12px', bottom: '12px' }}>
           <div className="absolute" style={{ width: '52px', height: '52px', left: '0px', top: '0px' }}>
             <Image
@@ -98,7 +98,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
           </div>
 
           {/* Support 24/7 - responsive display */}
-          <div className="flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px]">
+          <div className="hidden xss:flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px]">
             <div className="flex-shrink-0 mx-auto xl-lg:mx-0 xl-lg:ml-[0px] xl-lg:mr-[10px]">
               <Image
                 src="/images/common/support.png"
@@ -115,6 +115,26 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
               </span>
             </div>
           </div>
+
+
+      {/* Hiển thị riêng cho màn hình xss */}
+<div className="flex xss:hidden items-center justify-center border border-white rounded-full h-[45px] w-[45px] xs:w-[160px]">
+  <div className="flex-shrink-0 mx-0 xs:mr-[10px] flex items-center justify-center h-full">
+    <Image
+      src="/images/common/support.png"
+      alt="Support 24/7"
+      width={35}
+      height={35}
+      style={{ width: 'auto', height: 'auto' }}
+    />
+  </div>
+  <div className="hidden xs:flex flex-col ml-2 mr-1">
+    <span className="text-white text-xs whitespace-nowrap">Hỗ trợ 24/7</span>
+    <span className="text-[#FFD67D] font-extrabold text-base tracking-[1%] whitespace-nowrap">
+      1900 3173
+    </span>
+  </div>
+</div>
           
           {/* Book Flight Button - hidden on mobile */}
           <div className="hidden xss:flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
