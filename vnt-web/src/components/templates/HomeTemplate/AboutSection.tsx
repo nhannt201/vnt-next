@@ -67,7 +67,7 @@ const AboutSection = () => {
             {/* Right column - image */}
             <div className="w-full relative lg:mt-0">
               {/* Rectangle shape */}
-              <div className="absolute right-0 top-0 z-0 pr-10 pt-0">
+              <div className="absolute right-0 top-0 z-0 pr-10 pt-0 hidden xss:block">
                 <Image
                   src="/images/common/rectangle-about.svg"
                   alt="Rectangle shape"
@@ -78,7 +78,7 @@ const AboutSection = () => {
               </div>
               
               {/* About image */}
-              <div className="relative ml-auto mt-25">
+              <div className="relative ml-auto mt-5 xss:mt-25">
                 <Image
                   src="/images/banner/about.png"
                   alt="About Vietnam Tickets"
@@ -89,7 +89,8 @@ const AboutSection = () => {
               </div>
             </div>          </div>         
            {/* Why Choose Us Banner */}         
-            <div className="relative mt-[-85] ml-20">            {/* Background shape */}            <div className="absolute left-0 top-0 z-0">
+            <div className="hidden xss:block relative mt-[-85] ml-20">         
+                 {/* Background shape */}            <div className="absolute left-0 top-0 z-0">
               <Image
                 src="/images/common/rectangle-about-bg.svg"
                 alt="Background shape"
