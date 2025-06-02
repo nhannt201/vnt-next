@@ -13,7 +13,7 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen }) =>
       <div className="mx-auto">
         <nav className="flex items-center">
           {/* Logo - stays on the left */}
-          <div className="xss:py-4 xss:ml-[70px] mx-[20px] my-[15px] flex-shrink-0">
+          <div className="xss:py-4 xss:ml-[70px] mx-[20px] xss:mx-0 flex-shrink-0">
             <Link href="/">
               <Image
                 src="/images/common/logo.png"
@@ -35,18 +35,19 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen }) =>
           </div>
           
           {/* Menu Items - positioned after logo on the left */}
-          <div className="ml-6 flex-1">
+          <div className="ml-6 flex-1 overflow-hidden mr-6">
             {/* Desktop Menu */}
-            <div className="hidden xss:flex flex-wrap md:space-x-6 space-x-2 overflow-hidden">
-              <Link href="/" className="py-4 font-medium text-sm sm:text-base text-[#3264FF] whitespace-nowrap">
+            <div className="hidden xss:flex overflow-x-auto scrollbar-hide pr-4">
+              <Link href="/" className="py-4 font-medium text-sm sm:text-base text-[#3264FF] whitespace-nowrap flex-shrink-0 mr-6">
                 TRANG CHỦ
               </Link>
-              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap hidden sm:block">
+              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap flex-shrink-0 mr-6">
                 VÉ MÁY BAY NỘI ĐỊA
               </div>
-              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap hidden md:block">
+              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap flex-shrink-0 mr-6">
                 VÉ MÁY BAY QUỐC TẾ
               </div>
+           
             </div>
             {/* Mobile search bar replaces menu on xs screens, same position */}
             <div className="flex xss:hidden w-full max-w-[200px] my-4 relative items-center">
