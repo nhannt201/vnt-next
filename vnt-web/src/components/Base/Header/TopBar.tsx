@@ -9,11 +9,11 @@ interface TopBarProps {
 
 const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
   return (
-    <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[75px] rounded-[50px] relative mx-[50px]">
+    <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px]">
       {/* Left side: Logo and Search */}
       <div className="h-full relative">
-        {/* Logo with text for desktop */}
-        <div className="hidden md:block absolute" style={{ width: '357px', height: '52px', left: '20px', top: '12px', bottom: '12px' }}>
+        {/* Logo with text - always show */}
+        <div className="absolute" style={{ width: '357px', height: '52px', left: '20px', top: '12px', bottom: '12px' }}>
           <div className="absolute" style={{ width: '52px', height: '52px', left: '0px', top: '0px' }}>
             <Image
               src="/images/common/award.png"
@@ -34,22 +34,9 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
             </span>
           </div>
         </div>
-        
-        {/* Small logo for mobile */}
-        <div className="absolute block md:hidden" style={{ left: '20px', top: '12px' }}>
-          <Image
-            src="/images/common/logo.png"
-            alt="Vietnam Tickets"
-            width={50}
-            height={50}
-            style={{ width: 'auto', height: 'auto' }}
-            className="object-contain"
-            priority
-          />
-        </div>
 
-        {/* Search field - expanded/collapsed based on screen size */}
-        <div className="absolute hidden sm:block" style={{ left: '379px', top: '20px' }}>
+        {/* Search field - only show on xss and above */}
+        <div className="absolute hidden xss:block" style={{ left: '379px', top: '20px' }}>
           {/* Full search box for larger screens */}
           <div className="hidden md-lg:block">
             <input 
@@ -70,23 +57,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
           
           {/* Icon-only search for medium screens */}
           <div 
-            className="sm:block md-lg:hidden p-2 rounded-full bg-white cursor-pointer"
-            onClick={() => setSearchOpen(true)}
-          >
-            <Image
-              src="/images/common/search.svg"
-              alt="Search"
-              width={20}
-              height={20}
-              style={{ width: 'auto', height: 'auto' }}
-            />
-          </div>
-        </div>
-        
-        {/* Search icon - mobile only */}
-        <div className="absolute block sm:hidden" style={{ left: '80px', top: '20px' }}>
-          <div 
-            className="p-2 rounded-full bg-white cursor-pointer"
+            className="xss:block md-lg:hidden p-2 rounded-full bg-white cursor-pointer"
             onClick={() => setSearchOpen(true)}
           >
             <Image
@@ -103,8 +74,8 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
       {/* Right side elements */}
       <div className="absolute right-6" style={{ top: '15px' }}>
         <div className="flex items-center gap-2">
-          {/* Login/Register */}
-          <div className="flex items-center gap-2 text-white">
+          {/* Login/Register - hidden on mobile */}
+          <div className="hidden xss:flex items-center gap-2 text-white">
             <div className="flex-shrink-0">
               <Image
                 src="/images/common/user.svg"
@@ -121,14 +92,14 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
             </div>
           </div>
 
-          {/* Vertical divider */}
-          <div className="mx-5 hidden sm:block">
+          {/* Vertical divider - hidden on mobile */}
+          <div className="mx-5 hidden xss:block">
             <div className="w-px h-[45px] bg-white"></div>
           </div>
 
-          {/* Support 24/7 */}
-          <div className="flex items-center justify-center border border-white rounded-full h-[45px] xl:w-[160px] w-[45px]">
-            <div className="flex-shrink-0 mx-auto xl:mx-0 xl:ml-[0px] xl:mr-[10px]">
+          {/* Support 24/7 - responsive display */}
+          <div className="flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px]">
+            <div className="flex-shrink-0 mx-auto xl-lg:mx-0 xl-lg:ml-[0px] xl-lg:mr-[10px]">
               <Image
                 src="/images/common/support.png"
                 alt="Support 24/7"
@@ -137,7 +108,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 style={{ width: 'auto', height: 'auto' }}
               />
             </div>
-            <div className="hidden xl:flex flex-col ml-2 mr-1">
+            <div className="hidden xl-lg:flex flex-col ml-2 mr-1">
               <span className="text-white text-xs whitespace-nowrap">Hỗ trợ 24/7</span>
               <span className="text-[#FFD67D] font-extrabold text-base tracking-[1%] whitespace-nowrap">
                 1900 3173
@@ -145,8 +116,8 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
             </div>
           </div>
           
-          {/* Book Flight Button */}
-          <div className="flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
+          {/* Book Flight Button - hidden on mobile */}
+          <div className="hidden xss:flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
             <div className="flex-shrink-0 mx-auto 2xl:mx-0 2xl:ml-[5px] 2xl:mr-[10px]">
               <Image
                 src="/images/common/airplane.svg"
