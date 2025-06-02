@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
-import PassengerSelector from './PassengerSelector';
+import PassengerSelector from '../PassengerSelector';
 
 type FilterOptionProps = {
   icon: string;

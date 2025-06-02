@@ -2,44 +2,73 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Search, RefreshCw } from 'lucide-react';
-import { format } from 'date-fns';
-import { vi } from 'date-fns/locale';
-import MobileDateSelector from './DateSelector';
-import MobileLocationSelector from './LocationSelector';
-import MobilePassengerSelector from './PassengerSelector';
-import MobileSeatClassSelector from './PassengerSelector';
+import LocationSelector from '@/components/form/LocationSelector';
+import DateSelector from '@/components/form/DateSelector';
+import PassengerSelector from '@/components/form/PassengerSelector';
 
-const BookingFormMobile = () => {
-  const [activeTab, setActiveTab] = useState('flight');
-  const [fromLocation, setFromLocation] = useState('Tp.Hồ Chí Minh');
-  const [toLocation, setToLocation] = useState('Hàn Quốc');
-  
-  // Initialize dates with current date in the correct format
-  const currentDate = new Date();
-  const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
-    .replace('.', '')
-    .toUpperCase();
-  
-  const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
-  const [returnDate, setReturnDate] = useState(formattedCurrentDate);
-  const [isCombo, setIsCombo] = useState(false);
-  
+// Define types for BookingState
+type PassengerCount = {
+  adults: number;
+  children: number;
+  infants: number;
+};
+
+// BookingState type
+type BookingState = {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+  fromLocation: string;
+  setFromLocation: (location: string) => void;
+  toLocation: string;
+  setToLocation: (location: string) => void;
+  departureDate: string;
+  setDepartureDate: (date: string) => void;
+  returnDate: string;
+  setReturnDate: (date: string) => void;
+  isCombo: boolean;
+  setIsCombo: (isCombo: boolean) => void;
+  flightType: string;
+  setFlightType: (type: string) => void;
+  passengerCount: PassengerCount;
+  setPassengerCount: (count: PassengerCount) => void;
+  seatClass: string;
+  setSeatClass: (seatClass: string) => void;
+  switchLocations: () => void;
+  getPassengerSummary: () => string;
+};
+
+// Props type with data object
+type BookingFormMobileProps = {
+  data: BookingState;
+};
+
+const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
+  const {
+    activeTab,
+    setActiveTab,
+    fromLocation,
+    setFromLocation,
+    toLocation,
+    setToLocation,
+    departureDate,
+    setDepartureDate,
+    returnDate,
+    setReturnDate,
+    isCombo,
+    setIsCombo,
+    flightType,
+    setFlightType,
+    passengerCount,
+    setPassengerCount,
+    seatClass,
+    setSeatClass,
+    switchLocations,
+    getPassengerSummary
+  } = data;
+
   // States for fullscreen selectors
   const [activeScreen, setActiveScreen] = useState<string | null>(null);
-  const [flightType, setFlightType] = useState('Khứ hồi');
-  const [passengerCount, setPassengerCount] = useState({
-    adults: 1,
-    children: 0,
-    infants: 0
-  });
-  const [seatClass, setSeatClass] = useState('Phổ thông');
   
-  // Function to switch from and to locations
-  const switchLocations = () => {
-    const temp = fromLocation;
-    setFromLocation(toLocation);
-    setToLocation(temp);
-  };
   // Function to handle departure date changes
   const handleDepartureDate = (date: string) => {
     setDepartureDate(date);
@@ -50,32 +79,6 @@ const BookingFormMobile = () => {
   const handleReturnDate = (date: string) => {
     setReturnDate(date);
     setActiveScreen(null);
-  };
-  // Function to handle passenger selection
-  // const handlePassengerChange = (type: 'adults' | 'children' | 'infants', value: number) => {
-  //   setPassengerCount(prev => ({
-  //     ...prev,
-  //     [type]: value
-  //   }));
-  // };
-
-  // Get total passenger count as a string
-  const getPassengerSummary = () => {
-    const parts = [];
-    
-    if (passengerCount.adults > 0) {
-      parts.push(`${passengerCount.adults} người lớn`);
-    }
-    
-    if (passengerCount.children > 0) {
-      parts.push(`${passengerCount.children} trẻ em`);
-    }
-    
-    if (passengerCount.infants > 0) {
-      parts.push(`${passengerCount.infants} trẻ sơ sinh`);
-    }
-    
-    return parts.join(', ');
   };
 
   return (
@@ -158,7 +161,7 @@ const BookingFormMobile = () => {
         <div className="mb-4 relative">
           <div 
             className="border border-gray-300 rounded-2xl p-4 mb-3"
-            onClick={() => setActiveScreen('fromLocation')}
+            onClick={() => setActiveScreen('from')}
           >
             <div className="text-gray-500 text-sm">Từ</div>
             <div className="font-bold text-lg">{fromLocation}</div>
@@ -175,7 +178,7 @@ const BookingFormMobile = () => {
           
           <div 
             className="border border-gray-300 rounded-2xl p-4"
-            onClick={() => setActiveScreen('toLocation')}
+            onClick={() => setActiveScreen('to')}
           >
             <div className="text-gray-500 text-sm">Đến</div>
             <div className="font-bold text-lg">{toLocation}</div>
@@ -242,35 +245,43 @@ const BookingFormMobile = () => {
           <Search size={20} color="white" />
           <span className="text-lg font-bold">Tìm kiếm</span>
         </button>
-      </div>      {/* Full-screen Location Selector for From */}
-      {activeScreen === 'fromLocation' && (
-        <MobileLocationSelector 
-          onClose={() => setActiveScreen(null)}
-          onSelect={(location) => {
-            setFromLocation(location);
-            setActiveScreen(null);
-          }}
-          currentLocation={fromLocation}
-          label="Từ"
-        />
+      </div>
+
+      {/* Fullscreen selectors */}
+      {activeScreen === 'from' && (
+        <div className="fixed inset-0 bg-white z-50">
+          <LocationSelector 
+            isOpen={true}
+            onClose={() => setActiveScreen(null)}
+            onSelect={(location) => {
+              setFromLocation(location);
+              setActiveScreen(null);
+            }}
+            currentLocation={fromLocation}
+            label="Từ"
+          />
+        </div>
+      )}
+      
+      {activeScreen === 'to' && (
+        <div className="fixed inset-0 bg-white z-50">
+          <LocationSelector 
+            isOpen={true}
+            onClose={() => setActiveScreen(null)}
+            onSelect={(location) => {
+              setToLocation(location);
+              setActiveScreen(null);
+            }}
+            currentLocation={toLocation}
+            label="Đến"
+          />
+        </div>
       )}
 
-      {/* Full-screen Location Selector for To */}
-      {activeScreen === 'toLocation' && (
-        <MobileLocationSelector 
-          onClose={() => setActiveScreen(null)}
-          onSelect={(location) => {
-            setToLocation(location);
-            setActiveScreen(null);
-          }}
-          currentLocation={toLocation}
-          label="Đến"
-        />
-      )}
-
-      {/* Full-screen Date Selector for Departure */}
+      {/* Date Selector */}
       {activeScreen === 'departureDate' && (
-        <MobileDateSelector
+        <DateSelector
+          isOpen={true}
           onClose={() => setActiveScreen(null)}
           onSelect={handleDepartureDate}
           selectedDate={departureDate}
@@ -278,9 +289,9 @@ const BookingFormMobile = () => {
         />
       )}
 
-      {/* Full-screen Date Selector for Return */}
       {activeScreen === 'returnDate' && (
-        <MobileDateSelector
+        <DateSelector
+          isOpen={true}
           onClose={() => setActiveScreen(null)}
           onSelect={handleReturnDate}
           selectedDate={returnDate}
@@ -288,9 +299,10 @@ const BookingFormMobile = () => {
         />
       )}
 
-      {/* Full-screen Passenger Selector */}
+      {/* Passenger Selector */}
       {activeScreen === 'passengers' && (
-        <MobilePassengerSelector
+        <PassengerSelector
+          isOpen={true}
           onClose={() => setActiveScreen(null)}
           onConfirm={(values) => {
             setPassengerCount(values);
@@ -300,9 +312,10 @@ const BookingFormMobile = () => {
         />
       )}
 
-      {/* Full-screen Seat Class Selector */}
+      {/* Seat Class Selector */}
       {activeScreen === 'seatClass' && (
-        <MobileSeatClassSelector
+        <PassengerSelector
+          isOpen={true}
           onClose={() => setActiveScreen(null)}
           onSelect={(seatClass) => {
             setSeatClass(seatClass);
