@@ -86,7 +86,7 @@ const Header: React.FC = () => {
                   style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
-              <div className="hidden md:flex items-center">
+              <div className="hidden xl:flex items-center">
                 <span className="whitespace-nowrap">Đăng nhập</span>
                 <span className="px-2 text-white">|</span>
                 <span className="whitespace-nowrap">Đăng ký</span>
@@ -99,8 +99,8 @@ const Header: React.FC = () => {
             </div>
 
             {/* Support 24/7 */}
-            <div className="hidden sm:flex items-center border border-white rounded-[50px] h-[45px]" style={{ width: '154px' }}>
-              <div className="ml-[5px] mr-[10px] flex-shrink-0">
+            <div className="flex items-center justify-center border border-white rounded-full h-[45px] xl:px-3 p-0 xl:w-auto w-[45px]">
+              <div className="flex-shrink-0">
                 <Image
                   src="/images/common/support.png"
                   alt="Support 24/7"
@@ -109,7 +109,7 @@ const Header: React.FC = () => {
                   style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
-              <div className="flex flex-col">
+              <div className="hidden xl:flex flex-col ml-2 mr-1">
                 <span className="text-white text-xs whitespace-nowrap">Hỗ trợ 24/7</span>
                 <span className="text-[#FFD67D] font-extrabold text-base tracking-[1%] whitespace-nowrap">
                   1900 3173
@@ -129,8 +129,8 @@ const Header: React.FC = () => {
             </div>
             
             {/* Book Flight Button */}
-            <div className="flex items-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] md:w-[187px] sm:w-[140px] w-[50px]">
-              <div className="ml-[5px] mr-[10px] flex-shrink-0">
+            <div className="flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
+              <div className="flex-shrink-0 mx-auto 2xl:mx-0 2xl:ml-[5px] 2xl:mr-[10px]">
                 <Image
                   src="/images/common/airplane.svg"
                   alt="Airplane"
@@ -139,7 +139,7 @@ const Header: React.FC = () => {
                   style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
-              <span className="font-roboto font-medium text-[16px] leading-[100%] tracking-[1%] text-transparent bg-clip-text bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] hidden sm:inline whitespace-nowrap pr-4">
+              <span className="font-roboto font-medium text-[16px] leading-[100%] tracking-[1%] text-transparent bg-clip-text bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] hidden 2xl:inline whitespace-nowrap pr-4">
                 Đặt vé máy bay
               </span>
             </div>
