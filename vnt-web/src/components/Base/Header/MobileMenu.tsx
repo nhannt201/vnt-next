@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -9,60 +10,174 @@ interface MobileMenuProps {
 const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
   return (
     <>
-      {/* Mobile Menu - Slide in from right when open */}
-      <div className={`fixed top-0 right-0 bottom-0 w-[250px] bg-white shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="p-4 flex justify-between items-center border-b">
-          <h3 className="font-bold text-lg">Menu</h3>
-          <button onClick={onClose} className="text-black">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {/* Mobile Menu - Full screen when open */}
+      <div className={`fixed inset-0 bg-white z-50 flex flex-col transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+   
+
+        {/* Header with background, content with padding - auto height */}
+        <div className="relative w-full overflow-hidden" style={{ minHeight: '208px' }}>
+          {/* Background image full area */}
+          <Image
+            src="/images/common/bg-nav-mobile.png"
+            alt="Background"
+            width={430}
+            height={208}
+            priority
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/* Overlay with 70% opacity */}
+          <div
+            className="absolute inset-0 z-0"
+            style={{
+              background: 'rgba(0,54,123,0.7)',
+            }}
+          />
+          {/* Logo top left */}
+          <div className="absolute top-[25px] left-[20px] z-10">
+            <Image
+              src="/images/common/logo-white.svg"
+              alt="Vietnam Tickets"
+              width={120.3}
+              height={28.42}
+              priority
+              style={{ width: 'auto', height: 'auto' }}
+            />
+          </div>
+          {/* Close button top right */}
+          <button
+            onClick={onClose}
+            className="absolute top-[20px] right-[20px] text-white z-10"
+            aria-label="Đóng menu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
+          
+          {/* Centered welcome text - absolute center of header */}
+          <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center px-4 mt-2">
+            <span
+              style={{
+                fontWeight: 800,
+                fontSize: 20.99,
+                color: '#fff',
+                letterSpacing: 1,
+                textTransform: 'uppercase',
+                textAlign: 'center',
+                textShadow: '0 1px 8px rgba(0,0,0,0.18)',
+                width: '100%',
+                display: 'block',
+              }}
+            >
+              CHÀO MỪNG BẠN ĐẾN VỚI VIETNAM TICKETS
+            </span>
+          </div>
+          
+          {/* Login/Register buttons at bottom */}
+          <div className="absolute bottom-[25px] left-1/2 -translate-x-1/2 z-10 flex gap-3">
+            <Link
+              href="#"
+              className="flex items-center justify-center"
+              style={{
+                width: 123,
+                height: 33,
+                borderRadius: 55,
+                borderWidth: 1,
+                borderColor: '#FFF4CE',
+                background: '#fff',
+                color: '#000',
+                fontWeight: 500,
+                fontSize: 16,
+                backdropFilter: 'blur(20px)',
+                borderStyle: 'solid',
+              }}
+            >
+              Đăng nhập
+            </Link>
+            <Link
+              href="#"
+              className="flex items-center justify-center"
+              style={{
+                width: 123,
+                height: 33,
+                borderRadius: 55,
+                borderWidth: 1,
+                borderColor: '#FFF4CE',
+                background: '#FFC80B',
+                color: '#000',
+                fontWeight: 500,
+                fontSize: 16,
+                backdropFilter: 'blur(20px)',
+                borderStyle: 'solid',
+              }}
+            >
+              Đăng ký
+            </Link>
+          </div>
         </div>
-        <div className="p-4">
-          <ul className="space-y-4">
-            <li>
-              <Link href="/" className="block py-2 text-[#3264FF] font-medium">
-                TRANG CHỦ
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="block py-2 text-gray-700 font-medium">
-                VÉ MÁY BAY NỘI ĐỊA
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="block py-2 text-gray-700 font-medium">
-                VÉ MÁY BAY QUỐC TẾ
-              </Link>
-            </li>
-            <li className="border-t pt-4 mt-4">
-              <Link href="#" className="block py-2 text-gray-700 font-medium">
-                Đăng nhập
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="block py-2 text-gray-700 font-medium">
-                Đăng ký
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="block py-2 text-[#1D4DE1] font-medium">
-                Đặt vé máy bay
-              </Link>
-            </li>
-          </ul>
+
+        {/* Menu container with consistent padding */}
+        <div className="flex flex-col flex-grow px-[20px] pt-[17px]">
+          {/* Menu items */}
+          <div className="flex-grow overflow-y-auto">
+            <ul className="space-y-6">
+              <li>
+                <Link href="/" className="text-lg font-medium text-[#3264FF]">
+                  TRANG CHỦ
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="text-lg font-medium text-gray-700">
+                  VÉ MÁY BAY NỘI ĐỊA
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="text-lg font-medium text-gray-700">
+                  VÉ MÁY BAY QUỐC TẾ
+                </Link>
+              </li>
+            </ul>
+          </div>
+          
+          {/* Footer content */}
+          <div className="mt-auto">
+            {/* Support banner image */}
+            <div className="w-full py-[20px]">
+              <Image
+                src="/images/common/support-banner.png"
+                alt="Support"
+                width={390}
+                height={86}
+                style={{ width: '100%', height: 'auto' }}
+              />
+            </div>
+            
+         
+            
+            {/* Footer links - horizontally arranged but left-aligned */}
+            <div className="py-3">
+              <div className="flex flex-wrap justify-start gap-x-4 gap-y-2 mb-2 text-sm">
+                <Link href="#" className="text-gray-700 font-medium">Giới thiệu</Link>
+                <Link href="#" className="text-gray-700 font-medium">Liên hệ</Link>
+                <Link href="#" className="text-gray-700 font-medium">Thanh toán</Link>
+                <Link href="#" className="text-gray-700 font-medium">Chính sách bảo mật</Link>
+                <Link href="#" className="text-gray-700 font-medium">Các đơn vị hoạt động</Link>
+                <Link href="#" className="text-gray-700 font-medium">Đăng ký đối tác</Link>
+                <Link href="#" className="text-gray-700 font-medium">Hướng dẫn đặt vé</Link>
+              </div>
+              
+                 {/* Divider line */}
+            <div className="w-full h-px bg-[#F1F1F1]"></div>
+            
+              {/* Copyright with dynamic year */}
+              <div className="mt-4 text-xs text-center text-gray-400">
+                © Copyright {new Date().getFullYear()}. Bản quyền thuộc về CÔNG TY CỔ PHẦN VIỆT NAM TICKETS
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      
-      {/* Overlay for mobile menu */}
-      {isOpen && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40"
-          onClick={onClose}
-        ></div>
-      )}
     </>
   );
 };
