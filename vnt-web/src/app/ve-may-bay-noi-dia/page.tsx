@@ -1,9 +1,6 @@
+import DomesticTemplate from "@/components/templates/DomesticTemplate";
+
 function DomesticFlightsPage() {
-  return (
-    <div>
-      <h1>Domestic Flights</h1>
-      <p>Welcome to the domestic flights page.</p>
-    </div>
-  );
+  return <DomesticTemplate />;
 }
 export default DomesticFlightsPage;

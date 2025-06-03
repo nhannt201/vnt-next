@@ -141,12 +141,13 @@ const AboutSection = () => {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5 }}
-                    >                      <Image
+                    >                   
+                       <Image
                         src={banners[currentBannerIndex].image}
                         alt="Why choose Vietnam Tickets"
                         width={470}
                         height={263}
-                        className="rounded-[15px] w-auto h-auto"
+                        className="rounded-[15px] "
                       />
                     </motion.div>
                   </AnimatePresence>

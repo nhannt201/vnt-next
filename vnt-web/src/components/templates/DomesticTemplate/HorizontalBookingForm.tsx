@@ -1,0 +1,187 @@
+'use client';
+import { useState } from 'react';
+import { Search, RefreshCw } from 'lucide-react';
+import { format } from 'date-fns';
+import { vi } from 'date-fns/locale';
+import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOptions';
+import LocationSelector from '@/components/form/LocationSelector';
+import DateSelector from '@/components/form/DateSelector';
+import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
+import { generateFlightSearchUrl, type FlightSearchParams } from '@/utils/flightParams';
+
+const HorizontalBookingForm = () => {
+  // State cho location và ngày
+  const [fromLocationCode, setFromLocationCode] = useState<string>(DEFAULT_LOCATIONS.SGN);
+  const [toLocationCode, setToLocationCode] = useState<string>(DEFAULT_LOCATIONS.ICN);
+
+  // Ngày khởi tạo
+  const currentDate = new Date();
+  const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
+    .replace('.', '')
+    .toUpperCase();
+  const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
+  const [returnDate, setReturnDate] = useState(formattedCurrentDate);
+
+  // State filter
+  const [flightType, setFlightType] = useState<FlightType>('round-trip');
+  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+
+  // State open selector
+  const [fromSelectorOpen, setFromSelectorOpen] = useState(false);
+  const [toSelectorOpen, setToSelectorOpen] = useState(false);
+  const [departureDateOpen, setDepartureDateOpen] = useState(false);
+  const [returnDateOpen, setReturnDateOpen] = useState(false);
+
+  // Đảo chiều đi/đến
+  const switchLocations = () => {
+    setFromLocationCode(toLocationCode);
+    setToLocationCode(fromLocationCode);
+  };
+
+  // Xử lý ngày đi/về
+  const handleDepartureDate = (date: string) => {
+    setDepartureDate(date);
+    setDepartureDateOpen(false);
+  };
+  const handleReturnDate = (date: string) => {
+    setReturnDate(date);
+    setReturnDateOpen(false);
+  };
+
+  // Xử lý submit search
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params: FlightSearchParams = {
+      fromLocationCode,
+      toLocationCode,
+      departureDate,
+      returnDate: flightType === 'round-trip' ? returnDate : undefined,
+      passengers: { adults: 1, children: 0, infants: 0 },
+      flightType,
+      seatClass,
+    };
+    const searchUrl = generateFlightSearchUrl(params);
+    if (typeof window !== 'undefined') {
+      window.location.href = searchUrl;
+    }
+  };
+
+  return (
+    <section className="w-full py-[30px] min-h-[479px] xss:py-[40px] bg-gradient-to-t from-[#3264FF] to-[#0032CD] [background-image:linear-gradient(353.32deg,_#3264FF_4.68%,_#0032CD_94.21%)]">
+      <div className="w-full max-w-[1260px] mx-auto px-4">
+        {/* Heading và subheading giữ nguyên */}
+        <div className="mb-6 text-start">
+          <h2 className="font-extrabold text-3xl md:text-[32px] mb-2 text-white">
+            ĐỊA ĐIỂM THAM QUAN, HOẠT ĐỘNG VÀ TRẢI NGHIỆM
+          </h2>
+          <p className="font-semibold text-base text-white">
+            Khám phá các hoạt động và địa điểm tham quan mới theo sở thích gu du lịch của bạn
+          </p>
+        </div>
+
+        {/* Form lọc vé máy bay nằm ngang */}
+        <div className="bg-white rounded-2xl shadow-lg p-6 relative">
+          <form className="flex flex-col gap-3" onSubmit={handleSearch}>
+            {/* FilterOptions trên đầu, cùng trong form */}
+            <FilterOptions
+              flightType={flightType}
+              seatClass={seatClass}
+              onFlightTypeChange={setFlightType}
+              onSeatClassChange={setSeatClass}
+            />
+
+            <div className="flex flex-col md:flex-row gap-3 w-full items-stretch mt-1">
+              {/* Location đi */}
+              <div
+                className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
+                onClick={() => setFromSelectorOpen(true)}
+              >
+                <LocationSelector
+                  isOpen={fromSelectorOpen}
+                  onClose={() => setFromSelectorOpen(false)}
+                  onSelect={(locationCode) => {
+                    setFromLocationCode(locationCode);
+                    setFromSelectorOpen(false);
+                  }}
+                  currentLocationCode={fromLocationCode}
+                  label="Từ"
+                />
+              </div>
+
+              {/* Nút đổi chiều */}
+              <div className="hidden md:flex items-center justify-center">
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md cursor-pointer"
+                  onClick={switchLocations}
+                >
+                  <RefreshCw size={20} color="white" />
+                </button>
+              </div>
+
+              {/* Location đến */}
+              <div
+                className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
+                onClick={() => setToSelectorOpen(true)}
+              >
+                <LocationSelector
+                  isOpen={toSelectorOpen}
+                  onClose={() => setToSelectorOpen(false)}
+                  onSelect={(locationCode) => {
+                    setToLocationCode(locationCode);
+                    setToSelectorOpen(false);
+                  }}
+                  currentLocationCode={toLocationCode}
+                  label="Đến"
+                />
+              </div>
+
+              {/* Ngày đi */}
+              <div
+                className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px]"
+                onClick={() => setDepartureDateOpen(true)}
+              >
+                <DateSelector
+                  isOpen={departureDateOpen}
+                  onClose={() => setDepartureDateOpen(false)}
+                  onSelect={handleDepartureDate}
+                  selectedDate={departureDate}
+                  label="Ngày đi"
+                />
+              </div>
+
+              {/* Ngày về chỉ hiện nếu round-trip */}
+              {flightType === 'round-trip' && (
+                <div
+                  className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px]"
+                  onClick={() => setReturnDateOpen(true)}
+                >
+                  <DateSelector
+                    isOpen={returnDateOpen}
+                    onClose={() => setReturnDateOpen(false)}
+                    onSelect={handleReturnDate}
+                    selectedDate={returnDate}
+                    label="Ngày về"
+                  />
+                </div>
+              )}
+
+              {/* Nút tìm kiếm */}
+              <div className="flex items-stretch min-w-[80px]">
+                <button
+                  type="submit"
+                  className="bg-[#1D4DE1] text-white w-full h-full rounded-xl flex items-center justify-center hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
+                >
+                  <Search size={24} color="white" />
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HorizontalBookingForm;
