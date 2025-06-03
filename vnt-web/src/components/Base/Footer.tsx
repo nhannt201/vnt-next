@@ -1,7 +1,7 @@
 'use client';
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 
 function Footer() {
@@ -50,8 +50,9 @@ function Footer() {
       });
       
       setContentWidth(totalWidth);
-    }
-  }, []);  const startScrollAnimation = () => {
+    }  }, []);  
+  
+  const startScrollAnimation = useCallback(() => {
     controls.start({
       x: -contentWidth / 2,
       transition: {
@@ -61,7 +62,7 @@ function Footer() {
         repeatType: "loop"
       }
     });
-  };
+  }, [controls, contentWidth]);
 
   // Start the animation
   useEffect(() => {
