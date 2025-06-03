@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { X, Plus, RefreshCw } from 'lucide-react';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
-import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
+import { DEFAULT_LOCATIONS, findLocationByCode } from '@/components/form/LocationSelector/utils';
 import { updateMultiCityLegsWithChaining } from '@/utils/flightParams';
 
 export interface MultiCityLeg {
@@ -17,9 +17,10 @@ interface MultiCityFormProps {
   legs: MultiCityLeg[];
   onLegsChange: (legs: MultiCityLeg[]) => void;
   isMobile?: boolean;
+  onMobileScreenChange?: (screen: string | null) => void;
 }
 
-const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormProps) => {
+const MultiCityForm = ({ legs, onLegsChange, isMobile = false, onMobileScreenChange }: MultiCityFormProps) => {
   const [openSelectors, setOpenSelectors] = useState<{[key: string]: 'from' | 'to' | 'date' | null}>({});
   const addLeg = () => {
     const lastLeg = legs[legs.length - 1];
@@ -75,67 +76,48 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
               </button>
             )}
           </div>          {isMobile ? (
-            // Mobile layout - giống như Mobile BookingForm
-            <div className="space-y-2">
-              {/* From */}
-              <div 
-                className="border border-gray-300 rounded-xl p-3"
-                onClick={() => openSelector(leg.id, 'from')}
-              >
-                <LocationSelector 
-                  isOpen={openSelectors[leg.id] === 'from'}
-                  onClose={() => closeSelector(leg.id)}
-                  onSelect={(locationCode) => {
-                    updateLeg(leg.id, 'from', locationCode);
-                    closeSelector(leg.id);
-                  }}
-                  currentLocationCode={leg.from}
-                  label="Từ"
-                />
-              </div>
-              
-              {/* Switch button */}
-              <div className="flex justify-center">
-                <button 
-                  className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
-                  onClick={() => switchLocations(leg.id)}
+            // Mobile layout - style giống như BookingFormMobile
+            <div className="relative">
+              {/* From and To with switch button */}
+              <div className="mb-2 relative">
+                <div 
+                  className="border border-gray-300 rounded-xl p-3 mb-2"
+                  onClick={() => onMobileScreenChange && onMobileScreenChange(`multicity-from-${leg.id}`)}
                 >
-                  <RefreshCw size={14} color="white" />
-                </button>
-              </div>
-              
-              {/* To */}
-              <div 
-                className="border border-gray-300 rounded-xl p-3"
-                onClick={() => openSelector(leg.id, 'to')}
-              >
-                <LocationSelector 
-                  isOpen={openSelectors[leg.id] === 'to'}
-                  onClose={() => closeSelector(leg.id)}
-                  onSelect={(locationCode) => {
-                    updateLeg(leg.id, 'to', locationCode);
-                    closeSelector(leg.id);
-                  }}
-                  currentLocationCode={leg.to}
-                  label="Đến"
-                />
+                  <div className="text-gray-500 text-xs">Từ</div>
+                  <div className="font-bold text-base">
+                    {findLocationByCode(leg.from)?.cityName || leg.from}
+                  </div>
+                </div>
+                
+                {/* Switch button */}
+                <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
+                  <button 
+                    className="bg-[#1D4DE1] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg"
+                    onClick={() => switchLocations(leg.id)}
+                  >
+                    <RefreshCw size={14} color="white" />
+                  </button>
+                </div>
+                
+                <div 
+                  className="border border-gray-300 rounded-xl p-3"
+                  onClick={() => onMobileScreenChange && onMobileScreenChange(`multicity-to-${leg.id}`)}
+                >
+                  <div className="text-gray-500 text-xs">Đến</div>
+                  <div className="font-bold text-base">
+                    {findLocationByCode(leg.to)?.cityName || leg.to}
+                  </div>
+                </div>
               </div>
 
               {/* Date */}
               <div 
                 className="border border-gray-300 rounded-xl p-3"
-                onClick={() => openSelector(leg.id, 'date')}
+                onClick={() => onMobileScreenChange && onMobileScreenChange(`multicity-date-${leg.id}`)}
               >
-                <DateSelector
-                  isOpen={openSelectors[leg.id] === 'date'}
-                  onClose={() => closeSelector(leg.id)}
-                  onSelect={(date) => {
-                    updateLeg(leg.id, 'date', date);
-                    closeSelector(leg.id);
-                  }}
-                  selectedDate={leg.date}
-                  label="Ngày đi"
-                />
+                <div className="text-gray-500 text-xs">Ngày đi</div>
+                <div className="font-bold text-sm">{leg.date}</div>
               </div>
             </div>
           ) : (
@@ -205,15 +187,18 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
             </div>
           )}
         </div>
-      ))}
-
-      {/* Add leg button */}      {legs.length < 5 && (
+      ))}      {/* Add leg button */}
+      {legs.length < 5 && (
         <button
           onClick={addLeg}
-          className="w-full border border-dashed border-gray-300 rounded-xl p-3 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[50px] cursor-pointer"
+          className={`w-full border border-dashed border-gray-300 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center cursor-pointer ${
+            isMobile 
+              ? 'rounded-xl p-3 min-h-[50px]' 
+              : 'rounded-xl p-3 min-h-[50px]'
+          }`}
         >
           <Plus size={16} className="mb-1 text-gray-400" />
-          <span className="text-gray-600 text-xs">Thêm chặng bay</span>
+          <span className={`text-gray-600 ${isMobile ? 'text-xs' : 'text-xs'}`}>Thêm chặng bay</span>
         </button>
       )}
     </div>

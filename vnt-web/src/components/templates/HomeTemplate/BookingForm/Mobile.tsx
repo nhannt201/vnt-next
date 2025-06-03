@@ -43,7 +43,6 @@ const BookingFormMobile = () => {
   const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() =>
     createDefaultMultiCityLegs(DEFAULT_LOCATIONS.SGN, formattedCurrentDate)
   );
-  
   // States for fullscreen selectors
   const [activeScreen, setActiveScreen] = useState<string | null>(null);
     // Function to switch from and to locations
@@ -143,61 +142,67 @@ const BookingFormMobile = () => {
               {type.label}
             </button>
           ))}
-        </div>        {/* From/To Selection */}
-        <div className="mb-3 relative">
-          <div 
-            className="border border-gray-300 rounded-xl p-3 mb-2"
-            onClick={() => setActiveScreen('from')}
-          >
-            <div className="text-gray-500 text-xs">Từ</div>            <div className="font-bold text-base">{findLocationByCode(fromLocationCode)?.cityName || fromLocationCode}</div>
-          </div>
-          
-          <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
-            <button 
-              className="bg-[#1D4DE1] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg"
-              onClick={switchLocations}
+        </div>        {/* From/To Selection - only show for non-multi-city flights */}
+        {flightType !== 'multi-city' && (
+          <div className="mb-3 relative">
+            <div 
+              className="border border-gray-300 rounded-xl p-3 mb-2"
+              onClick={() => setActiveScreen('from')}
             >
-              <RefreshCw size={14} color="white" />
-            </button>
+              <div className="text-gray-500 text-xs">Từ</div>            <div className="font-bold text-base">{findLocationByCode(fromLocationCode)?.cityName || fromLocationCode}</div>
+            </div>
+            
+            <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
+              <button 
+                className="bg-[#1D4DE1] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg"
+                onClick={switchLocations}
+              >
+                <RefreshCw size={14} color="white" />
+              </button>
+            </div>
+            
+            <div 
+              className="border border-gray-300 rounded-xl p-3"
+              onClick={() => setActiveScreen('to')}
+            >
+              <div className="text-gray-500 text-xs">Đến</div>
+              <div className="font-bold text-base">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
+            </div>
           </div>
-          
-          <div 
-            className="border border-gray-300 rounded-xl p-3"
-            onClick={() => setActiveScreen('to')}
-          >
-            <div className="text-gray-500 text-xs">Đến</div>
-            <div className="font-bold text-base">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
-          </div>
-        </div>        {/* Date Selection */}
-        <div className="flex gap-2 mb-3">
-          <div 
-            className="flex-1 border border-gray-300 rounded-xl p-3"
-            onClick={() => setActiveScreen('departureDate')}
-          >
-            <div className="text-gray-500 text-xs">Ngày đi</div>
-            <div className="font-bold text-sm">{departureDate}</div>
-          </div>
+        )}
 
-          {flightType === 'round-trip' && (
+        {/* Date Selection - only show for non-multi-city flights */}
+        {flightType !== 'multi-city' && (
+          <div className="flex gap-2 mb-3">
             <div 
               className="flex-1 border border-gray-300 rounded-xl p-3"
-              onClick={() => setActiveScreen('returnDate')}
+              onClick={() => setActiveScreen('departureDate')}
             >
-              <div className="text-gray-500 text-xs">Ngày về</div>
-              <div className="font-bold text-sm">{returnDate}</div>
+              <div className="text-gray-500 text-xs">Ngày đi</div>
+              <div className="font-bold text-sm">{departureDate}</div>
             </div>
-          )}
-        </div>        {/* Multi-city legs (only shown for multi-city flight type) */}
+
+            {flightType === 'round-trip' && (
+              <div 
+                className="flex-1 border border-gray-300 rounded-xl p-3"
+                onClick={() => setActiveScreen('returnDate')}
+              >
+                <div className="text-gray-500 text-xs">Ngày về</div>
+                <div className="font-bold text-sm">{returnDate}</div>
+              </div>
+            )}
+          </div>
+        )}        {/* Multi-city legs (only shown for multi-city flight type) */}
         {flightType === 'multi-city' && (
           <div className="mb-3">
-            <div className="text-xs text-gray-600 mb-2">Các chặng bay</div>
-            <MultiCityForm 
+            <div className="text-xs text-gray-600 mb-2">Các chặng bay</div>            <MultiCityForm 
               legs={multiCityLegs}
               onLegsChange={setMultiCityLegs}
               isMobile={true}
+              onMobileScreenChange={setActiveScreen}
             />
           </div>
-        )}        {/* Passenger & Class Selection */}
+        )}{/* Passenger & Class Selection */}
         <div className="flex gap-2 mb-4">
           <div 
             className="flex-1 border border-gray-300 rounded-xl p-3"
@@ -337,6 +342,80 @@ const BookingFormMobile = () => {
             setActiveScreen(null);
           }}
           currentSeatClass={seatClass}
+        />
+      )}
+
+      {/* Multi-City Fullscreen Selectors */}
+      {activeScreen?.startsWith('multicity-from-') && (
+        <div className="fixed inset-0 bg-white z-50">
+          <LocationSelector 
+            isOpen={true}
+            onClose={() => setActiveScreen(null)}
+            onSelect={(locationCode) => {
+              const legId = activeScreen.replace('multicity-from-', '');
+              const updatedLegs = multiCityLegs.map(leg => 
+                leg.id === legId ? { ...leg, from: locationCode } : leg
+              );
+              setMultiCityLegs(updatedLegs);
+              setActiveScreen(null);
+            }}
+            currentLocationCode={
+              (() => {
+                const legId = activeScreen.replace('multicity-from-', '');
+                const leg = multiCityLegs.find(l => l.id === legId);
+                return leg?.from || DEFAULT_LOCATIONS.SGN;
+              })()
+            }
+            label="Từ"
+          />
+        </div>
+      )}
+
+      {activeScreen?.startsWith('multicity-to-') && (
+        <div className="fixed inset-0 bg-white z-50">
+          <LocationSelector 
+            isOpen={true}
+            onClose={() => setActiveScreen(null)}
+            onSelect={(locationCode) => {
+              const legId = activeScreen.replace('multicity-to-', '');
+              const updatedLegs = multiCityLegs.map(leg => 
+                leg.id === legId ? { ...leg, to: locationCode } : leg
+              );
+              setMultiCityLegs(updatedLegs);
+              setActiveScreen(null);
+            }}
+            currentLocationCode={
+              (() => {
+                const legId = activeScreen.replace('multicity-to-', '');
+                const leg = multiCityLegs.find(l => l.id === legId);
+                return leg?.to || DEFAULT_LOCATIONS.ICN;
+              })()
+            }
+            label="Đến"
+          />
+        </div>
+      )}
+
+      {activeScreen?.startsWith('multicity-date-') && (
+        <DateSelector
+          isOpen={true}
+          onClose={() => setActiveScreen(null)}
+          onSelect={(date) => {
+            const legId = activeScreen.replace('multicity-date-', '');
+            const updatedLegs = multiCityLegs.map(leg => 
+              leg.id === legId ? { ...leg, date } : leg
+            );
+            setMultiCityLegs(updatedLegs);
+            setActiveScreen(null);
+          }}
+          selectedDate={
+            (() => {
+              const legId = activeScreen.replace('multicity-date-', '');
+              const leg = multiCityLegs.find(l => l.id === legId);
+              return leg?.date || formattedCurrentDate;
+            })()
+          }
+          label="Ngày đi"
         />
       )}
     </div>
