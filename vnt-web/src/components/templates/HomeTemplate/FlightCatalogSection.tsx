@@ -179,7 +179,7 @@ const FlightCatalogSection = () => {
         </span>
       </div>
         {/* Category Filter Buttons */}
-      <div className="flex flex-wrap gap-[8px] sm:gap-[10px] mb-[20px] sm:mb-[25px] justify-center sm:justify-start">
+      <div className="flex flex-wrap gap-[8px] sm:gap-[10px] mb-[20px] sm:mb-[25px] justify-start">
         {categories.map((category) => (
           <button
             key={category.id}

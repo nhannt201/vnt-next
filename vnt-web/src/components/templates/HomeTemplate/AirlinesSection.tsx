@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import AirlineFlightCard from './AirlineFlightCard';
@@ -17,7 +17,25 @@ interface AirlineCard {
 
 const AirlinesSection = () => {
   const [activeAirline, setActiveAirline] = useState('vietjet');
-  const [cardStartIndex, setCardStartIndex] = useState(0);
+  const [cardStartIndex, setCardStartIndex] = useState(0);  const [cardsToShow, setCardsToShow] = useState(3); // Default for desktop
+    // Handle responsive card display
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setCardsToShow(3); // Desktop: 3 cards + banner
+      }
+      // Mobile and tablet will use horizontal scroll, no need for cardsToShow limit
+    };
+
+    // Set initial value
+    handleResize();
+    
+    // Add event listener
+    window.addEventListener('resize', handleResize);
+    
+    // Cleanup
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   
   // Reset card index when airline changes
   const handleAirlineChange = (airlineId: string) => {
@@ -213,32 +231,28 @@ const AirlinesSection = () => {
       },
     ],
   };
-  
-  return (    <div className="w-full pb-[95px] bg-white">
+    return (    <div className="w-full pb-[60px] md:pb-[95px] bg-white">
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
-        <div className="w-full rounded-[15px] p-[30px]" style={{ background: 'linear-gradient(180deg, #E6F4FF 0%, #E1EEFB 100%)' }}>
+        <div className="w-full rounded-[10px] md:rounded-[15px] p-[15px] md:p-[30px]" style={{ background: 'linear-gradient(180deg, #E6F4FF 0%, #E1EEFB 100%)' }}>
         {/* Section Title */}
         <h2 
-          className="text-[23px] font-bold mb-[20px] text-[#1D4DE1]"
+          className="text-[18px] md:text-[23px] font-bold mb-[15px] md:mb-[20px] text-[#1D4DE1]"
           style={{ 
             fontFamily: 'Roboto',
             fontWeight: 700,
-            fontSize: '23px',
-            lineHeight: '16.82px',
+            lineHeight: '1.2',
             letterSpacing: '0%'
           }}
         >
           ĐỐI TÁC HÃNG HÀNG KHÔNG CỦA CHÚNG TÔI
-        </h2>
-
-        {/* Airline selector buttons */}
-        <div className="flex flex-wrap gap-[10px] mb-[25px]">          {airlines.map((airline) => (            <button
+        </h2>        {/* Airline selector buttons */}
+        <div className="flex flex-wrap gap-[8px] md:gap-[10px] mb-[20px] md:mb-[25px]">          {airlines.map((airline) => (            <button
               key={airline.id}
               onClick={() => handleAirlineChange(airline.id)}
               className={`
-                flex items-center justify-center h-[37px] rounded-[50px]
+                flex items-center justify-center h-[32px] md:h-[37px] rounded-[50px]
                 transition-colors duration-300 shadow-[0px_2px_4px_0px_#1D4DE11A]
-                whitespace-nowrap px-4
+                whitespace-nowrap px-3 md:px-4 text-sm md:text-base
                 ${activeAirline === airline.id 
                   ? 'bg-[#1D4DE1] text-white' 
                   : 'bg-white text-[#00314D]'
@@ -247,8 +261,6 @@ const AirlinesSection = () => {
               style={{ 
                 fontFamily: 'Roboto',
                 fontWeight: activeAirline === airline.id ? 500 : 400,
-                fontSize: '16px',
-                lineHeight: '16.82px',
                 letterSpacing: '0%'
               }}
             >
@@ -256,72 +268,153 @@ const AirlinesSection = () => {
             </button>
           ))}
         </div>        {/* Cards and Mini Banner section */}
-        <div className="relative">          {/* Navigation arrows - Left (hidden now that we have blue arrows on cards) */}<div className="grid grid-cols-4 gap-[25px]">            {/* Flight cards - show 3 cards starting from cardStartIndex */}
-            {flightCards[activeAirline]?.slice(cardStartIndex, cardStartIndex + 3).map((card, index) => (
-              <div key={card.id} className="col-span-1 relative">
-                <AirlineFlightCard 
-                  thumbnail={card.thumbnail}
-                  airlineName={card.airlineName}
-                  airlineLogo={card.airlineLogo}
-                  from={card.from}
-                  to={card.to}
-                  price={card.price}
-                  date={card.date}
-                />                  {/* Back navigation arrow on the first card - only shown when we can navigate back */}
-                {index === 0 && cardStartIndex > 0 && (
-                  <button
-                    className="absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
-                    style={{ 
-                      boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
-                    }}
-                    onClick={() => {
-                      setCardStartIndex(Math.max(0, cardStartIndex - 1));
-                    }}
-                  >
-                    <ChevronLeft size={20} color="#FFFFFF" />
-                  </button>
-                )}
+        <div className="relative">
+          {/* Mobile and Tablet horizontal scroll layout */}
+          <div className="lg:hidden">
+            <div className="flex gap-[15px] md:gap-[20px] overflow-x-auto scrollbar-hide pb-2 -mx-4 px-4">
+              {flightCards[activeAirline]?.map((card) => (
+                <div key={card.id} className="flex-shrink-0 w-[270px] md:w-[280px]">
+                  <AirlineFlightCard 
+                    thumbnail={card.thumbnail}
+                    airlineName={card.airlineName}
+                    airlineLogo={card.airlineLogo}
+                    from={card.from}
+                    to={card.to}
+                    price={card.price}
+                    date={card.date}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
 
-                {/* "See more" button on the third card - only shown when we can navigate forward */}
-                {index === 2 && cardStartIndex + 3 < flightCards[activeAirline].length && (
-                  <button
-                    className="absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
+          {/* Desktop grid layout only */}
+          <div className="hidden lg:block">
+            <div className="grid grid-cols-4 gap-[25px]">
+              {/* Flight cards - responsive card display */}
+              {flightCards[activeAirline]?.slice(cardStartIndex, cardStartIndex + cardsToShow).map((card, index) => (
+                <div key={card.id} className="col-span-1 relative">
+                  <AirlineFlightCard 
+                    thumbnail={card.thumbnail}
+                    airlineName={card.airlineName}
+                    airlineLogo={card.airlineLogo}
+                    from={card.from}
+                    to={card.to}
+                    price={card.price}
+                    date={card.date}
+                  />
+                  
+                  {/* Back navigation arrow */}
+                  {index === 0 && cardStartIndex > 0 && (
+                    <button
+                      className="absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
+                      style={{ 
+                        boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
+                      }}
+                      onClick={() => {
+                        setCardStartIndex(Math.max(0, cardStartIndex - 1));
+                      }}
+                    >
+                      <ChevronLeft size={20} color="#FFFFFF" />
+                    </button>
+                  )}
+
+                  {/* Forward navigation arrow */}
+                  {index === cardsToShow - 1 && cardStartIndex + cardsToShow < flightCards[activeAirline].length && (
+                    <button
+                      className="absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
+                      style={{ 
+                        boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
+                      }}
+                      onClick={() => {
+                        setCardStartIndex(Math.min(flightCards[activeAirline].length - cardsToShow, cardStartIndex + 1));
+                      }}
+                    >
+                      <ChevronRight size={20} color="#FFFFFF" />
+                    </button>
+                  )}
+                </div>
+              ))}
+
+              {/* Mini Banner - only on desktop */}
+              <div className="relative w-full h-[320px] col-span-1">
+                <Image 
+                  src="/images/banner/mini-banner-evaair.png"
+                  alt="EVA Air Special Offer"
+                  width={262}
+                  height={320}
+                  className="w-full h-full object-cover rounded-[10px]"
+                />
+                
+                {/* Gradient overlay */}
+                <div 
+                  className="absolute w-full h-[149px] bottom-0"
+                  style={{ 
+                    background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
+                  }}
+                ></div>
+                  
+                {/* Overlay content */}
+                <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">
+                  {/* Banner text */}
+                  <div 
+                    className="text-white mb-[15px] px-[15px] w-full text-base"
                     style={{ 
-                      boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
-                    }}
-                    onClick={() => {
-                      setCardStartIndex(Math.min(flightCards[activeAirline].length - 3, cardStartIndex + 1));
+                      fontFamily: 'Roboto',
+                      fontWeight: 600,
+                      lineHeight: '1.4',
+                      letterSpacing: '0%',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
                     }}
                   >
-                    <ChevronRight size={20} color="#FFFFFF" />
+                    Kinh nghiệm săn vé máy bay giá rẻ với nhiều tiện ích hấp...
+                  </div>
+                  
+                  {/* Banner button */}
+                  <button 
+                    className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center text-base"
+                    style={{ 
+                      fontFamily: 'Roboto',
+                      fontWeight: 600,
+                      lineHeight: '1.2',
+                      letterSpacing: '0%'
+                    }}
+                  >
+                    Xem Ngay
                   </button>
-                )}
+                </div>
               </div>
-            ))}
-              {/* Mini Banner - always in the fourth column */}
-            <div className="relative w-[262px] h-[320px] col-span-1">
+            </div>
+          </div>          {/* Mobile and Tablet Banner - shown below cards with better proportions */}
+          <div className="lg:hidden mt-[20px]">
+            <div className="relative w-full h-[240px] sm:h-[280px] md:h-[320px]">
               <Image 
                 src="/images/banner/mini-banner-evaair.png"
                 alt="EVA Air Special Offer"
                 width={262}
                 height={320}
-                className="w-full h-full object-cover rounded-[10px]"
-              />              {/* Gradient overlay */}
+                className="w-full h-full object-cover rounded-[8px] md:rounded-[10px]"
+              />
+              {/* Gradient overlay */}
               <div 
-                className="absolute w-full h-[149px] top-[171px]"
+                className="absolute w-full h-[120px] sm:h-[140px] md:h-[160px] bottom-0"
                 style={{ 
                   background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
                 }}
               ></div>
-                {/* Overlay content */}
-              <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">                {/* Banner text */}
+              {/* Overlay content */}
+              <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">
+                {/* Banner text */}
                 <div 
-                  className="text-white mb-[15px] px-[15px] w-full"
+                  className="text-white mb-[8px] sm:mb-[10px] md:mb-[12px] px-[12px] md:px-[15px] w-full text-sm md:text-base"
                   style={{ 
                     fontFamily: 'Roboto',
                     fontWeight: 600,
-                    fontSize: '16px',
-                    lineHeight: '23px',
+                    lineHeight: '1.4',
                     letterSpacing: '0%',
                     display: '-webkit-box',
                     WebkitLineClamp: 2,
@@ -335,12 +428,11 @@ const AirlinesSection = () => {
                 
                 {/* Banner button */}
                 <button 
-                  className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center"
+                  className="w-[calc(100%-24px)] md:w-[calc(100%-30px)] h-[30px] md:h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[12px] md:mx-[15px] mb-[12px] md:mb-[15px] flex items-center justify-center text-sm md:text-base"
                   style={{ 
                     fontFamily: 'Roboto',
                     fontWeight: 600,
-                    fontSize: '16px',
-                    lineHeight: '25px',
+                    lineHeight: '1.2',
                     letterSpacing: '0%'
                   }}
                 >
@@ -348,7 +440,7 @@ const AirlinesSection = () => {
                 </button>
               </div>
             </div>
-          </div>          {/* Navigation arrows - Right (hidden now that we have blue arrows on cards) */}
+          </div>
         </div>
         </div>
       </div>
