@@ -1,13 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+
+interface MenuItem {
+  href: string;
+  label: string;
+}
 
 interface NavBarProps {
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (open: boolean) => void;
+  menuItems: MenuItem[];
 }
 
-const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen }) => {
+const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen, menuItems }) => {
+  const pathname = usePathname();
+  
   return (
     <div className="bg-white xss:mt-4 w-full xss:h-[75px]">
       <div className="mx-auto">
@@ -35,19 +44,22 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen }) =>
           </div>
           
           {/* Menu Items - positioned after logo on the left */}
-          <div className="ml-6 flex-1 overflow-hidden mr-6">
-            {/* Desktop Menu */}
+          <div className="ml-6 flex-1 overflow-hidden mr-6">            {/* Desktop Menu */}
             <div className="hidden xss:flex overflow-x-auto scrollbar-hide pr-4">
-              <Link href="/" className="py-4 font-medium text-sm sm:text-base text-[#3264FF] whitespace-nowrap flex-shrink-0 mr-6">
-                TRANG CHỦ
-              </Link>
-              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap flex-shrink-0 mr-6">
-                VÉ MÁY BAY NỘI ĐỊA
-              </div>
-              <div className="py-4 font-medium text-sm sm:text-base text-gray-700 cursor-pointer whitespace-nowrap flex-shrink-0 mr-6">
-                VÉ MÁY BAY QUỐC TẾ
-              </div>
-           
+              {menuItems.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link 
+                    key={item.href}
+                    href={item.href} 
+                    className={`py-4 font-medium text-sm sm:text-base whitespace-nowrap flex-shrink-0 mr-6 transition-colors duration-200 hover:text-[#1D4DE1] ${
+                      isActive ? 'text-[#3264FF]' : 'text-gray-700'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
             {/* Mobile search bar replaces menu on xs screens, same position */}
             <div className="flex xss:hidden w-full max-w-[200px] my-4 relative items-center">

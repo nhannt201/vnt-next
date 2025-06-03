@@ -1,13 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+
+interface MenuItem {
+  href: string;
+  label: string;
+}
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  menuItems: MenuItem[];
 }
 
-const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
+const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, menuItems }) => {
+  const pathname = usePathname();
+  
   return (
     <>
       {/* Mobile Menu - Full screen when open */}
@@ -120,23 +129,23 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
         {/* Menu container with consistent padding */}
         <div className="flex flex-col flex-grow px-[20px] pt-[17px]">
           {/* Menu items */}
-          <div className="flex-grow overflow-y-auto">
-            <ul className="space-y-6">
-              <li>
-                <Link href="/" className="text-lg font-medium text-[#3264FF]">
-                  TRANG CHỦ
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="text-lg font-medium text-gray-700">
-                  VÉ MÁY BAY NỘI ĐỊA
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="text-lg font-medium text-gray-700">
-                  VÉ MÁY BAY QUỐC TẾ
-                </Link>
-              </li>
+          <div className="flex-grow overflow-y-auto">            <ul className="space-y-6">
+              {menuItems.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link 
+                      href={item.href} 
+                      className={`text-lg font-medium transition-colors duration-200 hover:text-[#1D4DE1] ${
+                        isActive ? 'text-[#3264FF]' : 'text-gray-700'
+                      }`}
+                      onClick={onClose}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           
