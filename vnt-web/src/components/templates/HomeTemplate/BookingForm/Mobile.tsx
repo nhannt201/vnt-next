@@ -77,7 +77,7 @@ const BookingFormMobile = () => {
   return (
     <div className="bg-white w-full overflow-hidden relative">      {/* Header */}
       <div className="bg-gradient-to-b from-[#1027C5] to-[#192366] text-white p-4 pb-6">
-        <h1 className="text-lg font-bold mb-3">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
+        <h1 className="text-2xl font-bold mb-3">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
           {/* Tabs */}
         <div className="flex gap-1 overflow-x-auto pb-2 scrollbar-hide">
           {[
@@ -92,13 +92,7 @@ const BookingFormMobile = () => {
               label: 'Tour du lịch',
               icon: '/images/booking/tour.svg',
               alt: 'Tour du lịch',
-            },
-            {
-              key: 'visa',
-              label: 'Dịch vụ visa',
-              icon: '/images/booking/passport.svg',
-              alt: 'Dịch vụ visa',
-            },
+            },   
             {
               key: 'hotel',
               label: 'Khách sạn',
