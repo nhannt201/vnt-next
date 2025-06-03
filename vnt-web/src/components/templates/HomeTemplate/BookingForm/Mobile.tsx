@@ -2,72 +2,70 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Search, RefreshCw } from 'lucide-react';
+import { format } from 'date-fns';
+import { vi } from 'date-fns/locale';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import PassengerSelector from '@/components/form/PassengerSelector';
+import { FlightType, SeatClass, FLIGHT_TYPE_OPTIONS, getSeatClassLabel, getSeatClassCode } from '@/components/form/FilterOptions';
 
-// Define types for BookingState
+// Define types for PassengerCount
 type PassengerCount = {
   adults: number;
   children: number;
   infants: number;
 };
 
-// BookingState type
-type BookingState = {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
-  fromLocation: string;
-  setFromLocation: (location: string) => void;
-  toLocation: string;
-  setToLocation: (location: string) => void;
-  departureDate: string;
-  setDepartureDate: (date: string) => void;
-  returnDate: string;
-  setReturnDate: (date: string) => void;
-  isCombo: boolean;
-  setIsCombo: (isCombo: boolean) => void;
-  flightType: string;
-  setFlightType: (type: string) => void;
-  passengerCount: PassengerCount;
-  setPassengerCount: (count: PassengerCount) => void;
-  seatClass: string;
-  setSeatClass: (seatClass: string) => void;
-  switchLocations: () => void;
-  getPassengerSummary: () => string;
+// Define types for Location
+type Location = {
+  code: string;
+  name: string;
 };
 
-// Props type with data object
-type BookingFormMobileProps = {
-  data: BookingState;
-};
-
-const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
-  const {
-    activeTab,
-    setActiveTab,
-    fromLocation,
-    setFromLocation,
-    toLocation,
-    setToLocation,
-    departureDate,
-    setDepartureDate,
-    returnDate,
-    setReturnDate,
-    isCombo,
-    setIsCombo,
-    flightType,
-    setFlightType,
-    passengerCount,
-    setPassengerCount,
-    seatClass,
-    setSeatClass,
-    switchLocations,
-    getPassengerSummary
-  } = data;
-
+const BookingFormMobile = () => {
+  const [activeTab, setActiveTab] = useState('flight');
+  const [fromLocation, setFromLocation] = useState<Location>({
+    code: 'SGN',
+    name: 'Tp.Hồ Chí Minh'
+  });
+  const [toLocation, setToLocation] = useState<Location>({
+    code: 'SEL', 
+    name: 'Seoul'
+  });
+  
+  // Initialize dates with current date in the correct format
+  const currentDate = new Date();
+  const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
+    .replace('.', '')
+    .toUpperCase();
+    const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
+  const [returnDate, setReturnDate] = useState(formattedCurrentDate);
+  const [isCombo, setIsCombo] = useState(false);
+  const [flightType, setFlightType] = useState<FlightType>('round-trip');
+  const [passengerCount, setPassengerCount] = useState<PassengerCount>({
+    adults: 1,
+    children: 0,
+    infants: 0
+  });  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+  
   // States for fullscreen selectors
   const [activeScreen, setActiveScreen] = useState<string | null>(null);
+  
+  // Function to switch from and to locations
+  const switchLocations = () => {
+    const temp = fromLocation;
+    setFromLocation(toLocation);
+    setToLocation(temp);
+  };
+
+  // Function to get passenger summary
+  const getPassengerSummary = () => {
+    const parts = [];
+    if (passengerCount.adults > 0) parts.push(`${passengerCount.adults} người lớn`);
+    if (passengerCount.children > 0) parts.push(`${passengerCount.children} trẻ em`);
+    if (passengerCount.infants > 0) parts.push(`${passengerCount.infants} em bé`);
+    return parts.join(', ');
+  };
   
   // Function to handle departure date changes
   const handleDepartureDate = (date: string) => {
@@ -139,32 +137,29 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
       </div>
 
       {/* Main Form Content */}
-      <div className="p-4 bg-white rounded-t-3xl mt-[-20px]">
-        {/* Flight Type Options */}
+      <div className="p-4 bg-white rounded-t-3xl mt-[-20px]">        {/* Flight Type Options */}
         <div className="bg-gray-100 rounded-full p-1 flex mb-5">
-          {['Khứ hồi', 'Một chiều', 'Nhiều thành phố'].map((type) => (
+          {FLIGHT_TYPE_OPTIONS.map((type) => (
             <button
-              key={type}
+              key={type.code}
               className={`flex-1 py-2 text-sm font-medium rounded-full ${
-                flightType === type 
+                flightType === type.code 
                   ? 'bg-white text-[#1D4DE1] shadow-sm' 
                   : 'text-gray-700'
               }`}
-              onClick={() => setFlightType(type)}
+              onClick={() => setFlightType(type.code as FlightType)}
             >
-              {type}
+              {type.label}
             </button>
           ))}
-        </div>
-
-        {/* From/To Selection */}
+        </div>{/* From/To Selection */}
         <div className="mb-4 relative">
           <div 
             className="border border-gray-300 rounded-2xl p-4 mb-3"
             onClick={() => setActiveScreen('from')}
           >
             <div className="text-gray-500 text-sm">Từ</div>
-            <div className="font-bold text-lg">{fromLocation}</div>
+            <div className="font-bold text-lg">{fromLocation.name}</div>
           </div>
           
           <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
@@ -181,7 +176,7 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
             onClick={() => setActiveScreen('to')}
           >
             <div className="text-gray-500 text-sm">Đến</div>
-            <div className="font-bold text-lg">{toLocation}</div>
+            <div className="font-bold text-lg">{toLocation.name}</div>
           </div>
         </div>
 
@@ -195,7 +190,7 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
             <div className="font-bold text-base">{departureDate}</div>
           </div>
 
-          {flightType === 'Khứ hồi' && (
+          {flightType === 'round-trip' && (
             <div 
               className="flex-1 border border-gray-300 rounded-2xl p-4"
               onClick={() => setActiveScreen('returnDate')}
@@ -219,9 +214,8 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
           <div 
             className="flex-1 border border-gray-300 rounded-2xl p-4"
             onClick={() => setActiveScreen('seatClass')}
-          >
-            <div className="text-gray-500 text-sm">Hạng ghế</div>
-            <div className="font-medium text-base">{seatClass}</div>
+          >            <div className="text-gray-500 text-sm">Hạng ghế</div>
+            <div className="font-medium text-base">{getSeatClassLabel(seatClass)}</div>
           </div>
         </div>
 
@@ -245,19 +239,30 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
           <Search size={20} color="white" />
           <span className="text-lg font-bold">Tìm kiếm</span>
         </button>
-      </div>
-
-      {/* Fullscreen selectors */}
+      </div>      {/* Fullscreen selectors */}
       {activeScreen === 'from' && (
         <div className="fixed inset-0 bg-white z-50">
           <LocationSelector 
             isOpen={true}
             onClose={() => setActiveScreen(null)}
-            onSelect={(location) => {
-              setFromLocation(location);
+            onSelect={(locationCode) => {
+              // Find the location object from the code
+              const selectedLocation = [
+                { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
+                { code: 'HAN', name: 'Hà Nội' },
+                { code: 'DAD', name: 'Đà Nẵng' },
+                { code: 'PQC', name: 'Đảo Phú Quốc' },
+                { code: 'SEL', name: 'Seoul' },
+                { code: 'CJU', name: 'Jeju' },
+                { code: 'TYO', name: 'Tokyo' }
+              ].find(loc => loc.code === locationCode);
+              
+              if (selectedLocation) {
+                setFromLocation(selectedLocation);
+              }
               setActiveScreen(null);
             }}
-            currentLocation={fromLocation}
+            currentLocationCode={fromLocation.code}
             label="Từ"
           />
         </div>
@@ -268,11 +273,24 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
           <LocationSelector 
             isOpen={true}
             onClose={() => setActiveScreen(null)}
-            onSelect={(location) => {
-              setToLocation(location);
+            onSelect={(locationCode) => {
+              // Find the location object from the code
+              const selectedLocation = [
+                { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
+                { code: 'HAN', name: 'Hà Nội' },
+                { code: 'DAD', name: 'Đà Nẵng' },
+                { code: 'PQC', name: 'Đảo Phú Quốc' },
+                { code: 'SEL', name: 'Seoul' },
+                { code: 'CJU', name: 'Jeju' },
+                { code: 'TYO', name: 'Tokyo' }
+              ].find(loc => loc.code === locationCode);
+              
+              if (selectedLocation) {
+                setToLocation(selectedLocation);
+              }
               setActiveScreen(null);
             }}
-            currentLocation={toLocation}
+            currentLocationCode={toLocation.code}
             label="Đến"
           />
         </div>
@@ -316,12 +334,11 @@ const BookingFormMobile = ({ data }: BookingFormMobileProps) => {
       {activeScreen === 'seatClass' && (
         <PassengerSelector
           isOpen={true}
-          onClose={() => setActiveScreen(null)}
-          onSelect={(seatClass) => {
-            setSeatClass(seatClass);
+          onClose={() => setActiveScreen(null)}          onSelect={(seatClassLabel) => {
+            setSeatClass(getSeatClassCode(seatClassLabel) as SeatClass);
             setActiveScreen(null);
           }}
-          currentSeatClass={seatClass}
+          currentSeatClass={getSeatClassLabel(seatClass)}
         />
       )}
     </div>

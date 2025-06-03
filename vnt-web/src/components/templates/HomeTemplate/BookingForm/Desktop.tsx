@@ -4,33 +4,46 @@ import Image from 'next/image';
 import { Search, RefreshCw } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import FilterOptions from '@/components/form/FilterOptions';
+import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOptions';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 
+// Define types for Location
+type Location = {
+  code: string;
+  name: string;
+};
 
 const BookingFormDesktop = () => {
   const [activeTab, setActiveTab] = useState('flight');
-  const [fromLocation, setFromLocation] = useState('Tp.Hồ Chí Minh');
-  const [toLocation, setToLocation] = useState('Hàn Quốc');
+  const [fromLocation, setFromLocation] = useState<Location>({
+    code: 'SGN',
+    name: 'Tp.Hồ Chí Minh'
+  });
+  const [toLocation, setToLocation] = useState<Location>({
+    code: 'SEL', 
+    name: 'Seoul'
+  });
   
   // Initialize dates with current date in the correct format
   const currentDate = new Date();
   const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
     .replace('.', '')
     .toUpperCase();
-  
-  const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
+    const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
   const [returnDate, setReturnDate] = useState(formattedCurrentDate);
   const [isCombo, setIsCombo] = useState(false);
+  
+  // State for flight options
+  const [flightType, setFlightType] = useState<FlightType>('round-trip');
+  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
   
   // State for dropdowns
   const [fromSelectorOpen, setFromSelectorOpen] = useState(false);
   const [toSelectorOpen, setToSelectorOpen] = useState(false);
   const [departureDateOpen, setDepartureDateOpen] = useState(false);
   const [returnDateOpen, setReturnDateOpen] = useState(false);
-  
-  // Function to switch from and to locations
+    // Function to switch from and to locations
   const switchLocations = () => {
     const temp = fromLocation;
     setFromLocation(toLocation);
@@ -122,9 +135,13 @@ const BookingFormDesktop = () => {
               />
               <span>Khách sạn</span>
             </button>
-          </div>
-        </div>        {/* Filter options */}
-        <FilterOptions />
+          </div>        </div>        {/* Filter options */}
+        <FilterOptions 
+          flightType={flightType}
+          seatClass={seatClass}
+          onFlightTypeChange={setFlightType}
+          onSeatClassChange={setSeatClass}
+        />
 
         {/* Search form */}
         <div className="grid grid-cols-1 gap-4">          {/* Row 1: From - To */}
@@ -140,11 +157,25 @@ const BookingFormDesktop = () => {
                   console.log('Closing from selector');
                   setFromSelectorOpen(false);
                 }}
-                onSelect={(location) => {
-                  console.log('Selected location:', location);
-                  setFromLocation(location);
+                onSelect={(locationCode) => {
+                  console.log('Selected location code:', locationCode);
+                  // Find the location object from the code
+                  const selectedLocation = [
+                    { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
+                    { code: 'HAN', name: 'Hà Nội' },
+                    { code: 'DAD', name: 'Đà Nẵng' },
+                    { code: 'PQC', name: 'Đảo Phú Quốc' },
+                    { code: 'SEL', name: 'Seoul' },
+                    { code: 'CJU', name: 'Jeju' },
+                    { code: 'TYO', name: 'Tokyo' }
+                  ].find(loc => loc.code === locationCode);
+                  
+                  if (selectedLocation) {
+                    setFromLocation(selectedLocation);
+                  }
+                  setFromSelectorOpen(false);
                 }}
-                currentLocation={fromLocation}
+                currentLocationCode={fromLocation.code}
                 label="Từ"
               />
             </div>
@@ -170,11 +201,25 @@ const BookingFormDesktop = () => {
                   console.log('Closing to selector');
                   setToSelectorOpen(false);
                 }}
-                onSelect={(location) => {
-                  console.log('Selected destination:', location);
-                  setToLocation(location);
+                onSelect={(locationCode) => {
+                  console.log('Selected destination code:', locationCode);
+                  // Find the location object from the code
+                  const selectedLocation = [
+                    { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
+                    { code: 'HAN', name: 'Hà Nội' },
+                    { code: 'DAD', name: 'Đà Nẵng' },
+                    { code: 'PQC', name: 'Đảo Phú Quốc' },
+                    { code: 'SEL', name: 'Seoul' },
+                    { code: 'CJU', name: 'Jeju' },
+                    { code: 'TYO', name: 'Tokyo' }
+                  ].find(loc => loc.code === locationCode);
+                  
+                  if (selectedLocation) {
+                    setToLocation(selectedLocation);
+                  }
+                  setToSelectorOpen(false);
                 }}
-                currentLocation={toLocation}
+                currentLocationCode={toLocation.code}
                 label="Đến"
               />
             </div>
