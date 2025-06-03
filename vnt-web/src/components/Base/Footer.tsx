@@ -83,7 +83,6 @@ function Footer() {
               width={250} 
               height={80} 
               className="w-auto h-auto"
-              style={{ width: 'auto', height: 'auto' }}
             />
           </div>
           
@@ -122,18 +121,18 @@ function Footer() {
                 <li><Link href="#">Về chúng tôi</Link></li>
                 <li><Link href="#">Tuyển dụng</Link></li>
               </ul>
-              <div className="flex flex-col mt-8 gap-4">
-                <Image 
+              <div className="flex flex-col mt-8 gap-4">                <Image 
                   src="/images/others/iata.png" 
                   alt="IATA" 
                   width={80} 
                   height={80} 
-                />
-                <Image 
+                  className="w-auto h-auto"
+                />                <Image 
                   src="/images/others/bo-cong-thuong.png" 
                   alt="Bộ Công Thương" 
                   width={120} 
                   height={45} 
+                  className="w-auto h-auto"
                 />
               </div>
             </div>
@@ -182,14 +181,13 @@ function Footer() {
             <div className="flex flex-col items-start sm:items-end">
               <span className="mb-2 font-bold">Theo dõi chúng tôi</span>              <div className="flex gap-3">
                 {socialMedia.map((social, index) => (
-                  <Link key={index} href={social.href}>
-                    <Image 
+                  <Link key={index} href={social.href}>                 
+                     <Image 
                       src={social.src} 
                       alt={social.alt} 
                       width={30} 
                       height={30} 
                       className="w-auto h-auto"
-                      style={{ width: 'auto', height: 'auto' }}
                     />
                   </Link>
                 ))}
@@ -212,7 +210,7 @@ function Footer() {
                   alt={logo.alt} 
                   width={209} 
                   height={40} 
-                  style={{ width: 'auto', height: '40px', objectFit: 'contain' }}
+                  className="w-auto h-10"
                 />
               </div>
             ))}

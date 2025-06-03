@@ -33,15 +33,12 @@ const PromotionBanner = () => {
   }, [miniBanners.length]);
   return (
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mt-[35px] mb-[45px]">
-      <div className="flex flex-col lg:flex-row w-full gap-4 lg:gap-[15px]">
-        {/* Main Banner */}
-        <div className="w-full lg:flex-[840] h-auto aspect-[840/203] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group">          <Image 
+      <div className="flex flex-col lg:flex-row w-full gap-4 lg:gap-[15px]">        {/* Main Banner */}        <div className="w-full lg:flex-[840] h-auto aspect-[840/203] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group relative">          <Image 
             src="/images/banner/mega-sale.png"
             alt="Mega Sale"
-            width={840}
-            height={203}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            className="transition-transform duration-700 group-hover:scale-110"
+            fill
+            sizes="(max-width: 1024px) 100vw, 840px"
+            className="transition-transform duration-700 group-hover:scale-110 object-cover"
             priority
           />
         </div>
@@ -52,20 +49,18 @@ const PromotionBanner = () => {
           onMouseEnter={() => setIsMiniBannerHovered(true)}
           onMouseLeave={() => setIsMiniBannerHovered(false)}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
+          <AnimatePresence mode="wait">            <motion.div
               key={currentMiniIndex}
               initial={{ x: 300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -300, opacity: 0 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="w-full h-full"
-            >              <Image 
+              className="w-full h-full relative"            >              <Image 
                 src={miniBanners[currentMiniIndex]}
                 alt={`Mini Banner ${currentMiniIndex + 1}`}
-                width={405}
-                height={203}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                fill
+                sizes="(max-width: 1024px) 100vw, 405px"
+                className="object-cover"
                 priority
               />
             </motion.div>
@@ -75,7 +70,7 @@ const PromotionBanner = () => {
           <div className={`absolute inset-y-0 left-0 flex items-center transition-opacity duration-300 ${isMiniBannerHovered ? 'opacity-100' : 'opacity-0'}`}>
             <button 
               onClick={prevSlide}
-              className="w-[35px] h-[44px] rounded-r-[10px] bg-white/75 backdrop-blur-[20px] flex items-center justify-center"
+              className="w-[35px] h-[44px] rounded-r-[10px] bg-white/75 backdrop-blur-[20px] flex items-center justify-center cursor-pointer"
               aria-label="Previous slide"
             >
               <ChevronLeft size={20} />
@@ -85,7 +80,7 @@ const PromotionBanner = () => {
           <div className={`absolute inset-y-0 right-0 flex items-center transition-opacity duration-300 ${isMiniBannerHovered ? 'opacity-100' : 'opacity-0'}`}>
             <button 
               onClick={nextSlide}
-              className="w-[35px] h-[44px] rounded-l-[10px] bg-white/75 backdrop-blur-[20px] flex items-center justify-center"
+              className="w-[35px] h-[44px] rounded-l-[10px] bg-white/75 backdrop-blur-[20px] flex items-center justify-center cursor-pointer"
               aria-label="Next slide"
             >
               <ChevronRight size={20} />
@@ -99,9 +94,9 @@ const PromotionBanner = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentMiniIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all transform ${
-                    currentMiniIndex === index 
-                      ? 'bg-white scale-110' 
+                  className={`w-2 h-2 rounded-full transition-all transform cursor-pointer ${
+                    currentMiniIndex === index
+                      ? 'bg-white scale-110'
                       : 'bg-white/50 hover:bg-white/70'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}

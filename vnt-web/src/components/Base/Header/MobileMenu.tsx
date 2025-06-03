@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { ReactSVG } from 'react-svg';
 
 interface MenuItem {
   href: string;
@@ -20,18 +21,15 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, menuItems }) =
   return (
     <>
       {/* Mobile Menu - Full screen when open */}
-      <div className={`fixed inset-0 bg-white z-50 flex flex-col transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-   
-
-        {/* Header with background, content with padding - auto height */}
-        <div className="relative w-full overflow-hidden" style={{ minHeight: '208px' }}>
-          {/* Background image full area */}          <Image
+      <div className={`fixed inset-0 bg-white z-50 flex flex-col transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>        {/* Header with background, content with padding - auto height */}        <div className="relative w-full overflow-hidden" style={{ minHeight: '208px' }}>
+          {/* Background image full area */}
+          <Image
             src="/images/common/bg-nav-mobile.png"
             alt="Background"
             width={430}
             height={208}
             priority
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{ width: '100%', height: 'auto', objectFit: 'cover', objectPosition: 'center' }}
             className="absolute inset-0"
           />
           {/* Overlay with 70% opacity */}
@@ -40,16 +38,15 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, menuItems }) =
             style={{
               background: 'rgba(0,54,123,0.7)',
             }}
-          />
-          {/* Logo top left */}
+          />          {/* Logo top left */}
           <div className="absolute top-[25px] left-[20px] z-10">
-            <Image
+            <ReactSVG
               src="/images/common/logo-white.svg"
-              alt="Vietnam Tickets"
-              width={120.3}
-              height={28.42}
-              priority
-              style={{ width: 'auto', height: 'auto' }}
+              className="w-[120.3px] h-[28.42px]"
+              beforeInjection={(svg) => {
+                svg.setAttribute('width', '120.3');
+                svg.setAttribute('height', '28.42');
+              }}
             />
           </div>
           {/* Close button top right */}
@@ -150,15 +147,14 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, menuItems }) =
           </div>
           
           {/* Footer content */}
-          <div className="mt-auto">
-            {/* Support banner image */}
+          <div className="mt-auto">            {/* Support banner image */}
             <div className="w-full py-[20px]">
               <Image
                 src="/images/common/support-banner.png"
                 alt="Support"
                 width={390}
                 height={86}
-                style={{ width: '100%', height: 'auto' }}
+                className="w-full h-auto"
               />
             </div>
             

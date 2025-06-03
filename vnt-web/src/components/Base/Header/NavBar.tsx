@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { ReactSVG } from 'react-svg';
 
 interface MenuItem {
   href: string;
@@ -22,24 +22,27 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen, menu
       <div className="mx-auto">
         <nav className="flex items-center">
           {/* Logo - stays on the left */}
-          <div className="xss:py-4 xss:ml-[70px] mx-[20px] xss:mx-0 flex-shrink-0">
-            <Link href="/">
-              <Image
-                src="/images/common/logo.png"
-                alt="Vietnam Tickets"
-                width={234}
-                height={55}
-                style={{ width: 'auto', height: 'auto' }}
-                className="object-contain hidden xss:block"
-              />
-              <Image
-                src="/images/common/logo.png"
-                alt="Vietnam Tickets"
-                width={120}
-                height={30}
-                style={{ width: 'auto', height: 'auto' }}
-                className="object-contain block xss:hidden"
-              />
+          <div className="xss:py-4 xss:ml-[70px] mx-[20px] xss:mx-0 flex-shrink-0">            <Link href="/">
+              <div className="hidden xss:block">
+                <ReactSVG
+                  src="/images/common/logo.svg"
+                  className="w-[234px] h-[55px]"
+                  beforeInjection={(svg) => {
+                    svg.setAttribute('width', '234');
+                    svg.setAttribute('height', '55');
+                  }}
+                />
+              </div>
+              <div className="block xss:hidden">
+                <ReactSVG
+                  src="/images/common/logo.svg"
+                  className="w-[120px] h-[30px]"
+                  beforeInjection={(svg) => {
+                    svg.setAttribute('width', '120');
+                    svg.setAttribute('height', '30');
+                  }}
+                />
+              </div>
             </Link>
           </div>
           
@@ -68,36 +71,36 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen, menu
                 placeholder="Nhập nội dung cần tìm..." 
                 className="pl-3 pr-8 py-0.5 rounded-[50px] w-full h-[25px] text-xs bg-white placeholder-black border border-gray-300"
                 style={{ minHeight: 25, height: 25, fontSize: 12 }}
-              />
-              <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                <Image
+              />              <div className="absolute right-2 top-1/2 -translate-y-1/2">
+                <ReactSVG
                   src="/images/common/search.svg"
-                  alt="Search"
-                  width={16}
-                  height={16}
-                  style={{ width: 'auto', height: 'auto' }}
+                  className="w-4 h-4"
+                  beforeInjection={(svg) => {
+                    svg.setAttribute('width', '16');
+                    svg.setAttribute('height', '16');
+                  }}
                 />
               </div>
             </div>
           </div>
           {/* Mobile User and Menu Icons - Only visible on xs screens */}
-          <div className="flex xss:hidden items-center gap-4 ml-auto mr-4">
-            <div className="cursor-pointer">
-              <Image
+          <div className="flex xss:hidden items-center gap-4 ml-auto mr-4">            <div className="cursor-pointer">
+              <ReactSVG
                 src="/images/common/user-mb.svg"
-                alt="User"
-                width={25}
-                height={25}
-                style={{ width: 'auto', height: 'auto' }}
+                className="w-[25px] h-[25px]"
+                beforeInjection={(svg) => {
+                  svg.setAttribute('width', '25');
+                  svg.setAttribute('height', '25');
+                }}
               />
-            </div>
-            <div className="cursor-pointer" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              <Image
+            </div>            <div className="cursor-pointer" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <ReactSVG
                 src="/images/common/hamburger.svg"
-                alt="Menu"
-                width={25}
-                height={25}
-                style={{ width: 'auto', height: 'auto' }}
+                className="w-[25px] h-[25px]"
+                beforeInjection={(svg) => {
+                  svg.setAttribute('width', '25');
+                  svg.setAttribute('height', '25');
+                }}
               />
             </div>
           </div>

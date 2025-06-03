@@ -53,29 +53,27 @@ const BookingBanner = () => {
 
   return (
     <section className="w-full pb-[40px] sm:pb-[60px] md:pb-[80px] lg:pb-[95px] bg-white">
-      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
-        {/* Banner Carousel */}        <div 
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">      
+          {/* Banner Carousel */}        <div 
           className="relative w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] rounded-[8px] sm:rounded-[12px] md:rounded-[15px] overflow-hidden shadow-md"
-          style={{ position: 'relative' }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onTouchStart={handleTouchStart}
-        >
-          <AnimatePresence mode="wait">
+        >          <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="w-full h-full"
+              className="w-full h-full relative"
             >
               <Image 
                 src={bannerImages[currentIndex]}
                 alt={`Banner ${currentIndex + 1}`}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 100vw, 1260px"
-                className="w-full h-full object-cover"
+                className="object-cover"
                 priority
               />
             </motion.div>

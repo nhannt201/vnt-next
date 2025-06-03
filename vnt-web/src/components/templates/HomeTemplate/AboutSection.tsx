@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ReactSVG } from 'react-svg';
 
 interface AboutBanner {
   image: string;
@@ -38,13 +39,13 @@ const AboutSection = () => {
   return (    <div className="w-full bg-[#EBF0FF] py-[30px] xss:py-[40px]">
       <div className="w-full max-w-[1260px] px-4 xss:px-0 mx-auto">
         <div className="bg-white p-[15px_20px] xss:p-[25px_30px] rounded-[25px] relative">          {/* About Us Top Button */}
-          <div className="flex items-center gap-1 xss:gap-2 bg-[#1D4DE1] rounded-[38.89px] w-[130px] xss:w-[158px] h-[30px] xss:h-[35px] absolute left-[15px] xss:left-[30px] shadow-md px-2 xss:px-3">
-            <Image
+          <div className="flex items-center gap-1 xss:gap-2 bg-[#1D4DE1] rounded-[38.89px] w-[130px] xss:w-[158px] h-[30px] xss:h-[35px] absolute left-[15px] xss:left-[30px] shadow-md px-2 xss:px-3">            <Image
               src="/images/common/globe.svg"
               alt="Globe"
               width={20}
               height={20}
-              className="w-[18px] h-[18px] xss:w-[20px] xss:h-[20px]"
+              style={{ width: "auto", height: "auto" }}
+              className="w-[18px] h-[18px] xss:w-5 xss:h-5"
             />
             <span className="text-white font-medium text-[14px] xss:text-base">Về chúng tôi</span>
           </div>          <div className="flex flex-col lg:flex-row pt-[45px] xss:pt-15">
@@ -66,40 +67,32 @@ const AboutSection = () => {
             </div>            {/* Right column - image */}
             <div className="w-full relative mt-[25px] lg:mt-0">
               {/* Rectangle shape */}
-              <div className="absolute right-0 top-0 z-0 pr-10 pt-0 hidden xss:block">
-                <Image
+              <div className="absolute right-0 top-0 z-0 pr-10 pt-0 hidden xss:block">                <Image
                   src="/images/common/rectangle-about.svg"
                   alt="Rectangle shape"
                   width={212.5}
                   height={189.5}
-                  className="rounded-[25px]"
+                  className="rounded-[25px] w-auto h-auto"
                 />
               </div>
               
-              {/* About image */}
-              <div className="relative mx-auto lg:ml-auto mt-5 xss:mt-25">
-                <Image
+              {/* About image */}              <div className="relative mx-auto lg:ml-auto mt-5 xss:mt-25">                <Image
                   src="/images/banner/about.png"
                   alt="About Vietnam Tickets"
                   width={585}
                   height={424}
-                  className="rounded-[15px] w-full h-auto lg:w-auto lg:h-auto"
+                  style={{ width: "100%", height: "auto" }}
+                  className="rounded-[15px] lg:w-auto lg:h-auto"
                 />
               </div>
             </div>
           </div>
             {/* Why Choose Us Banner - Hidden on mobile and tablet, visible only on larger screens */}         
-          <div className="hidden xss:block relative mt-[-85] ml-20 z-5">
-            {/* Background shape */}
-            <div className="absolute left-0 top-0 z-0">              <Image
-                src="/images/common/rectangle-about-bg.svg"
-                alt="Background shape"
-                width={572}
-                height={420}
-                style={{ width: '100%', height: 'auto' }}
-                className="rounded-[25px]"
-              />
-            </div>
+          <div className="hidden xss:block relative mt-[-85] ml-20 z-5">           
+          {/* Background shape */}
+    <div className="absolute left-0 top-0 z-0 w-full max-w-[572px]">
+    <ReactSVG src="/images/common/rectangle-about-bg.svg" className="w-full h-auto rounded-[25px] block" />
+    </div>
             <div className="relative z-10 p-[25px_25px_25px_25px]">
               {/* Circle with number and Navigation dots in the same row */}
               <div className="flex justify-between items-center mb-[20px] max-w-[572px]">
@@ -123,12 +116,12 @@ const AboutSection = () => {
                     ))}
                   </div>                  
                   {/* Right arrow navigation */}
-                  <div className="cursor-pointer" onClick={nextBanner}>
-                    <Image 
+                  <div className="cursor-pointer" onClick={nextBanner}>                    <Image 
                       src="/images/common/arrow-nav.svg"
                       alt="Next"
                       width={30}
                       height={30}
+                      className="w-auto h-auto"
                     />
                   </div>
                 </div>
@@ -148,13 +141,12 @@ const AboutSection = () => {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5 }}
-                    >
-                      <Image
+                    >                      <Image
                         src={banners[currentBannerIndex].image}
                         alt="Why choose Vietnam Tickets"
                         width={470}
                         height={263}
-                        className="rounded-[15px]"
+                        className="rounded-[15px] w-auto h-auto"
                       />
                     </motion.div>
                   </AnimatePresence>
