@@ -421,27 +421,28 @@ const DestinationSection = () => {
       <div 
         className="w-full mb-[30px] rounded-[5px] bg-[#F5F5F5] p-[15px] sm:p-[20px] relative"
         style={{
-          height: "180px",
-          maxHeight: "220px",
-          borderRadius: "5px",
-          overflowY: "auto"
+          height: screenSize === 'mobile' ? '120px' : screenSize === 'tablet' ? '180px' : '220px',
+          maxHeight: screenSize === 'mobile' ? '150px' : screenSize === 'tablet' ? '220px' : '260px',
+          borderRadius: '5px',
+          overflowY: 'auto'
         }}
       >
         {/* Country Filter Buttons */}
         <div className="flex flex-wrap gap-[10px] sm:gap-[15px]">
           {countries.map((country) => (
-            <button              key={country.id}
-              onClick={() => setActiveCountry(country.id)}
-              className={`
-                h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
-                transition-colors duration-300 flex items-center justify-center
-                ${activeCountry === country.id 
-                  ? 'bg-[#F94C86] text-white' 
-                  : 'bg-white text-[#505050]'}
-              `}
-            >
-              {country.name}
-            </button>
+        <button
+          key={country.id}
+          onClick={() => setActiveCountry(country.id)}
+          className={`
+            h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
+            transition-colors duration-300 flex items-center justify-center
+            ${activeCountry === country.id 
+          ? 'bg-[#F94C86] text-white' 
+          : 'bg-white text-[#505050]'}
+          `}
+        >
+          {country.name}
+        </button>
           ))}
         </div>
       </div>      {/* Destination Grid */}
