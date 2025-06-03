@@ -84,13 +84,13 @@ const HomeTemplate = () => {
         <FlightImagesCarousel 
           title="Vé máy bay Việt Nam đi Quốc tế" 
           images={internationalFlightImages}
-          seeMoreText="Xem thêm vé máy bay đi quốc tế"
+          seeMoreText="Xem thêm"
         />
           {/* International flights to Vietnam */}            
           <FlightImagesCarousel 
-          title="Vé máy bay Quốc tế về Việt Nam" 
+          title="Chặng bay Quốc Tế về Việt Nam" 
           images={flightsToVietnamImages}
-          seeMoreText="Xem thêm vé máy bay về Việt Nam"
+          seeMoreText="Xem thêm"
         />
         <BookingBanner />
         <PartnersSection />
