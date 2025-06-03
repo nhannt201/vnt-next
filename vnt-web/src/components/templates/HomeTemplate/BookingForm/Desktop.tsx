@@ -8,6 +8,8 @@ import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOp
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
+import { generateFlightSearchUrl, generateMultiCitySearchUrl, createDefaultMultiCityLegs, type FlightSearchParams, type MultiCitySearchParams } from '@/utils/flightParams';
+import MultiCityForm, { type MultiCityLeg } from '@/components/form/MultiCityForm';
 
 const BookingFormDesktop = () => {
   const [activeTab, setActiveTab] = useState('flight');
@@ -25,7 +27,10 @@ const BookingFormDesktop = () => {
   
   // State for flight options
   const [flightType, setFlightType] = useState<FlightType>('round-trip');
-  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+  const [seatClass, setSeatClass] = useState<SeatClass>('economy');  // Multi-city state
+  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() =>
+    createDefaultMultiCityLegs(DEFAULT_LOCATIONS.SGN, formattedCurrentDate)
+  );
   
   // State for dropdowns
   const [fromSelectorOpen, setFromSelectorOpen] = useState(false);
@@ -136,97 +141,112 @@ const BookingFormDesktop = () => {
           seatClass={seatClass}
           onFlightTypeChange={setFlightType}
           onSeatClassChange={setSeatClass}
-        />
-
-        {/* Search form */}
+        />        {/* Search form */}
         <div className="grid grid-cols-1 gap-4">
-          {/* Row 1: From - To */}
-          <div className="flex flex-col md:flex-row justify-between rounded-[20px] overflow-visible relative gap-4 md:gap-0">
-            <div 
-              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
-              onClick={() => setFromSelectorOpen(true)}
-            >
-              {/* From Location Selector */}
-              <LocationSelector 
-                isOpen={fromSelectorOpen}
-                onClose={() => {
-                  console.log('Closing from selector');
-                  setFromSelectorOpen(false);
-                }}
-                onSelect={(locationCode) => {
-                  console.log('Selected location code:', locationCode);
-                  setFromLocationCode(locationCode);
-                  setFromSelectorOpen(false);
-                }}
-                currentLocationCode={fromLocationCode}
-                label="Từ"
+          {/* Multi-city form (only shown for multi-city flight type) */}
+          {flightType === 'multi-city' ? (
+            <div className="mt-4">
+              <div className="text-sm text-gray-600 mb-2">Các chặng bay</div>
+              <MultiCityForm 
+                legs={multiCityLegs}
+                onLegsChange={setMultiCityLegs}
+                isMobile={false}
               />
             </div>
-            
-            <div className={`${
-              window.innerWidth < 768 ? 'relative self-center' : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
-            } z-10 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2`}>
-              <button 
-                className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
-                onClick={switchLocations}
-                style={{ boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)' }}
-              >
-                <RefreshCw size={20} color="white" />
-              </button>
-            </div>
-            
-            <div 
-              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
-              onClick={() => setToSelectorOpen(true)}
-            >
-              {/* To Location Selector */}
-              <LocationSelector 
-                isOpen={toSelectorOpen}
-                onClose={() => {
-                  console.log('Closing to selector');
-                  setToSelectorOpen(false);
-                }}
-                onSelect={(locationCode) => {
-                  console.log('Selected destination code:', locationCode);
-                  setToLocationCode(locationCode);
-                  setToSelectorOpen(false);
-                }}
-                currentLocationCode={toLocationCode}
-                label="Đến"
-              />
-            </div>
-          </div>
-          
-          {/* Row 2: Dates */}
-          <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0">
-            <div 
-              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
-              onClick={() => setDepartureDateOpen(true)}
-            >
-              {/* Departure Date Selector */}
-              <DateSelector
-                isOpen={departureDateOpen}
-                onClose={() => setDepartureDateOpen(false)}
-                onSelect={handleDepartureDate}
-                selectedDate={departureDate}
-                label="Ngày đi"
-              />
-            </div>
+          ) : (
+            <>
+              {/* Row 1: From - To (only shown for non-multi-city) */}
+              <div className="flex flex-col md:flex-row justify-between rounded-[20px] overflow-visible relative gap-4 md:gap-0">
+                <div 
+                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  onClick={() => setFromSelectorOpen(true)}
+                >
+                  {/* From Location Selector */}
+                  <LocationSelector 
+                    isOpen={fromSelectorOpen}
+                    onClose={() => {
+                      console.log('Closing from selector');
+                      setFromSelectorOpen(false);
+                    }}
+                    onSelect={(locationCode) => {
+                      console.log('Selected location code:', locationCode);
+                      setFromLocationCode(locationCode);
+                      setFromSelectorOpen(false);
+                    }}
+                    currentLocationCode={fromLocationCode}
+                    label="Từ"
+                  />
+                </div>
+                
+                <div className={`${
+                  window.innerWidth < 768 ? 'relative self-center' : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
+                } z-10 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2`}>
+                  <button 
+                    className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
+                    onClick={switchLocations}
+                    style={{ boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)' }}
+                  >
+                    <RefreshCw size={20} color="white" />
+                  </button>
+                </div>
+                
+                <div 
+                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  onClick={() => setToSelectorOpen(true)}
+                >
+                  {/* To Location Selector */}
+                  <LocationSelector 
+                    isOpen={toSelectorOpen}
+                    onClose={() => {
+                      console.log('Closing to selector');
+                      setToSelectorOpen(false);
+                    }}
+                    onSelect={(locationCode) => {
+                      console.log('Selected destination code:', locationCode);
+                      setToLocationCode(locationCode);
+                      setToSelectorOpen(false);
+                    }}
+                    currentLocationCode={toLocationCode}
+                    label="Đến"
+                  />
+                </div>
+              </div>
+                {/* Row 2: Dates */}
+              <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0">
+                <div 
+                  className={`rounded-[20px] border border-gray-300 p-4 relative h-[75px] ${
+                    flightType === 'one-way' ? 'w-full' : 'w-full md:w-[calc(50%-20px)]'
+                  }`}
+                  onClick={() => setDepartureDateOpen(true)}
+                >
+                  {/* Departure Date Selector */}
+                  <DateSelector
+                    isOpen={departureDateOpen}
+                    onClose={() => setDepartureDateOpen(false)}
+                    onSelect={handleDepartureDate}
+                    selectedDate={departureDate}
+                    label="Ngày đi"
+                  />
+                </div>
 
-            <div 
-              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
-              onClick={() => setReturnDateOpen(true)}
-            >
-              {/* Return Date Selector */}
-              <DateSelector
-                isOpen={returnDateOpen}
-                onClose={() => setReturnDateOpen(false)}
-                onSelect={handleReturnDate}
-                selectedDate={returnDate}
-                label="Ngày về"
-              />
-            </div>
-          </div>
+                {flightType === 'round-trip' && (
+                  <div 
+                    className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
+                    onClick={() => setReturnDateOpen(true)}
+                  >
+                    {/* Return Date Selector */}
+                    <DateSelector
+                      isOpen={returnDateOpen}
+                      onClose={() => setReturnDateOpen(false)}
+                      onSelect={handleReturnDate}
+                      selectedDate={returnDate}
+                      label="Ngày về"
+                    />
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Combo option & Search button */}
@@ -244,11 +264,42 @@ const BookingFormDesktop = () => {
             <span className="bg-pink-500 text-white text-xs md:text-sm px-2 md:px-3 py-1 rounded-full">
               Tiết kiệm hơn khi đặt cùng nhau
             </span>
-          </div>
-          
-          {/* Search button aligned to the right */}
+          </div>          {/* Search button aligned to the right */}
           <div className="flex justify-end w-full">
-            <button className="bg-[#1D4DE1] text-white w-full md:w-[163px] h-[50px] md:h-[55px] rounded-full flex items-center gap-2 justify-center">
+            <button 
+              className="bg-[#1D4DE1] text-white w-full md:w-[163px] h-[50px] md:h-[55px] rounded-full flex items-center gap-2 justify-center hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
+              onClick={() => {
+                // Generate appropriate search URL based on flight type
+                let searchUrl = '';                if (flightType === 'multi-city') {
+                  const multiCityParams: MultiCitySearchParams = {
+                    legs: multiCityLegs.map(leg => ({
+                      from: leg.from,
+                      to: leg.to,
+                      date: leg.date
+                    })),
+                    passengers: { adults: 1, children: 0, infants: 0 }, // Default passengers
+                    seatClass: seatClass
+                  };
+                  searchUrl = generateMultiCitySearchUrl(multiCityParams);
+                } else {
+                  const searchParams: FlightSearchParams = {
+                    fromLocationCode,
+                    toLocationCode,
+                    departureDate,
+                    returnDate: flightType === 'round-trip' ? returnDate : undefined,
+                    passengers: { adults: 1, children: 0, infants: 0 }, // Default passengers
+                    flightType,
+                    seatClass
+                  };
+                  searchUrl = generateFlightSearchUrl(searchParams);
+                }
+                
+                // Navigate to search results
+                if (typeof window !== 'undefined') {
+                  window.location.href = searchUrl;
+                }
+              }}
+            >
               <Search size={20} color="white" className="md:w-6 md:h-6" />
               <span className="text-lg md:text-xl font-bold">Tìm kiếm</span>
             </button>
@@ -258,6 +309,5 @@ const BookingFormDesktop = () => {
     </div>
   );
 };
-
 
 export default BookingFormDesktop;

@@ -1,0 +1,228 @@
+'use client';
+import { useState } from 'react';
+import { X, Plus, RefreshCw } from 'lucide-react';
+import LocationSelector from '@/components/form/LocationSelector';
+import DateSelector from '@/components/form/DateSelector';
+import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
+
+export interface MultiCityLeg {
+  id: string;
+  from: string;
+  to: string;
+  date: string;
+}
+
+interface MultiCityFormProps {
+  legs: MultiCityLeg[];
+  onLegsChange: (legs: MultiCityLeg[]) => void;
+  isMobile?: boolean;
+}
+
+const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormProps) => {
+  const [openSelectors, setOpenSelectors] = useState<{[key: string]: 'from' | 'to' | 'date' | null}>({});
+
+  const addLeg = () => {
+    const newLeg: MultiCityLeg = {
+      id: `leg-${Date.now()}`,
+      from: DEFAULT_LOCATIONS.SGN,
+      to: DEFAULT_LOCATIONS.HAN,
+      date: 'CN, 14 Th6'
+    };
+    onLegsChange([...legs, newLeg]);
+  };
+
+  const removeLeg = (legId: string) => {
+    if (legs.length > 1) {
+      onLegsChange(legs.filter(leg => leg.id !== legId));
+    }
+  };
+
+  const updateLeg = (legId: string, field: keyof MultiCityLeg, value: string) => {
+    onLegsChange(
+      legs.map(leg => 
+        leg.id === legId ? { ...leg, [field]: value } : leg
+      )
+    );
+  };
+
+  const switchLocations = (legId: string) => {
+    const leg = legs.find(l => l.id === legId);
+    if (leg) {
+      updateLeg(legId, 'from', leg.to);
+      updateLeg(legId, 'to', leg.from);
+    }
+  };
+
+  const openSelector = (legId: string, type: 'from' | 'to' | 'date') => {
+    setOpenSelectors(prev => ({ ...prev, [legId]: type }));
+  };
+
+  const closeSelector = (legId: string) => {
+    setOpenSelectors(prev => ({ ...prev, [legId]: null }));
+  };
+
+  return (
+    <div className="space-y-4">
+      {legs.map((leg, index) => (
+        <div key={leg.id} className="space-y-4">
+          {/* Header with leg number and remove button */}
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium text-gray-600">Chặng {index + 1}</span>
+            {legs.length > 1 && (
+              <button
+                onClick={() => removeLeg(leg.id)}
+                className="text-red-500 hover:text-red-700 transition-colors p-1"
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+
+          {isMobile ? (
+            // Mobile layout - giống như Mobile BookingForm
+            <div className="space-y-3">
+              {/* From */}
+              <div 
+                className="border border-gray-300 rounded-2xl p-4"
+                onClick={() => openSelector(leg.id, 'from')}
+              >
+                <LocationSelector 
+                  isOpen={openSelectors[leg.id] === 'from'}
+                  onClose={() => closeSelector(leg.id)}
+                  onSelect={(locationCode) => {
+                    updateLeg(leg.id, 'from', locationCode);
+                    closeSelector(leg.id);
+                  }}
+                  currentLocationCode={leg.from}
+                  label="Từ"
+                />
+              </div>
+              
+              {/* Switch button */}
+              <div className="flex justify-center">
+                <button 
+                  className="bg-[#1D4DE1] rounded-full p-2 w-9 h-9 flex items-center justify-center shadow-lg"
+                  onClick={() => switchLocations(leg.id)}
+                >
+                  <RefreshCw size={18} color="white" />
+                </button>
+              </div>
+              
+              {/* To */}
+              <div 
+                className="border border-gray-300 rounded-2xl p-4"
+                onClick={() => openSelector(leg.id, 'to')}
+              >
+                <LocationSelector 
+                  isOpen={openSelectors[leg.id] === 'to'}
+                  onClose={() => closeSelector(leg.id)}
+                  onSelect={(locationCode) => {
+                    updateLeg(leg.id, 'to', locationCode);
+                    closeSelector(leg.id);
+                  }}
+                  currentLocationCode={leg.to}
+                  label="Đến"
+                />
+              </div>
+
+              {/* Date */}
+              <div 
+                className="border border-gray-300 rounded-2xl p-4"
+                onClick={() => openSelector(leg.id, 'date')}
+              >
+                <DateSelector
+                  isOpen={openSelectors[leg.id] === 'date'}
+                  onClose={() => closeSelector(leg.id)}
+                  onSelect={(date) => {
+                    updateLeg(leg.id, 'date', date);
+                    closeSelector(leg.id);
+                  }}
+                  selectedDate={leg.date}
+                  label="Ngày đi"
+                />
+              </div>
+            </div>
+          ) : (
+            // Desktop layout - giống như Desktop BookingForm
+            <div className="space-y-4">              {/* Row 1: From - To */}
+              <div className="flex flex-col md:flex-row justify-between rounded-[20px] overflow-visible relative gap-4 md:gap-0">
+                <div 
+                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  onClick={() => openSelector(leg.id, 'from')}
+                >
+                  <LocationSelector 
+                    isOpen={openSelectors[leg.id] === 'from'}
+                    onClose={() => closeSelector(leg.id)}
+                    onSelect={(locationCode) => {
+                      updateLeg(leg.id, 'from', locationCode);
+                      closeSelector(leg.id);
+                    }}
+                    currentLocationCode={leg.from}
+                    label="Từ"
+                  />
+                </div>
+                
+                <div className="relative self-center z-10 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
+                  <button 
+                    className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
+                    onClick={() => switchLocations(leg.id)}
+                    style={{ boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)' }}
+                  >
+                    <RefreshCw size={20} color="white" />
+                  </button>
+                </div>
+                
+                <div 
+                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  onClick={() => openSelector(leg.id, 'to')}
+                >
+                  <LocationSelector 
+                    isOpen={openSelectors[leg.id] === 'to'}
+                    onClose={() => closeSelector(leg.id)}
+                    onSelect={(locationCode) => {
+                      updateLeg(leg.id, 'to', locationCode);
+                      closeSelector(leg.id);
+                    }}
+                    currentLocationCode={leg.to}
+                    label="Đến"
+                  />
+                </div>
+              </div>              {/* Row 2: Date */}
+              <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0 relative">
+                <div 
+                  className="rounded-[20px] border border-gray-300 p-4 h-[75px] w-full md:w-[420px] overflow-visible z-10"
+                  onClick={() => openSelector(leg.id, 'date')}
+                  style={{ position: 'relative' }}
+                >
+                  <DateSelector
+                    isOpen={openSelectors[leg.id] === 'date'}
+                    onClose={() => closeSelector(leg.id)}
+                    onSelect={(date) => {
+                      updateLeg(leg.id, 'date', date);
+                      closeSelector(leg.id);
+                    }}
+                    selectedDate={leg.date}
+                    label="Ngày đi"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* Add leg button */}
+      {legs.length < 5 && (
+        <button
+          onClick={addLeg}
+          className="w-full border border-dashed border-gray-300 rounded-2xl p-4 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[60px]"
+        >
+          <Plus size={20} className="mb-2 text-gray-400" />
+          <span className="text-gray-600 text-sm">Thêm chặng bay</span>
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default MultiCityForm;

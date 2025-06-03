@@ -89,7 +89,7 @@ const AboutSection = () => {
               </div>
             </div>          </div>         
            {/* Why Choose Us Banner */}         
-            <div className="hidden xss:block relative mt-[-85] ml-20">         
+            <div className="hidden xss:block relative mt-[-85] ml-20 z-5">         
                  {/* Background shape */}            <div className="absolute left-0 top-0 z-0">
               <Image
                 src="/images/common/rectangle-about-bg.svg"

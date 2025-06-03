@@ -10,6 +10,8 @@ import PassengerSelector from '@/components/form/PassengerSelector';
 import SeatClassSelector from '@/components/form/SeatClassSelector';
 import { FlightType, SeatClass, FLIGHT_TYPE_OPTIONS, getSeatClassLabel } from '@/components/form/FilterOptions';
 import { findLocationByCode, DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
+import { generateFlightSearchUrl, generateMultiCitySearchUrl, createDefaultMultiCityLegs, type FlightSearchParams, type MultiCitySearchParams } from '@/utils/flightParams';
+import MultiCityForm, { type MultiCityLeg } from '@/components/form/MultiCityForm';
 
 // Define types for PassengerCount
 type PassengerCount = {
@@ -37,6 +39,10 @@ const BookingFormMobile = () => {
     children: 0,
     infants: 0
   });  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+    // Multi-city state
+  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() =>
+    createDefaultMultiCityLegs(DEFAULT_LOCATIONS.SGN, formattedCurrentDate)
+  );
   
   // States for fullscreen selectors
   const [activeScreen, setActiveScreen] = useState<string | null>(null);
@@ -166,9 +172,7 @@ const BookingFormMobile = () => {
             <div className="text-gray-500 text-sm">Đến</div>
             <div className="font-bold text-lg">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
           </div>
-        </div>
-
-        {/* Date Selection */}
+        </div>        {/* Date Selection */}
         <div className="flex gap-3 mb-4">
           <div 
             className="flex-1 border border-gray-300 rounded-2xl p-4"
@@ -187,7 +191,17 @@ const BookingFormMobile = () => {
               <div className="font-bold text-base">{returnDate}</div>
             </div>
           )}
-        </div>
+        </div>        {/* Multi-city legs (only shown for multi-city flight type) */}
+        {flightType === 'multi-city' && (
+          <div className="mb-4">
+            <div className="text-sm text-gray-600 mb-2">Các chặng bay</div>
+            <MultiCityForm 
+              legs={multiCityLegs}
+              onLegsChange={setMultiCityLegs}
+              isMobile={true}
+            />
+          </div>
+        )}
 
         {/* Passenger & Class Selection */}
         <div className="flex gap-3 mb-5">
@@ -220,10 +234,41 @@ const BookingFormMobile = () => {
           <span className="bg-pink-500 text-white text-xs px-2 py-1 rounded-full">
             Tiết kiệm hơn
           </span>
-        </div>
-        
-        {/* Search button */}
-        <button className="bg-[#1D4DE1] text-white w-full py-3 rounded-full flex items-center justify-center gap-2">
+        </div>        {/* Search button */}
+        <button 
+          className="bg-[#1D4DE1] text-white w-full py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
+          onClick={() => {
+            // Generate appropriate search URL based on flight type
+            let searchUrl = '';            if (flightType === 'multi-city') {
+              const multiCityParams: MultiCitySearchParams = {
+                legs: multiCityLegs.map(leg => ({
+                  from: leg.from,
+                  to: leg.to,
+                  date: leg.date
+                })),
+                passengers: passengerCount,
+                seatClass: seatClass
+              };
+              searchUrl = generateMultiCitySearchUrl(multiCityParams);
+            } else {
+              const searchParams: FlightSearchParams = {
+                fromLocationCode,
+                toLocationCode,
+                departureDate,
+                returnDate: flightType === 'round-trip' ? returnDate : undefined,
+                passengers: passengerCount,
+                flightType,
+                seatClass
+              };
+              searchUrl = generateFlightSearchUrl(searchParams);
+            }
+            
+            // Navigate to search results
+            if (typeof window !== 'undefined') {
+              window.location.href = searchUrl;
+            }
+          }}
+        >
           <Search size={20} color="white" />
           <span className="text-lg font-bold">Tìm kiếm</span>
         </button>

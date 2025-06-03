@@ -27,7 +27,7 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
   // Mobile detection
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 760);
+      setIsMobile(window.innerWidth <= 768);
     };
     handleResize();
     window.addEventListener('resize', handleResize);

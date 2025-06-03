@@ -423,7 +423,7 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
       {renderDateDisplay()}      
       <div 
         ref={datePickerRef}
-        className="absolute top-full left-0 mt-2 bg-white rounded-2xl w-full min-w-[420px] z-20 overflow-hidden"
+        className="absolute top-full left-0 mt-2 bg-white rounded-2xl w-full min-w-[420px] z-30 overflow-hidden"
         style={{ fontFamily: 'Roboto', boxShadow: '0px 0px 10px 0px #00000026' }}
       >
         <div className="px-5 pt-5 pb-5">
