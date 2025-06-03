@@ -8,6 +8,10 @@ interface TopBarProps {
 }
 
 const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
+  const handleCallSupport = () => {
+    window.location.href = 'tel:19003173';
+  };
+
   return (
     <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px] h-[50px] xss:h-[75px]">
       {/* Left side: Logo and Search */}
@@ -37,21 +41,24 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
 
         {/* Mobile Support - nằm ngang hàng với logo */}
         <div className="xss:hidden absolute top-[7px] xs:top-[5px] right-[10px] xs:right-[15px]">
-          <div className="flex items-center justify-center border border-white rounded-full h-[35px] xs:h-[40px] w-[100px] xs:w-[110px]">
+          <div 
+            className="flex items-center justify-center border border-white rounded-full h-[35px] xs:h-[40px] w-[100px] xs:w-[110px] cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
+            onClick={handleCallSupport}
+          >
             <div className="flex-shrink-0 mr-[5px] xs:mr-[7px]">
               <Image
-            src="/images/common/support.png"
-            alt="Support 24/7"
-            width={22}
-            height={22}
-            className="xs:w-[25px] xs:h-[25px]"
-            style={{ width: 'auto', height: 'auto' }}
+                src="/images/common/support.png"
+                alt="Support 24/7"
+                width={22}
+                height={22}
+                className="xs:w-[25px] xs:h-[25px]"
+                style={{ width: 'auto', height: 'auto' }}
               />
             </div>
             <div className="flex flex-col">
               <span className="text-white text-[9px] xs:text-[10px] whitespace-nowrap leading-[10px] xs:leading-[11px]">Hỗ trợ 24/7</span>
               <span className="text-[#FFD67D] font-extrabold text-[11px] xs:text-[13px] tracking-[1%] whitespace-nowrap leading-[12px] xs:leading-[14px]">
-            1900 3173
+                1900 3173
               </span>
             </div>
           </div>
@@ -120,7 +127,10 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
           </div>
 
           {/* Support 24/7 - responsive display */}
-          <div className="hidden xss:flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px]">
+          <div 
+            className="hidden xss:flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px] cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
+            onClick={handleCallSupport}
+          >
             <div className="flex-shrink-0 mx-auto xl-lg:mx-0 xl-lg:ml-[0px] xl-lg:mr-[10px]">
               <Image
                 src="/images/common/support.png"
@@ -140,7 +150,10 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
 
 
           {/* Book Flight Button - hidden on mobile */}
-          <div className="hidden xss:flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px]">
+          <div 
+            className="hidden xss:flex items-center justify-center bg-[#FFD67D] rounded-[50px] h-[45px] ml-[15px] 2xl:w-auto w-[45px] cursor-pointer hover:bg-[#F5C26B] transition-colors"
+            onClick={handleCallSupport}
+          >
             <div className="flex-shrink-0 mx-auto 2xl:mx-0 2xl:ml-[5px] 2xl:mr-[10px]">
               <Image
                 src="/images/common/airplane.svg"
@@ -161,7 +174,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
       {searchOpen && (
         <>
           <div 
-            className="fixed inset-0 bg-black bg-opacity-50 z-40"
+            className="fixed inset-0 bg-white bg-opacity-20 z-40"
             onClick={() => setSearchOpen(false)}
           ></div>
           <div className="fixed top-20 left-1/2 transform -translate-x-1/2 w-[90%] max-w-md z-50">
@@ -169,11 +182,11 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
               <input 
                 type="text" 
                 placeholder="Nhập nội dung cần tìm..." 
-                className="pl-3 pr-10 py-3 rounded-[50px] w-full h-[45px] text-sm bg-white placeholder-black shadow-lg"
+                className="pl-3 pr-10 py-3 rounded-[50px] w-full h-[45px] text-sm bg-white placeholder-gray-400 shadow-lg border border-gray-200"
                 autoFocus
               />
               <button 
-                className="absolute top-1/2 right-3 transform -translate-y-1/2"
+                className="absolute top-1/2 right-3 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
                 onClick={() => setSearchOpen(false)}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
