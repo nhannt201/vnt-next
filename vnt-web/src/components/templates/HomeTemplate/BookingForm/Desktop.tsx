@@ -52,13 +52,15 @@ const BookingFormDesktop = () => {
     setReturnDateOpen(false); // Explicitly close the date picker
   };
 
-  return (    <div className="absolute top-[25px] left-[50px] bg-white rounded-2xl shadow-lg px-[49px] py-[35px] w-full max-w-[800px] z-10">
-      <div className="flex flex-col gap-6">
+  return (
+    <div className="absolute top-[25px] md:left-[20px] lg:left-[50px] bg-white rounded-2xl shadow-lg px-[25px] md:px-[35px] lg:px-[49px] py-[25px] md:py-[35px] w-[calc(100%-40px)] md:w-[calc(100%-40px)] lg:max-w-[800px] z-10 mx-auto left-0 right-0 md:mx-0 md:right-auto">
+      <div className="flex flex-col gap-4 md:gap-6">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-bold">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>{/* Tabs */}
-          <div className="flex gap-4 mt-4 flex-wrap">
+          <h1 className="text-2xl md:text-3xl font-bold">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
+          {/* Tabs */}
+          <div className="flex gap-2 md:gap-4 mt-3 md:mt-4 flex-wrap">
             <button
-              className={`flex items-center gap-2 px-6 h-[40px] justify-center rounded-full border cursor-pointer ${
+              className={`flex items-center gap-1 md:gap-2 px-3 md:px-6 h-[40px] justify-center rounded-full border cursor-pointer text-sm md:text-base ${
                 activeTab === 'flight' 
                   ? 'bg-[#1D4DE1] text-white border-[#1D4DE1]' 
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
@@ -68,14 +70,14 @@ const BookingFormDesktop = () => {
               <Image 
                 src="/images/booking/airline-fly.svg" 
                 alt="Vé máy bay" 
-                width={24} 
-                height={24}
-                className={activeTab === 'flight' ? 'filter brightness-0 invert' : ''} 
+                width={20} 
+                height={20}
+                className={`${activeTab === 'flight' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
               />
               <span>Vé máy bay</span>
             </button>
             <button
-              className={`flex items-center gap-2 px-6 h-[40px] justify-center rounded-full border cursor-pointer ${
+              className={`flex items-center gap-1 md:gap-2 px-3 md:px-6 h-[40px] justify-center rounded-full border cursor-pointer text-sm md:text-base ${
                 activeTab === 'tour' 
                   ? 'bg-[#1D4DE1] text-white border-[#1D4DE1]' 
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
@@ -85,14 +87,14 @@ const BookingFormDesktop = () => {
               <Image 
                 src="/images/booking/tour.svg" 
                 alt="Tour du lịch" 
-                width={24} 
-                height={24}
-                className={activeTab === 'tour' ? 'filter brightness-0 invert' : ''} 
+                width={20} 
+                height={20}
+                className={`${activeTab === 'tour' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
               />
               <span>Tour du lịch</span>
             </button>
             <button
-              className={`flex items-center gap-2 px-6 h-[40px] justify-center rounded-full border cursor-pointer ${
+              className={`flex items-center gap-1 md:gap-2 px-3 md:px-6 h-[40px] justify-center rounded-full border cursor-pointer text-sm md:text-base ${
                 activeTab === 'visa' 
                   ? 'bg-[#1D4DE1] text-white border-[#1D4DE1]' 
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
@@ -102,14 +104,14 @@ const BookingFormDesktop = () => {
               <Image 
                 src="/images/booking/passport.svg" 
                 alt="Dịch vụ visa" 
-                width={24} 
-                height={24}
-                className={activeTab === 'visa' ? 'filter brightness-0 invert' : ''} 
+                width={20} 
+                height={20}
+                className={`${activeTab === 'visa' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
               />
               <span>Dịch vụ visa</span>
             </button>
             <button
-              className={`flex items-center gap-2 px-6 h-[40px] justify-center rounded-full border cursor-pointer ${
+              className={`flex items-center gap-1 md:gap-2 px-3 md:px-6 h-[40px] justify-center rounded-full border cursor-pointer text-sm md:text-base ${
                 activeTab === 'hotel' 
                   ? 'bg-[#1D4DE1] text-white border-[#1D4DE1]' 
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
@@ -119,13 +121,16 @@ const BookingFormDesktop = () => {
               <Image 
                 src="/images/booking/hotel.svg" 
                 alt="Khách sạn" 
-                width={24} 
-                height={24}
-                className={activeTab === 'hotel' ? 'filter brightness-0 invert' : ''} 
+                width={20} 
+                height={20}
+                className={`${activeTab === 'hotel' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
               />
               <span>Khách sạn</span>
             </button>
-          </div>        </div>        {/* Filter options */}
+          </div>
+        </div>
+        
+        {/* Filter options */}
         <FilterOptions 
           flightType={flightType}
           seatClass={seatClass}
@@ -134,13 +139,14 @@ const BookingFormDesktop = () => {
         />
 
         {/* Search form */}
-        <div className="grid grid-cols-1 gap-4">          {/* Row 1: From - To */}
-          <div className="flex justify-between rounded-[20px] overflow-visible relative">
+        <div className="grid grid-cols-1 gap-4">
+          {/* Row 1: From - To */}
+          <div className="flex flex-col md:flex-row justify-between rounded-[20px] overflow-visible relative gap-4 md:gap-0">
             <div 
-              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px]"
+              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
               onClick={() => setFromSelectorOpen(true)}
-              style={{ width: '333px', height: '75px', borderWidth: '1px', borderRadius: '20px' }}
-            >              {/* From Location Selector */}
+            >
+              {/* From Location Selector */}
               <LocationSelector 
                 isOpen={fromSelectorOpen}
                 onClose={() => {
@@ -157,7 +163,9 @@ const BookingFormDesktop = () => {
               />
             </div>
             
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex">
+            <div className={`${
+              window.innerWidth < 768 ? 'relative self-center' : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
+            } z-10 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2`}>
               <button 
                 className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
                 onClick={switchLocations}
@@ -168,10 +176,10 @@ const BookingFormDesktop = () => {
             </div>
             
             <div 
-              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px]"
+              className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
               onClick={() => setToSelectorOpen(true)}
-              style={{ width: '333px', height: '75px', borderWidth: '1px', borderRadius: '20px' }}
-            >              {/* To Location Selector */}
+            >
+              {/* To Location Selector */}
               <LocationSelector 
                 isOpen={toSelectorOpen}
                 onClose={() => {
@@ -187,12 +195,13 @@ const BookingFormDesktop = () => {
                 label="Đến"
               />
             </div>
-          </div>{/* Row 2: Dates */}
-          <div className="flex justify-between">
+          </div>
+          
+          {/* Row 2: Dates */}
+          <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0">
             <div 
-              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px]"
+              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
               onClick={() => setDepartureDateOpen(true)}
-              style={{ width: '333px', height: '75px', borderWidth: '1px', borderRadius: '20px' }}
             >
               {/* Departure Date Selector */}
               <DateSelector
@@ -205,9 +214,8 @@ const BookingFormDesktop = () => {
             </div>
 
             <div 
-              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px]"
+              className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
               onClick={() => setReturnDateOpen(true)}
-              style={{ width: '333px', height: '75px', borderWidth: '1px', borderRadius: '20px' }}
             >
               {/* Return Date Selector */}
               <DateSelector
@@ -232,17 +240,17 @@ const BookingFormDesktop = () => {
               checked={isCombo}
               onChange={() => setIsCombo(!isCombo)}
             />
-            <label htmlFor="combo" className="text-lg">Combo tiết kiệm</label>
-            <span className="bg-pink-500 text-white text-sm px-3 py-1 rounded-full">
+            <label htmlFor="combo" className="text-base md:text-lg">Combo tiết kiệm</label>
+            <span className="bg-pink-500 text-white text-xs md:text-sm px-2 md:px-3 py-1 rounded-full">
               Tiết kiệm hơn khi đặt cùng nhau
             </span>
           </div>
           
           {/* Search button aligned to the right */}
           <div className="flex justify-end w-full">
-            <button className="bg-[#1D4DE1] text-white w-[163px] h-[55px] rounded-full flex items-center gap-2 justify-center">
-              <Search size={24} color="white" />
-              <span className="text-xl font-bold">Tìm kiếm</span>
+            <button className="bg-[#1D4DE1] text-white w-full md:w-[163px] h-[50px] md:h-[55px] rounded-full flex items-center gap-2 justify-center">
+              <Search size={20} color="white" className="md:w-6 md:h-6" />
+              <span className="text-lg md:text-xl font-bold">Tìm kiếm</span>
             </button>
           </div>
         </div>
