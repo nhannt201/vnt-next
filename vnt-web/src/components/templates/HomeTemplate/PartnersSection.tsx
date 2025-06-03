@@ -146,25 +146,26 @@ const PartnersSection: React.FC = () => {
           <div className="overflow-hidden">
             <motion.div 
               ref={containerRef}
-              className="flex gap-4 sm:gap-6"
+              className="flex gap-6 items-center"
               animate={controls}
               style={{ width: "max-content" }}
             >
               {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-                 <div
-                                 key={index}
-                                 className="airline-logo flex-shrink-0 relative"
-                                 style={{ width: "204px", minWidth: "204px", height: "40px" }}
-                                 >
-                                 <Image
-                                   src={logo.src}
-                                   alt={logo.alt}
-                                   fill
-                                   sizes="(max-width: 204px) 100vw, 204px"
-                                   style={{ objectFit: "contain" }}
-                                   className="h-[40px] w-full"
-                                 />
-                                 </div>
+                <div
+                  key={index}
+                  className="airline-logo flex-shrink-0 flex items-center justify-center"
+                  style={{ height: "40px" }}
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    height={40}
+                    width={120}
+                    style={{ height: "40px", width: "auto", objectFit: "contain" }}
+                    className="h-[40px] w-auto"
+                    unoptimized
+                  />
+                </div>
               ))}
             </motion.div>
           </div>
