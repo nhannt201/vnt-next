@@ -182,7 +182,7 @@ const BookingFormDesktop = () => {
                   window.innerWidth < 768 ? 'relative self-center' : 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
                 } z-10 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2`}>
                   <button 
-                    className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
+                    className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
                     onClick={switchLocations}
                     style={{ boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)' }}
                   >

@@ -68,7 +68,8 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
             {legs.length > 1 && (
               <button
                 onClick={() => removeLeg(leg.id)}
-                className="text-red-500 hover:text-red-700 transition-colors p-1"
+                className="bg-red-50 hover:bg-red-100 text-red-500 hover:text-red-700 transition-all duration-200 p-2 rounded-full border border-red-200 hover:border-red-300 hover:shadow-sm cursor-pointer"
+                title="Xóa chặng bay"
               >
                 <X size={16} />
               </button>
@@ -98,7 +99,7 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
               {/* Switch button */}
               <div className="flex justify-center">
                 <button 
-                  className="bg-[#1D4DE1] rounded-full p-2 w-9 h-9 flex items-center justify-center shadow-lg"
+                  className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-2 w-9 h-9 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
                   onClick={() => switchLocations(leg.id)}
                 >
                   <RefreshCw size={18} color="white" />
@@ -161,7 +162,7 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
                 
                 <div className="relative self-center z-5 flex md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
                   <button 
-                    className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg"
+                    className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
                     onClick={() => switchLocations(leg.id)}
                     style={{ boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.15)' }}
                   >
@@ -212,7 +213,7 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
       {legs.length < 5 && (
         <button
           onClick={addLeg}
-          className="w-full border border-dashed border-gray-300 rounded-2xl p-4 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[60px]"
+          className="w-full border border-dashed border-gray-300 rounded-2xl p-4 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[60px] cursor-pointer"
         >
           <Plus size={20} className="mb-2 text-gray-400" />
           <span className="text-gray-600 text-sm">Thêm chặng bay</span>
