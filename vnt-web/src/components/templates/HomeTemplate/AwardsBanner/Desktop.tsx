@@ -1,8 +1,45 @@
 'use client';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Award } from './types';
 
 const AwardsBanner = ({ awards }: { awards: Award[] }) => {
+  const [isClient, setIsClient] = useState(false);
+  const [screenWidth, setScreenWidth] = useState(0);
+
+  useEffect(() => {
+    setIsClient(true);
+    setScreenWidth(window.innerWidth);
+
+    const handleResize = () => {
+      setScreenWidth(window.innerWidth);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const getImageSize = (isSpecial: boolean) => {
+    if (!isClient) {
+      // Default sizes for SSR
+      return {
+        width: isSpecial ? 70 : 40,
+        height: isSpecial ? 70 : 40
+      };
+    }
+
+    if (isSpecial) {
+      return {
+        width: screenWidth >= 1024 ? 70 : screenWidth >= 768 ? 68 : 65,
+        height: screenWidth >= 1024 ? 70 : screenWidth >= 768 ? 68 : 65
+      };
+    } else {
+      return {
+        width: screenWidth >= 1024 ? 40 : screenWidth >= 768 ? 38 : 35,
+        height: screenWidth >= 1024 ? 40 : screenWidth >= 768 ? 38 : 35
+      };
+    }
+  };
 
   return (
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto -mt-8 sm:-mt-12 md:mt-32 lg:-mt-12 relative">
@@ -25,15 +62,10 @@ const AwardsBanner = ({ awards }: { awards: Award[] }) => {
                        transform: 'translate(-50%, -50%)', 
                        position: 'absolute' 
                      }} />
-                )}
-                <div className="relative flex items-center justify-center" 
+                )}                <div className="relative flex items-center justify-center" 
                      style={{ 
-                       width: award.isSpecial ? 
-                         (window.innerWidth >= 1024 ? 70 : window.innerWidth >= 768 ? 68 : 65) : 
-                         (window.innerWidth >= 1024 ? 40 : window.innerWidth >= 768 ? 38 : 35), 
-                       height: award.isSpecial ? 
-                         (window.innerWidth >= 1024 ? 70 : window.innerWidth >= 768 ? 68 : 65) : 
-                         (window.innerWidth >= 1024 ? 40 : window.innerWidth >= 768 ? 38 : 35)
+                       width: getImageSize(!!award.isSpecial).width, 
+                       height: getImageSize(!!award.isSpecial).height
                      }}>
                 <Image
                   src={award.image}
