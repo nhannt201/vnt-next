@@ -123,15 +123,15 @@ const TestimonialsSection: React.FC = () => {
   }, [scrollbarWidth]);
 
   return (
-    <section className="w-full bg-[#F5F5F5] py-[60px]">
+    <section className="w-full bg-[#F5F5F5] py-[45px] xss:py-[60px]">
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
         <div className="flex flex-col md:flex-row items-start gap-8">
           {/* Left column - Heading */}
           <div className="w-full md:w-1/3 mb-8 md:mb-0 pt-[67px]">
-            <h2 className="text-black font-[500] text-[23px] leading-[100%] mb-[14px] font-roboto">
+            <h2 className="text-black font-[500] text-[16px] xss:text-[23px] leading-[100%] mb-[14px] font-roboto">
               Ý KIẾN VÀ CẢM NHẬN CỦA KHÁCH HÀNG
             </h2>
-            <p className="text-black font-[400] text-[16px] leading-[100%] font-roboto">
+            <p className="text-black font-[400] text-[14px] xss:text-[16px] leading-[100%] font-roboto">
               Những lời nhận xét chân thành của Quý khách hàng
             </p>
           </div>
