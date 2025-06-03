@@ -224,13 +224,13 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
           <div className="font-bold text-lg">{selectedDate}</div>
         </div>
         
-        {/* Fixed width calendar icon section */}
-        <div className="w-[60px] flex items-center justify-center h-full">
+        {/* Fixed width calendar icon section */}        <div className="w-[60px] flex items-center justify-center h-full">
           <Image 
             src="/images/booking/calendar.svg" 
             alt="Calendar" 
             width={25} 
             height={25}
+            style={{ width: 'auto', height: 'auto' }}
           />
         </div>
       </div>

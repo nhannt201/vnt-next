@@ -91,12 +91,12 @@ const AboutSection = () => {
             {/* Why Choose Us Banner - Hidden on mobile and tablet, visible only on larger screens */}         
           <div className="hidden xss:block relative mt-[-85] ml-20 z-5">
             {/* Background shape */}
-            <div className="absolute left-0 top-0 z-0">
-              <Image
+            <div className="absolute left-0 top-0 z-0">              <Image
                 src="/images/common/rectangle-about-bg.svg"
                 alt="Background shape"
                 width={572}
                 height={420}
+                style={{ width: '100%', height: 'auto' }}
                 className="rounded-[25px]"
               />
             </div>

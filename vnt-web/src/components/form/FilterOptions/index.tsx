@@ -60,13 +60,11 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
   const selectedOption = options.find(option => option.code === selectedCode);
 
     return (
-    <>
-      <div className="relative" ref={dropdownRef}>
+    <>      <div className="relative" ref={dropdownRef}>
         <div 
-          className="flex items-center gap-2 cursor-pointer py-2 px-4 hover:bg-gray-100 rounded-full border border-gray-200"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <Image src={icon} alt={alt} width={20} height={20} />
+          className="flex items-center gap-2 cursor-pointer px-4 h-[40px] hover:bg-gray-100 rounded-full border border-gray-200"
+          onClick={() => setIsOpen(!isOpen)}        >
+          <Image src={icon} alt={alt} width={20} height={20} style={{ width: 'auto', height: 'auto' }} />
           <span className="text-base font-normal leading-none tracking-[0%]">{selectedOption?.label || selectedCode}</span>
           <ChevronDown 
             size={18} 
@@ -87,13 +85,14 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
               >
                 <span className={`text-base font-normal leading-none tracking-[0%] ${selectedCode === option.code ? 'text-[#007BFF]' : ''}`}>
                   {option.label}
-                </span>
+                </span>                
                 {selectedCode === option.code && (
                   <Image 
                     src="/images/common/check.svg" 
                     alt="Selected" 
                     width={20} 
                     height={20} 
+                    style={{ width: 'auto', height: 'auto' }}
                   />
                 )}
               </div>
@@ -129,13 +128,13 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
                 >
                   <span className={`text-lg font-medium ${selectedCode === option.code ? 'text-[#007BFF]' : ''}`}>
                     {option.label}
-                  </span>
-                  {selectedCode === option.code && (
+                  </span>                  {selectedCode === option.code && (
                     <Image 
                       src="/images/common/check.svg" 
                       alt="Selected" 
                       width={24} 
                       height={24} 
+                      style={{ width: 'auto', height: 'auto' }}
                     />
                   )}
                 </div>

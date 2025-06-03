@@ -240,13 +240,13 @@ const LocationSelector = ({
                       <span className="font-medium">{location.cityName} </span>
                       <span className="text-gray-500">{location.code}</span>
                     </div>
-                  </div>
-                  {currentLocationCode === location.code && (
+                  </div>                  {currentLocationCode === location.code && (
                     <Image 
                       src="/images/common/check.svg" 
                       alt="Selected" 
                       width={18} 
-                      height={18} 
+                      height={18}
+                      style={{ width: 'auto', height: 'auto' }}
                     />
                   )}
                 </div>

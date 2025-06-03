@@ -399,19 +399,20 @@ const DestinationSection = () => {
             onClick={() => handleContinentChange(continent.id)}
             className={`
               h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
-              transition-colors duration-300 flex items-center justify-center
+              transition-colors duration-300 flex items-center justify-center cursor-pointer
               ${activeContinent === continent.id 
                 ? 'bg-[#1D4DE1] text-white relative' 
                 : 'bg-[#F5F5F5] text-[#1D4DE1]'}
             `}
           >
-            {continent.name}            {activeContinent === continent.id && (
+            {continent.name}                {activeContinent === continent.id && (
               <div className="absolute bottom-[-33px] left-1/2 transform -translate-x-1/2 hidden md:block">
                 <Image
                   src="/images/common/arrow-up.svg"
                   alt="Selected continent"
                   width={37}
                   height={37}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
             )}
@@ -435,7 +436,7 @@ const DestinationSection = () => {
           onClick={() => setActiveCountry(country.id)}
           className={`
             h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
-            transition-colors duration-300 flex items-center justify-center
+            transition-colors duration-300 flex items-center justify-center cursor-pointer
             ${activeCountry === country.id 
           ? 'bg-[#F94C86] text-white' 
           : 'bg-white text-[#505050]'}
@@ -448,8 +449,7 @@ const DestinationSection = () => {
       </div>      {/* Destination Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]">
         {destinationImages.slice(0, showAllItems ? destinationImages.length : itemsToDisplay).map((image, index) => (
-          <div key={image.id} className="relative group cursor-pointer">
-            {/* Destination Image */}
+          <div key={image.id} className="relative group">            {/* Destination Image */}
             <div className="w-full h-[300px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden">
               <Image
                 src={image.image}
@@ -457,6 +457,7 @@ const DestinationSection = () => {
                 width={300}
                 height={400}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                style={{ width: '100%', height: '100%' }}
               />
               {/* Country Tag */}              <div 
                 className="absolute top-[10px] left-[10px] sm:top-[15px] sm:left-[15px] bg-white rounded-[5px] py-[3px] sm:py-[5px] px-[8px] sm:px-[10px] flex items-center justify-center text-xs sm:text-base"
@@ -489,6 +490,7 @@ const DestinationSection = () => {
                         width={32}
                         height={32}
                         className="text-black w-full h-full"
+                        style={{ width: '100%', height: '100%' }}
                       />
                     </div><div 
                       className="text-black whitespace-nowrap overflow-hidden text-ellipsis text-xs sm:text-sm md:text-lg"
@@ -509,7 +511,7 @@ const DestinationSection = () => {
                   </div>
                     <div className="flex justify-center">                    
                     <button 
-                      className="bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-xs sm:text-sm md:text-base"
+                      className="cursor-pointer bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-xs sm:text-sm md:text-base"
                       style={{
                         width: "100%",
                         maxWidth: "240px",

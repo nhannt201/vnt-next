@@ -186,7 +186,7 @@ const FlightCatalogSection = () => {
             onClick={() => setActiveCategory(category.id)}
             className={`
               min-w-[90px] sm:w-[103px] h-[33px] px-3 rounded-[15px] text-[13px] sm:text-[14px] font-medium
-              transition-colors duration-300 flex items-center justify-center
+              transition-colors duration-300 flex items-center justify-center cursor-pointer
               ${activeCategory === category.id 
                 ? 'bg-[#1D4DE1] text-white' 
                 : 'bg-white text-[#1D4DE1] border border-[#1D4DE1]'}
@@ -281,7 +281,7 @@ const FlightCatalogSection = () => {
           <div className="absolute inset-y-0 left-[-50px] flex items-center">
             <button
               onClick={prevCard}
-              className="w-[35px] h-[35px] flex items-center justify-center"
+              className="w-[35px] h-[35px] flex items-center justify-center cursor-pointer"
               aria-label="Previous card"
             >
               <Image 
@@ -300,7 +300,7 @@ const FlightCatalogSection = () => {
           <div className="absolute inset-y-0 right-[-50px] flex items-center">
             <button
               onClick={nextCard}
-              className="w-[35px] h-[35px] flex items-center justify-center"
+              className="w-[35px] h-[35px] flex items-center justify-center cursor-pointer"
               aria-label="Next card"
             >
               <Image 
@@ -338,7 +338,7 @@ const FlightCatalogSection = () => {
       
       {/* View More Button */}
       <div className="flex justify-center mt-[25px] sm:mt-[30px]">
-        <button className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 py-2">
+        <button className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 py-2 cursor-pointer">
           Xem thêm chuyến bay
         </button>
       </div>

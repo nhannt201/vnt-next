@@ -125,7 +125,7 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
               style={{ transform: 'translateX(-18px)' }}>
             <button
               onClick={prevSlide}
-              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100"
+              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 cursor-pointer"
               aria-label="Previous slide"
             >
               <ChevronLeft size={24} />
@@ -150,7 +150,7 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
               style={{ transform: 'translateX(18px)' }}>
             <button
               onClick={nextSlide}              
-              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100"
+              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 cursor-pointer"
               aria-label="Next slide"
             >
               <ChevronRight size={24} />
@@ -168,23 +168,23 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
         key={`image-${index}`} 
         className={`flex-shrink-0 ${isMobile ? 'w-[calc(50%-8px)]' : isTablet ? (imagesPerView === 2 ? 'w-[calc(50%-10px)]' : 'w-[calc(33.33%-13.33px)]') : 'w-[calc(25%-15px)]'} h-[180px] relative group`}
         style={{ flexBasis: isMobile ? 'calc(50% - 8px)' : `calc(${100/imagesPerView}% - ${(imagesPerView-1)*20/imagesPerView}px)` }}
-      >
-        <Image
+      >        <Image
           src={image.src}
           alt={image.alt}
           width={300}
           height={180}
-          className="w-full h-full object-cover rounded-[10px]"
-        />
-        {/* Content overlay - Always visible on mobile/tablet, hover on desktop */}
-        <div className={`absolute inset-0 ${isMobile || isTablet ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}>
-          {/* Frame overlay */}
-          <div className="absolute inset-0">
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          className="rounded-[10px]"
+        />{/* Content overlay - Always visible on mobile/tablet, hover on desktop */}
+        <div className={`absolute inset-0 ${isMobile || isTablet ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}>          {/* Frame overlay */}
+          <div className="absolute inset-0 w-full h-full">
             <Image
               src="/images/common/frame-ovan.svg"
               alt="Frame Overlay"
-              fill
-              className="object-cover rounded-[10px]"
+              width={300}
+              height={180}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              className="rounded-[10px]"
             />
           </div>
           
@@ -196,7 +196,7 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
             </h3>
             
             {/* Button */}
-            <button className={`${isMobile ? 'w-full' : isTablet ? 'w-[calc(100%-40px)]' : 'w-[220px]'} h-[35px] rounded-[50px] bg-white flex items-center justify-center`}>
+            <button className={`${isMobile ? 'w-full' : isTablet ? 'w-[calc(100%-40px)]' : 'w-[220px]'} h-[35px] rounded-[50px] bg-white flex items-center justify-center cursor-pointer`}>
               <span className={`${isMobile ? 'text-[12px]' : 'text-[16px]'} font-medium text-black`}>Xem thông tin chi tiết</span>
             </button>
           </div>

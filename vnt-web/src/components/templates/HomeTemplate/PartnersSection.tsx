@@ -149,13 +149,12 @@ const PartnersSection: React.FC = () => {
               style={{ width: "max-content" }}
             >
               {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-                <div key={index} className="airline-logo flex-shrink-0">
-                  <Image 
+                <div key={index} className="airline-logo flex-shrink-0">                  <Image 
                     src={logo.src} 
                     alt={logo.alt} 
                     width={209} 
-                    height={50} 
-                    style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                    height={40} 
+                    style={{ width: 'auto', height: '40px', objectFit: 'contain' }}
                   />
                 </div>
               ))}
@@ -167,13 +166,12 @@ const PartnersSection: React.FC = () => {
           <h2 className="text-black text-[16px] sm:text-[23px] font-bold mb-6 sm:mb-8 md:mb-10" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Vietnam Tickets đã được nhắc đến trên</h2>
           <div className="mx-auto w-full max-w-[902px] h-auto sm:h-[96px] flex justify-center items-center gap-4 sm:gap-6 md:gap-8 flex-wrap py-2">
             {newsSources.map((source, index) => (
-              <div key={index} className="media-source">
-                <Image 
+              <div key={index} className="media-source">                <Image 
                   src={source.src} 
                   alt={source.alt} 
                   width={150} 
                   height={60} 
-                  style={{ height: 'auto', maxHeight: '50px', width: 'auto', maxWidth: '120px', objectFit: 'contain' }}
+                  style={{ width: 'auto', height: 'auto', maxHeight: '50px', maxWidth: '120px', objectFit: 'contain' }}
                 />
               </div>
             ))}
@@ -184,56 +182,56 @@ const PartnersSection: React.FC = () => {
         <div>
           <h2 className="text-black text-[16px] sm:text-[23px] font-bold mb-6 sm:mb-8 md:mb-10" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Thành tựu & giải thưởng</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
-            <div className="award flex flex-col items-center text-center">
-              <div className="mb-3 sm:mb-4">
+            <div className="award flex flex-col items-center text-center">              <div className="mb-3 sm:mb-4">
                 <Image 
                   src="/images/awards/award-1.svg" 
                   alt="Award 1" 
                   width={51} 
-                  height={50} 
+                  height={50}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
               <p className="text-center text-[12px] sm:text-[14px] font-semibold sm:font-normal" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Dịch vụ xuất sắc do người tiêu dùng bình chọn 2014 - 2023</p>
-            </div>            <div className="award flex flex-col items-center text-center">
-              <div className="mb-3 sm:mb-4">
+            </div>            <div className="award flex flex-col items-center text-center">              <div className="mb-3 sm:mb-4">
                 <Image 
                   src="/images/awards/award-2.svg" 
                   alt="Award 2" 
                   width={50} 
-                  height={50} 
+                  height={50}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
               <p className="text-center text-[12px] sm:text-[14px] font-semibold sm:font-normal" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Thương hiệu việt năm 2020</p>
             </div>
-            <div className="award flex flex-col items-center text-center">
-              <div className="mb-3 sm:mb-4">
+            <div className="award flex flex-col items-center text-center">              <div className="mb-3 sm:mb-4">
                 <Image 
                   src="/images/awards/award-3.svg" 
                   alt="Award 3" 
                   width={59} 
-                  height={49} 
+                  height={49}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
               <p className="text-center text-[12px] sm:text-[14px] font-semibold sm:font-normal" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Công ty có khách đặt tour trực truyến nhiều nhất năm</p>
             </div>
-            <div className="award flex flex-col items-center text-center">
-              <div className="mb-3 sm:mb-4">
+            <div className="award flex flex-col items-center text-center">              <div className="mb-3 sm:mb-4">
                 <Image 
                   src="/images/awards/award-4.svg" 
                   alt="Award 4" 
                   width={65} 
-                  height={41} 
+                  height={41}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
               <p className="text-center text-[12px] sm:text-[14px] font-semibold sm:font-normal" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Doanh nghiệp uy tín phát triển thị vượng</p>
             </div>
-            <div className="award flex flex-col items-center text-center">
-              <div className="mb-3 sm:mb-4">
+            <div className="award flex flex-col items-center text-center">              <div className="mb-3 sm:mb-4">
                 <Image 
                   src="/images/awards/award-5.svg" 
                   alt="Award 5" 
                   width={59} 
-                  height={49} 
+                  height={49}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </div>
               <p className="text-center text-[12px] sm:text-[14px] font-semibold sm:font-normal" style={{ fontFamily: 'Roboto', lineHeight: '120%', letterSpacing: '0%' }}>Top đại lý xuất sắt của các hãng hàng không</p>

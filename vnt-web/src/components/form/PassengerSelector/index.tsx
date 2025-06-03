@@ -404,13 +404,12 @@ const PassengerSelector = ({
       )}
 
       {/* Desktop dropdown version */}
-      {!onConfirm && (
-        <div className="relative" ref={dropdownRef}>     
+      {!onConfirm && (        <div className="relative" ref={dropdownRef}>     
          <div 
-            className="flex items-center gap-2 cursor-pointer py-2 px-4 hover:bg-gray-100 rounded-full border border-gray-200"
+            className="flex items-center gap-2 cursor-pointer px-4 h-[40px] hover:bg-gray-100 rounded-full border border-gray-200"
             onClick={toggleOpen}
           >
-            <Image src="/images/booking/passenger.svg" alt="Hành khách" width={20} height={20} />
+            <Image src="/images/booking/passenger.svg" alt="Hành khách" width={20} height={20} style={{ width: 'auto', height: 'auto' }} />
             <span className="text-base font-normal leading-none tracking-[0%]">{getPassengerSummary()}</span>
             <ChevronDown 
               size={18} 
@@ -426,11 +425,10 @@ const PassengerSelector = ({
               <h3 className="text-base font-normal leading-none tracking-[0%] mb-3 ">Vui lòng lựa chọn số lượng hành khách chính xác để xem được mức giá tốt nhất.</h3>
               
               {/* Adult passengers */}
-              <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-3">
-                  <Image src="/images/common/adult.svg" alt="Người lớn" width={7} height={7} />
+              <div className="flex items-center justify-between mb-5">                <div className="flex items-center gap-3">
+                  <Image src="/images/common/adult.svg" alt="Người lớn" width={7} height={7} style={{ width: 'auto', height: 'auto' }} />
                   <span className="text-base font-normal leading-none tracking-[0%]">Người lớn</span>
-                </div>            
+                </div>
                 <div className="flex items-center gap-3">
                   <button 
                     className="flex items-center justify-center focus:outline-none"
@@ -463,11 +461,10 @@ const PassengerSelector = ({
               </div>
               
               {/* Children passengers */}
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <Image src="/images/common/children.svg" alt="Trẻ em" width={7} height={7} />
+              <div className="flex items-center justify-between mb-3">                <div className="flex items-center gap-3">
+                  <Image src="/images/common/children.svg" alt="Trẻ em" width={7} height={7} style={{ width: 'auto', height: 'auto' }} />
                   <span className="text-base font-normal leading-none tracking-[0%]">Trẻ em</span>
-                </div>            
+                </div>
                 <div className="flex items-center gap-3">
                   <button 
                     className="flex items-center justify-center focus:outline-none"
@@ -501,11 +498,10 @@ const PassengerSelector = ({
               <p className="text-base font-normal italic leading-none tracking-[0%] text-[#BC0000] mb-5">Độ tuổi từ 2-11 tuổi tại thời điểm diễn ra chuyến đi</p>
               
               {/* Infant passengers */}
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <Image src="/images/common/children.svg" alt="Trẻ sơ sinh" width={7} height={7} />
+              <div className="flex items-center justify-between mb-3">                <div className="flex items-center gap-3">
+                  <Image src="/images/common/children.svg" alt="Trẻ sơ sinh" width={7} height={7} style={{ width: 'auto', height: 'auto' }} />
                   <span className="text-base font-normal leading-none tracking-[0%]">Trẻ sơ sinh</span>
-                </div>            
+                </div>
                 <div className="flex items-center gap-3">
                   <button 
                     className="flex items-center justify-center focus:outline-none"

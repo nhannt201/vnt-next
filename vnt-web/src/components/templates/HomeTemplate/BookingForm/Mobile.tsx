@@ -93,6 +93,12 @@ const BookingFormMobile = () => {
               icon: '/images/booking/tour.svg',
               alt: 'Tour du lịch',
             },   
+              {
+              key: 'visa',
+              label: 'Dịch vụ visa',
+              icon: '/images/booking/passport.svg',
+              alt: 'Dịch vụ visa',
+            },
             {
               key: 'hotel',
               label: 'Khách sạn',

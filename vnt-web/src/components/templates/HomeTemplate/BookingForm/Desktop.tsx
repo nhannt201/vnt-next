@@ -58,7 +58,7 @@ const BookingFormDesktop = () => {
   };
 
   return (
-    <div className="absolute top-[25px] md:left-[20px] lg:left-[50px] bg-white rounded-2xl shadow-lg px-[25px] md:px-[35px] lg:px-[49px] py-[25px] md:py-[35px] w-[calc(100%-40px)] md:w-[calc(100%-40px)] lg:max-w-[800px] z-10 mx-auto left-0 right-0 md:mx-0 md:right-auto">
+    <div className="absolute top-[25px] md:left-[20px] lg:left-[50px] bg-white rounded-2xl shadow-lg px-[25px] md:px-[35px] lg:px-[49px] py-[25px] md:py-[35px] w-[calc(100%-40px)] md:w-[calc(100%-40px)] lg:max-w-[810px] z-10 mx-auto left-0 right-0 md:mx-0 md:right-auto">
       <div className="flex flex-col gap-4 md:gap-6">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl md:text-3xl font-bold">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
@@ -71,13 +71,13 @@ const BookingFormDesktop = () => {
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
               }`}
               onClick={() => setActiveTab('flight')}
-            >
-              <Image 
+            >              <Image 
                 src="/images/booking/airline-fly.svg" 
                 alt="Vé máy bay" 
                 width={20} 
                 height={20}
-                className={`${activeTab === 'flight' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
+                className={`${activeTab === 'flight' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`}
+                style={{ width: 'auto', height: 'auto' }}
               />
               <span>Vé máy bay</span>
             </button>
@@ -88,13 +88,13 @@ const BookingFormDesktop = () => {
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
               }`}
               onClick={() => setActiveTab('tour')}
-            >
-              <Image 
+            >              <Image 
                 src="/images/booking/tour.svg" 
                 alt="Tour du lịch" 
                 width={20} 
                 height={20}
-                className={`${activeTab === 'tour' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
+                className={`${activeTab === 'tour' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`}
+                style={{ width: 'auto', height: 'auto' }}
               />
               <span>Tour du lịch</span>
             </button>
@@ -105,13 +105,13 @@ const BookingFormDesktop = () => {
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
               }`}
               onClick={() => setActiveTab('visa')}
-            >
-              <Image 
+            >              <Image 
                 src="/images/booking/passport.svg" 
                 alt="Dịch vụ visa" 
                 width={20} 
                 height={20}
-                className={`${activeTab === 'visa' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
+                className={`${activeTab === 'visa' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`}
+                style={{ width: 'auto', height: 'auto' }}
               />
               <span>Dịch vụ visa</span>
             </button>
@@ -122,13 +122,13 @@ const BookingFormDesktop = () => {
                   : 'bg-white text-[#1D4DE1] border-[#1D4DE1]'
               }`}
               onClick={() => setActiveTab('hotel')}
-            >
-              <Image 
+            >              <Image 
                 src="/images/booking/hotel.svg" 
                 alt="Khách sạn" 
                 width={20} 
                 height={20}
-                className={`${activeTab === 'hotel' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`} 
+                className={`${activeTab === 'hotel' ? 'filter brightness-0 invert' : ''} md:w-6 md:h-6`}
+                style={{ width: 'auto', height: 'auto' }}
               />
               <span>Khách sạn</span>
             </button>
@@ -195,11 +195,9 @@ const BookingFormDesktop = () => {
                   <LocationSelector 
                     isOpen={toSelectorOpen}
                     onClose={() => {
-                      console.log('Closing to selector');
                       setToSelectorOpen(false);
                     }}
                     onSelect={(locationCode) => {
-                      console.log('Selected destination code:', locationCode);
                       setToLocationCode(locationCode);
                       setToSelectorOpen(false);
                     }}

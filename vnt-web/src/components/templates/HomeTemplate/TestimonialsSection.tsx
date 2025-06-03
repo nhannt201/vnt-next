@@ -154,13 +154,12 @@ const TestimonialsSection: React.FC = () => {
                         {/* Card with quote background covering all content */}
                         <div className="relative">
                           {/* Full size quote SVG overlay covering entire card */}
-                          <div className="absolute inset-0 w-full h-full">
-                            <Image
+                          <div className="absolute inset-0 w-full h-full">                            <Image
                               src="/images/common/quote.svg"
                               alt="Background quote"
-                                width={320}
-                                  height={260}
-                            //   style={{ objectFit: 'contain', objectPosition: 'right top' }}
+                              width={320}
+                              height={260}
+                              style={{ objectFit: 'contain', objectPosition: 'right top' }}
                             />
                           </div>
                           

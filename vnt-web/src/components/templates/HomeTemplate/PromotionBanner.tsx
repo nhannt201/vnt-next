@@ -35,13 +35,13 @@ const PromotionBanner = () => {
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mt-[35px] mb-[45px]">
       <div className="flex flex-col lg:flex-row w-full gap-4 lg:gap-[15px]">
         {/* Main Banner */}
-        <div className="w-full lg:flex-[840] h-auto aspect-[840/203] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group">
-          <Image 
+        <div className="w-full lg:flex-[840] h-auto aspect-[840/203] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group">          <Image 
             src="/images/banner/mega-sale.png"
             alt="Mega Sale"
             width={840}
             height={203}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            className="transition-transform duration-700 group-hover:scale-110"
             priority
           />
         </div>
@@ -60,13 +60,12 @@ const PromotionBanner = () => {
               exit={{ x: -300, opacity: 0 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
               className="w-full h-full"
-            >
-              <Image 
+            >              <Image 
                 src={miniBanners[currentMiniIndex]}
                 alt={`Mini Banner ${currentMiniIndex + 1}`}
                 width={405}
                 height={203}
-                className="w-full h-full object-cover"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 priority
               />
             </motion.div>

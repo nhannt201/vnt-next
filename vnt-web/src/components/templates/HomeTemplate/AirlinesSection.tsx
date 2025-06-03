@@ -246,13 +246,15 @@ const AirlinesSection = () => {
         >
           ĐỐI TÁC HÃNG HÀNG KHÔNG CỦA CHÚNG TÔI
         </h2>        {/* Airline selector buttons */}
-        <div className="flex flex-wrap gap-[8px] md:gap-[10px] mb-[20px] md:mb-[25px]">          {airlines.map((airline) => (            <button
+        <div className="flex flex-wrap gap-[8px] md:gap-[10px] mb-[20px] md:mb-[25px]">       
+             {airlines.map((airline) => (        
+                  <button
               key={airline.id}
               onClick={() => handleAirlineChange(airline.id)}
               className={`
                 flex items-center justify-center h-[32px] md:h-[37px] rounded-[50px]
                 transition-colors duration-300 shadow-[0px_2px_4px_0px_#1D4DE11A]
-                whitespace-nowrap px-3 md:px-4 text-sm md:text-base
+                whitespace-nowrap px-3 md:px-4 text-sm md:text-base cursor-pointer
                 ${activeAirline === airline.id 
                   ? 'bg-[#1D4DE1] text-white' 
                   : 'bg-white text-[#00314D]'
@@ -307,7 +309,7 @@ const AirlinesSection = () => {
                   {/* Back navigation arrow */}
                   {index === 0 && cardStartIndex > 0 && (
                     <button
-                      className="absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
+                      className="absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 cursor-pointer"
                       style={{ 
                         boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
                       }}
@@ -322,7 +324,7 @@ const AirlinesSection = () => {
                   {/* Forward navigation arrow */}
                   {index === cardsToShow - 1 && cardStartIndex + cardsToShow < flightCards[activeAirline].length && (
                     <button
-                      className="absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50"
+                      className="absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 cursor-pointer"
                       style={{ 
                         boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)"
                       }}
@@ -334,9 +336,7 @@ const AirlinesSection = () => {
                     </button>
                   )}
                 </div>
-              ))}
-
-              {/* Mini Banner - only on desktop */}
+              ))}              {/* Mini Banner - only on desktop */}
               <div className="relative w-full h-[320px] col-span-1">
                 <Image 
                   src="/images/banner/mini-banner-evaair.png"
@@ -344,6 +344,7 @@ const AirlinesSection = () => {
                   width={262}
                   height={320}
                   className="w-full h-full object-cover rounded-[10px]"
+                  style={{ width: '100%', height: '100%' }}
                 />
                 
                 {/* Gradient overlay */}
@@ -376,7 +377,7 @@ const AirlinesSection = () => {
                   
                   {/* Banner button */}
                   <button 
-                    className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center text-base"
+                    className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center text-base cursor-pointer"
                     style={{ 
                       fontFamily: 'Roboto',
                       fontWeight: 600,
@@ -398,6 +399,7 @@ const AirlinesSection = () => {
                 width={262}
                 height={320}
                 className="w-full h-full object-cover rounded-[8px] md:rounded-[10px]"
+                style={{ width: '100%', height: '100%' }}
               />
               {/* Gradient overlay */}
               <div 
@@ -428,7 +430,7 @@ const AirlinesSection = () => {
                 
                 {/* Banner button */}
                 <button 
-                  className="w-[calc(100%-24px)] md:w-[calc(100%-30px)] h-[30px] md:h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[12px] md:mx-[15px] mb-[12px] md:mb-[15px] flex items-center justify-center text-sm md:text-base"
+                  className="w-[calc(100%-24px)] md:w-[calc(100%-30px)] h-[30px] md:h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[12px] md:mx-[15px] mb-[12px] md:mb-[15px] flex items-center justify-center text-sm md:text-base cursor-pointer"
                   style={{ 
                     fontFamily: 'Roboto',
                     fontWeight: 600,

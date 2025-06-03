@@ -25,14 +25,14 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, menuItems }) =
 
         {/* Header with background, content with padding - auto height */}
         <div className="relative w-full overflow-hidden" style={{ minHeight: '208px' }}>
-          {/* Background image full area */}
-          <Image
+          {/* Background image full area */}          <Image
             src="/images/common/bg-nav-mobile.png"
             alt="Background"
             width={430}
             height={208}
             priority
-            className="absolute inset-0 w-full h-full object-cover"
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            className="absolute inset-0"
           />
           {/* Overlay with 70% opacity */}
           <div

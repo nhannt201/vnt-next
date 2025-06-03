@@ -76,14 +76,14 @@ function Footer() {
     >
       {/* Main Footer Content */}
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pt-10 pb-6">        {/* Newsletter Section */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
-          <div>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">          <div>
             <Image 
               src="/images/common/footer-logo.svg" 
               alt="Vietnam Tickets Logo" 
               width={250} 
               height={80} 
               className="w-auto h-auto"
+              style={{ width: 'auto', height: 'auto' }}
             />
           </div>
           
@@ -180,8 +180,7 @@ function Footer() {
             {/* Social Media Follow */}
           <div>
             <div className="flex flex-col items-start sm:items-end">
-              <span className="mb-2 font-bold">Theo dõi chúng tôi</span>
-              <div className="flex gap-3">
+              <span className="mb-2 font-bold">Theo dõi chúng tôi</span>              <div className="flex gap-3">
                 {socialMedia.map((social, index) => (
                   <Link key={index} href={social.href}>
                     <Image 
@@ -190,6 +189,7 @@ function Footer() {
                       width={30} 
                       height={30} 
                       className="w-auto h-auto"
+                      style={{ width: 'auto', height: 'auto' }}
                     />
                   </Link>
                 ))}
@@ -207,13 +207,12 @@ function Footer() {
             style={{ width: "max-content" }}
           >
             {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-              <div key={index} className="airline-logo flex-shrink-0">
-                <Image 
+              <div key={index} className="airline-logo flex-shrink-0">                <Image 
                   src={logo.src} 
                   alt={logo.alt} 
                   width={209} 
                   height={40} 
-                  style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+                  style={{ width: 'auto', height: '40px', objectFit: 'contain' }}
                 />
               </div>
             ))}

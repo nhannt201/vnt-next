@@ -23,27 +23,27 @@ const AirlineFlightCard = ({
   date = "T2, thg 10 - T5, thg 10",
   tripType = "Một chiều"
 }: AirlineFlightCardProps) => {  return (
-    <div className="w-full max-w-[262px] h-[280px] md:h-[300px] lg:h-[320px] bg-white rounded-[8px] md:rounded-[10px] overflow-hidden shadow-[0px_2px_4px_0px_rgba(0,0,0,0.1)] hover:shadow-[0px_4px_8px_0px_rgba(0,0,0,0.15)] transition-shadow duration-200 mx-auto">
-      {/* Card Image */}
+    <div className="w-full max-w-[262px] h-[280px] md:h-[300px] lg:h-[320px] bg-white rounded-[8px] md:rounded-[10px] overflow-hidden shadow-[0px_2px_4px_0px_rgba(0,0,0,0.1)] hover:shadow-[0px_4px_8px_0px_rgba(0,0,0,0.15)] transition-shadow duration-200 mx-auto">      {/* Card Image */}
       <div className="relative w-full h-[120px] md:h-[140px] lg:h-[152px]">
         <Image
           src={thumbnail}
           alt={`Flight to ${to}`}          width={262}
           height={152}
           className="w-full h-full object-cover"
+          style={{ width: '100%', height: '100%' }}
         />
       </div>
       
       {/* Card Content */}
       <div className="px-3 md:px-[15px] py-2 md:py-[12px] flex flex-col h-[calc(100%-120px)] md:h-[calc(100%-140px)] lg:h-[calc(100%-152px)]">
         {/* Airline Info */}
-        <div className="flex items-center mb-2 md:mb-3">          <div className="w-[28px] h-[28px] md:w-[36px] md:h-[36px] mr-2 md:mr-3 relative flex-shrink-0">
-            <Image 
+        <div className="flex items-center mb-2 md:mb-3">          <div className="w-[28px] h-[28px] md:w-[36px] md:h-[36px] mr-2 md:mr-3 relative flex-shrink-0">            <Image 
               src={airlineLogo}
               alt={airlineName}
               width={36}
               height={36}
-              className="object-contain w-full h-full"
+              className="object-contain"
+              style={{ width: '100%', height: '100%' }}
             />
           </div>
           <div className="flex flex-col min-w-0 flex-1">
@@ -51,14 +51,14 @@ const AirlineFlightCard = ({
             <span className="text-gray-500 text-xs md:text-sm">{tripType}</span>
           </div>
         </div>          {/* Route Info with arrow image */}        <div className="flex items-center mb-2 md:mb-2">
-          <span className="font-medium text-xs md:text-[14px] truncate flex-shrink-0">{from}</span>
-          <div className="flex-shrink-0 mx-1 md:mx-2">
+          <span className="font-medium text-xs md:text-[14px] truncate flex-shrink-0">{from}</span>          <div className="flex-shrink-0 mx-1 md:mx-2">
             <Image 
               src="/images/common/vector-go-plane.svg"
               alt="to"
               width={18}
               height={7}
               className="w-[16px] md:w-[22px] h-auto"
+              style={{ width: 'auto', height: 'auto' }}
             />
           </div>
           <span className="font-medium text-xs md:text-[14px] truncate flex-shrink-0">{to}</span>
