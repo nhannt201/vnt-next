@@ -75,13 +75,11 @@ const BookingFormMobile = () => {
   };
 
   return (
-    <div className="bg-white w-full overflow-hidden relative">
-      {/* Header */}
-      <div className="bg-gradient-to-b from-[#1027C5] to-[#192366] text-white p-6 pb-8">
-        <h1 className="text-2xl font-bold mb-4">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
-        
-        {/* Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+    <div className="bg-white w-full overflow-hidden relative">      {/* Header */}
+      <div className="bg-gradient-to-b from-[#1027C5] to-[#192366] text-white p-4 pb-6">
+        <h1 className="text-lg font-bold mb-3">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
+          {/* Tabs */}
+        <div className="flex gap-1 overflow-x-auto pb-2 scrollbar-hide">
           {[
             {
               key: 'flight',
@@ -110,7 +108,7 @@ const BookingFormMobile = () => {
           ].map((tab) => (
             <button
               key={tab.key}
-              className={`flex items-center gap-2 px-4 py-2 whitespace-nowrap rounded-full border w-auto ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border text-sm w-auto ${
           activeTab === tab.key
             ? 'bg-white text-[#1D4DE1] border-white'
             : 'bg-transparent text-white border-white/30'
@@ -121,23 +119,21 @@ const BookingFormMobile = () => {
               <Image
           src={tab.icon}
           alt={tab.alt}
-          width={20}
-          height={20}
+          width={16}
+          height={16}
           className={activeTab === tab.key ? '' : 'filter brightness-0 invert'}
               />
               <span>{tab.label}</span>
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Main Form Content */}
-      <div className="p-4 bg-white rounded-t-3xl mt-[-20px]">        {/* Flight Type Options */}
-        <div className="bg-gray-100 rounded-full p-1 flex mb-5">
+      </div>      {/* Main Form Content */}
+      <div className="p-3 bg-white rounded-t-3xl mt-[-15px]">        {/* Flight Type Options */}
+        <div className="bg-gray-100 rounded-full p-0.5 flex mb-4">
           {FLIGHT_TYPE_OPTIONS.map((type) => (
             <button
               key={type.code}
-              className={`flex-1 py-2 text-sm font-medium rounded-full ${
+              className={`flex-1 py-1.5 text-xs font-medium rounded-full ${
                 flightType === type.code 
                   ? 'bg-white text-[#1D4DE1] shadow-sm' 
                   : 'text-gray-700'
@@ -148,95 +144,91 @@ const BookingFormMobile = () => {
             </button>
           ))}
         </div>        {/* From/To Selection */}
-        <div className="mb-4 relative">
+        <div className="mb-3 relative">
           <div 
-            className="border border-gray-300 rounded-2xl p-4 mb-3"
+            className="border border-gray-300 rounded-xl p-3 mb-2"
             onClick={() => setActiveScreen('from')}
           >
-            <div className="text-gray-500 text-sm">Từ</div>            <div className="font-bold text-lg">{findLocationByCode(fromLocationCode)?.cityName || fromLocationCode}</div>
+            <div className="text-gray-500 text-xs">Từ</div>            <div className="font-bold text-base">{findLocationByCode(fromLocationCode)?.cityName || fromLocationCode}</div>
           </div>
           
           <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
             <button 
-              className="bg-[#1D4DE1] rounded-full p-2 w-9 h-9 flex items-center justify-center shadow-lg"
+              className="bg-[#1D4DE1] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg"
               onClick={switchLocations}
             >
-              <RefreshCw size={18} color="white" />
+              <RefreshCw size={14} color="white" />
             </button>
           </div>
           
           <div 
-            className="border border-gray-300 rounded-2xl p-4"
+            className="border border-gray-300 rounded-xl p-3"
             onClick={() => setActiveScreen('to')}
           >
-            <div className="text-gray-500 text-sm">Đến</div>
-            <div className="font-bold text-lg">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
+            <div className="text-gray-500 text-xs">Đến</div>
+            <div className="font-bold text-base">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
           </div>
         </div>        {/* Date Selection */}
-        <div className="flex gap-3 mb-4">
+        <div className="flex gap-2 mb-3">
           <div 
-            className="flex-1 border border-gray-300 rounded-2xl p-4"
+            className="flex-1 border border-gray-300 rounded-xl p-3"
             onClick={() => setActiveScreen('departureDate')}
           >
-            <div className="text-gray-500 text-sm">Ngày đi</div>
-            <div className="font-bold text-base">{departureDate}</div>
+            <div className="text-gray-500 text-xs">Ngày đi</div>
+            <div className="font-bold text-sm">{departureDate}</div>
           </div>
 
           {flightType === 'round-trip' && (
             <div 
-              className="flex-1 border border-gray-300 rounded-2xl p-4"
+              className="flex-1 border border-gray-300 rounded-xl p-3"
               onClick={() => setActiveScreen('returnDate')}
             >
-              <div className="text-gray-500 text-sm">Ngày về</div>
-              <div className="font-bold text-base">{returnDate}</div>
+              <div className="text-gray-500 text-xs">Ngày về</div>
+              <div className="font-bold text-sm">{returnDate}</div>
             </div>
           )}
         </div>        {/* Multi-city legs (only shown for multi-city flight type) */}
         {flightType === 'multi-city' && (
-          <div className="mb-4">
-            <div className="text-sm text-gray-600 mb-2">Các chặng bay</div>
+          <div className="mb-3">
+            <div className="text-xs text-gray-600 mb-2">Các chặng bay</div>
             <MultiCityForm 
               legs={multiCityLegs}
               onLegsChange={setMultiCityLegs}
               isMobile={true}
             />
           </div>
-        )}
-
-        {/* Passenger & Class Selection */}
-        <div className="flex gap-3 mb-5">
+        )}        {/* Passenger & Class Selection */}
+        <div className="flex gap-2 mb-4">
           <div 
-            className="flex-1 border border-gray-300 rounded-2xl p-4"
+            className="flex-1 border border-gray-300 rounded-xl p-3"
             onClick={() => setActiveScreen('passengers')}
           >
-            <div className="text-gray-500 text-sm">Hành khách</div>
-            <div className="font-medium text-base">{getPassengerSummary()}</div>
+            <div className="text-gray-500 text-xs">Hành khách</div>
+            <div className="font-medium text-sm">{getPassengerSummary()}</div>
           </div>
 
           <div 
-            className="flex-1 border border-gray-300 rounded-2xl p-4"
+            className="flex-1 border border-gray-300 rounded-xl p-3"
             onClick={() => setActiveScreen('seatClass')}
-          >            <div className="text-gray-500 text-sm">Hạng ghế</div>
-            <div className="font-medium text-base">{getSeatClassLabel(seatClass)}</div>
+          >            <div className="text-gray-500 text-xs">Hạng ghế</div>
+            <div className="font-medium text-sm">{getSeatClassLabel(seatClass)}</div>
           </div>
-        </div>
-
-        {/* Combo option */}
-        <div className="flex items-center gap-2 mb-5">
+        </div>        {/* Combo option */}
+        <div className="flex items-center gap-2 mb-4">
           <input 
             type="checkbox" 
             id="combo-mobile" 
-            className="w-5 h-5 rounded-full"
+            className="w-4 h-4 rounded-full"
             checked={isCombo}
             onChange={() => setIsCombo(!isCombo)}
           />
-          <label htmlFor="combo-mobile" className="text-base">Combo tiết kiệm</label>
-          <span className="bg-pink-500 text-white text-xs px-2 py-1 rounded-full">
+          <label htmlFor="combo-mobile" className="text-sm">Combo tiết kiệm</label>
+          <span className="bg-pink-500 text-white text-xs px-1.5 py-0.5 rounded-full">
             Tiết kiệm hơn
           </span>
         </div>        {/* Search button */}
         <button 
-          className="bg-[#1D4DE1] text-white w-full py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
+          className="bg-[#1D4DE1] text-white w-full py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
           onClick={() => {
             // Generate appropriate search URL based on flight type
             let searchUrl = '';            if (flightType === 'multi-city') {
@@ -269,8 +261,8 @@ const BookingFormMobile = () => {
             }
           }}
         >
-          <Search size={20} color="white" />
-          <span className="text-lg font-bold">Tìm kiếm</span>
+          <Search size={18} color="white" />
+          <span className="text-base font-bold">Tìm kiếm</span>
         </button>
       </div>      {/* Fullscreen selectors */}
       {activeScreen === 'from' && (

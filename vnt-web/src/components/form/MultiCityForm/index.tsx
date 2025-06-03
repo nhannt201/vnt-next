@@ -74,14 +74,12 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
                 <X size={16} />
               </button>
             )}
-          </div>
-
-          {isMobile ? (
+          </div>          {isMobile ? (
             // Mobile layout - giống như Mobile BookingForm
-            <div className="space-y-3">
+            <div className="space-y-2">
               {/* From */}
               <div 
-                className="border border-gray-300 rounded-2xl p-4"
+                className="border border-gray-300 rounded-xl p-3"
                 onClick={() => openSelector(leg.id, 'from')}
               >
                 <LocationSelector 
@@ -99,16 +97,16 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
               {/* Switch button */}
               <div className="flex justify-center">
                 <button 
-                  className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-2 w-9 h-9 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
+                  className="bg-[#1D4DE1] hover:bg-[#1640CC] rounded-full p-1.5 w-7 h-7 flex items-center justify-center shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl"
                   onClick={() => switchLocations(leg.id)}
                 >
-                  <RefreshCw size={18} color="white" />
+                  <RefreshCw size={14} color="white" />
                 </button>
               </div>
               
               {/* To */}
               <div 
-                className="border border-gray-300 rounded-2xl p-4"
+                className="border border-gray-300 rounded-xl p-3"
                 onClick={() => openSelector(leg.id, 'to')}
               >
                 <LocationSelector 
@@ -125,7 +123,7 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
 
               {/* Date */}
               <div 
-                className="border border-gray-300 rounded-2xl p-4"
+                className="border border-gray-300 rounded-xl p-3"
                 onClick={() => openSelector(leg.id, 'date')}
               >
                 <DateSelector
@@ -209,14 +207,13 @@ const MultiCityForm = ({ legs, onLegsChange, isMobile = false }: MultiCityFormPr
         </div>
       ))}
 
-      {/* Add leg button */}
-      {legs.length < 5 && (
+      {/* Add leg button */}      {legs.length < 5 && (
         <button
           onClick={addLeg}
-          className="w-full border border-dashed border-gray-300 rounded-2xl p-4 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[60px] cursor-pointer"
+          className="w-full border border-dashed border-gray-300 rounded-xl p-3 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center min-h-[50px] cursor-pointer"
         >
-          <Plus size={20} className="mb-2 text-gray-400" />
-          <span className="text-gray-600 text-sm">Thêm chặng bay</span>
+          <Plus size={16} className="mb-1 text-gray-400" />
+          <span className="text-gray-600 text-xs">Thêm chặng bay</span>
         </button>
       )}
     </div>
