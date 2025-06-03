@@ -38,7 +38,7 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
   // Mobile detection effect
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth <= 768);
     };
     
     checkMobile();

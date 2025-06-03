@@ -13,10 +13,10 @@ const Banner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
 
-  // Check if screen width is > 760px on mount and when window resizes
+  // Check if screen width is > 768px on mount and when window resizes
   useEffect(() => {
     const checkSize = () => {
-      setIsLargeScreen(window.innerWidth > 760);
+      setIsLargeScreen(window.innerWidth >= 768);
     };
     
     // Check size initially
