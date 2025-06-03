@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 // Define interfaces for our component
@@ -24,11 +24,47 @@ interface FlightInfo {
   returnDate: string;
 }
 
+// Screen size types
+type ScreenSize = 'mobile' | 'tablet' | 'desktop';
+
+// Custom CSS for extra small screens (added for better mobile support)
+// Note: This assumes Tailwind is configured with 'xs' breakpoint at 480px
+// If not, you can use standard media queries in a CSS file
+
 const DestinationSection = () => {
   // State for selected continent and country
   const [activeContinent, setActiveContinent] = useState('asia');
   const [activeCountry, setActiveCountry] = useState('south-korea');
-
+  const [screenSize, setScreenSize] = useState<ScreenSize>('desktop');
+  const [itemsToDisplay, setItemsToDisplay] = useState(4);
+  const [showAllItems, setShowAllItems] = useState(false);
+  // Check screen size and set appropriate values
+  useEffect(() => {
+    const checkScreenSize = () => {
+      const width = window.innerWidth;
+      
+      if (width < 640) {
+        setScreenSize('mobile');
+        setItemsToDisplay(2);
+      } else if (width < 1024) {
+        setScreenSize('tablet');
+        setItemsToDisplay(3);
+      } else {
+        setScreenSize('desktop');
+        setItemsToDisplay(4);
+      }
+    };
+    
+    // Initial check
+    checkScreenSize();
+    
+    // Add event listener for window resize
+    window.addEventListener('resize', checkScreenSize);
+    
+    // Cleanup
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+  
   // List of continents
   const continents: { id: string; name: string }[] = [
     { id: 'asia', name: 'Châu Á' },
@@ -339,32 +375,30 @@ const DestinationSection = () => {
   const countries = countriesByContinent[activeContinent] || [];
   
   // Find the active country name for display
-  const activeCountryName = countries.find(country => country.id === activeCountry)?.name || "";
-  return (
-    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mb-[95px]">
-      {/* Section Title */}
-      <div className="flex items-center mb-[20px]">
-        <h2 className="text-[24px] font-bold mr-3">ĐIỂM ĐẾN DU LỊCH</h2>
+  const activeCountryName = countries.find(country => country.id === activeCountry)?.name || "";  return (
+    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mb-[50px] sm:mb-[95px]">{/* Section Title */}
+      <div className="flex flex-col sm:flex-row sm:items-center mb-[20px]">
+        <h2 className="text-[20px] sm:text-[24px] font-bold mr-3 mb-2 sm:mb-0">VÉ MÁY BAY QUỐC TẾ</h2>
         <span
           style={{
             fontFamily: 'Roboto',
             fontWeight: 400,
-            fontSize: '16px',
+            fontSize: '14px',
             lineHeight: '100%',
             letterSpacing: '0%',
             color: '#696969'
           }}
+          className="text-sm sm:text-base"
         >
           Khám phá các điểm đến hấp dẫn trên toàn thế giới
         </span>
-      </div>      {/* Continent Filter Buttons */}
+      </div>{/* Continent Filter Buttons */}
       <div className="flex flex-wrap gap-[15px] mb-[25px] relative">
-        {continents.map((continent) => (
-          <button
+        {continents.map((continent) => (          <button
             key={continent.id}
             onClick={() => handleContinentChange(continent.id)}
             className={`
-              h-[33px] rounded-[15px] text-[14px] font-medium px-4
+              h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
               transition-colors duration-300 flex items-center justify-center
               ${activeContinent === continent.id 
                 ? 'bg-[#1D4DE1] text-white relative' 
@@ -372,7 +406,7 @@ const DestinationSection = () => {
             `}
           >
             {continent.name}            {activeContinent === continent.id && (
-              <div className="absolute bottom-[-33px] left-1/2 transform -translate-x-1/2">
+              <div className="absolute bottom-[-33px] left-1/2 transform -translate-x-1/2 hidden md:block">
                 <Image
                   src="/images/common/arrow-up.svg"
                   alt="Selected continent"
@@ -383,24 +417,23 @@ const DestinationSection = () => {
             )}
           </button>
         ))}
-      </div>
-
-      {/* Country Filter Container */}
+      </div>      {/* Country Filter Container */}
       <div 
-        className="w-full mb-[30px] rounded-[5px] bg-[#F5F5F5] p-[20px] relative"
+        className="w-full mb-[30px] rounded-[5px] bg-[#F5F5F5] p-[15px] sm:p-[20px] relative"
         style={{
-          height: "220px",
-          borderRadius: "5px"
+          height: "180px",
+          maxHeight: "220px",
+          borderRadius: "5px",
+          overflowY: "auto"
         }}
       >
         {/* Country Filter Buttons */}
-        <div className="flex flex-wrap gap-[15px] overflow-hidden" style={{ maxHeight: "180px" }}>
+        <div className="flex flex-wrap gap-[10px] sm:gap-[15px]">
           {countries.map((country) => (
-            <button
-              key={country.id}
+            <button              key={country.id}
               onClick={() => setActiveCountry(country.id)}
               className={`
-                h-[33px] rounded-[15px] text-[14px] font-medium px-4
+                h-[28px] sm:h-[33px] rounded-[15px] text-[12px] sm:text-[14px] font-medium px-3 sm:px-4
                 transition-colors duration-300 flex items-center justify-center
                 ${activeCountry === country.id 
                   ? 'bg-[#F94C86] text-white' 
@@ -411,14 +444,12 @@ const DestinationSection = () => {
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Destination Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px]">
-        {destinationImages.map((image, index) => (
+      </div>      {/* Destination Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]">
+        {destinationImages.slice(0, showAllItems ? destinationImages.length : itemsToDisplay).map((image, index) => (
           <div key={image.id} className="relative group cursor-pointer">
             {/* Destination Image */}
-            <div className="w-full h-[400px] relative rounded-lg overflow-hidden">
+            <div className="w-full h-[300px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden">
               <Image
                 src={image.image}
                 alt={activeCountryName}
@@ -426,73 +457,66 @@ const DestinationSection = () => {
                 height={400}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
-              {/* Country Tag */}
-              <div 
-                className="absolute top-[15px] left-[15px] bg-white rounded-[5px] py-[5px] px-[10px] flex items-center justify-center"
+              {/* Country Tag */}              <div 
+                className="absolute top-[10px] left-[10px] sm:top-[15px] sm:left-[15px] bg-white rounded-[5px] py-[3px] sm:py-[5px] px-[8px] sm:px-[10px] flex items-center justify-center text-xs sm:text-base"
                 style={{
-                  height: "30px",
-                  gap: "10px",
+                  minWidth: 'min-content',
+                  height: 'auto',
                   fontWeight: 500,
-                  fontSize: "16px",
-                  lineHeight: "100%",
+                  lineHeight: "140%",
                   letterSpacing: "0%",
                   color: "black"
                 }}
               >
                 {activeCountryName}
-              </div>                {/* Flight Info Overlay (visible on hover) */}         
-                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">                  <div 
-                  className="rounded-lg p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)]"               
-        
-                >                  <div 
-                    className="text-black mb-2"
+              </div>{/* Flight Info Overlay (always visible on mobile/tablet, visible on hover for desktop) */}         
+                   <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5`}>
+                <div 
+                  className="rounded-lg p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)]"               
+                ><div 
+                    className="text-black mb-1 sm:mb-2 text-xs sm:text-sm md:text-base"
                     style={{
                       fontFamily: 'Roboto',
                       fontWeight: 500,
-                      fontSize: '16px',
-                
                     }}
                   >
                     Chuyến bay từ Hà Nội
-                  </div><div className="flex items-center mb-3">
-                    <div className="w-8 h-8 mr-2">
+                  </div><div className="flex items-center mb-3">                    <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 mr-2">
                       <Image
                         src="/images/common/plane-hoz.svg"
                         alt="Plane"
                         width={32}
                         height={32}
-                        className="text-black"
+                        className="text-black w-full h-full"
                       />
-                    </div>                    <div 
-                      className="text-black whitespace-nowrap overflow-hidden text-ellipsis"
+                    </div><div 
+                      className="text-black whitespace-nowrap overflow-hidden text-ellipsis text-xs sm:text-sm md:text-lg"
                       style={{ 
-                        maxWidth: "calc(100% - 40px)",
+                        maxWidth: "calc(100% - 32px)",
                         fontFamily: 'Roboto',
                         fontWeight: 700,
-                        fontSize: '18px',
-                      
+                        lineHeight: '1.2',
                       }}
                     >
                       {destinationCities[activeCountryName] || 'Thành phố'}, {activeCountryName}
                     </div>
-                  </div>
-                  
-                  <div className="text-gray-700 text-sm mb-1">
+                  </div>                    <div className="text-gray-700 text-[10px] xs:text-xs sm:text-sm mb-1">
                     Chỉ từ:
                   </div>
-                  <div className="text-black font-bold text-xl mb-3">
+                  <div className="text-black font-bold text-sm sm:text-base md:text-xl mb-2 sm:mb-3">
                     {flightInfos[index].price}
                   </div>
-                  
-                  <div className="flex justify-center">                    <button 
-                      className="bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm"
+                    <div className="flex justify-center">                    
+                    <button 
+                      className="bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-xs sm:text-sm md:text-base"
                       style={{
-                        width: "240px",
-                        height: "35px",
+                        width: "100%",
+                        maxWidth: "240px",
+                        height: "30px",
+                        minHeight: "30px",
                         borderRadius: "15px",
                         fontFamily: 'Roboto',
                         fontWeight: 500,
-                        fontSize: '16px',
                       }}
                     >
                       Đặt vé ngay
@@ -503,12 +527,13 @@ const DestinationSection = () => {
             </div>
           </div>
         ))}
-      </div>
-      
-      {/* View More Button */}
-     <div className="flex justify-center mt-[30px]">
-        <button className="text-[#1D4DE1] font-medium hover:underline">
-          Xem thêm chuyến bay
+      </div>      {/* View More Button */}
+     <div className="flex justify-center mt-[20px] sm:mt-[30px]">
+        <button 
+          onClick={() => setShowAllItems(!showAllItems)}
+          className="text-[#1D4DE1] font-medium hover:underline text-sm sm:text-base"
+        >
+          {showAllItems ? 'Thu gọn' : 'Xem thêm chuyến bay'}
         </button>
       </div>
     </div>
