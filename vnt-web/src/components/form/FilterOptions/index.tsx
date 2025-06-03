@@ -1,7 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import PassengerSelector from '../PassengerSelector';
 import { FLIGHT_TYPE_OPTIONS, SEAT_CLASS_OPTIONS } from './constants';
 
@@ -21,7 +21,18 @@ type FilterOptionProps = {
 const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptionProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState(defaultCode);
+  const [isMobile, setIsMobile] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Mobile detection
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 760);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Handle click outside to close dropdown
   useEffect(() => {
@@ -48,45 +59,92 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
   // Find the selected option to display its label
   const selectedOption = options.find(option => option.code === selectedCode);
 
-  return (
-    <div className="relative" ref={dropdownRef}>      <div 
-        className="flex items-center gap-2 cursor-pointer py-2 px-4 hover:bg-gray-100 rounded-full border border-gray-200"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <Image src={icon} alt={alt} width={20} height={20} />
-        <span className="text-base font-normal leading-none tracking-[0%]">{selectedOption?.label || selectedCode}</span>
-        <ChevronDown 
-          size={18} 
-          className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
-        />
+    return (
+    <>
+      <div className="relative" ref={dropdownRef}>
+        <div 
+          className="flex items-center gap-2 cursor-pointer py-2 px-4 hover:bg-gray-100 rounded-full border border-gray-200"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <Image src={icon} alt={alt} width={20} height={20} />
+          <span className="text-base font-normal leading-none tracking-[0%]">{selectedOption?.label || selectedCode}</span>
+          <ChevronDown 
+            size={18} 
+            className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
+          />
+        </div>
+
+        {isOpen && !isMobile && (
+          <div 
+            className="absolute top-full mt-2 left-0 bg-white rounded-lg shadow-lg p-2 z-20 min-w-[220px] border border-gray-100"
+            style={{ boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)' }}
+          >
+            {options.map((option) => (
+              <div
+                key={option.code} 
+                className="flex items-center justify-between p-3 hover:bg-gray-50 cursor-pointer rounded-md"
+                onClick={() => handleSelect(option.code)}
+              >
+                <span className={`text-base font-normal leading-none tracking-[0%] ${selectedCode === option.code ? 'text-[#007BFF]' : ''}`}>
+                  {option.label}
+                </span>
+                {selectedCode === option.code && (
+                  <Image 
+                    src="/images/common/check.svg" 
+                    alt="Selected" 
+                    width={20} 
+                    height={20} 
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {isOpen && (
-        <div 
-          className="absolute top-full mt-2 left-0 bg-white rounded-lg shadow-lg p-2 z-20 min-w-[220px] border border-gray-100"
-          style={{ boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)' }}
-        >
-          {options.map((option) => (
-            <div              key={option.code} 
-              className="flex items-center justify-between p-3 hover:bg-gray-50 cursor-pointer rounded-md"
-              onClick={() => handleSelect(option.code)}
+      {/* Mobile fullscreen modal */}
+      {isOpen && isMobile && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300">          {/* Simple header */}
+          <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+            <h2 className="text-white font-semibold text-lg">
+              {alt.toUpperCase()}
+            </h2>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="text-white"
+              aria-label="Đóng"
             >
-              <span className={`text-base font-normal leading-none tracking-[0%] ${selectedCode === option.code ? 'text-[#007BFF]' : ''}`}>
-                {option.label}
-              </span>
-              {selectedCode === option.code && (
-                <Image 
-                  src="/images/common/check.svg" 
-                  alt="Selected" 
-                  width={20} 
-                  height={20} 
-                />
-              )}
+              <X size={24} />
+            </button>
+          </div>
+          
+          {/* Content với padding giống MobileMenu */}
+          <div className="flex-1 overflow-y-auto px-[20px] pt-[17px]">
+            <div className="space-y-4">
+              {options.map((option) => (
+                <div
+                  key={option.code} 
+                  className="flex items-center justify-between p-4 hover:bg-gray-50 cursor-pointer rounded-md border border-gray-100"
+                  onClick={() => handleSelect(option.code)}
+                >
+                  <span className={`text-lg font-medium ${selectedCode === option.code ? 'text-[#007BFF]' : ''}`}>
+                    {option.label}
+                  </span>
+                  {selectedCode === option.code && (
+                    <Image 
+                      src="/images/common/check.svg" 
+                      alt="Selected" 
+                      width={24} 
+                      height={24} 
+                    />
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       )}
-    </div>
+    </>
   );
 };
 

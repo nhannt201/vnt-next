@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { 
   format, 
   addMonths, 
@@ -25,12 +25,27 @@ type DateSelectorProps = {
 };
 
 const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSelectorProps) => {
+  // Mobile detection state
+  const [isMobile, setIsMobile] = useState(false);
+  
   // Reference for click outside handling
   const datePickerRef = useRef<HTMLDivElement>(null);
   const today = new Date();
   const [displayDate, setDisplayDate] = useState<Date>(() => today);  
   const [selectedDateObj, setSelectedDateObj] = useState<Date | null>(() => today);
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
+
+  // Mobile detection effect
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
     
   // Parse the selected date if possible, otherwise use current date
   const parseDateFromString = useCallback((): Date => {
@@ -221,13 +236,188 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
       </div>
     );
   };
-
   // Return just the display if not open
   if (!isOpen) {
     return renderDateDisplay();
   }
 
-  // Return both display and calendar popup if open
+  // Mobile fullscreen modal
+  if (isMobile) {
+    return (
+      <>
+        {renderDateDisplay()}
+        <div className="fixed inset-0 z-50 bg-white overflow-y-auto">          {/* Simple header */}
+          <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+            <h2 className="text-white font-semibold text-lg">
+              Chọn ngày khởi hành
+            </h2>
+            <button onClick={onClose} className="text-white">
+              <X size={24} />
+            </button>
+          </div>
+
+          {/* Content */}
+          <div className="px-[20px] pt-5 pb-5">
+            <div className="w-full mb-6">
+              <div className="flex justify-between items-center px-5 py-3 shadow-[0_2px_4px_rgba(0,0,0,0.05)] w-full bg-white rounded-lg">
+                <div className="pl-1">
+                  <button 
+                    className="w-8 h-8 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
+                    onClick={prevMonth}
+                    style={{ width: '32px', height: '32px' }}
+                  >
+                    <ChevronLeft size={16} className="text-gray-600" />
+                  </button>
+                </div>
+                <h3 style={{ 
+                  fontWeight: 500,
+                  fontSize: '16px',
+                  lineHeight: '24px',
+                  letterSpacing: '0.38px'
+                }}>{formattedMonth}</h3>
+                <div className="pr-1">
+                  <button 
+                    className="w-8 h-8 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
+                    onClick={nextMonth}
+                    style={{ width: '32px', height: '32px' }}
+                  >
+                    <ChevronRight size={16} className="text-gray-600" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Days of week header */}
+            <div className="grid grid-cols-7 mb-4">
+              {dayLabels.map((day, index) => (
+                <div 
+                  key={index} 
+                  className={`text-center font-semibold ${
+                    index >= 5 ? 'text-pink-500' : 'text-blue-500'
+                  }`}
+                  style={{ fontSize: '16px', lineHeight: '24px', letterSpacing: '0.38px' }}
+                >
+                  {day}
+                </div>
+              ))}
+            </div>
+            
+            {/* Calendar grid */}
+            <div className="grid grid-cols-7 gap-1">
+              {/* Empty cells for days before start of month */}
+              {emptyDays.map((_, index) => (
+                <div key={`empty-${index}`} className="aspect-square"></div>
+              ))}
+
+              {/* Actual days in month */}
+              {daysInMonth.map((day) => {
+                const isSelected = selectedDateObj ? isSameDay(day, selectedDateObj) : false;
+                const isCurrent = isToday(day);
+                const isHovered = hoverDate ? isSameDay(day, hoverDate) : false;
+                
+                // Base styles for day cells
+                const baseStyle = "flex items-center justify-center cursor-pointer relative";
+                
+                let bgColor = 'bg-white';
+                let textColor = 'text-[#3E67B2]';
+                
+                // Weekend styling - 6 is Saturday (index 5), 0 is Sunday (index 6)
+                const dayOfWeek = getDay(day);
+                
+                if (dayOfWeek === 6 || dayOfWeek === 0) { // Weekend
+                  textColor = 'text-pink-500';
+                }
+                
+                // Special states
+                if (isSelected) {
+                  bgColor = 'bg-blue-600';
+                  textColor = 'text-white';
+                } else if (isHovered) {
+                  bgColor = 'bg-blue-100';
+                } else if (isCurrent) {
+                  bgColor = 'bg-amber-200'; // Current day is yellow/amber
+                }
+                
+                // Create hover class conditionally - don't apply hover effect to selected date
+                const hoverClass = isSelected ? '' : 'hover:bg-blue-100';
+                
+                // Fixed day cell styling
+                return (
+                  <div 
+                    key={day.toString()}
+                    className={`${baseStyle} ${bgColor} ${hoverClass} rounded-md`}
+                    onClick={() => handleSelect(day)}
+                    onMouseEnter={() => !isSelected && setHoverDate(day)}
+                    onMouseLeave={() => !isSelected && setHoverDate(null)}
+                    style={{ 
+                      height: '50px', 
+                      borderRadius: '5px',
+                      fontWeight: 600,
+                      fontSize: '16px',
+                      lineHeight: '24px',
+                      letterSpacing: '0.38px',
+                    }}
+                  >
+                    <span className={textColor}>
+                      {format(day, 'd')}
+                    </span>
+                    {isSelected && (
+                      <div className="absolute bottom-1 w-1 h-1 rounded-full bg-white"></div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            
+            <div className="bg-white rounded-lg mt-6">
+              <div style={{ 
+                fontFamily: 'Roboto',
+                fontWeight: 500,
+                fontSize: '16px',
+                lineHeight: '100%',
+                letterSpacing: '0%',
+                paddingTop: '20px'
+              }}>
+                {formatSelectedDate()}
+              </div>            
+              <div className="mt-4 text-[#A1A1A1] text-left" style={{ 
+                fontFamily: 'Roboto',
+                fontWeight: 500,
+                fontSize: '14px',
+                lineHeight: '100%',
+                letterSpacing: '0%'
+              }}>
+               Tất cả thời gian đều được tính theo giờ địa phương
+              </div>
+            </div>
+          </div>
+          
+          {/* Fixed bottom button */}
+          <div className="fixed bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-200">
+            <button 
+              className="w-full py-4 text-white font-semibold rounded cursor-pointer hover:bg-blue-700"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleConfirm();
+              }}
+              style={{
+                background: '#3264FF',
+                fontWeight: 600,
+                fontSize: '18px',
+                lineHeight: '100%',
+                letterSpacing: '0%',
+                borderRadius: '5px'
+              }}
+            >              
+              Xác Nhận Ngày Khởi Hành
+            </button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // Desktop dropdown (original design)
   return (
     <>
       {renderDateDisplay()}      

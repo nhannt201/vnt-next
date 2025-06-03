@@ -1,7 +1,8 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
+import { SEAT_CLASS_OPTIONS } from '../FilterOptions/constants';
 
 // Define types for PassengerCount
 type PassengerCount = {
@@ -32,10 +33,21 @@ const PassengerSelector = ({
   const [adults, setAdults] = useState(initialValues?.adults || 1);
   const [children, setChildren] = useState(initialValues?.children || 0);
   const [infants, setInfants] = useState(initialValues?.infants || 0);
+  const [isMobile, setIsMobile] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Use external isOpen if provided, otherwise use internal state
   const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
+
+  // Mobile detection
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 760);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Handle click outside to close dropdown
   useEffect(() => {
@@ -127,131 +139,267 @@ const PassengerSelector = ({
   };
 
   return (
-    <>
-      {/* For seat class selector (mobile fullscreen) */}
+    <>      {/* For seat class selector (mobile fullscreen) */}
       {onSelect && currentSeatClass && (
-        <div className="fixed inset-0 bg-white z-50">
-          <div className="p-4">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold">Chọn hạng ghế</h2>
-              <button onClick={onClose} className="p-2 text-2xl">
-                ×
-              </button>
-            </div>
-            <div className="space-y-3">
-              {['Phổ thông', 'Thương gia', 'Hạng nhất'].map((seatClass) => (
-                <div
-                  key={seatClass}
-                  className={`p-4 border rounded-2xl cursor-pointer ${
-                    currentSeatClass === seatClass ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
-                  }`}
-                  onClick={() => onSelect(seatClass)}
+        <div className={`fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300 ${isMobile ? '' : ''}`}>
+          {isMobile ? (
+            <>              {/* Simple header */}
+              <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+                <h2 className="text-white font-semibold text-lg">
+                  CHỌN HẠNG GHẾ
+                </h2>
+                <button
+                  onClick={onClose}
+                  className="text-white"
+                  aria-label="Đóng"
                 >
-                  <div className="font-medium">{seatClass}</div>
+                  <X size={24} />
+                </button>
+              </div>
+                {/* Content với padding giống MobileMenu */}
+              <div className="flex-1 overflow-y-auto px-[20px] pt-[17px]">
+                <div className="space-y-3">
+                  {SEAT_CLASS_OPTIONS.map((seatClass) => (
+                    <div
+                      key={seatClass.code}
+                      className={`p-4 border rounded-2xl cursor-pointer ${
+                        currentSeatClass === seatClass.label ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+                      }`}
+                      onClick={() => onSelect && onSelect(seatClass.label)}
+                    >
+                      <div className="font-medium">{seatClass.label}</div>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+            </>
+          ) : (
+            <div className="p-4">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold">Chọn hạng ghế</h2>
+                <button onClick={onClose} className="p-2 text-2xl">
+                  ×
+                </button>
+              </div>              <div className="space-y-3">
+                {SEAT_CLASS_OPTIONS.map((seatClass) => (
+                  <div
+                    key={seatClass.code}
+                    className={`p-4 border rounded-2xl cursor-pointer ${
+                      currentSeatClass === seatClass.label ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+                    }`}
+                    onClick={() => onSelect && onSelect(seatClass.label)}
+                  >
+                    <div className="font-medium">{seatClass.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
-      )}
-
-      {/* For passenger count selector (mobile fullscreen) */}
+      )}      {/* For passenger count selector (mobile fullscreen) */}
       {isOpen && onConfirm && (
-        <div className="fixed inset-0 bg-white z-50">
-          <div className="p-4">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold">Chọn hành khách</h2>
-              <button onClick={onClose} className="p-2 text-2xl">
-                ×
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              {/* Adult passengers */}
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-medium">Người lớn</div>
-                  <div className="text-sm text-gray-500">Từ 12 tuổi trở lên</div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleAdultChange(false)}
-                    disabled={adults <= 1}
-                  >
-                    -
-                  </button>
-                  <span className="w-8 text-center">{adults}</span>
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleAdultChange(true)}
-                    disabled={adults >= 9}
-                  >
-                    +
-                  </button>
+        <div className={`fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300 ${isMobile ? '' : ''}`}>
+          {isMobile ? (
+            <>              {/* Simple header */}
+              <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+                <h2 className="text-white font-semibold text-lg">
+                  CHỌN HÀNH KHÁCH
+                </h2>
+                <button
+                  onClick={onClose}
+                  className="text-white"
+                  aria-label="Đóng"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+              
+              {/* Content với padding giống MobileMenu */}
+              <div className="flex-1 overflow-y-auto px-[20px] pt-[17px] pb-20">
+                <div className="space-y-6">
+                  {/* Adult passengers */}
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium text-lg">Người lớn</div>
+                      <div className="text-sm text-gray-500">Từ 12 tuổi trở lên</div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleAdultChange(false)}
+                        disabled={adults <= 1}
+                      >
+                        <span className="text-xl">-</span>
+                      </button>
+                      <span className="w-10 text-center font-medium text-lg">{adults}</span>
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleAdultChange(true)}
+                        disabled={adults >= 9}
+                      >
+                        <span className="text-xl">+</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Children passengers */}
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium text-lg">Trẻ em</div>
+                      <div className="text-sm text-gray-500">Từ 2-11 tuổi</div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleChildrenChange(false)}
+                        disabled={children <= 0}
+                      >
+                        <span className="text-xl">-</span>
+                      </button>
+                      <span className="w-10 text-center font-medium text-lg">{children}</span>
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleChildrenChange(true)}
+                        disabled={children >= 9}
+                      >
+                        <span className="text-xl">+</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Infant passengers */}
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium text-lg">Em bé</div>
+                      <div className="text-sm text-gray-500">Dưới 2 tuổi</div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleInfantChange(false)}
+                        disabled={infants <= 0}
+                      >
+                        <span className="text-xl">-</span>
+                      </button>
+                      <span className="w-10 text-center font-medium text-lg">{infants}</span>
+                      <button 
+                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center bg-white"
+                        onClick={() => handleInfantChange(true)}
+                        disabled={infants >= adults || infants >= 9}
+                      >
+                        <span className="text-xl">+</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Children passengers */}
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-medium">Trẻ em</div>
-                  <div className="text-sm text-gray-500">Từ 2-11 tuổi</div>
+              {/* Fixed bottom button */}
+              <div className="absolute bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-100">
+                <button 
+                  className="w-full bg-[#1D4DE1] text-white py-3 rounded-full font-medium text-lg"
+                  onClick={handleDone}
+                >
+                  Xác nhận
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="p-4">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold">Chọn hành khách</h2>
+                <button onClick={onClose} className="p-2 text-2xl">
+                  ×
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                {/* Adult passengers */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Người lớn</div>
+                    <div className="text-sm text-gray-500">Từ 12 tuổi trở lên</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleAdultChange(false)}
+                      disabled={adults <= 1}
+                    >
+                      -
+                    </button>
+                    <span className="w-8 text-center">{adults}</span>
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleAdultChange(true)}
+                      disabled={adults >= 9}
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleChildrenChange(false)}
-                    disabled={children <= 0}
-                  >
-                    -
-                  </button>
-                  <span className="w-8 text-center">{children}</span>
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleChildrenChange(true)}
-                    disabled={children >= 9}
-                  >
-                    +
-                  </button>
+
+                {/* Children passengers */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Trẻ em</div>
+                    <div className="text-sm text-gray-500">Từ 2-11 tuổi</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleChildrenChange(false)}
+                      disabled={children <= 0}
+                    >
+                      -
+                    </button>
+                    <span className="w-8 text-center">{children}</span>
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleChildrenChange(true)}
+                      disabled={children >= 9}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Infant passengers */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Em bé</div>
+                    <div className="text-sm text-gray-500">Dưới 2 tuổi</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleInfantChange(false)}
+                      disabled={infants <= 0}
+                    >
+                      -
+                    </button>
+                    <span className="w-8 text-center">{infants}</span>
+                    <button 
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
+                      onClick={() => handleInfantChange(true)}
+                      disabled={infants >= adults || infants >= 9}
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Infant passengers */}
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-medium">Em bé</div>
-                  <div className="text-sm text-gray-500">Dưới 2 tuổi</div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleInfantChange(false)}
-                    disabled={infants <= 0}
-                  >
-                    -
-                  </button>
-                  <span className="w-8 text-center">{infants}</span>
-                  <button 
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center"
-                    onClick={() => handleInfantChange(true)}
-                    disabled={infants >= adults || infants >= 9}
-                  >
-                    +
-                  </button>
-                </div>
+              <div className="fixed bottom-4 left-4 right-4">
+                <button 
+                  className="w-full bg-blue-600 text-white py-3 rounded-full font-medium"
+                  onClick={handleDone}
+                >
+                  Xác nhận
+                </button>
               </div>
             </div>
-
-            <div className="fixed bottom-4 left-4 right-4">
-              <button 
-                className="w-full bg-blue-600 text-white py-3 rounded-full font-medium"
-                onClick={handleDone}
-              >
-                Xác nhận
-              </button>
-            </div>
-          </div>
+          )}
         </div>
       )}
 

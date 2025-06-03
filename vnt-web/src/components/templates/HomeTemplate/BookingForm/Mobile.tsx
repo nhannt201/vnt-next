@@ -7,7 +7,8 @@ import { vi } from 'date-fns/locale';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import PassengerSelector from '@/components/form/PassengerSelector';
-import { FlightType, SeatClass, FLIGHT_TYPE_OPTIONS, getSeatClassLabel, getSeatClassCode } from '@/components/form/FilterOptions';
+import SeatClassSelector from '@/components/form/SeatClassSelector';
+import { FlightType, SeatClass, FLIGHT_TYPE_OPTIONS, getSeatClassLabel } from '@/components/form/FilterOptions';
 
 // Define types for PassengerCount
 type PassengerCount = {
@@ -328,17 +329,16 @@ const BookingFormMobile = () => {
           }}
           initialValues={passengerCount}
         />
-      )}
-
-      {/* Seat Class Selector */}
+      )}      {/* Seat Class Selector */}
       {activeScreen === 'seatClass' && (
-        <PassengerSelector
+        <SeatClassSelector
           isOpen={true}
-          onClose={() => setActiveScreen(null)}          onSelect={(seatClassLabel) => {
-            setSeatClass(getSeatClassCode(seatClassLabel) as SeatClass);
+          onClose={() => setActiveScreen(null)}
+          onSelect={(seatClassCode) => {
+            setSeatClass(seatClassCode as SeatClass);
             setActiveScreen(null);
           }}
-          currentSeatClass={getSeatClassLabel(seatClass)}
+          currentSeatClass={seatClass}
         />
       )}
     </div>

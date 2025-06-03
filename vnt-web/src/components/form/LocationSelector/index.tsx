@@ -1,6 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { Search, Check } from 'lucide-react';
+import { Search, Check, X } from 'lucide-react';
 import Image from 'next/image';
 import debounce from 'lodash/debounce';
 
@@ -127,85 +127,17 @@ const LocationSelector = ({
   // Header với background image giống MobileMenu
   const renderHeaderAndSearch = () => (
     <>
-      {isMobile && (
-        <div className="relative w-full overflow-hidden" style={{ minHeight: '208px' }}>
-          {/* Background image full area */}
-          <Image
-            src="/images/common/bg-nav-mobile.png"
-            alt="Background"
-            width={430}
-            height={208}
-            priority
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          {/* Overlay with 70% opacity */}
-          <div
-            className="absolute inset-0 z-0"
-            style={{
-              background: 'rgba(0,54,123,0.7)',
-            }}
-          />
-          {/* Logo top left */}
-          <div className="absolute top-[25px] left-[20px] z-10">
-            <Image
-              src="/images/common/logo-white.svg"
-              alt="Vietnam Tickets"
-              width={120.3}
-              height={28.42}
-              priority
-              style={{ width: 'auto', height: 'auto' }}
-            />
-          </div>
-          {/* Close button top right */}
+      {isMobile && (        <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+          <h2 className="text-white font-semibold text-lg">
+            {label}
+          </h2>
           <button
             onClick={onClose}
-            className="absolute top-[20px] right-[20px] text-white z-10"
+            className="text-white"
             aria-label="Đóng"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          
-          {/* Centered title text */}
-          <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center px-4 mt-2">
-            <span
-              style={{
-                fontWeight: 800,
-                fontSize: 20.99,
-                color: '#fff',
-                letterSpacing: 1,
-                textTransform: 'uppercase',
-                textAlign: 'center',
-                textShadow: '0 1px 8px rgba(0,0,0,0.18)',
-                width: '100%',
-                display: 'block',
-              }}
-            >
-              {label}
-            </span>
-          </div>
-          
-          {/* Search input at bottom */}
-          <div className="absolute bottom-[25px] left-1/2 -translate-x-1/2 z-10 w-full px-[20px]">
-            <div className="bg-white rounded-full flex items-center p-2 px-4">
-              <input
-                type="text"
-                placeholder="Tìm kiếm điểm đến..."
-                className="flex-1 outline-none text-base"
-                onChange={handleSearchChange}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  boxShadow: 'none',
-                  padding: 0,
-                }}
-              />
-              <Search size={24} color="#000" />
-            </div>
-          </div>
-        </div>
+            <X size={24} />
+          </button>        </div>
       )}
       {!isMobile && (
         <div className="sticky top-0 z-20 bg-white">
@@ -225,6 +157,25 @@ const LocationSelector = ({
               />
               <Search size={24} color="#000" />
             </div>
+          </div>
+        </div>
+      )}
+      {isMobile && (
+        <div className="px-4 py-3 bg-gray-50">
+          <div className="bg-white rounded-full flex items-center p-2 px-4 border">
+            <input
+              type="text"
+              placeholder="Tìm kiếm điểm đến..."
+              className="flex-1 outline-none text-base"
+              onChange={handleSearchChange}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                boxShadow: 'none',
+                padding: 0,
+              }}
+            />
+            <Search size={20} color="#666" />
           </div>
         </div>
       )}
