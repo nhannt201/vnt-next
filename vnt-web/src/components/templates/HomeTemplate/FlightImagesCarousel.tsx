@@ -175,9 +175,10 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
           height={180}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           className="rounded-[10px]"
+          unoptimized
         />{/* Content overlay - Always visible on mobile/tablet, hover on desktop */}
         <div className={`absolute inset-0 ${isMobile || isTablet ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}>          {/* Frame overlay */}
-          <div className="absolute inset-0 w-full h-full">
+            <div className="absolute inset-0 w-full h-full">
             <Image
               src="/images/common/frame-ovan.svg"
               alt="Frame Overlay"
@@ -185,8 +186,9 @@ const FlightImagesCarousel = ({ title, images, seeMoreText = "Xem thêm bài vi�
               height={180}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               className="rounded-[10px]"
+              unoptimized
             />
-          </div>
+            </div>
           
           {/* Content container - positioned at bottom */}
           <div className="absolute bottom-0 left-0 right-0 px-[20px] pb-[20px] flex flex-col gap-[10px]">

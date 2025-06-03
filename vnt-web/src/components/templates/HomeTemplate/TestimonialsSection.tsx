@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useRef, useEffect, useState } from 'react';
+import { ReactSVG } from 'react-svg';
 
 interface TestimonialProps {
   quote: string;
@@ -154,28 +155,34 @@ const TestimonialsSection: React.FC = () => {
                         {/* Card with quote background covering all content */}
                         <div className="relative">
                           {/* Full size quote SVG overlay covering entire card */}
-                          <div className="absolute inset-0 w-full h-full">                            <Image
+                            <div className="absolute inset-0 w-full h-full">
+                            <ReactSVG
                               src="/images/common/quote.svg"
-                              alt="Background quote"
-                              width={320}
-                              height={260}
-                              style={{ objectFit: 'contain', objectPosition: 'right top' }}
+                              beforeInjection={svg => {
+                              svg.setAttribute('width', '320');
+                              svg.setAttribute('height', '260');
+                              svg.style.objectFit = 'contain';
+                              svg.style.objectPosition = 'right top';
+                              }}
+                              className="w-full h-full"
                             />
-                          </div>
+                            </div>
                           
                           {/* Content container with z-index to appear above the quote background */}
                           <div className="relative z-10 w-full pt-5 pb-[60px] px-5">
                             {/* Stars rating */}
                             <div className="flex mb-4">
-                              {[...Array(testimonial.rating)].map((_, i) => (
-                                <Image
+                                {[...Array(testimonial.rating)].map((_, i) => (
+                                <ReactSVG
                                   key={i}
                                   src="/images/common/star.svg"
-                                  alt="Star"
-                                  width={22.17}
-                                  height={22.17}
+                                  beforeInjection={svg => {
+                                  svg.setAttribute('width', '22.17');
+                                  svg.setAttribute('height', '22.17');
+                                  }}
+                                  className="inline-block"
                                 />
-                              ))}
+                                ))}
                             </div>
                             
                             {/* Testimonial text */}
@@ -185,12 +192,13 @@ const TestimonialsSection: React.FC = () => {
                             
                             {/* Double quote icon - positioned bottom right */}
                             <div className="absolute bottom-4 right-4">
-                              <Image
-                                src="/images/common/db-quote.svg"
-                                alt="Double quote"
-                                width={25}
-                                height={19.23}
-                                className="text-[#FFD83B]"
+                              <ReactSVG
+                              src="/images/common/db-quote.svg"
+                              beforeInjection={svg => {
+                                svg.setAttribute('width', '25');
+                                svg.setAttribute('height', '19.23');
+                              }}
+                              className="text-[#FFD83B]"
                               />
                             </div>
                           </div>

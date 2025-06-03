@@ -119,7 +119,9 @@ const PartnersSection: React.FC = () => {
 
   return (
     <section className="w-full bg-white pb-[50px] sm:pb-[70px] md:pb-[95px] relative">      {/* Background image at top of section */}     
-       <div className="absolute top-0 left-0 right-0 w-full">        <Image 
+       <div className="absolute top-0 left-0 right-0 w-full">       
+        
+         <Image 
           src="/images/common/doi-tac-bg.svg"
           alt="Background" 
           width={1920}
@@ -149,14 +151,20 @@ const PartnersSection: React.FC = () => {
               style={{ width: "max-content" }}
             >
               {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-                <div key={index} className="airline-logo flex-shrink-0">                  <Image 
-                    src={logo.src} 
-                    alt={logo.alt} 
-                    width={209} 
-                    height={40} 
-                    style={{ width: 'auto', height: '40px', objectFit: 'contain' }}
-                  />
-                </div>
+                 <div
+                                 key={index}
+                                 className="airline-logo flex-shrink-0 relative"
+                                 style={{ width: "204px", minWidth: "204px", height: "40px" }}
+                                 >
+                                 <Image
+                                   src={logo.src}
+                                   alt={logo.alt}
+                                   fill
+                                   sizes="(max-width: 204px) 100vw, 204px"
+                                   style={{ objectFit: "contain" }}
+                                   className="h-[40px] w-full"
+                                 />
+                                 </div>
               ))}
             </motion.div>
           </div>

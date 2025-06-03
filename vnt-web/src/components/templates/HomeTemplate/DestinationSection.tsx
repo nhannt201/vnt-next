@@ -449,15 +449,16 @@ const DestinationSection = () => {
       </div>      {/* Destination Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]">
         {destinationImages.slice(0, showAllItems ? destinationImages.length : itemsToDisplay).map((image, index) => (
-          <div key={image.id} className="relative group">            {/* Destination Image */}
+          <div key={image.id} className="relative group">        
+              {/* Destination Image */}
             <div className="w-full h-[300px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden">
               <Image
                 src={image.image}
                 alt={activeCountryName}
                 width={300}
                 height={400}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                style={{ width: '100%', height: '100%' }}
+                className="h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                style={{ width: 'auto', height: '100%' }}
               />
               {/* Country Tag */}              <div 
                 className="absolute top-[10px] left-[10px] sm:top-[15px] sm:left-[15px] bg-white rounded-[5px] py-[3px] sm:py-[5px] px-[8px] sm:px-[10px] flex items-center justify-center text-xs sm:text-base"

@@ -27,23 +27,27 @@ const AirlineFlightCard = ({
       <div className="relative w-full h-[120px] md:h-[140px] lg:h-[152px]">
         <Image
           src={thumbnail}
-          alt={`Flight to ${to}`}          width={262}
+          alt={`Flight to ${to}`}      
+          width={262}
           height={152}
+          unoptimized
           className="w-full h-full object-cover"
-          style={{ width: '100%', height: '100%' }}
+          // style={{ width: '100%', height: 'auto' }}
         />
       </div>
       
       {/* Card Content */}
       <div className="px-3 md:px-[15px] py-2 md:py-[12px] flex flex-col h-[calc(100%-120px)] md:h-[calc(100%-140px)] lg:h-[calc(100%-152px)]">
         {/* Airline Info */}
-        <div className="flex items-center mb-2 md:mb-3">          <div className="w-[28px] h-[28px] md:w-[36px] md:h-[36px] mr-2 md:mr-3 relative flex-shrink-0">            <Image 
+        <div className="flex items-center mb-2 md:mb-3">         
+           <div className="w-[28px] h-[28px] md:w-[36px] md:h-[36px] mr-2 md:mr-3 relative flex-shrink-0">       
+                 <Image 
               src={airlineLogo}
               alt={airlineName}
               width={36}
               height={36}
+              unoptimized
               className="object-contain"
-              style={{ width: '100%', height: '100%' }}
             />
           </div>
           <div className="flex flex-col min-w-0 flex-1">
@@ -58,7 +62,7 @@ const AirlineFlightCard = ({
               width={18}
               height={7}
               className="w-[16px] md:w-[22px] h-auto"
-              style={{ width: 'auto', height: 'auto' }}
+             unoptimized
             />
           </div>
           <span className="font-medium text-xs md:text-[14px] truncate flex-shrink-0">{to}</span>

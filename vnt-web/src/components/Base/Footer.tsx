@@ -126,13 +126,15 @@ function Footer() {
                   alt="IATA" 
                   width={80} 
                   height={80} 
-                  className="w-auto h-auto"
+                 className="h-auto w-[80px]"
+                 unoptimized
                 />                <Image 
                   src="/images/others/bo-cong-thuong.png" 
                   alt="Bộ Công Thương" 
                   width={120} 
                   height={45} 
-                  className="w-auto h-auto"
+                  className="h-auto  w-[120px]"
+                  unoptimized
                 />
               </div>
             </div>
@@ -205,14 +207,20 @@ function Footer() {
             style={{ width: "max-content" }}
           >
             {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-              <div key={index} className="airline-logo flex-shrink-0">                <Image 
-                  src={logo.src} 
-                  alt={logo.alt} 
-                  width={209} 
-                  height={40} 
-                  className="w-auto h-10"
-                />
-              </div>
+                  <div
+                  key={index}
+                  className="airline-logo flex-shrink-0 relative"
+                  style={{ width: "204px", minWidth: "204px", height: "40px" }}
+                  >
+                  <Image
+                    src={logo.src}
+                    alt={logo.alt}
+                    fill
+                    sizes="(max-width: 204px) 100vw, 204px"
+                    style={{ objectFit: "contain" }}
+                    className="h-[40px] w-full"
+                  />
+                  </div>
             ))}
           </motion.div>
         </div>

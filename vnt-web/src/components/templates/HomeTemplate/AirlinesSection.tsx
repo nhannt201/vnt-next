@@ -337,109 +337,110 @@ const AirlinesSection = () => {
                   )}
                 </div>
               ))}              {/* Mini Banner - only on desktop */}
-              <div className="relative w-full h-[320px] col-span-1">
-                <Image 
-                  src="/images/banner/mini-banner-evaair.png"
-                  alt="EVA Air Special Offer"
-                  width={262}
-                  height={320}
-                  className="w-full h-full object-cover rounded-[10px]"
-                  style={{ width: '100%', height: '100%' }}
-                />
-                
-                {/* Gradient overlay */}
-                <div 
-                  className="absolute w-full h-[149px] bottom-0"
-                  style={{ 
-                    background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
-                  }}
-                ></div>
+                <div className="relative w-full h-[320px] col-span-1">
+                  <Image 
+                    src="/images/banner/mini-banner-evaair.png"
+                    alt="EVA Air Special Offer"
+                    fill
+                    className="object-cover rounded-[10px]"
+                    sizes="(min-width: 1024px) 100vw, 100vw"
+                    style={{ objectFit: 'cover' }}
+                  />
                   
-                {/* Overlay content */}
-                <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">
-                  {/* Banner text */}
+                  {/* Gradient overlay */}
                   <div 
-                    className="text-white mb-[15px] px-[15px] w-full text-base"
+                    className="absolute w-full h-[149px] bottom-0"
                     style={{ 
-                      fontFamily: 'Roboto',
-                      fontWeight: 600,
-                      lineHeight: '1.4',
-                      letterSpacing: '0%',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis'
+                      background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
                     }}
-                  >
-                    Kinh nghiệm săn vé máy bay giá rẻ với nhiều tiện ích hấp...
+                  ></div>
+                    
+                  {/* Overlay content */}
+                  <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">
+                    {/* Banner text */}
+                    <div 
+                      className="text-white mb-[15px] px-[15px] w-full text-base"
+                      style={{ 
+                        fontFamily: 'Roboto',
+                        fontWeight: 600,
+                        lineHeight: '1.4',
+                        letterSpacing: '0%',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                    >
+                      Kinh nghiệm săn vé máy bay giá rẻ với nhiều tiện ích hấp...
+                    </div>
+                    
+                    {/* Banner button */}
+                    <button 
+                      className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center text-base cursor-pointer"
+                      style={{ 
+                        fontFamily: 'Roboto',
+                        fontWeight: 600,
+                        lineHeight: '1.2',
+                        letterSpacing: '0%'
+                      }}
+                    >
+                      Xem Ngay
+                    </button>
                   </div>
-                  
-                  {/* Banner button */}
-                  <button 
-                    className="w-[calc(100%-30px)] h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[15px] mb-[15px] flex items-center justify-center text-base cursor-pointer"
-                    style={{ 
-                      fontFamily: 'Roboto',
-                      fontWeight: 600,
-                      lineHeight: '1.2',
-                      letterSpacing: '0%'
-                    }}
-                  >
-                    Xem Ngay
-                  </button>
                 </div>
-              </div>
             </div>
           </div>          {/* Mobile and Tablet Banner - shown below cards with better proportions */}
           <div className="lg:hidden mt-[20px]">
             <div className="relative w-full h-[240px] sm:h-[280px] md:h-[320px]">
               <Image 
-                src="/images/banner/mini-banner-evaair.png"
-                alt="EVA Air Special Offer"
-                width={262}
-                height={320}
-                className="w-full h-full object-cover rounded-[8px] md:rounded-[10px]"
-                style={{ width: '100%', height: '100%' }}
+              src="/images/banner/mini-banner-evaair.png"
+              alt="EVA Air Special Offer"
+              fill
+              className="object-cover rounded-[8px] md:rounded-[10px]"
+              sizes="100vw"
+              style={{ objectFit: 'cover' }}
+              unoptimized
               />
               {/* Gradient overlay */}
               <div 
-                className="absolute w-full h-[120px] sm:h-[140px] md:h-[160px] bottom-0"
-                style={{ 
-                  background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
-                }}
+              className="absolute w-full h-[120px] sm:h-[140px] md:h-[160px] bottom-0"
+              style={{ 
+                background: 'linear-gradient(360deg, #000000 0%, rgba(0, 0, 0, 0) 100%)'
+              }}
               ></div>
               {/* Overlay content */}
               <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start">
-                {/* Banner text */}
-                <div 
-                  className="text-white mb-[8px] sm:mb-[10px] md:mb-[12px] px-[12px] md:px-[15px] w-full text-sm md:text-base"
-                  style={{ 
-                    fontFamily: 'Roboto',
-                    fontWeight: 600,
-                    lineHeight: '1.4',
-                    letterSpacing: '0%',
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis'
-                  }}
-                >
-                  Kinh nghiệm săn vé máy bay giá rẻ với nhiều tiện ích hấp...
-                </div>
-                
-                {/* Banner button */}
-                <button 
-                  className="w-[calc(100%-24px)] md:w-[calc(100%-30px)] h-[30px] md:h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[12px] md:mx-[15px] mb-[12px] md:mb-[15px] flex items-center justify-center text-sm md:text-base cursor-pointer"
-                  style={{ 
-                    fontFamily: 'Roboto',
-                    fontWeight: 600,
-                    lineHeight: '1.2',
-                    letterSpacing: '0%'
-                  }}
-                >
-                  Xem Ngay
-                </button>
+              {/* Banner text */}
+              <div 
+                className="text-white mb-[8px] sm:mb-[10px] md:mb-[12px] px-[12px] md:px-[15px] w-full text-sm md:text-base"
+                style={{ 
+                fontFamily: 'Roboto',
+                fontWeight: 600,
+                lineHeight: '1.4',
+                letterSpacing: '0%',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+                }}
+              >
+                Kinh nghiệm săn vé máy bay giá rẻ với nhiều tiện ích hấp...
+              </div>
+              
+              {/* Banner button */}
+              <button 
+                className="w-[calc(100%-24px)] md:w-[calc(100%-30px)] h-[30px] md:h-[35px] bg-[#3264FF] text-white rounded-[5px] font-semibold mx-[12px] md:mx-[15px] mb-[12px] md:mb-[15px] flex items-center justify-center text-sm md:text-base cursor-pointer"
+                style={{ 
+                fontFamily: 'Roboto',
+                fontWeight: 600,
+                lineHeight: '1.2',
+                letterSpacing: '0%'
+                }}
+              >
+                Xem Ngay
+              </button>
               </div>
             </div>
           </div>
