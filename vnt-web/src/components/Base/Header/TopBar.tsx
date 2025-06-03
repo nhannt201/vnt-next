@@ -126,27 +126,27 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
             <div className="w-px h-[45px] bg-white"></div>
           </div>
 
-          {/* Support 24/7 - responsive display */}
-          <div 
-            className="hidden xss:flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px] cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
+            {/* Support 24/7 - responsive display */}
+            <div 
+            className="hidden xss:flex items-center justify-center border border-white rounded-full h-[45px] xl-lg:w-[160px] w-[45px] cursor-pointer hover:bg-[#3B82F6] hover:bg-opacity-20 transition-colors"
             onClick={handleCallSupport}
-          >
+            >
             <div className="flex-shrink-0 mx-auto xl-lg:mx-0 xl-lg:ml-[0px] xl-lg:mr-[10px]">
               <Image
-                src="/images/common/support.png"
-                alt="Support 24/7"
-                width={35}
-                height={35}
-                style={{ width: 'auto', height: 'auto' }}
+              src="/images/common/support.png"
+              alt="Support 24/7"
+              width={35}
+              height={35}
+              style={{ width: 'auto', height: 'auto' }}
               />
             </div>
             <div className="hidden xl-lg:flex flex-col ml-2 mr-1">
               <span className="text-white text-xs whitespace-nowrap">Hỗ trợ 24/7</span>
               <span className="text-[#FFD67D] font-extrabold text-base tracking-[1%] whitespace-nowrap">
-                1900 3173
+              1900 3173
               </span>
             </div>
-          </div>
+            </div>
 
 
           {/* Book Flight Button - hidden on mobile */}
