@@ -7,23 +7,12 @@ import { vi } from 'date-fns/locale';
 import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOptions';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
-
-// Define types for Location
-type Location = {
-  code: string;
-  name: string;
-};
+import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
 
 const BookingFormDesktop = () => {
   const [activeTab, setActiveTab] = useState('flight');
-  const [fromLocation, setFromLocation] = useState<Location>({
-    code: 'SGN',
-    name: 'Tp.Hồ Chí Minh'
-  });
-  const [toLocation, setToLocation] = useState<Location>({
-    code: 'SEL', 
-    name: 'Seoul'
-  });
+  const [fromLocationCode, setFromLocationCode] = useState<string>(DEFAULT_LOCATIONS.SGN);
+  const [toLocationCode, setToLocationCode] = useState<string>(DEFAULT_LOCATIONS.ICN);
   
   // Initialize dates with current date in the correct format
   const currentDate = new Date();
@@ -43,11 +32,12 @@ const BookingFormDesktop = () => {
   const [toSelectorOpen, setToSelectorOpen] = useState(false);
   const [departureDateOpen, setDepartureDateOpen] = useState(false);
   const [returnDateOpen, setReturnDateOpen] = useState(false);
-    // Function to switch from and to locations
+  
+  // Function to switch from and to locations
   const switchLocations = () => {
-    const temp = fromLocation;
-    setFromLocation(toLocation);
-    setToLocation(temp);
+    const temp = fromLocationCode;
+    setFromLocationCode(toLocationCode);
+    setToLocationCode(temp);
   };
 
   // Function to handle departure date changes
@@ -159,23 +149,10 @@ const BookingFormDesktop = () => {
                 }}
                 onSelect={(locationCode) => {
                   console.log('Selected location code:', locationCode);
-                  // Find the location object from the code
-                  const selectedLocation = [
-                    { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
-                    { code: 'HAN', name: 'Hà Nội' },
-                    { code: 'DAD', name: 'Đà Nẵng' },
-                    { code: 'PQC', name: 'Đảo Phú Quốc' },
-                    { code: 'SEL', name: 'Seoul' },
-                    { code: 'CJU', name: 'Jeju' },
-                    { code: 'TYO', name: 'Tokyo' }
-                  ].find(loc => loc.code === locationCode);
-                  
-                  if (selectedLocation) {
-                    setFromLocation(selectedLocation);
-                  }
+                  setFromLocationCode(locationCode);
                   setFromSelectorOpen(false);
                 }}
-                currentLocationCode={fromLocation.code}
+                currentLocationCode={fromLocationCode}
                 label="Từ"
               />
             </div>
@@ -203,23 +180,10 @@ const BookingFormDesktop = () => {
                 }}
                 onSelect={(locationCode) => {
                   console.log('Selected destination code:', locationCode);
-                  // Find the location object from the code
-                  const selectedLocation = [
-                    { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
-                    { code: 'HAN', name: 'Hà Nội' },
-                    { code: 'DAD', name: 'Đà Nẵng' },
-                    { code: 'PQC', name: 'Đảo Phú Quốc' },
-                    { code: 'SEL', name: 'Seoul' },
-                    { code: 'CJU', name: 'Jeju' },
-                    { code: 'TYO', name: 'Tokyo' }
-                  ].find(loc => loc.code === locationCode);
-                  
-                  if (selectedLocation) {
-                    setToLocation(selectedLocation);
-                  }
+                  setToLocationCode(locationCode);
                   setToSelectorOpen(false);
                 }}
-                currentLocationCode={toLocation.code}
+                currentLocationCode={toLocationCode}
                 label="Đến"
               />
             </div>

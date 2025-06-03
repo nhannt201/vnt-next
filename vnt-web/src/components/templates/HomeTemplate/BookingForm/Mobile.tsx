@@ -9,6 +9,7 @@ import DateSelector from '@/components/form/DateSelector';
 import PassengerSelector from '@/components/form/PassengerSelector';
 import SeatClassSelector from '@/components/form/SeatClassSelector';
 import { FlightType, SeatClass, FLIGHT_TYPE_OPTIONS, getSeatClassLabel } from '@/components/form/FilterOptions';
+import { findLocationByCode, DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
 
 // Define types for PassengerCount
 type PassengerCount = {
@@ -17,22 +18,10 @@ type PassengerCount = {
   infants: number;
 };
 
-// Define types for Location
-type Location = {
-  code: string;
-  name: string;
-};
-
 const BookingFormMobile = () => {
   const [activeTab, setActiveTab] = useState('flight');
-  const [fromLocation, setFromLocation] = useState<Location>({
-    code: 'SGN',
-    name: 'Tp.Hồ Chí Minh'
-  });
-  const [toLocation, setToLocation] = useState<Location>({
-    code: 'SEL', 
-    name: 'Seoul'
-  });
+  const [fromLocationCode, setFromLocationCode] = useState<string>(DEFAULT_LOCATIONS.SGN);
+  const [toLocationCode, setToLocationCode] = useState<string>(DEFAULT_LOCATIONS.ICN);
   
   // Initialize dates with current date in the correct format
   const currentDate = new Date();
@@ -51,12 +40,11 @@ const BookingFormMobile = () => {
   
   // States for fullscreen selectors
   const [activeScreen, setActiveScreen] = useState<string | null>(null);
-  
-  // Function to switch from and to locations
+    // Function to switch from and to locations
   const switchLocations = () => {
-    const temp = fromLocation;
-    setFromLocation(toLocation);
-    setToLocation(temp);
+    const temp = fromLocationCode;
+    setFromLocationCode(toLocationCode);
+    setToLocationCode(temp);
   };
 
   // Function to get passenger summary
@@ -153,14 +141,13 @@ const BookingFormMobile = () => {
               {type.label}
             </button>
           ))}
-        </div>{/* From/To Selection */}
+        </div>        {/* From/To Selection */}
         <div className="mb-4 relative">
           <div 
             className="border border-gray-300 rounded-2xl p-4 mb-3"
             onClick={() => setActiveScreen('from')}
           >
-            <div className="text-gray-500 text-sm">Từ</div>
-            <div className="font-bold text-lg">{fromLocation.name}</div>
+            <div className="text-gray-500 text-sm">Từ</div>            <div className="font-bold text-lg">{findLocationByCode(fromLocationCode)?.cityName || fromLocationCode}</div>
           </div>
           
           <div className="absolute right-1/2 top-[50%] transform translate-x-1/2 -translate-y-1/2 z-10">
@@ -177,7 +164,7 @@ const BookingFormMobile = () => {
             onClick={() => setActiveScreen('to')}
           >
             <div className="text-gray-500 text-sm">Đến</div>
-            <div className="font-bold text-lg">{toLocation.name}</div>
+            <div className="font-bold text-lg">{findLocationByCode(toLocationCode)?.cityName || toLocationCode}</div>
           </div>
         </div>
 
@@ -247,23 +234,10 @@ const BookingFormMobile = () => {
             isOpen={true}
             onClose={() => setActiveScreen(null)}
             onSelect={(locationCode) => {
-              // Find the location object from the code
-              const selectedLocation = [
-                { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
-                { code: 'HAN', name: 'Hà Nội' },
-                { code: 'DAD', name: 'Đà Nẵng' },
-                { code: 'PQC', name: 'Đảo Phú Quốc' },
-                { code: 'SEL', name: 'Seoul' },
-                { code: 'CJU', name: 'Jeju' },
-                { code: 'TYO', name: 'Tokyo' }
-              ].find(loc => loc.code === locationCode);
-              
-              if (selectedLocation) {
-                setFromLocation(selectedLocation);
-              }
+              setFromLocationCode(locationCode);
               setActiveScreen(null);
             }}
-            currentLocationCode={fromLocation.code}
+            currentLocationCode={fromLocationCode}
             label="Từ"
           />
         </div>
@@ -275,23 +249,10 @@ const BookingFormMobile = () => {
             isOpen={true}
             onClose={() => setActiveScreen(null)}
             onSelect={(locationCode) => {
-              // Find the location object from the code
-              const selectedLocation = [
-                { code: 'SGN', name: 'Tp.Hồ Chí Minh' },
-                { code: 'HAN', name: 'Hà Nội' },
-                { code: 'DAD', name: 'Đà Nẵng' },
-                { code: 'PQC', name: 'Đảo Phú Quốc' },
-                { code: 'SEL', name: 'Seoul' },
-                { code: 'CJU', name: 'Jeju' },
-                { code: 'TYO', name: 'Tokyo' }
-              ].find(loc => loc.code === locationCode);
-              
-              if (selectedLocation) {
-                setToLocation(selectedLocation);
-              }
+              setToLocationCode(locationCode);
               setActiveScreen(null);
             }}
-            currentLocationCode={toLocation.code}
+            currentLocationCode={toLocationCode}
             label="Đến"
           />
         </div>

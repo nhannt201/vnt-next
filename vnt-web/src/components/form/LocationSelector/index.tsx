@@ -1,34 +1,11 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { Search, Check, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Image from 'next/image';
+import Flag from 'react-world-flags';
 import debounce from 'lodash/debounce';
-
-type LocationOption = {
-  code: string;
-  name: string;
-  flag?: string;
-};
-
-const domesticLocations: LocationOption[] = [
-  { code: 'DAD', name: 'Đà Nẵng', flag: '/images/common/vietnam-flag.svg' },
-  { code: 'PQC', name: 'Đảo Phú Quốc', flag: '/images/common/vietnam-flag.svg' },
-  { code: 'HAN', name: 'Hà Nội', flag: '/images/common/vietnam-flag.svg' },
-];
-
-const internationalLocations: LocationOption[] = [
-  { code: 'SEL', name: 'Seoul', flag: '/images/common/korea-flag.svg' },
-  { code: 'CJU', name: 'Jeju', flag: '/images/common/korea-flag.svg' },
-  { code: 'TYO', name: 'Tokyo', flag: '/images/common/japan-flag.svg' },
-];
-
-type LocationSelectorProps = {
-  isOpen: boolean;
-  onClose: () => void;
-  onSelect: (locationCode: string) => void;
-  currentLocationCode: string;
-  label: string;
-};
+import { GeoCodeData, LocationSelectorProps, GeoCodeLocation } from './types';
+import geocodeData from './geocode.json';
 
 const LocationSelector = ({
   isOpen,
@@ -36,11 +13,11 @@ const LocationSelector = ({
   onSelect,
   currentLocationCode,
   label,
-}: LocationSelectorProps) => {
-  const [searchTerm, setSearchTerm] = useState('');
+}: LocationSelectorProps) => {  const [searchTerm, setSearchTerm] = useState('');
   const selectorRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
-
+  
+  // Check for mobile screen
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 760);
@@ -50,11 +27,30 @@ const LocationSelector = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const allLocations = [
-    { code: 'SGN', name: 'Tp.Hồ Chí Minh', flag: '/images/common/vietnam-flag.svg' },
-    ...domesticLocations,
-    ...internationalLocations,
-  ];
+  // Flatten all locations from geocode data (ensuring no duplicates)
+  const allLocations: GeoCodeLocation[] = [];
+  const seenCodes = new Set<string>();
+  const data = geocodeData as GeoCodeData;
+  
+  data.forEach(region => {
+    // Add locations from main dataGeoCode
+    region.dataGeoCode.forEach(location => {
+      if (!seenCodes.has(location.code)) {
+        allLocations.push(location);
+        seenCodes.add(location.code);
+      }
+    });
+    
+    // Add locations from subData
+    region.subData.forEach(subRegion => {
+      subRegion.dataGeoCode.forEach(location => {
+        if (!seenCodes.has(location.code)) {
+          allLocations.push(location);
+          seenCodes.add(location.code);
+        }
+      });
+    });
+  });
 
   const debouncedSearch = useRef(
     debounce((term: string) => {
@@ -65,31 +61,25 @@ const LocationSelector = ({
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     debouncedSearch(e.target.value);
   };
-
   const currentLocationObject = allLocations.find(
     (location) => location.code === currentLocationCode
   );
 
+  // Filter locations based on search term
   let filteredLocations = allLocations.filter(
     (location) =>
-      location.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      location.code.toLowerCase().includes(searchTerm.toLowerCase())
+      location.cityName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      location.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      location.countryName.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  if (currentLocationObject) {
-    filteredLocations = filteredLocations.filter(
-      (location) => location.code !== currentLocationCode
-    );
-
-    if (
-      !searchTerm ||
-      currentLocationObject.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      currentLocationObject.code.toLowerCase().includes(searchTerm.toLowerCase())
-    ) {
-      filteredLocations.unshift(currentLocationObject);
-    }
+  
+  // Move selected location to top of the list if it exists in filtered results
+  if (currentLocationObject && filteredLocations.some(loc => loc.code === currentLocationCode)) {
+    filteredLocations = [
+      currentLocationObject,
+      ...filteredLocations.filter(loc => loc.code !== currentLocationCode)
+    ];
   }
-
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -107,107 +97,109 @@ const LocationSelector = ({
     };
   }, [isOpen, onClose]);
 
+  // Reset search term whenever selector is opened or closed
+  useEffect(() => {
+    setSearchTerm('');
+    // Reset search input value to empty if it exists
+    const searchInput = document.querySelector('input[placeholder="Chọn sân bay khởi hành..."]') as HTMLInputElement;
+    if (searchInput) {
+      searchInput.value = '';
+    }
+  }, [isOpen]);
+
   const handleSelect = (locationCode: string) => {
     onSelect(locationCode);
     onClose();
   };
-  // Popup luôn phủ kín màn hình mobile giống MobileMenu
-  const popupClass = isMobile
-    ? 'fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300'
-    : 'absolute top-[calc(100%+8px)] left-0 bg-white rounded-2xl w-full min-w-[420px] z-50 overflow-hidden';
-
-  const popupStyle = isMobile
-    ? {}
-    : {
-        boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)',
-        border: '1px solid #E5E5E5',
-        borderRadius: '20px',
-        background: '#fff',
-      };
-  // Header với background image giống MobileMenu
-  const renderHeaderAndSearch = () => (
-    <>
-      {isMobile && (        <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
-          <h2 className="text-white font-semibold text-lg">
-            {label}
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-white"
-            aria-label="Đóng"
-          >
-            <X size={24} />
-          </button>        </div>
-      )}
-      {!isMobile && (
-        <div className="sticky top-0 z-20 bg-white">
-          <div className="bg-[#0075DE] px-5 py-4">
-            <div className="bg-white rounded-full flex items-center p-2 px-4">
-              <input
-                type="text"
-                placeholder="Tìm kiếm điểm đến..."
-                className="flex-1 outline-none text-base"
-                onChange={handleSearchChange}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  boxShadow: 'none',
-                  padding: 0,
-                }}
-              />
-              <Search size={24} color="#000" />
-            </div>
-          </div>
-        </div>
-      )}
-      {isMobile && (
-        <div className="px-4 py-3 bg-gray-50">
-          <div className="bg-white rounded-full flex items-center p-2 px-4 border">
-            <input
-              type="text"
-              placeholder="Tìm kiếm điểm đến..."
-              className="flex-1 outline-none text-base"
-              onChange={handleSearchChange}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                boxShadow: 'none',
-                padding: 0,
-              }}
-            />
-            <Search size={20} color="#666" />
-          </div>
-        </div>
-      )}
-    </>
-  );
 
   return (
     <div className="relative w-full h-full">
-      {/* Hiển thị địa điểm hiện tại */}
+      {/* Display current location */}
       <div className="flex justify-between items-center h-full w-full">
         <div className="flex-grow flex flex-col justify-between">
-          <div className="text-gray-500 text-sm">{label}</div>
-          <div className="font-bold text-lg">
-            {currentLocationObject?.name || currentLocationCode}
+          <div className="text-gray-500 text-sm">{label}</div>          <div className="font-bold text-lg">
+            {currentLocationObject 
+              ? (
+                <>
+                  <span>{currentLocationObject.cityName}</span>{' '}
+                  <span className="text-gray-500">{currentLocationObject.code}</span>
+                </>
+              ) : currentLocationCode}
           </div>
         </div>
-      </div>
-
-      {isOpen && (
+      </div>      {isOpen && (
         <div
           ref={selectorRef}
-          className={popupClass}
-          style={popupStyle}
+          className={isMobile 
+            ? "fixed inset-0 z-50 flex flex-col bg-white" 
+            : "absolute top-[calc(100%+8px)] left-0 bg-white rounded-2xl w-full min-w-[420px] z-50 overflow-hidden"
+          }
+          style={isMobile 
+            ? {} 
+            : {
+                boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)',
+                border: '1px solid #E5E5E5',
+                background: '#fff',
+              }
+          }
           onClick={(e) => e.stopPropagation()}
-        >
-          {renderHeaderAndSearch()}          {/* Danh sách địa điểm cuộn với padding giống MobileMenu */}
+        >          {/* Search bar with blue background */}
+          {isMobile ? (
+            <>
+              <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
+                <h2 className="text-white font-semibold text-lg">
+                  {label.toUpperCase()}
+                </h2>
+                <button
+                  onClick={onClose}
+                  className="text-white"
+                  aria-label="Đóng"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div className="px-4 py-3 bg-gray-50">
+                <div className="bg-white rounded-full flex items-center p-2 px-4 border">
+                  <input
+                    type="text"
+                    placeholder="Chọn sân bay khởi hành..."
+                    className="flex-1 outline-none text-base"
+                    onChange={handleSearchChange}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      boxShadow: 'none',
+                      padding: 0,
+                    }}
+                  />
+                  <Search size={20} color="#666" />
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="bg-blue-600 px-4 py-3">
+              <div className="bg-white rounded-full flex items-center p-2 px-4">
+                <input
+                  type="text"
+                  placeholder="Chọn sân bay khởi hành..."
+                  className="flex-1 outline-none text-base"
+                  onChange={handleSearchChange}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    boxShadow: 'none',
+                    padding: 0,
+                  }}
+                />
+                <Search size={20} color="#666" />
+              </div>
+            </div>
+          )}
+            {/* Location list with simplified UI */}
           <div
-            className={
-              isMobile
-                ? 'flex-1 overflow-y-auto px-[20px] pt-[17px]'
-                : 'overflow-y-auto max-h-[300px] px-5 pb-5'
-            }
+            className={isMobile ? "flex-1 overflow-y-auto" : "overflow-y-auto max-h-[400px]"}
             style={{
               scrollbarWidth: 'thin',
               msOverflowStyle: 'none',
@@ -228,43 +220,37 @@ const LocationSelector = ({
                 background: #a1a1a1;
               }
             `}</style>
+            
+            {/* Show all locations */}
             {filteredLocations.length > 0 ? (
-              filteredLocations.map((location) => {
-                let flagSrc = '/images/common/vietnam-flag.svg';
-                if (location.code === 'SEL' || location.code === 'CJU') {
-                  flagSrc = '/images/common/korea-flag.svg';
-                } else if (location.code === 'TYO') {
-                  flagSrc = '/images/common/japan-flag.svg';
-                }
-                return (
-                  <div
-                    key={location.code}
-                    className="flex items-center justify-between p-2 hover:bg-gray-50 cursor-pointer rounded-md"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelect(location.code);
-                    }}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center justify-center">
-                        <Image
-                          src={flagSrc}
-                          alt={location.name}
-                          width={24}
-                          height={24}
-                        />
-                      </div>
-                      <div className="flex items-center">
-                        <span className="text-xl font-medium">{location.name}</span>
-                        <span className="text-gray-400 ml-3">{location.code}</span>
-                      </div>
+              filteredLocations.map((location) => (                <div
+                  key={location.code}
+                  className="flex items-center justify-between py-3 px-4 hover:bg-gray-50 cursor-pointer"
+                  onClick={() => handleSelect(location.code)}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-6">
+                      <Flag
+                        code={location.countryCode}
+                        height="24"
+                        fallback={<span className="text-xs">{location.countryCode}</span>}
+                      />
                     </div>
-                    {currentLocationCode === location.code && (
-                      <Check size={24} color="#007BFF" />
-                    )}
+                    <div>
+                      <span className="font-medium">{location.cityName} </span>
+                      <span className="text-gray-500">{location.code}</span>
+                    </div>
                   </div>
-                );
-              })
+                  {currentLocationCode === location.code && (
+                    <Image 
+                      src="/images/common/check.svg" 
+                      alt="Selected" 
+                      width={18} 
+                      height={18} 
+                    />
+                  )}
+                </div>
+              ))
             ) : (
               <div className="py-4 text-center text-gray-500">
                 Không tìm thấy địa điểm phù hợp
