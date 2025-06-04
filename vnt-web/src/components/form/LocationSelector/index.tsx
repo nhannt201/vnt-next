@@ -113,11 +113,10 @@ const LocationSelector = ({
   };
 
   return (
-    <div className="relative w-full h-full">
-      {/* Display current location */}
+    <div className="relative w-full h-full">      {/* Display current location */}
       <div className="flex justify-between items-center h-full w-full">
         <div className="flex-grow flex flex-col justify-between">
-          <div className="text-gray-500 text-sm">{label}</div>          <div className="font-bold text-lg">
+          <div className="text-gray-500 text-xs">{label}</div>          <div className="font-bold text-base">
             {currentLocationObject 
               ? (
                 <>
@@ -127,7 +126,7 @@ const LocationSelector = ({
               ) : currentLocationCode}
           </div>
         </div>
-      </div>      {isOpen && (        <div
+      </div>{isOpen && (        <div
           ref={selectorRef}
           className={isMobile 
             ? "fixed inset-0 z-50 flex flex-col bg-white" 

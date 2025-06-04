@@ -213,23 +213,22 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
     const monthShort = format(today, 'MMM', { locale: vi });
     return `${label} ${dayOfWeek}, ${dayOfMonth} ${monthShort}`;
   };
-
   // Render the date display component
   const renderDateDisplay = () => {
     return (
       <div className="flex justify-between items-center h-full w-full cursor-pointer">
         {/* Left section with label and date (takes all available width) */}
         <div className="flex-grow flex flex-col justify-between">
-          <div className="text-gray-500 text-sm">{label}</div>
-          <div className="font-bold text-lg">{selectedDate}</div>
+          <div className="text-gray-500 text-xs">{label}</div>
+          <div className="font-bold text-base">{selectedDate}</div>
         </div>
         
-        {/* Fixed width calendar icon section */}        <div className="w-[60px] flex items-center justify-center h-full">
+        {/* Fixed width calendar icon section */}        <div className="w-[50px] flex items-center justify-center h-full">
           <Image 
             src="/images/booking/calendar.svg" 
             alt="Calendar" 
-            width={25} 
-            height={25}
+            width={20} 
+            height={20}
             style={{ width: 'auto', height: 'auto' }}
           />
         </div>

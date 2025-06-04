@@ -162,11 +162,10 @@ const BookingFormDesktop = () => {
               />
             </div>
           ) : (
-            <>
-              {/* Row 1: From - To (only shown for non-multi-city) */}
+            <>              {/* Row 1: From - To (only shown for non-multi-city) */}
               <div className="flex flex-col md:flex-row justify-between rounded-[20px] overflow-visible relative gap-4 md:gap-0">
                 <div 
-                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  className="p-3 md:p-4 border border-gray-300 cursor-pointer min-h-[60px] md:min-h-[65px] rounded-[20px] w-full md:w-[calc(50%-20px)] flex items-center"
                   onClick={() => setFromSelectorOpen(true)}
                 >
                   {/* From Location Selector */}
@@ -193,10 +192,9 @@ const BookingFormDesktop = () => {
                   >
                     <RefreshCw size={20} color="white" />
                   </button>
-                </div>
-                
+                </div>                
                 <div 
-                  className="p-4 border border-gray-300 cursor-pointer h-[75px] rounded-[20px] w-full md:w-[calc(50%-20px)]"
+                  className="p-3 md:p-4 border border-gray-300 cursor-pointer min-h-[60px] md:min-h-[65px] rounded-[20px] w-full md:w-[calc(50%-20px)] flex items-center"
                   onClick={() => setToSelectorOpen(true)}
                 >
                   {/* To Location Selector */}
@@ -213,11 +211,10 @@ const BookingFormDesktop = () => {
                     label="Đến"
                   />
                 </div>
-              </div>
-                {/* Row 2: Dates */}
+              </div>                {/* Row 2: Dates */}
               <div className="flex flex-col md:flex-row justify-between gap-4 md:gap-0">
                 <div 
-                  className={`rounded-[20px] border border-gray-300 p-4 relative h-[75px] ${
+                  className={`rounded-[20px] border border-gray-300 p-3 md:p-4 relative min-h-[60px] md:min-h-[65px] flex items-center ${
                     flightType === 'one-way' ? 'w-full' : 'w-full md:w-[calc(50%-20px)]'
                   }`}
                   onClick={() => setDepartureDateOpen(true)}
@@ -230,11 +227,9 @@ const BookingFormDesktop = () => {
                     selectedDate={departureDate}
                     label="Ngày đi"
                   />
-                </div>
-
-                {flightType === 'round-trip' && (
+                </div>                {flightType === 'round-trip' && (
                   <div 
-                    className="rounded-[20px] border border-gray-300 p-4 relative h-[75px] w-full md:w-[calc(50%-20px)]"
+                    className="rounded-[20px] border border-gray-300 p-3 md:p-4 relative min-h-[60px] md:min-h-[65px] w-full md:w-[calc(50%-20px)] flex items-center"
                     onClick={() => setReturnDateOpen(true)}
                   >
                     {/* Return Date Selector */}
