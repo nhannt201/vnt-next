@@ -83,9 +83,12 @@ const sampleFlights = [
 
 const PartnerAirlinesSection = () => {
   return (
-    <div className="relative w-full pb-[75px]">
+    <div className="relative w-full pb-[75px]"    style={{
+            background: 'linear-gradient(to bottom, #3163fe 41%, white 41%)',
+            paddingBottom: '5%',
+          }}>
       <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-        <h2 className="text-left text-white font-medium text-xl mb-6">
+        <h2 className="text-left text-white font-medium text-xl">
           Bay cùng hãng hàng không đối tác của chúng tôi
         </h2>
         <div className="w-full">

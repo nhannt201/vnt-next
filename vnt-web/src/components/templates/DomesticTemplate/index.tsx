@@ -17,17 +17,9 @@ function DomesticTemplate() {
             defaultTab="flight"
             title="Tìm kiếm vé máy bay giá rẻ và đa dạng khung giờ bay"
           />
-        </div>{' '}
-        {/* Partner Airlines Section with gradient background */}
-        <div
-          className="hidden xss:block w-full"
-          style={{
-            background: 'linear-gradient(to bottom, #3163fe 35%, white 35%)',
-            paddingBottom: '5%',
-          }}
-        >
-          <PartnerAirlinesSection />
         </div>
+        {/* Partner Airlines Section with gradient background */}
+         <PartnerAirlinesSection />
       </div>
     </>
   );
