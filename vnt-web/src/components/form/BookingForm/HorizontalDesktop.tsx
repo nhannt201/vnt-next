@@ -3,12 +3,21 @@ import { useState } from 'react';
 import { Search, RefreshCw, Plus } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import FilterOptions, { FlightType, SeatClass, PassengerCount } from '@/components/form/FilterOptions';
+import FilterOptions, {
+  FlightType,
+  SeatClass,
+  PassengerCount,
+} from '@/components/form/FilterOptions';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
-import { generateFlightSearchUrl, generateMultiCitySearchUrl, type FlightSearchParams, type MultiCitySearchParams } from '@/utils/flightParams';
-import  { type MultiCityLeg } from '@/components/form/MultiCityForm';
+import {
+  generateFlightSearchUrl,
+  generateMultiCitySearchUrl,
+  type FlightSearchParams,
+  type MultiCitySearchParams,
+} from '@/utils/flightParams';
+import { type MultiCityLeg } from '@/components/form/MultiCityForm';
 import MultiCityFormHorizontal from '@/components/form/MultiCityForm/HorizontalVariant';
 
 const HorizontalDesktop = () => {
@@ -19,11 +28,13 @@ const HorizontalDesktop = () => {
   const [passengerCount, setPassengerCount] = useState<PassengerCount>({
     adults: 1,
     children: 0,
-    infants: 0
+    infants: 0,
   });
   // Multi-city state
   const currentDate = new Date();
-  const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
+  const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', {
+    locale: vi,
+  })
     .replace('.', '')
     .toUpperCase();
   const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>([
@@ -42,8 +53,12 @@ const HorizontalDesktop = () => {
   const [returnDateOpen, setReturnDateOpen] = useState(false);
 
   // State cho location và ngày (giữ lại cho non-multi-city)
-  const [fromLocationCode, setFromLocationCode] = useState<string>(DEFAULT_LOCATIONS.SGN);
-  const [toLocationCode, setToLocationCode] = useState<string>(DEFAULT_LOCATIONS.ICN);
+  const [fromLocationCode, setFromLocationCode] = useState<string>(
+    DEFAULT_LOCATIONS.SGN
+  );
+  const [toLocationCode, setToLocationCode] = useState<string>(
+    DEFAULT_LOCATIONS.ICN
+  );
   const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
   const [returnDate, setReturnDate] = useState(formattedCurrentDate);
 
@@ -67,13 +82,13 @@ const HorizontalDesktop = () => {
     if (e) e.preventDefault();
     if (flightType === 'multi-city') {
       const multiCityParams: MultiCitySearchParams = {
-        legs: multiCityLegs.map(leg => ({
+        legs: multiCityLegs.map((leg) => ({
           from: leg.from,
           to: leg.to,
-          date: leg.date
+          date: leg.date,
         })),
         passengers: passengerCount,
-        seatClass
+        seatClass,
       };
       const searchUrl = generateMultiCitySearchUrl(multiCityParams);
       if (typeof window !== 'undefined') {
@@ -118,9 +133,11 @@ const HorizontalDesktop = () => {
             Tìm kiếm vé máy bay giá rẻ và đa dạng khung giờ bay
           </h2>
           <p className="font-semibold text-base text-white">
-            Khám phá các hoạt động và địa điểm tham quan mới theo sở thích gu du lịch của bạn
+            Khám phá các hoạt động và địa điểm tham quan mới theo sở thích gu du
+            lịch của bạn
           </p>
-        </div>        {/* Form lọc vé máy bay nằm ngang */}
+        </div>{' '}
+        {/* Form lọc vé máy bay nằm ngang */}
         <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-5 md:p-6 lg:p-6 relative">
           {/* FilterOptions ngoài form để tránh submit không mong muốn */}
           <FilterOptions
@@ -131,7 +148,7 @@ const HorizontalDesktop = () => {
             onSeatClassChange={setSeatClass}
             onPassengerChange={setPassengerCount}
           />
-          
+
           <form className="flex flex-col gap-3 mt-3" onSubmit={handleSearch}>
             {/* Multi-city form */}
             {flightType === 'multi-city' ? (
@@ -157,9 +174,13 @@ const HorizontalDesktop = () => {
                     Tìm kiếm
                   </button>
                 </div>
-              </>            ) : (              <div className="relative">
+              </>
+            ) : (
+              <div className="relative">
                 {/* Container với responsive layout tùy chỉnh */}
-                <div className="flex flex-col sm:flex-col md:flex-col xl:flex-row gap-3 w-full items-stretch mt-1">                  {/* Location đi */}
+                <div className="flex flex-col sm:flex-col md:flex-col xl:flex-row gap-3 w-full items-stretch mt-1">
+                  {' '}
+                  {/* Location đi */}
                   <div
                     className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px] sm:min-w-[140px] md:min-w-[140px] lg:min-w-[130px] xl:min-w-[150px]"
                     onClick={() => setFromSelectorOpen(true)}
@@ -174,7 +195,8 @@ const HorizontalDesktop = () => {
                       currentLocationCode={fromLocationCode}
                       label="Từ"
                     />
-                  </div>                  {/* Mobile switch button for small tablets */}
+                  </div>{' '}
+                  {/* Mobile switch button for small tablets */}
                   <div className="flex sm:flex md:flex xl:hidden items-center justify-center">
                     <button
                       type="button"
@@ -185,7 +207,6 @@ const HorizontalDesktop = () => {
                       <RefreshCw size={16} color="white" />
                     </button>
                   </div>
-
                   {/* Nút đổi chiều cho desktop */}
                   <div className="hidden xl:flex items-center justify-center">
                     <button
@@ -196,7 +217,8 @@ const HorizontalDesktop = () => {
                     >
                       <RefreshCw size={20} color="white" />
                     </button>
-                  </div>                  {/* Location đến */}
+                  </div>{' '}
+                  {/* Location đến */}
                   <div
                     className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px] sm:min-w-[140px] md:min-w-[140px] lg:min-w-[130px] xl:min-w-[150px]"
                     onClick={() => setToSelectorOpen(true)}
@@ -211,7 +233,8 @@ const HorizontalDesktop = () => {
                       currentLocationCode={toLocationCode}
                       label="Đến"
                     />
-                  </div>                  {/* Ngày đi */}
+                  </div>{' '}
+                  {/* Ngày đi */}
                   <div
                     className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[100px] sm:min-w-[110px] md:min-w-[110px] lg:min-w-[105px] xl:min-w-[120px]"
                     onClick={() => setDepartureDateOpen(true)}
@@ -223,7 +246,8 @@ const HorizontalDesktop = () => {
                       selectedDate={departureDate}
                       label="Ngày đi"
                     />
-                  </div>                  {/* Ngày về chỉ hiện nếu round-trip */}
+                  </div>{' '}
+                  {/* Ngày về chỉ hiện nếu round-trip */}
                   {flightType === 'round-trip' && (
                     <div
                       className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[100px] sm:min-w-[110px] md:min-w-[110px] lg:min-w-[105px] xl:min-w-[120px]"
@@ -237,7 +261,8 @@ const HorizontalDesktop = () => {
                         label="Ngày về"
                       />
                     </div>
-                  )}                  {/* Nút tìm kiếm cho desktop */}
+                  )}{' '}
+                  {/* Nút tìm kiếm cho desktop */}
                   <div className="hidden xl:flex items-stretch min-w-[80px]">
                     <button
                       type="submit"

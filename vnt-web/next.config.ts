@@ -1,8 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
-    allowedDevOrigins: ['devhost.com'],
+  allowedDevOrigins: ['devhost.com'],
 };
 
 export default nextConfig;

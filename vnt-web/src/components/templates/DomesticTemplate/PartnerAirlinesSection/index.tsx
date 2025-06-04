@@ -10,7 +10,7 @@ const sampleFlights = [
     date: 'T3, 9 Thg4',
     seatClass: 'Phổ thông',
     price: '1.403.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'vietjet' as const,
@@ -20,7 +20,7 @@ const sampleFlights = [
     date: 'T3, 9 Thg4',
     seatClass: 'Phổ thông',
     price: '1.950.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'vietnam-airline' as const,
@@ -29,7 +29,7 @@ const sampleFlights = [
     toLocation: 'Bangkok',
     date: 'T3, 9 Thg4',
     price: '1.115.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'bamboo' as const,
@@ -38,7 +38,7 @@ const sampleFlights = [
     toLocation: 'Tokyo',
     date: 'T3, 9 Thg4',
     price: '1.809.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'vietjet' as const,
@@ -48,7 +48,7 @@ const sampleFlights = [
     date: 'T4, 10 Thg4',
     seatClass: 'Phổ thông',
     price: '1.205.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'vietnam-airline' as const,
@@ -58,7 +58,7 @@ const sampleFlights = [
     date: 'T5, 11 Thg4',
     seatClass: 'Phổ thông',
     price: '2.350.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'bamboo' as const,
@@ -67,7 +67,7 @@ const sampleFlights = [
     toLocation: 'Beijing',
     date: 'T6, 12 Thg4',
     price: '3.105.000đ',
-    url: '#'
+    url: '#',
   },
   {
     airline: 'vietnam-airline' as const,
@@ -77,18 +77,20 @@ const sampleFlights = [
     date: 'T7, 13 Thg4',
     seatClass: 'Phổ thông',
     price: '15.403.000đ',
-    url: '#'
-  }
+    url: '#',
+  },
 ];
 
 const PartnerAirlinesSection = () => {
   return (
     <div className="relative w-full pb-[75px]">
-      <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
-        <h2 className="text-left text-white font-medium text-xl">
+      <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
+        <h2 className="text-left text-white font-medium text-xl mb-6">
           Bay cùng hãng hàng không đối tác của chúng tôi
         </h2>
-        <FlightCarousel flights={sampleFlights} />
+        <div className="w-full">
+          <FlightCarousel flights={sampleFlights} />
+        </div>
       </div>
     </div>
   );

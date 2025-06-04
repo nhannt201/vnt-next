@@ -11,44 +11,67 @@ interface FlightCarouselProps {
 const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemWidth, setItemWidth] = useState(260); // Default width
-  const VISIBLE_ITEMS = 4; // Constant for visible items
+  // Use a fixed width for consistent display
+  const [itemWidth, setItemWidth] = useState(270); 
   const GAP_SIZE = 15; // Gap between cards in pixels
-  
+  const VISIBLE_ITEMS = 4; // Always show 4 items on desktop
+
   // Update card width based on container width
   useEffect(() => {
+    // Define the update function
     const updateDimensions = () => {
       if (carouselRef.current) {
         const containerWidth = carouselRef.current.clientWidth;
-        // Calculate width for exactly VISIBLE_ITEMS items with proper gaps
+        
+        // Calculate width for 4 items with proper gaps
         const totalGapSpace = GAP_SIZE * (VISIBLE_ITEMS - 1);
-        const calculatedItemWidth = Math.floor((containerWidth - totalGapSpace) / VISIBLE_ITEMS);
+        const calculatedItemWidth = Math.floor(
+          (containerWidth - totalGapSpace) / VISIBLE_ITEMS
+        );
+        
         setItemWidth(calculatedItemWidth);
       }
     };
-    
-    // Initial calculation
-    updateDimensions();
-    
+
+    // Use requestAnimationFrame to ensure DOM is fully rendered
+    const rafId = requestAnimationFrame(() => {
+      // Initial calculation
+      updateDimensions();
+    });
+
     // Add resize listener
     window.addEventListener('resize', updateDimensions);
-    return () => window.removeEventListener('resize', updateDimensions);
-  }, []);  const scroll = (direction: 'left' | 'right') => {
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('resize', updateDimensions);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const scroll = (direction: 'left' | 'right') => {
     // Always move exactly VISIBLE_ITEMS items (one page) at a time
     if (direction === 'left' && currentIndex > 0) {
       // Move back by VISIBLE_ITEMS items (show previous page)
       const newIndex = Math.max(currentIndex - VISIBLE_ITEMS, 0);
       setCurrentIndex(newIndex);
-    } else if (direction === 'right' && currentIndex + VISIBLE_ITEMS < flights.length) {
+    } else if (
+      direction === 'right' &&
+      currentIndex + VISIBLE_ITEMS < flights.length
+    ) {
       // Move forward by VISIBLE_ITEMS items (show next page)
-      const newIndex = Math.min(currentIndex + VISIBLE_ITEMS, flights.length - VISIBLE_ITEMS);
+      const newIndex = Math.min(
+        currentIndex + VISIBLE_ITEMS,
+        flights.length - VISIBLE_ITEMS
+      );
       setCurrentIndex(newIndex);
     }
   };
 
   return (
-    <div className="relative w-full">      {/* Left Arrow */}
-      <button 
+    <div className="relative w-full">
+      {/* Left Arrow */}
+      <button
         className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-r-md h-[55px] w-[42px] flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${currentIndex <= 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
         onClick={() => scroll('left')}
         disabled={currentIndex <= 0}
@@ -56,12 +79,15 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
       >
         <ChevronLeft size={30} color="black" />
       </button>
-        {/* Carousel Container with padding for arrow spacing */}
-      <div className="px-[56px]"> {/* 42px (arrow width) + 14px (spacing) */}        <motion.div 
+
+      {/* Carousel Container with padding for arrow spacing */}
+      <div className="px-[56px]">
+        <motion.div 
           ref={carouselRef}
           className="overflow-x-hidden py-4 w-full"
           initial={false}
-        >          <motion.div 
+        >
+          <motion.div 
             className="flex justify-between"
             style={{ gap: `${GAP_SIZE}px` }}
             animate={{ x: -currentIndex * (itemWidth + GAP_SIZE) }}
@@ -78,8 +104,10 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
             ))}
           </motion.div>
         </motion.div>
-      </div>      {/* Right Arrow */}
-      <button 
+      </div>
+
+      {/* Right Arrow */}
+      <button
         className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-l-md h-[55px] w-[42px] flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${currentIndex + VISIBLE_ITEMS >= flights.length ? 'opacity-50 cursor-not-allowed' : ''}`}
         onClick={() => scroll('right')}
         disabled={currentIndex + VISIBLE_ITEMS >= flights.length}

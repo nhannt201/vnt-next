@@ -29,7 +29,8 @@ const HomeTemplate = () => {
       src: '/images/thumbnails/quoc-te-3.png',
       alt: 'International Flight 3',
       title: 'Chuyến bay từ Việt Nam đi Úc - Lịch bay 2024',
-    },    {
+    },
+    {
       src: '/images/thumbnails/quoc-te-4.png',
       alt: 'International Flight 4',
       title: 'Chuyến bay từ Việt Nam đi Châu Âu - Lịch bay 2024',
@@ -57,7 +58,8 @@ const HomeTemplate = () => {
       src: '/images/thumbnails/viet-nam-3.png',
       alt: 'Flight to Vietnam 3',
       title: 'Chuyến bay từ Úc về Việt Nam - Lịch bay 2024',
-    },    {
+    },
+    {
       src: '/images/thumbnails/viet-nam-4.png',
       alt: 'Flight to Vietnam 4',
       title: 'Chuyến bay từ Châu Âu về Việt Nam - Lịch bay 2024',
@@ -66,8 +68,9 @@ const HomeTemplate = () => {
       src: '/images/thumbnails/quoc-te-1.png',
       alt: 'Flight to Vietnam 5',
       title: 'Chuyến bay từ Nhật Bản về Việt Nam - Lịch bay 2024',
-    },];
-  
+    },
+  ];
+
   return (
     <div className="w-full">
       <div className="relative">
@@ -79,16 +82,16 @@ const HomeTemplate = () => {
         <FlightCatalogSection />
         <AirlinesSection />
         <DestinationSection />
-        
+
         {/* International flights from Vietnam */}
-        <FlightImagesCarousel 
-          title="Vé máy bay Việt Nam đi Quốc tế" 
+        <FlightImagesCarousel
+          title="Vé máy bay Việt Nam đi Quốc tế"
           images={internationalFlightImages}
           seeMoreText="Xem thêm"
         />
-          {/* International flights to Vietnam */}            
-          <FlightImagesCarousel 
-          title="Chặng bay Quốc Tế về Việt Nam" 
+        {/* International flights to Vietnam */}
+        <FlightImagesCarousel
+          title="Chặng bay Quốc Tế về Việt Nam"
           images={flightsToVietnamImages}
           seeMoreText="Xem thêm"
         />
@@ -101,4 +104,3 @@ const HomeTemplate = () => {
 };
 
 export default HomeTemplate;
-

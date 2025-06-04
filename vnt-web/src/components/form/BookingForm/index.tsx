@@ -1,20 +1,18 @@
 'use client';
 
-import BookingFormDesktop from "./Desktop";
-import BookingFormMobile from "./Mobile";
-
+import BookingFormDesktop from './Desktop';
+import BookingFormMobile from './Mobile';
 
 function BookingForm() {
-
   return (
-   <>
-    <div className="hidden xss:block">
-      <BookingFormDesktop  />
-    </div>
-    <div className="block xss:hidden">
-      <BookingFormMobile  />
-    </div>
-   </>
+    <>
+      <div className="hidden xss:block">
+        <BookingFormDesktop />
+      </div>
+      <div className="block xss:hidden">
+        <BookingFormMobile />
+      </div>
+    </>
   );
 }
 

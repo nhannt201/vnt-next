@@ -23,7 +23,9 @@ const BookingBanner = () => {
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + bannerImages.length) % bannerImages.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + bannerImages.length) % bannerImages.length
+    );
   };
 
   // Auto-rotate banners every 5 seconds
@@ -53,22 +55,25 @@ const BookingBanner = () => {
 
   return (
     <section className="w-full pb-[40px] sm:pb-[60px] md:pb-[80px] lg:pb-[95px] bg-white">
-      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">      
-          {/* Banner Carousel */}        <div 
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
+        {/* Banner Carousel */}{' '}
+        <div
           className="relative w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] rounded-[8px] sm:rounded-[12px] md:rounded-[15px] overflow-hidden shadow-md"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onTouchStart={handleTouchStart}
-        >          <AnimatePresence mode="wait">
+        >
+          {' '}
+          <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
+              transition={{ duration: 0.5, ease: 'easeInOut' }}
               className="w-full h-full relative"
             >
-              <Image 
+              <Image
                 src={bannerImages[currentIndex]}
                 alt={`Banner ${currentIndex + 1}`}
                 fill
@@ -78,10 +83,11 @@ const BookingBanner = () => {
               />
             </motion.div>
           </AnimatePresence>
-
           {/* Navigation Arrows - Hidden on mobile, visible on hover for larger screens */}
-          <div className={`absolute inset-y-0 left-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-            <button 
+          <div
+            className={`absolute inset-y-0 left-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <button
               onClick={prevSlide}
               className="ml-[8px] sm:ml-[10px] md:ml-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
               aria-label="Previous slide"
@@ -91,9 +97,10 @@ const BookingBanner = () => {
               <ChevronLeft size={24} className="hidden md:block" />
             </button>
           </div>
-          
-          <div className={`absolute inset-y-0 right-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-            <button 
+          <div
+            className={`absolute inset-y-0 right-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <button
               onClick={nextSlide}
               className="mr-[8px] sm:mr-[10px] md:mr-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
               aria-label="Next slide"
@@ -103,7 +110,6 @@ const BookingBanner = () => {
               <ChevronRight size={24} className="hidden md:block" />
             </button>
           </div>
-
           {/* Dot Indicators - Larger on mobile for easier touch */}
           <div className="absolute bottom-[10px] sm:bottom-[12px] md:bottom-[15px] left-0 right-0 flex justify-center gap-[6px] sm:gap-[8px] md:gap-[10px]">
             {bannerImages.map((_, index) => (
