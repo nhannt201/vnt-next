@@ -83,15 +83,9 @@ const sampleFlights = [
 
 const RecentSearchSection = () => {
   return (
-    <div className="relative w-full pt-6 pb-5 xss:pb-[45px] md:pb-[5%]">
-      {/* Background styling for all devices */}
+    <div className="relative w-full pt-6 pb-5 xss:pb-[45px] md:pb-[5%] bg-[#F2F3F3] md:bg-transparent">
+      {/* Background styling for desktop only */}
       <div className="absolute inset-0 w-full h-full">
-        {/* Mobile/tablet gradient background */}
-        <div className="block md:hidden absolute inset-0 w-full h-full" 
-          style={{
-            background: 'linear-gradient(353.32deg, #3264FF 4.68%, #0032CD 94.21%)'
-          }}
-        ></div>
         {/* Desktop background with partial blue */}
         <div className="hidden md:block absolute inset-0 w-full h-full" 
           style={{
@@ -100,7 +94,7 @@ const RecentSearchSection = () => {
         ></div>
       </div>
       <div className="relative w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-        <h2 className="text-left font-medium text-xl text-white">
+        <h2 className="text-left font-medium text-[16px] sm:text-[20px] md:text-[23px] text-black md:text-white">
           Tìm kiếm gần đây
         </h2>
         <div className="w-full">

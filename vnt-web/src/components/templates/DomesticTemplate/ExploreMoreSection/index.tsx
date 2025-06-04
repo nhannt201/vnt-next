@@ -163,7 +163,7 @@ const ExploreMoreSection = () => {
   return (
     <section className="w-full py-8 sm:py-10 md:py-12 bg-[#F5F5F5]">
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-        <h2 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 md:mb-10">
+        <h2 className="text-xl text-[16px] sm:text-[20px] md:text-[23px] font-bold mb-6 sm:mb-8 md:mb-10">
           Khám phá thêm vé máy bay nội
         </h2>
         

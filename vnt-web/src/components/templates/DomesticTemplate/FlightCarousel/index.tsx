@@ -11,22 +11,23 @@ interface FlightCarouselProps {
 const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [showAll, setShowAll] = useState(false);
   const [visibleItems, setVisibleItems] = useState(4);
+  const [isDesktop, setIsDesktop] = useState(true);
   
   // Fixed constants to ensure consistent rendering
   const GAP_SIZE = 14; // Fixed gap between cards in pixels
-  const CARD_WIDTH = 260; // Fixed card width matching FlightCard's min-width
-  
-  // Effect to handle responsive behavior
+  const CARD_WIDTH = 260; // Fixed card width matching FlightCard's min-width    // Effect to handle responsive behavior
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
         setVisibleItems(1);
+        setIsDesktop(false);
       } else if (window.innerWidth < 1024) {
         setVisibleItems(2);
+        setIsDesktop(false);
       } else {
         setVisibleItems(4);
+        setIsDesktop(true);
       }
     };
     
@@ -53,90 +54,55 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
         flights.length - visibleItems
       );
       setCurrentIndex(newIndex);
-    }
-  };
+    }  };
 
-  // Toggle between showing all cards and carousel view
-  const toggleShowAll = () => {
-    setShowAll(!showAll);
-  };
   return (
-    <div className="relative w-full">
-      {/* Left Arrow - hide on "Show All" mode */}
-      {!showAll && (
-        <button
-          className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-r-md h-[55px] w-[42px] flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
-            currentIndex <= 0 ? 'opacity-50 cursor-not-allowed' : ''
-          }`}
-          onClick={() => scroll('left')}
-          disabled={currentIndex <= 0}
-          aria-label="Previous flights"
-        >
-          <ChevronLeft size={30} color="black" />
-        </button>
-      )}
-
-      {/* Carousel Container with padding for arrow spacing */}
-      <div className={`${!showAll ? 'px-[56px]' : 'px-0'}`}>
+    <div className="relative w-full">      {/* Left Arrow - hidden on mobile and tablet (lg:block) */}
+      <button
+        className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-r-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
+          currentIndex <= 0 ? 'opacity-50 cursor-not-allowed' : ''
+        }`}
+        onClick={() => scroll('left')}
+        disabled={currentIndex <= 0}
+        aria-label="Previous flights"
+      >
+        <ChevronLeft size={30} color="black" />
+      </button>      {/* Carousel Container with padding for arrow spacing on desktop */}
+      <div className="px-0 lg:px-[56px]">
         <motion.div
           ref={carouselRef}
-          className="overflow-x-hidden py-4 w-full"
+          className="overflow-x-auto lg:overflow-x-hidden scrollbar-hide py-4 w-full"
           initial={false}
-        >
-          {!showAll ? (
-            <motion.div
-              className="flex"
-              style={{ gap: `${GAP_SIZE}px` }}
-              animate={{ x: -currentIndex * (CARD_WIDTH + GAP_SIZE) }}
-              transition={{ type: 'tween', duration: 0.3 }}
-            >
-              {flights.map((flight, index) => (
-                <motion.div
-                  key={index}
-                  style={{ width: `${CARD_WIDTH}px` }}
-                  className="flex-shrink-0"
-                >
-                  <FlightCard {...flight} />
-                </motion.div>
-              ))}
-            </motion.div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {flights.map((flight, index) => (
-                <div key={index}>
-                  <FlightCard {...flight} />
-                </div>
-              ))}
-            </div>
-          )}
+        >          <motion.div
+            className="flex"
+            style={{ gap: `${GAP_SIZE}px` }}
+            animate={{ x: isDesktop ? -currentIndex * (CARD_WIDTH + GAP_SIZE) : 0 }}
+            transition={{ type: 'tween', duration: 0.3 }}
+          >
+            {flights.map((flight, index) => (
+              <motion.div
+                key={index}
+                style={{ width: `${CARD_WIDTH}px` }}
+                className="flex-shrink-0"
+              >
+                <FlightCard {...flight} />
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
-      </div>
-
-      {/* Right Arrow - hide on "Show All" mode */}
-      {!showAll && (
-        <button
-          className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-l-md h-[55px] w-[42px] flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
-            currentIndex + visibleItems >= flights.length
-              ? 'opacity-50 cursor-not-allowed'
-              : ''
-          }`}
-          onClick={() => scroll('right')}
-          disabled={currentIndex + visibleItems >= flights.length}
-          aria-label="Next flights"
-        >
-          <ChevronRight size={30} color="black" />
-        </button>
-      )}
-
-      {/* Toggle view button - show only on mobile */}
-      <div className="mt-4 text-center sm:hidden">
-        <button
-          onClick={toggleShowAll}
-          className="bg-white text-black border border-gray-300 py-2 px-4 rounded-md hover:bg-gray-100 transition-colors"
-        >
-          {showAll ? 'Thu gọn' : 'Xem tất cả'}
-        </button>
-      </div>
+      </div>      {/* Right Arrow - hidden on mobile and tablet (lg:block) */}
+      <button
+        className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-l-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
+          currentIndex + visibleItems >= flights.length
+            ? 'opacity-50 cursor-not-allowed'
+            : ''
+        }`}
+        onClick={() => scroll('right')}
+        disabled={currentIndex + visibleItems >= flights.length}
+        aria-label="Next flights"
+      >
+        <ChevronRight size={30} color="black" />
+      </button>
     </div>
   );
 };
