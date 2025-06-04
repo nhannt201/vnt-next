@@ -1,10 +1,7 @@
+import InternationalTemplate from "@/components/templates/InternationalTemplate";
+
 function InternationalFlightsPage() {
-  return (
-    <div>
-      <h1>International Flights</h1>
-      <p>Welcome to the international flights page.</p>
-    </div>
-  );
+  return <InternationalTemplate/>
 }
 
 export default InternationalFlightsPage;
