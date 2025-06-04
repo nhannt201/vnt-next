@@ -130,8 +130,8 @@ const PopularRoutesSection = () => {
       window.removeEventListener('resize', updateScrollbarWidth);
     };
   }, [scrollbarWidth]);return (
-    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pb-[60px] pt-[30px] sm:pt-[40px] md:pt-[53px]">
-      <div className="text-center mb-8">
+    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pb-[20px] xss:pb-[60px] pt-[30px] sm:pt-[20px] md:pt-[53px]">
+      <div className="text-center mb-2 xss:mb-8">
         <h2 
           className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-[#1D4DE1]"
           style={{ fontWeight: 600 }}
@@ -145,7 +145,7 @@ const PopularRoutesSection = () => {
             {column.map((route, index) => (              <Link 
                 key={`${colIndex}-${index}`} 
                 href={route.url}
-                className="text-black hover:text-gray-700 hover:underline transition-colors text-[16px]"
+                className="text-black hover:text-gray-700 hover:underline transition-colors text-[14px] xss:text-[16px]"
                 style={{ fontWeight: 400 }}
               >
                 Vé máy bay {route.from} - {route.to}
@@ -189,10 +189,9 @@ const PopularRoutesSection = () => {
               ))}
             </div>
           ))}
-        </div>
-          {/* Custom scrollbar */}
+        </div>          {/* Custom scrollbar */}
         <div
-          className="relative h-[6px] bg-[#E8E8E8] rounded-full mt-6 cursor-pointer"
+          className="relative h-[6px] bg-[#E8E8E8] rounded-full mt-6 cursor-pointer mx-[110px] sm:mx-[80px] md:mx-[60px]"
           onClick={handleScrollbarClick}
         >
           {scrollbarWidth > 0 && (
