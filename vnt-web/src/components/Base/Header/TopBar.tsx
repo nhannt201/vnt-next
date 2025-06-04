@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 interface TopBarProps {
   searchOpen: boolean;
@@ -8,12 +9,13 @@ interface TopBarProps {
 }
 
 const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
+  const pathname = usePathname();
   const handleCallSupport = () => {
     window.location.href = 'tel:19003173';
   };
 
   return (
-    <div className="bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px] h-[50px] xss:h-[75px]">
+    <div className={`bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px] h-[50px] xss:h-[75px] ${pathname !== '/' ? 'hidden xss:block' : ''}`}>
       {/* Left side: Logo and Search */}
       <div className="h-full relative">
         {/* Logo with text - always show */}
