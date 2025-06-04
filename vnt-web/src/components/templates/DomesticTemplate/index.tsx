@@ -1,9 +1,9 @@
 
 import ExploreMoreSection from './ExploreMoreSection';
 import PopularRoutesSection from './PopularRoutesSection';
-import PopularDestinationsSection from './PopularDestinationsSection';
 import LatestRoutesSection from './LatestRoutesSection';
-import FlightBookingSection from '@/components/base/FlightBookingSection';
+import FlightBookingSection from '@/components/organisms/FlightBookingSection';
+import PopularDestinationsSection from '@/components/organisms/PopularDestinationsSection';
 
 function DomesticTemplate() {
   return (

@@ -1,9 +1,13 @@
-import FlightBookingSection from "@/components/base/FlightBookingSection";
+import FlightBookingSection from "@/components/organisms/FlightBookingSection";
+import HotFlightSection from "./HotFlightSection";
+import PopularDestinationsSection from "@/components/organisms/PopularDestinationsSection";
 
 function InternationalTemplate() {
   return (
     <>
         <FlightBookingSection/>
+        <HotFlightSection/>
+        <PopularDestinationsSection />
     </>
   );
 }
