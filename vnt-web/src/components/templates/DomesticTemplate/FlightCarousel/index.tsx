@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import FlightCard, { FlightCardProps } from '../FlightCard';
 import { motion } from 'framer-motion';
@@ -8,46 +8,12 @@ interface FlightCarouselProps {
   flights: FlightCardProps[];
 }
 
-const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
-  const carouselRef = useRef<HTMLDivElement>(null);
+const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {  const carouselRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  // Use a fixed width for consistent display
-  const [itemWidth, setItemWidth] = useState(270); 
-  const GAP_SIZE = 15; // Gap between cards in pixels
+    // Fixed constants to ensure consistent rendering
+  const GAP_SIZE = 14; // Fixed gap between cards in pixels
   const VISIBLE_ITEMS = 4; // Always show 4 items on desktop
-
-  // Update card width based on container width
-  useEffect(() => {
-    // Define the update function
-    const updateDimensions = () => {
-      if (carouselRef.current) {
-        const containerWidth = carouselRef.current.clientWidth;
-        
-        // Calculate width for 4 items with proper gaps
-        const totalGapSpace = GAP_SIZE * (VISIBLE_ITEMS - 1);
-        const calculatedItemWidth = Math.floor(
-          (containerWidth - totalGapSpace) / VISIBLE_ITEMS
-        );
-        
-        setItemWidth(calculatedItemWidth);
-      }
-    };
-
-    // Use requestAnimationFrame to ensure DOM is fully rendered
-    const rafId = requestAnimationFrame(() => {
-      // Initial calculation
-      updateDimensions();
-    });
-
-    // Add resize listener
-    window.addEventListener('resize', updateDimensions);
-
-    // Cleanup
-    return () => {
-      window.removeEventListener('resize', updateDimensions);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
+  const CARD_WIDTH = 260; // Fixed card width matching FlightCard's min-width
 
   const scroll = (direction: 'left' | 'right') => {
     // Always move exactly VISIBLE_ITEMS items (one page) at a time
@@ -86,17 +52,16 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
           ref={carouselRef}
           className="overflow-x-hidden py-4 w-full"
           initial={false}
-        >
-          <motion.div 
-            className="flex justify-between"
+        >          <motion.div 
+            className="flex"
             style={{ gap: `${GAP_SIZE}px` }}
-            animate={{ x: -currentIndex * (itemWidth + GAP_SIZE) }}
+            animate={{ x: -currentIndex * (CARD_WIDTH + GAP_SIZE) }}
             transition={{ type: "tween", duration: 0.3 }}
           >
             {flights.map((flight, index) => (
               <motion.div 
                 key={index} 
-                style={{ width: `${itemWidth}px` }} 
+                style={{ width: `${CARD_WIDTH}px` }}
                 className="flex-shrink-0"
               >
                 <FlightCard {...flight} />
