@@ -83,12 +83,24 @@ const sampleFlights = [
 
 const PartnerAirlinesSection = () => {
   return (
-    <div className="relative w-full pb-[75px]"    style={{
-            background: 'linear-gradient(to bottom, #3163fe 41%, white 41%)',
-            paddingBottom: '5%',
-          }}>
-      <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-        <h2 className="text-left text-white font-medium text-xl">
+    <div className="relative w-full pt-6 pb-[75px] md:pb-[5%]">
+      {/* Background styling for all devices */}
+      <div className="absolute inset-0 w-full h-full">
+        {/* Mobile/tablet gradient background */}
+        <div className="block md:hidden absolute inset-0 w-full h-full" 
+          style={{
+            background: 'linear-gradient(353.32deg, #3264FF 4.68%, #0032CD 94.21%)'
+          }}
+        ></div>
+        {/* Desktop background with partial blue */}
+        <div className="hidden md:block absolute inset-0 w-full h-full" 
+          style={{
+            background: 'linear-gradient(to bottom, #3163fe 45%, white 45%)'
+          }}
+        ></div>
+      </div>
+      <div className="relative w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
+        <h2 className="text-left font-medium text-xl text-white">
           Bay cùng hãng hàng không đối tác của chúng tôi
         </h2>
         <div className="w-full">
