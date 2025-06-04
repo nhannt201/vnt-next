@@ -1,6 +1,7 @@
 import BookingFormMobile from '@/components/form/BookingForm/Mobile';
-import PartnerAirlinesSection from './PartnerAirlinesSection';
+import RecentSearchSection from './RecentSearchSection';
 import PromotionsSection from './PromotionsSection';
+import ExploreMoreSection from './ExploreMoreSection';
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
 
 function DomesticTemplate() {
@@ -20,8 +21,10 @@ function DomesticTemplate() {
           />
         </div>
         {/* Partner Airlines Section with gradient background */}
-         <PartnerAirlinesSection />
+         <RecentSearchSection />
          <PromotionsSection />
+         {/* Explore More Flights Section */}
+         <ExploreMoreSection />
      
     </>
   );

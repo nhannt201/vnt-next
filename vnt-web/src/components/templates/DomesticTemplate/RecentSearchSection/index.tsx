@@ -81,7 +81,7 @@ const sampleFlights = [
   },
 ];
 
-const PartnerAirlinesSection = () => {
+const RecentSearchSection = () => {
   return (
     <div className="relative w-full pt-6 pb-5 xss:pb-[45px] md:pb-[5%]">
       {/* Background styling for all devices */}
@@ -101,7 +101,7 @@ const PartnerAirlinesSection = () => {
       </div>
       <div className="relative w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
         <h2 className="text-left font-medium text-xl text-white">
-          Bay cùng hãng hàng không đối tác của chúng tôi
+          Tìm kiếm gần đây
         </h2>
         <div className="w-full">
           <FlightCarousel flights={sampleFlights} />
@@ -111,4 +111,4 @@ const PartnerAirlinesSection = () => {
   );
 };
 
-export default PartnerAirlinesSection;
+export default RecentSearchSection;
