@@ -42,7 +42,7 @@ const AwardsBanner = ({ awards }: { awards: Award[] }) => {
   };
 
   return (
-    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto -mt-8 sm:-mt-12 md:mt-32 lg:-mt-12 relative">
+    <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto -mt-8 sm:-mt-12 md:mt-8 lg:-mt-12 relative">
       <div 
         className="h-auto md:h-[95px] w-full rounded-[15px] flex flex-wrap md:flex-nowrap items-center md:justify-between px-4 py-4 sm:px-6 md:px-8 lg:px-10 relative"
         style={{ 

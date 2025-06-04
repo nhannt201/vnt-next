@@ -1,6 +1,5 @@
 'use client';
 import Banner from './Banner';
-import BookingForm from './BookingForm';
 import AwardsBanner from './AwardsBanner';
 import PromotionBanner from './PromotionBanner';
 import AboutSection from './AboutSection';
@@ -11,6 +10,7 @@ import FlightImagesCarousel, { FlightImageProps } from './FlightImagesCarousel';
 import BookingBanner from './BookingBanner';
 import PartnersSection from './PartnersSection';
 import TestimonialsSection from './TestimonialsSection';
+import BookingForm from '@/components/form/BookingForm';
 
 const HomeTemplate = () => {
   // International flights from Vietnam data

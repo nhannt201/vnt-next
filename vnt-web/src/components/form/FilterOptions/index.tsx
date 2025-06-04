@@ -24,10 +24,14 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
   const [isMobile, setIsMobile] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Sync selectedCode with defaultCode when it changes
+  useEffect(() => {
+    setSelectedCode(defaultCode);
+  }, [defaultCode]);
   // Mobile detection
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth < 768);
     };
     handleResize();
     window.addEventListener('resize', handleResize);
@@ -64,7 +68,7 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
         <div 
           className="flex items-center gap-2 cursor-pointer px-4 h-[40px] hover:bg-gray-100 rounded-full border border-gray-200"
           onClick={() => setIsOpen(!isOpen)}        >
-          <Image src={icon} alt={alt} width={20} height={20} style={{ width: 'auto', height: 'auto' }} />
+          <Image src={icon} alt={alt} width={20} height={20} style={{ width: 'auto', height: 'auto' }} unoptimized/>
           <span className="text-base font-normal leading-none tracking-[0%]">{selectedOption?.label || selectedCode}</span>
           <ChevronDown 
             size={18} 
@@ -93,6 +97,7 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
                     width={20} 
                     height={20} 
                     style={{ width: 'auto', height: 'auto' }}
+                    unoptimized
                   />
                 )}
               </div>
@@ -135,6 +140,7 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
                       width={24} 
                       height={24} 
                       style={{ width: 'auto', height: 'auto' }}
+                      unoptimized
                     />
                   )}
                 </div>

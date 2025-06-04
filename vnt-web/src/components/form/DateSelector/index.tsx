@@ -34,11 +34,10 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
   const [displayDate, setDisplayDate] = useState<Date>(() => today);  
   const [selectedDateObj, setSelectedDateObj] = useState<Date | null>(() => today);
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
-
   // Mobile detection effect
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth < 768);
     };
     
     checkMobile();

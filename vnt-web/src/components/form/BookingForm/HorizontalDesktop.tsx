@@ -11,7 +11,7 @@ import { generateFlightSearchUrl, generateMultiCitySearchUrl, type FlightSearchP
 import  { type MultiCityLeg } from '@/components/form/MultiCityForm';
 import MultiCityFormHorizontal from '@/components/form/MultiCityForm/HorizontalVariant';
 
-const HorizontalBookingForm = () => {
+const HorizontalDesktop = () => {
   // State filter
   const [flightType, setFlightType] = useState<FlightType>('round-trip');
   const [seatClass, setSeatClass] = useState<SeatClass>('all');
@@ -109,20 +109,19 @@ const HorizontalBookingForm = () => {
       },
     ]);
   };
-
   return (
     <section className="w-full py-[30px] min-h-[479px] xss:py-[40px] bg-gradient-to-t from-[#3264FF] to-[#0032CD] [background-image:linear-gradient(353.32deg,_#3264FF_4.68%,_#0032CD_94.21%)]">
-      <div className="w-full max-w-[1260px] mx-auto px-4">
+      <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Heading và subheading giữ nguyên */}
         <div className="mb-6 text-start">
           <h2 className="font-extrabold text-3xl md:text-[32px] mb-2 text-white">
-            ĐỊA ĐIỂM THAM QUAN, HOẠT ĐỘNG VÀ TRẢI NGHIỆM
+            Tìm kiếm vé máy bay giá rẻ và đa dạng khung giờ bay
           </h2>
           <p className="font-semibold text-base text-white">
             Khám phá các hoạt động và địa điểm tham quan mới theo sở thích gu du lịch của bạn
           </p>
         </div>        {/* Form lọc vé máy bay nằm ngang */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 relative">
+        <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-5 md:p-6 lg:p-6 relative">
           {/* FilterOptions ngoài form để tránh submit không mong muốn */}
           <FilterOptions
             flightType={flightType}
@@ -158,92 +157,105 @@ const HorizontalBookingForm = () => {
                     Tìm kiếm
                   </button>
                 </div>
-              </>
-            ) : (
-              <div className="flex flex-col md:flex-row gap-3 w-full items-stretch mt-1">
-                {/* Location đi */}
-                <div
-                  className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
-                  onClick={() => setFromSelectorOpen(true)}
-                >
-                  <LocationSelector
-                    isOpen={fromSelectorOpen}
-                    onClose={() => setFromSelectorOpen(false)}
-                    onSelect={(locationCode) => {
-                      setFromLocationCode(locationCode);
-                      setFromSelectorOpen(false);
-                    }}
-                    currentLocationCode={fromLocationCode}
-                    label="Từ"
-                  />
-                </div>
-
-                {/* Nút đổi chiều */}
-                <div className="hidden md:flex items-center justify-center">
-                  <button
-                    type="button"
-                    tabIndex={-1}
-                    className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md cursor-pointer"
-                    onClick={switchLocations}
-                  >
-                    <RefreshCw size={20} color="white" />
-                  </button>
-                </div>
-
-                {/* Location đến */}
-                <div
-                  className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
-                  onClick={() => setToSelectorOpen(true)}
-                >
-                  <LocationSelector
-                    isOpen={toSelectorOpen}
-                    onClose={() => setToSelectorOpen(false)}
-                    onSelect={(locationCode) => {
-                      setToLocationCode(locationCode);
-                      setToSelectorOpen(false);
-                    }}
-                    currentLocationCode={toLocationCode}
-                    label="Đến"
-                  />
-                </div>
-
-                {/* Ngày đi */}
-                <div
-                  className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px]"
-                  onClick={() => setDepartureDateOpen(true)}
-                >
-                  <DateSelector
-                    isOpen={departureDateOpen}
-                    onClose={() => setDepartureDateOpen(false)}
-                    onSelect={handleDepartureDate}
-                    selectedDate={departureDate}
-                    label="Ngày đi"
-                  />
-                </div>
-
-                {/* Ngày về chỉ hiện nếu round-trip */}
-                {flightType === 'round-trip' && (
+              </>            ) : (              <div className="relative">
+                {/* Container với responsive layout tùy chỉnh */}
+                <div className="flex flex-col sm:flex-col md:flex-col xl:flex-row gap-3 w-full items-stretch mt-1">                  {/* Location đi */}
                   <div
-                    className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px]"
-                    onClick={() => setReturnDateOpen(true)}
+                    className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px] sm:min-w-[140px] md:min-w-[140px] lg:min-w-[130px] xl:min-w-[150px]"
+                    onClick={() => setFromSelectorOpen(true)}
+                  >
+                    <LocationSelector
+                      isOpen={fromSelectorOpen}
+                      onClose={() => setFromSelectorOpen(false)}
+                      onSelect={(locationCode) => {
+                        setFromLocationCode(locationCode);
+                        setFromSelectorOpen(false);
+                      }}
+                      currentLocationCode={fromLocationCode}
+                      label="Từ"
+                    />
+                  </div>                  {/* Mobile switch button for small tablets */}
+                  <div className="flex sm:flex md:flex xl:hidden items-center justify-center">
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      className="bg-[#1D4DE1] rounded-full p-2 w-8 h-8 flex items-center justify-center shadow-md cursor-pointer"
+                      onClick={switchLocations}
+                    >
+                      <RefreshCw size={16} color="white" />
+                    </button>
+                  </div>
+
+                  {/* Nút đổi chiều cho desktop */}
+                  <div className="hidden xl:flex items-center justify-center">
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      className="bg-[#1D4DE1] rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md cursor-pointer"
+                      onClick={switchLocations}
+                    >
+                      <RefreshCw size={20} color="white" />
+                    </button>
+                  </div>                  {/* Location đến */}
+                  <div
+                    className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px] sm:min-w-[140px] md:min-w-[140px] lg:min-w-[130px] xl:min-w-[150px]"
+                    onClick={() => setToSelectorOpen(true)}
+                  >
+                    <LocationSelector
+                      isOpen={toSelectorOpen}
+                      onClose={() => setToSelectorOpen(false)}
+                      onSelect={(locationCode) => {
+                        setToLocationCode(locationCode);
+                        setToSelectorOpen(false);
+                      }}
+                      currentLocationCode={toLocationCode}
+                      label="Đến"
+                    />
+                  </div>                  {/* Ngày đi */}
+                  <div
+                    className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[100px] sm:min-w-[110px] md:min-w-[110px] lg:min-w-[105px] xl:min-w-[120px]"
+                    onClick={() => setDepartureDateOpen(true)}
                   >
                     <DateSelector
-                      isOpen={returnDateOpen}
-                      onClose={() => setReturnDateOpen(false)}
-                      onSelect={handleReturnDate}
-                      selectedDate={returnDate}
-                      label="Ngày về"
+                      isOpen={departureDateOpen}
+                      onClose={() => setDepartureDateOpen(false)}
+                      onSelect={handleDepartureDate}
+                      selectedDate={departureDate}
+                      label="Ngày đi"
                     />
+                  </div>                  {/* Ngày về chỉ hiện nếu round-trip */}
+                  {flightType === 'round-trip' && (
+                    <div
+                      className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[100px] sm:min-w-[110px] md:min-w-[110px] lg:min-w-[105px] xl:min-w-[120px]"
+                      onClick={() => setReturnDateOpen(true)}
+                    >
+                      <DateSelector
+                        isOpen={returnDateOpen}
+                        onClose={() => setReturnDateOpen(false)}
+                        onSelect={handleReturnDate}
+                        selectedDate={returnDate}
+                        label="Ngày về"
+                      />
+                    </div>
+                  )}                  {/* Nút tìm kiếm cho desktop */}
+                  <div className="hidden xl:flex items-stretch min-w-[80px]">
+                    <button
+                      type="submit"
+                      className="bg-[#1D4DE1] text-white w-full h-full rounded-xl flex items-center justify-center hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer min-h-[50px]"
+                    >
+                      <Search size={20} color="white" />
+                    </button>
                   </div>
-                )}
+                </div>
 
-                {/* Nút tìm kiếm */}
-                <div className="flex items-stretch min-w-[80px]">
+                {/* Nút tìm kiếm cho mobile và tablet - đặt ở bottom right */}
+                <div className="flex xl:hidden justify-end mt-3">
                   <button
                     type="submit"
-                    className="bg-[#1D4DE1] text-white w-full h-full rounded-xl flex items-center justify-center hover:bg-[#1640C7] transition-colors duration-200 cursor-pointer"
+                    className="bg-[#1D4DE1] text-white px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 font-bold cursor-pointer"
                   >
-                    <Search size={24} color="white" />
+                    <Search size={20} color="white" />
+                    Tìm kiếm
                   </button>
                 </div>
               </div>
@@ -255,4 +267,4 @@ const HorizontalBookingForm = () => {
   );
 };
 
-export default HorizontalBookingForm;
+export default HorizontalDesktop;

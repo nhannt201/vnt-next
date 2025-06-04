@@ -20,8 +20,19 @@ type PassengerCount = {
   infants: number;
 };
 
-const BookingFormMobile = () => {
-  const [activeTab, setActiveTab] = useState('flight');
+// Define props interface
+interface BookingFormMobileProps {
+  defaultTab?: string;
+  showTabs?: boolean;
+  title?: string;
+}
+
+const BookingFormMobile = ({ 
+  defaultTab = 'flight',
+  showTabs = true,
+  title = 'Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets'
+}: BookingFormMobileProps = {}) => {
+  const [activeTab, setActiveTab] = useState(defaultTab);
   const [fromLocationCode, setFromLocationCode] = useState<string>(DEFAULT_LOCATIONS.SGN);
   const [toLocationCode, setToLocationCode] = useState<string>(DEFAULT_LOCATIONS.ICN);
   
@@ -76,56 +87,57 @@ const BookingFormMobile = () => {
   return (
     <div className="bg-white w-full overflow-hidden relative">      {/* Header */}
       <div className="bg-gradient-to-b from-[#1027C5] to-[#192366] text-white p-4 pb-6">
-        <h1 className="text-2xl font-bold mb-3">Du lịch khắp mọi nơi dễ dàng cùng Vietnam Tickets</h1>
-          {/* Tabs */}
-        <div className="flex gap-1 overflow-x-auto pb-2 scrollbar-hide">
-          {[
-            {
-              key: 'flight',
-              label: 'Vé máy bay',
-              icon: '/images/booking/airline-fly.svg',
-              alt: 'Vé máy bay',
-            },
-            {
-              key: 'tour',
-              label: 'Tour du lịch',
-              icon: '/images/booking/tour.svg',
-              alt: 'Tour du lịch',
-            },   
+        <h1 className="text-2xl font-bold mb-3">{title}</h1>        {/* Tabs */}
+        {showTabs && (
+          <div className="flex gap-1 overflow-x-auto pb-2 scrollbar-hide">
+            {[
               {
-              key: 'visa',
-              label: 'Dịch vụ visa',
-              icon: '/images/booking/passport.svg',
-              alt: 'Dịch vụ visa',
-            },
-            {
-              key: 'hotel',
-              label: 'Khách sạn',
-              icon: '/images/booking/hotel.svg',
-              alt: 'Khách sạn',
-            },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              className={`flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border text-sm w-auto ${
-          activeTab === tab.key
-            ? 'bg-white text-[#1D4DE1] border-white'
-            : 'bg-transparent text-white border-white/30'
-              }`}
-              style={{ minWidth: 'fit-content' }}
-              onClick={() => setActiveTab(tab.key)}
-            >
-              <Image
-          src={tab.icon}
-          alt={tab.alt}
-          width={16}
-          height={16}
-          className={activeTab === tab.key ? '' : 'filter brightness-0 invert'}
-              />
-              <span>{tab.label}</span>
-            </button>
-          ))}
-        </div>
+                key: 'flight',
+                label: 'Vé máy bay',
+                icon: '/images/booking/airline-fly.svg',
+                alt: 'Vé máy bay',
+              },
+              {
+                key: 'tour',
+                label: 'Tour du lịch',
+                icon: '/images/booking/tour.svg',
+                alt: 'Tour du lịch',
+              },   
+                {
+                key: 'visa',
+                label: 'Dịch vụ visa',
+                icon: '/images/booking/passport.svg',
+                alt: 'Dịch vụ visa',
+              },
+              {
+                key: 'hotel',
+                label: 'Khách sạn',
+                icon: '/images/booking/hotel.svg',
+                alt: 'Khách sạn',
+              },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                className={`flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border text-sm w-auto ${
+            activeTab === tab.key
+              ? 'bg-white text-[#1D4DE1] border-white'
+              : 'bg-transparent text-white border-white/30'
+                }`}
+                style={{ minWidth: 'fit-content' }}
+                onClick={() => setActiveTab(tab.key)}
+              >
+                <Image
+            src={tab.icon}
+            alt={tab.alt}
+            width={16}
+            height={16}
+            className={activeTab === tab.key ? '' : 'filter brightness-0 invert'}
+                />
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>      {/* Main Form Content */}
       <div className="p-3 bg-white rounded-t-3xl mt-[-15px]">        {/* Flight Type Options */}
         <div className="bg-gray-100 rounded-full p-0.5 flex mb-4">
