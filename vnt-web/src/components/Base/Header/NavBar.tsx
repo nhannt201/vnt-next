@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ReactSVG } from 'react-svg';
+import Image from 'next/image';
 
 interface MenuItem {
   href: string;
@@ -23,26 +24,28 @@ const NavBar: React.FC<NavBarProps> = ({ mobileMenuOpen, setMobileMenuOpen, menu
         <nav className="flex items-center">
           {/* Logo - stays on the left */}
           <div className="xss:py-4 xss:ml-[70px] mx-[20px] xss:mx-0 flex-shrink-0">            <Link href="/">
-              <div className="hidden xss:block">
-                <ReactSVG
+                <div className="hidden xss:block">
+                  <Image
                   src="/images/common/logo.svg"
+                  alt="Logo"
+                  width={234}
+                  height={55}
                   className="w-[234px] h-[55px]"
-                  beforeInjection={(svg) => {
-                    svg.setAttribute('width', '234');
-                    svg.setAttribute('height', '55');
-                  }}
-                />
-              </div>
-              <div className="block xss:hidden">
-                <ReactSVG
+                  priority
+                  unoptimized
+                  />
+                </div>
+                <div className="block xss:hidden">
+                  <Image
                   src="/images/common/logo.svg"
+                  alt="Logo"
+                  width={120}
+                  height={30}
                   className="w-[120px] h-[30px]"
-                  beforeInjection={(svg) => {
-                    svg.setAttribute('width', '120');
-                    svg.setAttribute('height', '30');
-                  }}
-                />
-              </div>
+                  priority
+                  unoptimized
+                  />
+                </div>
             </Link>
           </div>
           

@@ -127,12 +127,11 @@ const LocationSelector = ({
               ) : currentLocationCode}
           </div>
         </div>
-      </div>      {isOpen && (
-        <div
+      </div>      {isOpen && (        <div
           ref={selectorRef}
           className={isMobile 
             ? "fixed inset-0 z-50 flex flex-col bg-white" 
-            : "absolute top-[calc(100%+8px)] left-0 bg-white rounded-2xl w-full min-w-[420px] z-50 overflow-hidden"
+            : "absolute top-[calc(100%+8px)] left-0 bg-white rounded-2xl w-full min-w-[320px] max-w-[420px] z-50 overflow-hidden"
           }
           style={isMobile 
             ? {} 
@@ -177,14 +176,13 @@ const LocationSelector = ({
                   <Search size={20} color="#666" />
                 </div>
               </div>
-            </>
-          ) : (
-            <div className="bg-blue-600 px-4 py-3">
-              <div className="bg-white rounded-full flex items-center p-2 px-4">
+            </>          ) : (
+            <div className="bg-blue-600 px-3 py-2">
+              <div className="bg-white rounded-full flex items-center p-1.5 px-3">
                 <input
                   type="text"
                   placeholder="Chọn sân bay khởi hành..."
-                  className="flex-1 outline-none text-base"
+                  className="flex-1 outline-none text-sm"
                   onChange={handleSearchChange}
                   style={{
                     background: 'transparent',
@@ -193,13 +191,12 @@ const LocationSelector = ({
                     padding: 0,
                   }}
                 />
-                <Search size={20} color="#666" />
+                <Search size={18} color="#666" />
               </div>
             </div>
           )}
-            {/* Location list with simplified UI */}
-          <div
-            className={isMobile ? "flex-1 overflow-y-auto" : "overflow-y-auto max-h-[400px]"}
+            {/* Location list with simplified UI */}          <div
+            className={isMobile ? "flex-1 overflow-y-auto" : "overflow-y-auto max-h-[300px]"}
             style={{
               scrollbarWidth: 'thin',
               msOverflowStyle: 'none',
@@ -222,37 +219,35 @@ const LocationSelector = ({
             `}</style>
             
             {/* Show all locations */}
-            {filteredLocations.length > 0 ? (
-              filteredLocations.map((location) => (                <div
+            {filteredLocations.length > 0 ? (              filteredLocations.map((location) => (                <div
                   key={location.code}
-                  className="flex items-center justify-between py-3 px-4 hover:bg-gray-50 cursor-pointer"
+                  className="flex items-center justify-between py-2 px-3 hover:bg-gray-50 cursor-pointer"
                   onClick={() => handleSelect(location.code)}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-6">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-5">
                       <Flag
                         code={location.countryCode}
-                        height="24"
+                        height="20"
                         fallback={<span className="text-xs">{location.countryCode}</span>}
                       />
                     </div>
                     <div>
-                      <span className="font-medium">{location.cityName} </span>
-                      <span className="text-gray-500">{location.code}</span>
+                      <span className="font-medium text-sm">{location.cityName} </span>
+                      <span className="text-gray-500 text-sm">{location.code}</span>
                     </div>
                   </div>                  {currentLocationCode === location.code && (
                     <Image 
                       src="/images/common/check.svg" 
                       alt="Selected" 
-                      width={18} 
-                      height={18}
+                      width={16} 
+                      height={16}
                       style={{ width: 'auto', height: 'auto' }}
                     />
                   )}
                 </div>
-              ))
-            ) : (
-              <div className="py-4 text-center text-gray-500">
+              ))            ) : (
+              <div className="py-3 text-center text-gray-500 text-sm">
                 Không tìm thấy địa điểm phù hợp
               </div>
             )}

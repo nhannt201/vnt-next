@@ -420,55 +420,51 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
   // Desktop dropdown (original design)
   return (
     <>
-      {renderDateDisplay()}      
-      <div 
+      {renderDateDisplay()}        <div 
         ref={datePickerRef}
-        className="absolute top-full left-0 mt-2 bg-white rounded-2xl w-full min-w-[420px] z-30 overflow-hidden"
+        className="absolute top-full left-0 mt-2 bg-white rounded-2xl w-full min-w-[320px] max-w-[420px] z-30 overflow-hidden"
         style={{ fontFamily: 'Roboto', boxShadow: '0px 0px 10px 0px #00000026' }}
-      >
-        <div className="px-5 pt-5 pb-5">
-          <h3 className="font-medium text-lg mb-5" style={{ fontSize: '18px', lineHeight: '100%', letterSpacing: '1%' }}>
+      >        <div className="px-3 pt-3 pb-3">
+          <h3 className="font-medium text-base mb-3" style={{ fontSize: '16px', lineHeight: '100%', letterSpacing: '1%' }}>
             Chọn ngày khởi hành linh hoạt
           </h3>
-          <div className="w-[calc(100%+40px)] mb-6 relative -mx-5">
-            <div className="w-full h-[1px] bg-gray-200 absolute top-0 left-0"></div>
-            <div className="flex justify-between items-center px-5 py-3 shadow-[0_2px_4px_rgba(0,0,0,0.05)] w-full">
+          <div className="w-[calc(100%+24px)] mb-4 relative -mx-3">            <div className="w-full h-[1px] bg-gray-200 absolute top-0 left-0"></div>
+            <div className="flex justify-between items-center px-3 py-2 shadow-[0_2px_4px_rgba(0,0,0,0.05)] w-full">
               <div className="pl-1">
                 <button 
-                  className="w-8 h-8 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
+                  className="w-7 h-7 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
                   onClick={prevMonth}
-                  style={{ width: '32px', height: '32px' }}
+                  style={{ width: '28px', height: '28px' }}
                 >
-                  <ChevronLeft size={16} className="text-gray-600" />
+                  <ChevronLeft size={14} className="text-gray-600" />
                 </button>
               </div>
               <h3 style={{ 
                 fontWeight: 500,
-                fontSize: '16px',
-                lineHeight: '24px',
+                fontSize: '14px',
+                lineHeight: '20px',
                 letterSpacing: '0.38px'
               }}>{formattedMonth}</h3>
               <div className="pr-1">
                 <button 
-                  className="w-8 h-8 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
+                  className="w-7 h-7 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
                   onClick={nextMonth}
-                  style={{ width: '32px', height: '32px' }}
-                >
-                  <ChevronRight size={16} className="text-gray-600" />
+                  style={{ width: '28px', height: '28px' }}
+                >                  <ChevronRight size={14} className="text-gray-600" />
                 </button>
               </div>
             </div>
           </div>
 
           {/* Days of week header */}
-          <div className="grid grid-cols-7 mb-4">
+          <div className="grid grid-cols-7 mb-2">
             {dayLabels.map((day, index) => (
               <div 
                 key={index} 
                 className={`text-center font-semibold ${
                   index >= 5 ? 'text-pink-500' : 'text-blue-500'
                 }`}
-                style={{ fontSize: '16px', lineHeight: '24px', letterSpacing: '0.38px' }}
+                style={{ fontSize: '13px', lineHeight: '18px', letterSpacing: '0.38px' }}
               >
                 {day}
               </div>
@@ -510,8 +506,7 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
               } else if (isCurrent) {
                 bgColor = 'bg-amber-200'; // Current day is yellow/amber
               }
-              
-              // Create hover class conditionally - don't apply hover effect to selected date
+                // Create hover class conditionally - don't apply hover effect to selected date
               const hoverClass = isSelected ? '' : 'hover:bg-blue-100';
               
               // Fixed day cell styling
@@ -523,11 +518,11 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
                   onMouseEnter={() => !isSelected && setHoverDate(day)}
                   onMouseLeave={() => !isSelected && setHoverDate(null)}
                   style={{ 
-                    height: '50px', 
+                    height: '35px', 
                     borderRadius: '5px',
                     fontWeight: 600,
-                    fontSize: '16px',
-                    lineHeight: '24px',
+                    fontSize: '14px',
+                    lineHeight: '20px',
                     letterSpacing: '0.38px',
                   }}
                 >
@@ -539,23 +534,22 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
                   )}
                 </div>
               );
-            })}
-          </div>
+            })}          </div>
           
-          <div className="bg-white rounded-lg mt-6">
+          <div className="bg-white rounded-lg mt-4">
             <div style={{ 
               fontFamily: 'Roboto',
               fontWeight: 500,
-              fontSize: '16px',
+              fontSize: '14px',
               lineHeight: '100%',
               letterSpacing: '0%',
-              paddingTop: '20px'
+              paddingTop: '16px'
             }}>
               {formatSelectedDate()}
-            </div>            <div className="mt-4 text-[#A1A1A1] text-left" style={{ 
+            </div>            <div className="mt-3 text-[#A1A1A1] text-left" style={{ 
               fontFamily: 'Roboto',
               fontWeight: 500,
-              fontSize: '14px',
+              fontSize: '12px',
               lineHeight: '100%',
               letterSpacing: '0%'
             }}>
@@ -563,8 +557,7 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
             </div>
           
             <button 
-              className="w-full py-4 text-white font-semibold rounded cursor-pointer hover:bg-blue-700 mt-4"
-              onClick={(e) => {
+              className="w-full py-3 text-white font-semibold rounded cursor-pointer hover:bg-blue-700 mt-3"              onClick={(e) => {
                 // Stop event propagation to prevent any parent handlers from triggering
                 e.stopPropagation();
                 handleConfirm();
@@ -572,7 +565,7 @@ const DateSelector = ({ isOpen, onClose, onSelect, selectedDate, label }: DateSe
               style={{
                 background: '#3264FF',
                 fontWeight: 600,
-                fontSize: '18px',
+                fontSize: '16px',
                 lineHeight: '100%',
                 letterSpacing: '0%',
                 borderRadius: '5px'
