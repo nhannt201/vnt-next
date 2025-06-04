@@ -1,7 +1,7 @@
 
 import ExploreMoreSection from './ExploreMoreSection';
 import PopularRoutesSection from './PopularRoutesSection';
-import LatestRoutesSection from './LatestRoutesSection';
+import LatestRoutesSection from '@/components/organisms/LatestRoutesSection';
 import FlightBookingSection from '@/components/organisms/FlightBookingSection';
 import PopularDestinationsSection from '@/components/organisms/PopularDestinationsSection';
 

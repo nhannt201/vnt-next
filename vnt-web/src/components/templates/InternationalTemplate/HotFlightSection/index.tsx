@@ -22,18 +22,16 @@ const HotFlightSection = () => {
   }, []);
 
   // Get current banner content
-  const currentBanner = bannerContents[activeBannerIndex];
-
-  return (
-    <div className="w-full bg-white py-8">
+  const currentBanner = bannerContents[activeBannerIndex];  return (
+    <div className="w-full bg-white py-6 sm:py-8">
       <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
-        <h2 className="text-left font-semibold text-[23px] mb-5 text-[#CC0228]">
+        <h2 className="text-left font-semibold text-[16px] sm:text-[20px] md:text-[23px] mb-4 sm:mb-5 text-[#CC0228]">
           Vé máy bay HOT nhất tháng 4 này
         </h2>
         
-        <div className="flex flex-col md:flex-row gap-[18px]">
+        <div className="flex flex-col lg:flex-row gap-5 sm:gap-[18px]">
           {/* Left column - Hot destination banner */}
-          <div className="flex-1 w-full md:w-auto">
+          <div className="w-full lg:w-[45%]">
             <DestinationBanner 
               imageUrl={currentBanner.leftImage}
               isAnimating={isAnimating}
@@ -41,7 +39,7 @@ const HotFlightSection = () => {
           </div>
           
           {/* Right column - Hot flights */}
-          <div className="flex-1 w-full md:w-auto">
+          <div className="w-full lg:w-[55%] flex">
             <FlightGrid 
               title={currentBanner.title}
               flights={currentBanner.flights}
