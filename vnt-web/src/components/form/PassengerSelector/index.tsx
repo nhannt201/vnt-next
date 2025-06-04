@@ -43,13 +43,14 @@ const PassengerSelector = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Handle click outside to close dropdown
+  // Handle click outside to close dropdown (only for desktop)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node) &&
-        isOpen
+        isOpen &&
+        !isMobile // Only apply click outside logic for desktop
       ) {
         if (onClose) {
           onClose();
@@ -63,7 +64,7 @@ const PassengerSelector = ({
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, isMobile]);
 
   // Update internal state when initialValues change
   useEffect(() => {
