@@ -3,6 +3,7 @@ import RecentSearchSection from './RecentSearchSection';
 import PromotionsSection from './PromotionsSection';
 import ExploreMoreSection from './ExploreMoreSection';
 import PopularRoutesSection from './PopularRoutesSection';
+import PopularDestinationsSection from './PopularDestinationsSection';
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
 
 function DomesticTemplate() {
@@ -28,6 +29,8 @@ function DomesticTemplate() {
          <ExploreMoreSection />
           {/* Popular Flight Routes Section */}
          <PopularRoutesSection />
+         {/* Popular Destinations Section */}
+         <PopularDestinationsSection />
      
     </>
   );

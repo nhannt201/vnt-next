@@ -148,7 +148,7 @@ const ExploreMoreSection = () => {
           {/* Button at the bottom */}
           <div className="mt-auto">
             <Link href={card.link}>
-              <button className="w-full py-1 sm:py-1.5 md:py-2 bg-[#3264FF] text-white rounded-[50px] text-[9px] sm:text-xs md:text-sm font-medium hover:bg-blue-600 transition-colors duration-300">
+              <button className="w-full py-1 sm:py-1.5 md:py-2 bg-[#3264FF] text-white rounded-[50px] text-[9px] sm:text-xs md:text-sm font-medium hover:bg-blue-600 transition-colors duration-300 cursor-pointer">
                 Xem ngay
               </button>
             </Link>

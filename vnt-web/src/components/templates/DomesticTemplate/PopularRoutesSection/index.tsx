@@ -133,7 +133,7 @@ const PopularRoutesSection = () => {
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pb-[60px] pt-[30px] sm:pt-[40px] md:pt-[53px]">
       <div className="text-center mb-8">
         <h2 
-          className="text-[23px] font-semibold text-[#1D4DE1]"
+          className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-[#1D4DE1]"
           style={{ fontWeight: 600 }}
         >
           Chặng bay nổi bật
@@ -153,7 +153,9 @@ const PopularRoutesSection = () => {
             ))}
           </div>
         ))}
-      </div>      {/* Mobile view - horizontal scrolling */}
+      </div>     
+      
+       {/* Mobile view - horizontal scrolling */}
       <div className="relative lg:hidden">
         {/* Scrollable container */}
         <div 
