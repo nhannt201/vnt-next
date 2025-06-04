@@ -11,7 +11,7 @@ export interface FlightSearchParams {
     infants: number;
   };
   flightType: 'round-trip' | 'one-way' | 'multi-city';
-  seatClass: 'economy' | 'premium-economy' | 'business' | 'first';
+  seatClass: 'all' | 'economy' | 'premium-economy' | 'business' | 'first';
 }
 
 // Interface for individual leg in multi-city search (for URL generation)
@@ -36,7 +36,7 @@ export interface MultiCitySearchParams {
     children: number;
     infants: number;
   };
-  seatClass: 'economy' | 'premium-economy' | 'business' | 'first';
+  seatClass: 'all' | 'economy' | 'premium-economy' | 'business' | 'first';
 }
 
 /**
@@ -92,9 +92,13 @@ export const formatPassengersForUrl = (passengers: {
 /**
  * Map seat class to dtcpc parameter value
  * @param seatClass - Seat class selection
- * @returns dtcpc parameter value
+ * @returns dtcpc parameter value, or null if 'all' is selected
  */
-export const mapSeatClassToDtcpc = (seatClass: 'economy' | 'premium-economy' | 'business' | 'first'): string => {
+export const mapSeatClassToDtcpc = (seatClass: 'all' | 'economy' | 'premium-economy' | 'business' | 'first'): string | null => {
+  if (seatClass === 'all') {
+    return null; // Don't include dtcpc parameter for 'all'
+  }
+  
   const mapping = {
     'economy': 'ECONOMY',
     'premium-economy': 'PREMIUM_ECONOMY',
@@ -119,11 +123,11 @@ export const generateFlightSearchUrl = (params: FlightSearchParams): string => {
   if (flightType === 'round-trip' && returnDate) {
     const formattedReturnDate = formatDateForUrl(returnDate);
     const dtcr = `${fromLocationCode}${toLocationCode}${formattedDepartureDate}-${toLocationCode}${fromLocationCode}${formattedReturnDate}`;
-    return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}&dtcpc=${dtcpc}`;
+    return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}${dtcpc ? `&dtcpc=${dtcpc}` : ''}`;
   } else {
     // One-way flight
     const dtcr = `${fromLocationCode}${toLocationCode}${formattedDepartureDate}`;
-    return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}&dtcpc=${dtcpc}`;
+    return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}${dtcpc ? `&dtcpc=${dtcpc}` : ''}`;
   }
 };
 
@@ -143,7 +147,7 @@ export const generateMultiCitySearchUrl = (params: MultiCitySearchParams): strin
     return `${leg.from}${leg.to}${formattedDate}`;
   }).join('-');
   
-  return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}&dtcpc=${dtcpc}`;
+  return `/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${passengerCount}${dtcpc ? `&dtcpc=${dtcpc}` : ''}`;
 };
 
 /**
@@ -224,34 +228,3 @@ export const parsePassengersFromUrl = (dtcp: string): {
     infants: parseInt(dtcp[2]) || 0,
   };
 };
-
-/**
- * Example usage:
- * 
- * // Round-trip flight: HAN to DAD on 06/06/2025, return on 09/06/2025, 1 adult
- * const roundTripParams: FlightSearchParams = {
- *   fromLocationCode: 'HAN',
- *   toLocationCode: 'DAD',
- *   departureDate: 'T7, 6 Th6',
- *   returnDate: 'T2, 9 Th6',
- *   passengers: { adults: 1, children: 0, infants: 0 },
- *   flightType: 'round-trip',
- *   seatClass: 'economy'
- * };
- * 
- * console.log(generateFlightSearchUrl(roundTripParams));
- * // Output: /danh-sach-chuyen-bay?dtcr=HANDAD06062025-DADHAN09062025&dtcp=100
- * * // Multi-city flight
- * const multiCityParams: MultiCitySearchParams = {
- *   legs: [
- *     { from: 'HAN', to: 'DAD', date: 'T7, 6 Th6' },
- *     { from: 'DAD', to: 'SGN', date: 'T2, 9 Th6' },
- *     { from: 'SGN', to: 'HAN', date: 'T5, 12 Th6' }
- *   ],
- *   passengers: { adults: 2, children: 1, infants: 0 },
- *   seatClass: 'economy'
- * };
- * 
- * console.log(generateMultiCitySearchUrl(multiCityParams));
- * // Output: /danh-sach-chuyen-bay?dtcr=HANDAD06062025-DADSGN09062025-SGNHAN12062025&dtcp=210
- */

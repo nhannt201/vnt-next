@@ -3,18 +3,24 @@ import { useState } from 'react';
 import { Search, RefreshCw, Plus } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOptions';
+import FilterOptions, { FlightType, SeatClass, PassengerCount } from '@/components/form/FilterOptions';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
-import { generateFlightSearchUrl, generateMultiCitySearchUrl, createDefaultMultiCityLegs, type FlightSearchParams, type MultiCitySearchParams } from '@/utils/flightParams';
-import MultiCityForm, { type MultiCityLeg } from '@/components/form/MultiCityForm';
+import { generateFlightSearchUrl, generateMultiCitySearchUrl, type FlightSearchParams, type MultiCitySearchParams } from '@/utils/flightParams';
+import  { type MultiCityLeg } from '@/components/form/MultiCityForm';
 import MultiCityFormHorizontal from '@/components/form/MultiCityForm/HorizontalVariant';
 
 const HorizontalBookingForm = () => {
   // State filter
   const [flightType, setFlightType] = useState<FlightType>('round-trip');
-  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+  const [seatClass, setSeatClass] = useState<SeatClass>('all');
+  // State for passengers
+  const [passengerCount, setPassengerCount] = useState<PassengerCount>({
+    adults: 1,
+    children: 0,
+    infants: 0
+  });
   // Multi-city state
   const currentDate = new Date();
   const formattedCurrentDate = format(currentDate, 'EEEEEE, d MMM', { locale: vi })
@@ -56,7 +62,6 @@ const HorizontalBookingForm = () => {
     setReturnDate(date);
     setReturnDateOpen(false);
   };
-
   // Xử lý submit search
   const handleSearch = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -67,7 +72,7 @@ const HorizontalBookingForm = () => {
           to: leg.to,
           date: leg.date
         })),
-        passengers: { adults: 1, children: 0, infants: 0 },
+        passengers: passengerCount,
         seatClass
       };
       const searchUrl = generateMultiCitySearchUrl(multiCityParams);
@@ -80,7 +85,7 @@ const HorizontalBookingForm = () => {
         toLocationCode,
         departureDate,
         returnDate: flightType === 'round-trip' ? returnDate : undefined,
-        passengers: { adults: 1, children: 0, infants: 0 },
+        passengers: passengerCount,
         flightType,
         seatClass,
       };
@@ -116,19 +121,19 @@ const HorizontalBookingForm = () => {
           <p className="font-semibold text-base text-white">
             Khám phá các hoạt động và địa điểm tham quan mới theo sở thích gu du lịch của bạn
           </p>
-        </div>
-
-        {/* Form lọc vé máy bay nằm ngang */}
+        </div>        {/* Form lọc vé máy bay nằm ngang */}
         <div className="bg-white rounded-2xl shadow-lg p-6 relative">
-          <form className="flex flex-col gap-3" onSubmit={handleSearch}>
-            {/* FilterOptions trên đầu, cùng trong form */}
-            <FilterOptions
-              flightType={flightType}
-              seatClass={seatClass}
-              onFlightTypeChange={setFlightType}
-              onSeatClassChange={setSeatClass}
-            />
-
+          {/* FilterOptions ngoài form để tránh submit không mong muốn */}
+          <FilterOptions
+            flightType={flightType}
+            seatClass={seatClass}
+            passengerCount={passengerCount}
+            onFlightTypeChange={setFlightType}
+            onSeatClassChange={setSeatClass}
+            onPassengerChange={setPassengerCount}
+          />
+          
+          <form className="flex flex-col gap-3 mt-3" onSubmit={handleSearch}>
             {/* Multi-city form */}
             {flightType === 'multi-city' ? (
               <>

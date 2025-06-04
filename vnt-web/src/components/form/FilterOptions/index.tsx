@@ -147,18 +147,29 @@ const FilterOption = ({ icon, options, defaultCode, alt, onSelect }: FilterOptio
   );
 };
 
+// Define types for PassengerCount
+type PassengerCount = {
+  adults: number;
+  children: number;
+  infants: number;
+};
+
 type FilterOptionsProps = {
   flightType?: FlightType;
   seatClass?: SeatClass;
+  passengerCount?: PassengerCount;
   onFlightTypeChange?: (flightType: FlightType) => void;
   onSeatClassChange?: (seatClass: SeatClass) => void;
+  onPassengerChange?: (passengers: PassengerCount) => void;
 };
 
 const FilterOptions = ({ 
   flightType = 'round-trip', 
-  seatClass = 'economy',
+  seatClass = 'all',
+  passengerCount = { adults: 1, children: 0, infants: 0 },
   onFlightTypeChange,
-  onSeatClassChange 
+  onSeatClassChange,
+  onPassengerChange
 }: FilterOptionsProps = {}) => {
   const handleFlightTypeSelect = (code: string) => {
     if (onFlightTypeChange) {
@@ -172,7 +183,8 @@ const FilterOptions = ({
     }
   };
 
-  return (    <div className="flex gap-6 items-center flex-wrap">
+  return (
+    <div className="flex gap-6 items-center flex-wrap">
       <FilterOption 
         icon="/images/booking/round-fly.svg" 
         options={FLIGHT_TYPE_OPTIONS}
@@ -180,7 +192,10 @@ const FilterOptions = ({
         alt="Loại chuyến bay"
         onSelect={handleFlightTypeSelect}
       />
-      <PassengerSelector />
+      <PassengerSelector 
+        onConfirm={onPassengerChange}
+        initialValues={passengerCount}
+      />
       <FilterOption 
         icon="/images/booking/seat.svg" 
         options={SEAT_CLASS_OPTIONS}
@@ -195,9 +210,9 @@ const FilterOptions = ({
 export default FilterOptions;
 
 // Export types for use in other components
-export type { OptionItem };
+export type { OptionItem, PassengerCount };
 export type FlightType = 'round-trip' | 'one-way' | 'multi-city';
-export type SeatClass = 'economy' | 'premium-economy' | 'business' | 'first';
+export type SeatClass = 'all' | 'economy' | 'premium-economy' | 'business' | 'first';
 
 // Re-export constants and helpers
 export { 

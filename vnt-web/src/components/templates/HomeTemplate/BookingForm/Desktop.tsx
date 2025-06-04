@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Search, RefreshCw } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import FilterOptions, { FlightType, SeatClass } from '@/components/form/FilterOptions';
+import FilterOptions, { FlightType, SeatClass, PassengerCount } from '@/components/form/FilterOptions';
 import LocationSelector from '@/components/form/LocationSelector';
 import DateSelector from '@/components/form/DateSelector';
 import { DEFAULT_LOCATIONS } from '@/components/form/LocationSelector/utils';
@@ -24,10 +24,17 @@ const BookingFormDesktop = () => {
     const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
   const [returnDate, setReturnDate] = useState(formattedCurrentDate);
   const [isCombo, setIsCombo] = useState(false);
-  
   // State for flight options
   const [flightType, setFlightType] = useState<FlightType>('round-trip');
-  const [seatClass, setSeatClass] = useState<SeatClass>('economy');  // Multi-city state
+  const [seatClass, setSeatClass] = useState<SeatClass>('all');
+    // State for passengers
+  const [passengerCount, setPassengerCount] = useState<PassengerCount>({
+    adults: 1,
+    children: 0,
+    infants: 0
+  });
+  
+  // Multi-city state
   const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() =>
     createDefaultMultiCityLegs(DEFAULT_LOCATIONS.SGN, formattedCurrentDate)
   );
@@ -135,13 +142,14 @@ const BookingFormDesktop = () => {
           </div>
         </div>
         
-        {/* Filter options */}
-        <FilterOptions 
+        {/* Filter options */}        <FilterOptions 
           flightType={flightType}
           seatClass={seatClass}
+          passengerCount={passengerCount}
           onFlightTypeChange={setFlightType}
           onSeatClassChange={setSeatClass}
-        />        {/* Search form */}
+          onPassengerChange={setPassengerCount}
+        />{/* Search form */}
         <div className="grid grid-cols-1 gap-4">
           {/* Multi-city form (only shown for multi-city flight type) */}
           {flightType === 'multi-city' ? (
@@ -272,7 +280,7 @@ const BookingFormDesktop = () => {
                       to: leg.to,
                       date: leg.date
                     })),
-                    passengers: { adults: 1, children: 0, infants: 0 }, // Default passengers
+                    passengers: passengerCount,
                     seatClass: seatClass
                   };
                   searchUrl = generateMultiCitySearchUrl(multiCityParams);
@@ -282,7 +290,7 @@ const BookingFormDesktop = () => {
                     toLocationCode,
                     departureDate,
                     returnDate: flightType === 'round-trip' ? returnDate : undefined,
-                    passengers: { adults: 1, children: 0, infants: 0 }, // Default passengers
+                    passengers: passengerCount,
                     flightType,
                     seatClass
                   };

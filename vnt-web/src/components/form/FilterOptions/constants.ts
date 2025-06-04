@@ -7,6 +7,7 @@ export const FLIGHT_TYPE_OPTIONS = [
 
 // Seat class options
 export const SEAT_CLASS_OPTIONS = [
+  { code: 'all', label: 'Tất cả' },
   { code: 'economy', label: 'Phổ thông' },
   { code: 'premium-economy', label: 'Phổ thông đặc biệt' },
   { code: 'business', label: 'Thương gia' },
@@ -31,5 +32,5 @@ export const getFlightTypeCode = (label: string): string => {
 
 export const getSeatClassCode = (label: string): string => {
   const option = SEAT_CLASS_OPTIONS.find(opt => opt.label === label);
-  return option?.code || 'economy';
+  return option?.code || 'all';
 };

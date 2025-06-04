@@ -38,7 +38,7 @@ const BookingFormMobile = () => {
     adults: 1,
     children: 0,
     infants: 0
-  });  const [seatClass, setSeatClass] = useState<SeatClass>('economy');
+  });  const [seatClass, setSeatClass] = useState<SeatClass>('all');
     // Multi-city state
   const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() =>
     createDefaultMultiCityLegs(DEFAULT_LOCATIONS.SGN, formattedCurrentDate)
