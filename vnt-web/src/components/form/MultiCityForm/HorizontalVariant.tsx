@@ -41,11 +41,9 @@ const MultiCityFormHorizontal = ({ legs, onLegsChange }: MultiCityFormHorizontal
   };
   return (
     <div className="flex flex-col gap-3">
-      {legs.map((leg) => (
-        <div key={leg.id} className="flex flex-col md:flex-row gap-3 w-full items-stretch">
-          {/* From */}
+      {legs.map((leg) => (        <div key={leg.id} className="flex flex-col md:flex-row gap-3 w-full items-stretch">          {/* From */}
           <div
-            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
+            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[90px]"
             onClick={() => openSelector(leg.id, 'from')}
           >
             <LocationSelector
@@ -70,11 +68,9 @@ const MultiCityFormHorizontal = ({ legs, onLegsChange }: MultiCityFormHorizontal
             >
               <RefreshCw size={20} color="white" />
             </button>
-          </div>
-
-          {/* To */}
+          </div>          {/* To */}
           <div
-            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[150px]"
+            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[90px]"
             onClick={() => openSelector(leg.id, 'to')}
           >
             <LocationSelector
@@ -87,11 +83,9 @@ const MultiCityFormHorizontal = ({ legs, onLegsChange }: MultiCityFormHorizontal
               currentLocationCode={leg.to}
               label="Đến"
             />
-          </div>
-
-          {/* Date */}
+          </div>          {/* Date */}
           <div
-            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[120px]"
+            className="flex-1 relative border border-gray-300 rounded-xl p-3 cursor-pointer min-w-[70px]"
             onClick={() => openSelector(leg.id, 'date')}
           >
             <DateSelector
@@ -104,19 +98,22 @@ const MultiCityFormHorizontal = ({ legs, onLegsChange }: MultiCityFormHorizontal
               selectedDate={leg.date}
               label="Ngày đi"
             />
-          </div>          {/* Remove button */}
-          {legs.length > 1 && (
-            <div className="flex items-center justify-center">
-              <button
-                type="button"
-                className="bg-red-50 hover:bg-red-100 text-red-500 hover:text-red-700 transition-all duration-200 p-2 rounded-xl border border-red-200 hover:border-red-300 hover:shadow-sm cursor-pointer"
-                title="Xóa chặng bay"
-                onClick={() => removeLeg(leg.id)}
-              >
-                <X size={16} />
-              </button>
-            </div>
-          )}
+          </div>          {/* Remove button - always show */}
+          <div className="flex items-stretch justify-center w-18">
+            <button
+              type="button"
+              className={`transition-all duration-200 rounded-xl border flex items-center justify-center w-full h-full ${
+                legs.length > 1 
+                  ? 'bg-red-50 hover:bg-red-100 text-red-500 hover:text-red-700 border-red-200 hover:border-red-300 hover:shadow-sm cursor-pointer' 
+                  : 'bg-gray-50 text-gray-300 border-gray-200 cursor-not-allowed'
+              }`}
+              title={legs.length > 1 ? "Xóa chặng bay" : "Cần ít nhất 1 chặng bay"}
+              onClick={() => legs.length > 1 && removeLeg(leg.id)}
+              disabled={legs.length <= 1}
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
       ))}
     </div>

@@ -144,7 +144,7 @@ const HorizontalBookingForm = () => {
                 <div className="flex justify-end gap-2 mt-4">
                   <button
                     type="button"
-                    className="flex items-center gap-1 px-4 py-2 rounded-xl border border-[#1D4DE1] text-[#1D4DE1] font-semibold hover:bg-[#F0F4FF] transition"
+                    className="flex items-center gap-1 px-4 py-2 rounded-xl border border-[#1D4DE1] text-[#1D4DE1] font-semibold hover:bg-[#F0F4FF] transition cursor-pointer"
                     onClick={handleAddLeg}
                   >
                     <Plus size={18} />
@@ -152,7 +152,7 @@ const HorizontalBookingForm = () => {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#1D4DE1] text-white px-6 py-2 rounded-xl flex items-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 font-bold"
+                    className="bg-[#1D4DE1] text-white px-6 py-2 rounded-xl flex items-center gap-2 hover:bg-[#1640C7] transition-colors duration-200 font-bold cursor-pointer"
                   >
                     <Search size={20} color="white" />
                     Tìm kiếm
