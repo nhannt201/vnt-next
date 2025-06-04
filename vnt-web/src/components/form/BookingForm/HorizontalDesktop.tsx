@@ -110,7 +110,7 @@ const HorizontalDesktop = () => {
     ]);
   };
   return (
-    <section className="w-full py-[30px] min-h-[479px] xss:py-[40px] bg-gradient-to-t from-[#3264FF] to-[#0032CD] [background-image:linear-gradient(353.32deg,_#3264FF_4.68%,_#0032CD_94.21%)]">
+    <section className="w-full py-[30px] min-h-[250px] xss:py-[40px] bg-gradient-to-t from-[#3264FF] to-[#0032CD] [background-image:linear-gradient(0deg, #3264FF, #0032CD)]">
       <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Heading và subheading giữ nguyên */}
         <div className="mb-6 text-start">
