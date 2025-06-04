@@ -83,7 +83,7 @@ const sampleFlights = [
 
 const PartnerAirlinesSection = () => {
   return (
-    <div className="relative w-full pt-6 pb-[75px] md:pb-[5%]">
+    <div className="relative w-full pt-6 pb-5 xss:pb-[45px] md:pb-[5%]">
       {/* Background styling for all devices */}
       <div className="absolute inset-0 w-full h-full">
         {/* Mobile/tablet gradient background */}
@@ -95,7 +95,7 @@ const PartnerAirlinesSection = () => {
         {/* Desktop background with partial blue */}
         <div className="hidden md:block absolute inset-0 w-full h-full" 
           style={{
-            background: 'linear-gradient(to bottom, #3163fe 45%, white 45%)'
+            background: 'linear-gradient(to bottom, #3163fe 51%, white 51%)'
           }}
         ></div>
       </div>

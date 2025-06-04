@@ -1,11 +1,12 @@
 import BookingFormMobile from '@/components/form/BookingForm/Mobile';
 import PartnerAirlinesSection from './PartnerAirlinesSection';
+import PromotionsSection from './PromotionsSection';
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
 
 function DomesticTemplate() {
   return (
     <>
-      <div className="relative">
+      
         {/* Desktop Booking Form */}
         <div className="hidden xss:block relative">
           <HorizontalDesktop />
@@ -20,7 +21,8 @@ function DomesticTemplate() {
         </div>
         {/* Partner Airlines Section with gradient background */}
          <PartnerAirlinesSection />
-      </div>
+         <PromotionsSection />
+     
     </>
   );
 }

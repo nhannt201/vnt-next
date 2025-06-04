@@ -132,7 +132,7 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
       <div className="mt-4 text-center sm:hidden">
         <button
           onClick={toggleShowAll}
-          className="bg-[#3163fe] text-white py-2 px-4 rounded-md hover:bg-[#2854d8] transition-colors"
+          className="bg-white text-black border border-gray-300 py-2 px-4 rounded-md hover:bg-gray-100 transition-colors"
         >
           {showAll ? 'Thu gọn' : 'Xem tất cả'}
         </button>
