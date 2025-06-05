@@ -1,8 +1,8 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import FlightCard, { FlightCardProps } from '../FlightCard';
 import { motion } from 'framer-motion';
+import FlightCard, { FlightCardProps } from '../../FlightCard';
 
 interface FlightCarouselProps {
   flights: FlightCardProps[];

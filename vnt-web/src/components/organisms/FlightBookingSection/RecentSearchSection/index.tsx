@@ -1,5 +1,8 @@
 'use client';
-import FlightCarousel from '../../../templates/DomesticTemplate/FlightCarousel';
+
+import FlightCarousel from "../FlightCarousel";
+
+
 
 const sampleFlights = [
   {
