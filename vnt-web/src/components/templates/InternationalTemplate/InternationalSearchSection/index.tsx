@@ -32,6 +32,7 @@ const InternationalSearchSection = () => {  // State for filters
   const [searchValue, setSearchValue] = useState('');
   const [sortOption, setSortOption] = useState('newest');
   const [showFilters, setShowFilters] = useState(true);
+  const [activeTab, setActiveTab] = useState<string>('filter');
   
   // State for date range picker
   const [dateRange, setDateRange] = useState<{
@@ -69,6 +70,7 @@ const InternationalSearchSection = () => {  // State for filters
     });
   };  // Handler for filter tab changes
   const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
     if (tab === 'all') {
       setSelectedContinent('');
       setSelectedCountries([]);
@@ -252,11 +254,10 @@ const InternationalSearchSection = () => {  // State for filters
 
           {/* Desktop Filter UI - Hidden on small screens */}
           <div className="hidden md:block">
-            {/* Top Filter Row */}
-            <div className="flex flex-col md:flex-row gap-4 mb-4 w-full">
+            {/* Top Filter Row */}              <div className="flex flex-col md:flex-row gap-4 mb-4 w-full">
               {/* Filter tabs with vertical separator */}              <div className="md:shrink-0">                
                 <FilterTabs 
-                  activeTab={'filter'} 
+                  activeTab={activeTab} 
                   onTabChange={handleTabChange} 
                 />
               </div>
