@@ -1,0 +1,52 @@
+{
+  "name": "vnt-strapi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "node scripts/mysql-dev.js start && strapi develop",
+    "develop": "yarn dev",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "mysql:start": "node scripts/mysql-dev.js start",
+    "mysql:stop": "node scripts/mysql-dev.js stop",
+    "mysql:status": "node scripts/mysql-dev.js status",
+    "mysql:restart": "node scripts/mysql-dev.js restart",
+    "docker:prod:build": "docker buildx bake",
+    "docker:prod": "docker compose up -d",
+    "docker:prod:stop": "docker-compose down",
+    "docker:prod:logs": "docker-compose logs -f strapi",
+    "docker:tag": "docker tag vta-strapi:latest nhannt201/vta-strapi:latest",
+    "docker:push": "docker push nhannt201/vta-strapi:latest",
+    "docker:deploy": "yarn docker:prod:build && yarn docker:tag && yarn docker:push"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "5.15.0",
+    "@strapi/plugin-users-permissions": "5.15.0",
+    "@strapi/strapi": "5.15.0",
+    "mysql2": "3.9.8",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=22.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "8c48a48c-44a4-4590-b2f0-163d1fbceb39",
+    "installId": "21b5f95d4378da5ae4b1a430b7e9ad942f30d709b91f1cea9364181a370a6f16"
+  }
+}
