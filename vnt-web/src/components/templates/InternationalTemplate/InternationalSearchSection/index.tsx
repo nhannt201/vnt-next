@@ -31,8 +31,8 @@ const InternationalSearchSection = () => {  // State for filters
   const [selectedCountries, setSelectedCountries] = useState<string[]>(['viet-nam']);
   const [searchValue, setSearchValue] = useState('');
   const [sortOption, setSortOption] = useState('newest');
-  const [showFilters, setShowFilters] = useState(true);
-  const [activeTab, setActiveTab] = useState<string>('filter');
+  const [showFilters, setShowFilters] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>('all');
   
   // State for date range picker
   const [dateRange, setDateRange] = useState<{
