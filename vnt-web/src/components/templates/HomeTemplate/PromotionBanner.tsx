@@ -36,10 +36,8 @@ const PromotionBanner = () => {
   return (
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mt-[35px] mb-[45px]">
       <div className="flex flex-col lg:flex-row w-full gap-4 lg:gap-[15px]">
-        {' '}
-        {/* Main Banner */}{' '}
+        {/* Main Banner */}
         <div className="w-full lg:flex-[840] h-auto aspect-[840/203] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group relative">
-          {' '}
           <Image
             src="/images/banner/mega-sale.png"
             alt="Mega Sale"
@@ -49,23 +47,39 @@ const PromotionBanner = () => {
             priority
           />
         </div>
+        
         {/* Mini Banner Carousel */}
         <div
           className="w-full lg:flex-[405] h-auto aspect-[405/203] md:h-[203px] rounded-[15px] overflow-hidden relative shadow-sm"
           onMouseEnter={() => setIsMiniBannerHovered(true)}
           onMouseLeave={() => setIsMiniBannerHovered(false)}
         >
-          <AnimatePresence mode="wait">
-            {' '}
+          {/* Static background image for smoother transitions */}
+          <div className="absolute w-full h-full" style={{ zIndex: 0 }}>
+            <Image
+              src={miniBanners[currentMiniIndex]}
+              alt="Background mini banner"
+              fill
+              sizes="(max-width: 1024px) 100vw, 405px"
+              className="object-cover"
+              priority
+            />
+          </div>
+          
+          {/* Sliding images */}
+          <AnimatePresence initial={false} mode="popLayout">
             <motion.div
               key={currentMiniIndex}
-              initial={{ x: 300, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -300, opacity: 0 }}
-              transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="w-full h-full relative"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ 
+                duration: 0.7, 
+                ease: [0.25, 0.1, 0.25, 1] // Using cubic-bezier for smoother motion
+              }}
+              className="absolute w-full h-full"
+              style={{ zIndex: 1 }}
             >
-              {' '}
               <Image
                 src={miniBanners[currentMiniIndex]}
                 alt={`Mini Banner ${currentMiniIndex + 1}`}
@@ -80,6 +94,7 @@ const PromotionBanner = () => {
           {/* Navigation Arrows */}
           <div
             className={`absolute inset-y-0 left-0 flex items-center transition-opacity duration-300 ${isMiniBannerHovered ? 'opacity-100' : 'opacity-0'}`}
+            style={{ zIndex: 2 }}
           >
             <button
               onClick={prevSlide}
@@ -92,6 +107,7 @@ const PromotionBanner = () => {
 
           <div
             className={`absolute inset-y-0 right-0 flex items-center transition-opacity duration-300 ${isMiniBannerHovered ? 'opacity-100' : 'opacity-0'}`}
+            style={{ zIndex: 2 }}
           >
             <button
               onClick={nextSlide}
@@ -103,7 +119,7 @@ const PromotionBanner = () => {
           </div>
 
           {/* Dot Navigation */}
-          <div className="absolute bottom-2 left-0 right-0 flex justify-center">
+          <div className="absolute bottom-2 left-0 right-0 flex justify-center" style={{ zIndex: 2 }}>
             <div className="w-[83px] h-[19px] bg-white/30 backdrop-blur-[20px] rounded-[5px] flex items-center justify-center gap-2 px-2">
               {miniBanners.map((_, index) => (
                 <button
