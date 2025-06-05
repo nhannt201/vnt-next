@@ -1,7 +1,9 @@
 import React from 'react';
 import FlightListSection from './FlightListSection';
 import TravelGuidanceSection from './TravelGuidanceSection';
+import PopularDestinationsSection from '@/components/organisms/PopularDestinationsSection';
 import PartnerFlightSection from './PartnerFlightSection';
+import TopPriceTableSection from './TopPriceTableSection';
 
 interface ListTicketsTemplateProps {
   path: string;
@@ -18,6 +20,8 @@ const ListTicketsTemplate: React.FC<ListTicketsTemplateProps> = () => {  return 
         destination="Hà Nội"
       />
       <PartnerFlightSection />
+      <TopPriceTableSection />
+      <PopularDestinationsSection />
     </div>
   );
 };
