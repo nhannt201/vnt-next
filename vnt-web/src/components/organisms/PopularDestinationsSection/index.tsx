@@ -1,8 +1,8 @@
 'use client';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface DestinationItem {
   name: string;
@@ -50,26 +50,60 @@ const IMAGES_PER_VIEW = {
 
 const PopularDestinationsSection = () => {
   const destinations = useMemo(getMockDestinations, []);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [isInstant, setIsInstant] = useState(false);
+  const animatingRef = useRef(false);
 
-  // Hiệu ứng cuộn chỉ cho desktop
+  // Chia các slide cho desktop, clone slide đầu ở cuối
+  const slides = [];
+  for (let i = 0; i < destinations.length; i += IMAGES_PER_VIEW.desktop) {
+    let slide = destinations.slice(i, i + IMAGES_PER_VIEW.desktop);
+    if (slide.length < IMAGES_PER_VIEW.desktop) {
+      slide = slide.concat(destinations.slice(0, IMAGES_PER_VIEW.desktop - slide.length));
+    }
+    slides.push(slide);
+  }
+  const slidesWithClone = [...slides, slides[0]];
+  const totalSlides = slides.length;
+
+  // Reset state khi thay đổi số lượng ảnh/trang (nếu cần)
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex(prev => {
-        const next = prev + IMAGES_PER_VIEW.desktop;
-        return next >= destinations.length ? 0 : next;
-      });
-    }, AUTO_SCROLL_INTERVAL);
-    return () => clearInterval(timer);
+    setCurrentPage(0);
+    setIsInstant(false);
+    animatingRef.current = false;
   }, [destinations.length]);
 
-  // Lấy ra 7 ảnh cho desktop
-  const visibleDestinations = destinations.slice(currentIndex, currentIndex + IMAGES_PER_VIEW.desktop).length === IMAGES_PER_VIEW.desktop
-    ? destinations.slice(currentIndex, currentIndex + IMAGES_PER_VIEW.desktop)
-    : [
-        ...destinations.slice(currentIndex),
-        ...destinations.slice(0, IMAGES_PER_VIEW.desktop - (destinations.length - currentIndex)),
-      ];
+  // Auto scroll desktop
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentPage((prev) => prev + 1);
+    }, AUTO_SCROLL_INTERVAL);
+    return () => clearInterval(timer);
+  }, [totalSlides]);
+
+  // Khi đến slide clone, set flag để nhảy về đầu sau khi animation xong
+  useEffect(() => {
+    if (currentPage === totalSlides) {
+      animatingRef.current = true;
+    }
+  }, [currentPage, totalSlides]);
+
+  // Khi animation xong, nếu đang ở slide clone thì nhảy về đầu không animate
+  const handleAnimationComplete = () => {
+    if (animatingRef.current && currentPage === totalSlides) {
+      setIsInstant(true);
+      setCurrentPage(0);
+      animatingRef.current = false;
+    } else if (isInstant && currentPage === 0) {
+      setTimeout(() => setIsInstant(false), 20);
+    }
+  };
+
+  // Tính x cho slide
+  const calcX = () => {
+    return -(currentPage * 100);
+  };
+
   return (
     <section className="w-full bg-white pt-[15px] md:pt-[20px] lg:pt-[55px] border-t-0 lg:border-t lg:border-[#F2F2F2]">
       <style jsx global>{`
@@ -91,53 +125,68 @@ const PopularDestinationsSection = () => {
           </h2>
         </div>
 
-        {/* Desktop: auto scroll với 7 ảnh */}
+        {/* Desktop: auto scroll với 7 ảnh, hiệu ứng slide seamless */}
         <div className="hidden lg:block w-full overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.div 
-              key={currentIndex}
-              className="flex items-end gap-[15px] w-full"
-              initial={{ x: 100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -100, opacity: 0 }}
-              transition={{ 
-                duration: 0.5, 
-                ease: "easeInOut" 
-              }}
-            >
-              {visibleDestinations.map((destination, idx) => (
-                <div key={destination.name + idx} className="flex-1 min-w-0">
-                  <Link href={destination.url} className="block relative group">
-                    <div className="relative w-full h-[249px]">
-                      <Image
-                        src={destination.image}
-                        alt={destination.name}
-                        fill
-                        className="object-cover rounded-lg"
-                        sizes="(min-width: 1024px) 161px, 180px"
-                      />
-                      {/* Label nằm trên ảnh, cách bottom/left/right 15px */}
-                      <div className="absolute bottom-[15px] left-[15px] right-[15px] pointer-events-none">
-                        <span
-                          className="block bg-white/80 font-semibold text-black text-center shadow px-3 py-2 w-full"
-                          style={{
-                            fontWeight: 600,
-                            fontSize: 16,
-                            lineHeight: '20px',
-                            backdropFilter: 'blur(16px)',
-                            wordBreak: 'break-word',
-                            borderRadius: '5px',
-                          }}
-                        >
-                          {destination.name}
-                        </span>
-                      </div>
+          <motion.div
+            className="flex items-end w-full"
+            animate={{ x: `${calcX()}%` }}
+            transition={
+              isInstant
+                ? { duration: 0, ease: 'linear' }
+                : { type: 'tween', duration: 0.5, ease: 'easeInOut' }
+            }
+            style={{ willChange: 'transform' }}
+            onAnimationComplete={handleAnimationComplete}
+          >
+            {slidesWithClone.map((slide, slideIdx) => {
+              // Chỉ padding left cho slide đầu thực, padding right cho slide cuối thực
+              // Slide clone (cuối cùng) không padding để seamless
+              let slideStyle: React.CSSProperties = { minWidth: '100%' };
+              if (slideIdx === 0) slideStyle = { ...slideStyle, paddingLeft: 0, paddingRight: 15 };
+              else if (slideIdx === slides.length - 1) slideStyle = { ...slideStyle, paddingLeft: 15, paddingRight: 0 };
+              else if (slideIdx === slidesWithClone.length - 1) slideStyle = { minWidth: '100%', padding: 0 };
+              else slideStyle = { ...slideStyle, paddingLeft: 15, paddingRight: 15 };
+              return (
+                <div
+                  key={slideIdx}
+                  className="flex gap-[15px] w-full"
+                  style={slideStyle}
+                >
+                  {slide.map((destination, idx) => (
+                    <div key={destination.name + idx} className="flex-1 min-w-0">
+                      <Link href={destination.url} className="block relative group">
+                        <div className="relative w-full h-[249px]">
+                          <Image
+                            src={destination.image}
+                            alt={destination.name}
+                            fill
+                            className="object-cover rounded-lg"
+                            sizes="(min-width: 1024px) 161px, 180px"
+                          />
+                          {/* Label nằm trên ảnh, cách bottom/left/right 15px */}
+                          <div className="absolute bottom-[15px] left-[15px] right-[15px] pointer-events-none">
+                            <span
+                              className="block bg-white/80 font-semibold text-black text-center shadow px-3 py-2 w-full"
+                              style={{
+                                fontWeight: 600,
+                                fontSize: 16,
+                                lineHeight: '20px',
+                                backdropFilter: 'blur(16px)',
+                                wordBreak: 'break-word',
+                                borderRadius: '5px',
+                              }}
+                            >
+                              {destination.name}
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
                     </div>
-                  </Link>
+                  ))}
                 </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+              );
+            })}
+          </motion.div>
         </div>        {/* Tablet: 4 ảnh với manual scroll, ẩn thanh cuộn */}
         <div className="hidden md:flex lg:hidden overflow-x-auto gap-[15px] py-4 scrollbar-hide">
           {destinations.map((destination, idx) => (
