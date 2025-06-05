@@ -1,3 +1,5 @@
+import { Link } from "lucide-react";
+
 export default function NotFound() {
   return (
     <div className="container mx-auto px-4 py-16 text-center">
@@ -9,12 +11,12 @@ export default function NotFound() {
         <p className="text-gray-600 mb-8">
           Xin lỗi, trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển.
         </p>
-        <a
+        <Link
           href="/"
           className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
         >
           Về trang chủ
-        </a>
+        </Link>
       </div>
     </div>
   );
