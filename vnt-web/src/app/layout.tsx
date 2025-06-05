@@ -29,8 +29,34 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
-
   manifest: '/site.webmanifest',
+  other: {
+    'application/ld+json': JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      'name': 'Vietnam Tickets',
+      'url': 'https://vietnam-tickets.com',
+      'logo': 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+      'sameAs': [
+        'https://www.facebook.com/vietnamtickets',
+        'https://twitter.com/vietnamtickets',
+        'https://www.instagram.com/vietnamtickets'
+      ],
+      'contactPoint': {
+        '@type': 'ContactPoint',
+        'telephone': '+84-1900-3173',
+        'contactType': 'customer service',
+        'areaServed': 'VN',
+        'availableLanguage': ['Vietnamese']
+      },
+      'address': {
+        '@type': 'PostalAddress',
+        'addressCountry': 'VN',
+        'addressLocality': 'Hà Nội',
+        'streetAddress': '123 Đường Nguyễn Văn Linh, Quận Đống Đa'
+      }
+    })
+  }
 };
 
 export default function RootLayout({
