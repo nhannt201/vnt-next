@@ -11,6 +11,7 @@ import ContinentTabs from './ContinentTabs';
 import CountryFilter from './CountryFilter';
 import ResultsCounter from './ResultsCounter';
 import ExploreResults from './ExploreResults';
+import MobileFilterSelects from './MobileFilterSelects';
 
 // Define types
 interface CountryFilterProps {
@@ -25,16 +26,12 @@ interface ContinentFilterProps {
   countries: CountryFilterProps[];
 }
 
-const InternationalSearchSection = () => {
-  // State for filters
-  const [selectedContinent, setSelectedContinent] = useState<string>('all');
-  const [selectedCountries, setSelectedCountries] = useState<string[]>([
-    'han-quoc',
-    'thai-lan'
-  ]);
+const InternationalSearchSection = () => {  // State for filters
+  const [selectedContinent, setSelectedContinent] = useState<string>('chau-a');
+  const [selectedCountries, setSelectedCountries] = useState<string[]>(['viet-nam']);
   const [searchValue, setSearchValue] = useState('');
   const [sortOption, setSortOption] = useState('newest');
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   
   // State for date range picker
   const [dateRange, setDateRange] = useState<{
@@ -52,11 +49,13 @@ const InternationalSearchSection = () => {
   }) => {
     setDateRange(newDateRange);
     // Additional logic can be added here for date filtering
-  };
-
-  // Handler for continent selection
+  };  // Handler for continent selection
   const handleContinentSelect = (continentId: string) => {
-    setSelectedContinent(continentId);
+    if (continentId !== selectedContinent) {
+      setSelectedContinent(continentId);
+      // Reset selected countries when continent changes
+      setSelectedCountries([]);
+    }
   };
 
   // Handler for country selection
@@ -71,13 +70,22 @@ const InternationalSearchSection = () => {
   };  // Handler for filter tab changes
   const handleTabChange = (tab: string) => {
     if (tab === 'all') {
-      setSelectedContinent('all');
+      setSelectedContinent('');
+      setSelectedCountries([]);
       setShowFilters(false);
     } else {
       setSelectedContinent('chau-a');
-      if (!selectedCountries.includes('viet-nam')) {
-        setSelectedCountries([...selectedCountries, 'viet-nam']);
-      }
+      setSelectedCountries(['viet-nam']);
+      setShowFilters(true);
+    }
+  };
+  // Handle continent selection from mobile dropdown
+  const handleMobileContinentSelect = (continentId: string) => {
+    if (continentId !== selectedContinent) {
+      setSelectedContinent(continentId);
+      // Reset selected countries when continent changes
+      setSelectedCountries([]);
+      // Always show filters on mobile when changing continent
       setShowFilters(true);
     }
   };
@@ -222,60 +230,74 @@ const InternationalSearchSection = () => {
   ];
 
   // Show only 8 items initially
-  const displayedCards = exploreCards.slice(0, 8);
-  return (
+  const displayedCards = exploreCards.slice(0, 8);  return (
     <section className="w-full py-8 sm:py-10 md:py-12 bg-[#F5F5F5]">
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8">
         <h2 className="text-xl text-[16px] sm:text-[20px] md:text-[23px] font-bold mb-4 sm:mb-5 md:mb-6">
           Khám phá vé máy bay quốc tế
         </h2>
           {/* Filter and Search Bar */}
-        <div className="rounded-lg mb-6 w-full">          {/* Top Filter Row */}
-          <div className="flex flex-col md:flex-row gap-4 mb-4 w-full">
-            {/* Filter tabs with vertical separator */}
-            <div className="md:shrink-0">
-              <FilterTabs 
-                activeTab={selectedContinent === 'all' ? 'all' : 'filter'} 
-                onTabChange={handleTabChange} 
-              />
-            </div>
-            
-            <div className="w-full flex flex-col md:flex-row items-center gap-4">
-              {/* Search Input */}
-              <div className="w-full md:flex-1 md:min-w-0">
-                <SearchInput 
-                  value={searchValue} 
-                  onChange={setSearchValue} 
+        <div className="rounded-lg mb-6 w-full">          {/* Mobile Filter UI - Only visible on small screens */}          <div className="block md:hidden mb-4">
+            <MobileFilterSelects 
+              continents={continentFilters.filter(c => c.id !== 'all')}
+              selectedContinent={selectedContinent}
+              onContinentChange={handleMobileContinentSelect}
+              countries={continentFilters
+                .find((c) => c.id === selectedContinent)
+                ?.countries || []}
+              selectedCountries={selectedCountries}
+              onCountryChange={handleCountrySelect}
+            />
+          </div>
+
+          {/* Desktop Filter UI - Hidden on small screens */}
+          <div className="hidden md:block">
+            {/* Top Filter Row */}
+            <div className="flex flex-col md:flex-row gap-4 mb-4 w-full">
+              {/* Filter tabs with vertical separator */}              <div className="md:shrink-0">                
+                <FilterTabs 
+                  activeTab={'filter'} 
+                  onTabChange={handleTabChange} 
                 />
               </div>
-              {/* Sort Dropdown */}
-              <SortDropdown 
-                selectedOption={sortOption} 
-                onOptionChange={setSortOption} 
-              />
-              {/* Date Range Picker */}
-              <div className="w-full md:w-[280px] shrink-0">
-                <DateRangePicker 
-                  onChange={handleDateRangeChange}
-                  initialValue={dateRange}
-                  placeholder="T4, 10 tháng 4 - T5, 11 tháng 4"
-                  className="w-full h-[45px] bg-white rounded-[5px] font-medium text-[14px]"
+              
+              <div className="w-full flex flex-col md:flex-row items-center gap-4">
+                {/* Search Input */}
+                <div className="w-full md:flex-1 md:min-w-0">
+                  <SearchInput 
+                    value={searchValue} 
+                    onChange={setSearchValue} 
+                  />
+                </div>
+                {/* Sort Dropdown */}
+                <SortDropdown 
+                  selectedOption={sortOption} 
+                  onOptionChange={setSortOption} 
                 />
+                {/* Date Range Picker */}
+                <div className="w-full md:w-[280px] shrink-0">
+                  <DateRangePicker 
+                    onChange={handleDateRangeChange}
+                    initialValue={dateRange}
+                    placeholder="T4, 10 tháng 4 - T5, 11 tháng 4"
+                    className="w-full h-[45px] bg-white rounded-[5px] font-medium text-[14px]"
+                  />
+                </div>
               </div>
             </div>
           </div>
           
-          {/* Results Counter */}
-          <div className="flex justify-end">
+          {/* Results Counter - Hidden on mobile */}
+          <div className="hidden md:flex justify-end">
             <ResultsCounter 
               total={1202} 
               showing={{ start: 1, end: 18 }} 
               dateRange={dateRange} 
             />
-          </div>
-            {/* Continent and Country Filters - only shown when filters are active */}
+          </div>          {/* Continent and Country Filters - only shown on desktop when filters are active */}
           {showFilters && (
-            <>              <p className="text-sm text-black mb-2 font-medium text-base">Tìm kiếm theo</p>
+            <div className="hidden md:block">
+              <p className="text-sm text-black mb-2 font-medium text-base">Tìm kiếm theo</p>
               <div className="bg-white rounded-[5px] p-5">
                 <div className="flex h-auto items-start">
                   {/* Continent Tabs with dots SVG */}
@@ -284,18 +306,17 @@ const InternationalSearchSection = () => {
                     selectedContinent={selectedContinent}
                     onContinentSelect={handleContinentSelect}
                   />
-                  
-                  {/* Country Filters - Right column */}
+                    {/* Country Filters - Right column */}
                   <CountryFilter
                     countries={continentFilters
-                      .find((c) => c.id === (selectedContinent === 'all' ? 'chau-a' : selectedContinent))
+                      .find((c) => c.id === selectedContinent)
                       ?.countries || []}
                     selectedCountries={selectedCountries}
                     onCountrySelect={handleCountrySelect}
                   />
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
         

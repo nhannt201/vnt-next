@@ -20,8 +20,9 @@ const CountryFilter = ({
   onCountrySelect 
 }: CountryFilterProps) => {  return (
     <div className="flex-1 pl-[20px] h-full overflow-hidden">
-      <div className="flex flex-wrap gap-2 max-h-[100%] overflow-y-auto py-1 pr-1">
-        {countries.map((country) => (          <div key={country.value} className="relative mb-2 mt-1">
+      <div className="flex flex-wrap gap-2 max-h-[300px] overflow-y-auto py-1 pr-1">
+        {countries.map((country) => (          
+          <div key={country.value} className="relative mb-2 mt-1">
             <button
               className={cn(
                 "px-4 h-[28px] rounded-[5px] flex items-center font-medium text-[14px]",
