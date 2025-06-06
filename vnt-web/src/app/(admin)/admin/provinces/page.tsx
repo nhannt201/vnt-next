@@ -117,8 +117,16 @@ async function ProvincesContent({ searchParams }: ProvincesPageProps) {
 
       redirect(`/admin/provinces?${params.toString()}`);
     } catch (error) {
+      // Ignore NEXT_REDIRECT errors which are part of normal redirect flow
+      if (error && typeof error === 'object') {
+        const err = error as { digest?: string };
+        if (err.digest && err.digest.startsWith('NEXT_REDIRECT')) {
+          // This is a normal redirect, not an error
+          return;
+        }
+      }
+      // Log other actual errors
       console.error('Error in handlePageChange redirect:', error);
-      // Don't throw error here, just log it
     }
   };
 
