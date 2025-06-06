@@ -66,51 +66,37 @@ const DANANG_AIRLINE_PRICES: AirlinePrice[] = [
 
 const TopPriceTableSection = () => {
   return (
-    <section className="py-12 px-4 md:px-8 lg:px-12">
+    <section className="py-8 md:py-12 px-4 md:px-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div
           style={{
-            height: '591px',
             background:
               'linear-gradient(180deg, rgba(46, 128, 228, 0) 0%, rgba(46, 128, 228, 0.15) 100%)',
           }}
-          className="rounded-lg p-8"
+          className="rounded-lg p-4 md:p-6 lg:p-8 min-h-[400px] md:min-h-[500px] lg:min-h-[591px]"
         >
-          <h2
-            className="text-left text-black mb-3"
-            style={{
-              fontWeight: 600,
-              fontSize: '23px',
-            }}
-          >
+          <h2 className="text-left text-black mb-3 text-[16px] sm:text-[20px] md:text-[23px] font-semibold">
             BẢNG GIÁ VÉ MÁY BAY ĐI ĐÀ NẴNG THÁNG 10 MỚI NHẤT
           </h2>
 
-          <p
-            className="text-left text-black mb-8"
-            style={{
-              fontWeight: 400,
-              fontSize: '16px',
-            }}
-          >
+          <p className="text-left text-black mb-6 md:mb-8 text-sm md:text-base text-gray-700">
             Xem bảng giá tháng 10. Tìm hãng hàng không phù hợp nhất với nhu cầu
             đi lại của bạn bằng cách so sánh giá và tự thưởng cho mình một hành
             trình
           </p>
 
-          <div className="flex flex-col space-y-4">
+          <div className="flex flex-col space-y-3 md:space-y-4">
             {DANANG_AIRLINE_PRICES.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between bg-white rounded-lg px-6"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-white rounded-lg p-4 md:px-6 md:py-4 shadow-sm gap-3 sm:gap-0"
                 style={{
-                  width: `${item.width}px`,
-                  height: '60px',
-                  maxWidth: '100%',
+                  width: `min(${item.width}px, 100%)`,
+                  minHeight: '60px',
                 }}
               >
                 <div className="flex items-center">
-                  <div className="w-[30px] h-[30px] flex items-center justify-center mr-3">
+                  <div className="w-[24px] h-[24px] md:w-[30px] md:h-[30px] flex items-center justify-center mr-2 md:mr-3 flex-shrink-0">
                     <Image
                       src={
                         airlineLogoMap[item.airline] ||
@@ -119,35 +105,26 @@ const TopPriceTableSection = () => {
                       alt={item.airlineName}
                       width={30}
                       height={30}
-                      className="object-contain"
+                      className="object-contain w-full h-full"
                     />
                   </div>
-                  <span style={{ fontWeight: 400, fontSize: '16px' }}>
+                  <span className="text-sm md:text-base font-normal">
                     {item.airlineName}
                   </span>
                 </div>
 
-                <div className="flex items-center">
-                  <span
-                    style={{
-                      fontWeight: 400,
-                      fontSize: '16px',
-                      color: '#616161',
-                    }}
-                    className="mr-2"
-                  >
-                    Chỉ từ:
-                  </span>
-                  <span
-                    style={{ fontWeight: 500, fontSize: '18px' }}
-                    className="mr-6"
-                  >
-                    {item.price}
-                  </span>
+                <div className="flex items-center justify-between sm:justify-end">
+                  <div className="flex items-center">
+                    <span className="text-sm md:text-base text-[#616161] mr-2">
+                      Chỉ từ:
+                    </span>
+                    <span className="text-base md:text-lg font-medium mr-3 md:mr-6">
+                      {item.price}
+                    </span>
+                  </div>
                   <Link
                     href={item.url || '#'}
-                    className="bg-[#3264FF] text-white rounded px-4 py-2"
-                    style={{ fontWeight: 600, fontSize: '16px' }}
+                    className="bg-[#3264FF] text-white rounded px-3 md:px-4 py-2 text-sm md:text-base font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap"
                   >
                     Đặt vé ngay
                   </Link>
@@ -156,10 +133,10 @@ const TopPriceTableSection = () => {
             ))}
           </div>
 
-          <div className="text-center mt-8">
+          <div className="text-center mt-6 md:mt-8">
             <Link
               href="#"
-              className="text-blue-600 font-medium hover:underline flex items-center justify-center"
+              className="text-blue-600 font-medium hover:underline flex items-center justify-center text-sm md:text-base"
             >
               Tìm thêm chuyến bay và hãng hàng không
               <svg className="ml-1 w-4 h-4" viewBox="0 0 24 24" fill="none">
