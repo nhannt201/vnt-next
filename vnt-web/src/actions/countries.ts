@@ -108,12 +108,12 @@ export async function createCountry(
         error: `Mã quốc gia "${countryCode}" đã tồn tại`,
       };
     }
-
     const countryData = {
       name: data.name.trim(),
       code: countryCode,
       continent: data.continent,
       is_active: data.is_active ?? true,
+      description: data.description?.trim() || undefined,
     };
 
     const response = await countries.create(countryData);
@@ -191,9 +191,12 @@ export async function updateCountry(
     if (data.continent) {
       updateData.continent = data.continent;
     }
-
     if (typeof data.is_active === 'boolean') {
       updateData.is_active = data.is_active;
+    }
+
+    if (data.description !== undefined) {
+      updateData.description = data.description?.trim() || null;
     }
 
     if (Object.keys(updateData).length === 0) {

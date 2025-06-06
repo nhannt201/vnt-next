@@ -16,7 +16,7 @@ export function adaptCountryDocumentToCountry(doc: CountryDocument): Country {
     name: doc.name,
     code: doc.code,
     continent: doc.continent,
-    description: undefined, // Not available in current Strapi schema
+    description: doc.description || undefined,
     status: doc.is_active ? 'active' : 'inactive',
   };
 }
@@ -30,6 +30,7 @@ export function adaptCreateCountryDto(
     code: dto.code,
     continent: dto.continent,
     is_active: dto.status === 'active',
+    description: dto.description,
   };
 }
 
@@ -53,6 +54,10 @@ export function adaptUpdateCountryDto(
 
   if (dto.status !== undefined) {
     result.is_active = dto.status === 'active';
+  }
+
+  if (dto.description !== undefined) {
+    result.description = dto.description;
   }
 
   return result;

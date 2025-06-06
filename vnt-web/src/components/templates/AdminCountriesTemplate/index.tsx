@@ -233,88 +233,88 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
           label: 'Thêm quốc gia',
           onClick: openCreateModal,
         }}
-      />
+      >
+        {/* Search and Filters */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mx-6 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="relative">
+              <Input
+                placeholder="Tìm kiếm theo tên hoặc mã quốc gia..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full"
+              />
+              {isSearching && (
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
+                </div>
+              )}
+            </div>
 
-      {/* Search and Filters */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 m-6 mb-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="relative">
-            <Input
-              placeholder="Tìm kiếm theo tên hoặc mã quốc gia..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full"
+            <Select
+              value={selectedContinent}
+              onChange={(e) => setSelectedContinent(e.target.value)}
+              options={continentOptions}
+              placeholder="Lọc theo châu lục"
+              disabled={isSearching}
             />
-            {isSearching && (
-              <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
-              </div>
-            )}
+
+            <Select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              options={statusOptions}
+              placeholder="Lọc theo trạng thái"
+              disabled={isSearching}
+            />
           </div>
+          {isSearching && (
+            <div className="mt-4 text-sm text-blue-600 flex items-center">
+              <div className="animate-spin h-3 w-3 border-2 border-blue-500 border-t-transparent rounded-full mr-2"></div>
+              Đang tìm kiếm...
+            </div>
+          )}
+        </div>
 
-          <Select
-            value={selectedContinent}
-            onChange={(e) => setSelectedContinent(e.target.value)}
-            options={continentOptions}
-            placeholder="Lọc theo châu lục"
-            disabled={isSearching}
-          />
-
-          <Select
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            options={statusOptions}
-            placeholder="Lọc theo trạng thái"
-            disabled={isSearching}
+        {/* Countries Table */}
+        <div className="px-6">
+          <CountriesTable
+            countries={initialCountries}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            totalCount={totalCount}
+            isLoading={isLoading}
+            onEdit={openEditModal}
+            onDelete={openDeleteModal}
+            onPageChange={handlePageChange}
           />
         </div>
-        {isSearching && (
-          <div className="mt-4 text-sm text-blue-600 flex items-center">
-            <div className="animate-spin h-3 w-3 border-2 border-blue-500 border-t-transparent rounded-full mr-2"></div>
-            Đang tìm kiếm...
-          </div>
-        )}
-      </div>
 
-      {/* Countries Table */}
-      <div className="mx-6">
-        <CountriesTable
-          countries={initialCountries}
-          totalPages={totalPages}
-          currentPage={currentPage}
-          totalCount={totalCount}
+        {/* Create Country Modal */}
+        <CountryFormModal
+          isOpen={isCreateModalOpen}
+          onClose={closeModals}
+          onSubmit={handleCreateCountry}
           isLoading={isLoading}
-          onEdit={openEditModal}
-          onDelete={openDeleteModal}
-          onPageChange={handlePageChange}
         />
-      </div>
 
-      {/* Create Country Modal */}
-      <CountryFormModal
-        isOpen={isCreateModalOpen}
-        onClose={closeModals}
-        onSubmit={handleCreateCountry}
-        isLoading={isLoading}
-      />
+        {/* Edit Country Modal */}
+        <CountryFormModal
+          isOpen={isEditModalOpen}
+          onClose={closeModals}
+          onSubmit={handleUpdateCountry}
+          country={selectedCountry}
+          isLoading={isLoading}
+        />
 
-      {/* Edit Country Modal */}
-      <CountryFormModal
-        isOpen={isEditModalOpen}
-        onClose={closeModals}
-        onSubmit={handleUpdateCountry}
-        country={selectedCountry}
-        isLoading={isLoading}
-      />
-
-      {/* Delete Country Modal */}
-      <CountryDeleteModal
-        isOpen={isDeleteModalOpen}
-        onClose={closeModals}
-        onConfirm={handleDeleteCountry}
-        country={selectedCountry}
-        isLoading={isLoading}
-      />
+        {/* Delete Country Modal */}
+        <CountryDeleteModal
+          isOpen={isDeleteModalOpen}
+          onClose={closeModals}
+          onConfirm={handleDeleteCountry}
+          country={selectedCountry}
+          isLoading={isLoading}
+        />
+      </AdminPageHeader>
     </>
   );
 };

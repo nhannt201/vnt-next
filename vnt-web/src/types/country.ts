@@ -11,6 +11,7 @@ export interface CountryDocument extends Document {
   code: string; // ISO 3166-1 alpha-2 code (e.g., "VN", "US")
   continent: ContinentValue;
   is_active: boolean;
+  description?: string;
 }
 
 // Use the base types directly instead of empty interfaces
@@ -23,6 +24,7 @@ export interface CreateCountryData {
   code: string;
   continent: ContinentValue;
   is_active?: boolean;
+  description?: string;
 }
 
 // Use Partial directly instead of creating empty interface
