@@ -45,6 +45,12 @@
     },
     "description": {
       "type": "text"
+    },
+    "provinces": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::province.province",
+      "mappedBy": "country"
     }
   }
 }

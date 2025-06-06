@@ -1,0 +1,242 @@
+import type { ContinentValue } from '@/constants/continents';
+
+// Mapping of continents to countries
+// This is used for filtering provinces by continent in the UI only
+export const CONTINENT_COUNTRY_MAPPING: Record<ContinentValue, string[]> = {
+  asia: [
+    'Vietnam',
+    'Việt Nam',
+    'Viet Nam',
+    'China',
+    'Trung Quốc',
+    'Japan',
+    'Nhật Bản',
+    'South Korea',
+    'Hàn Quốc',
+    'Thailand',
+    'Thái Lan',
+    'Singapore',
+    'Malaysia',
+    'Indonesia',
+    'Philippines',
+    'India',
+    'Ấn Độ',
+    'Pakistan',
+    'Bangladesh',
+    'Sri Lanka',
+    'Myanmar',
+    'Cambodia',
+    'Campuchia',
+    'Laos',
+    'Mongolia',
+    'Kazakhstan',
+    'Uzbekistan',
+    'Afghanistan',
+    'Iran',
+    'Iraq',
+    'Saudi Arabia',
+    'United Arab Emirates',
+    'Qatar',
+    'Kuwait',
+    'Bahrain',
+    'Oman',
+    'Yemen',
+    'Jordan',
+    'Lebanon',
+    'Syria',
+    'Turkey',
+    'Thổ Nhĩ Kỳ',
+    'Israel',
+    'Palestine',
+  ],
+  europe: [
+    'United Kingdom',
+    'France',
+    'Germany',
+    'Italy',
+    'Spain',
+    'Netherlands',
+    'Belgium',
+    'Switzerland',
+    'Austria',
+    'Sweden',
+    'Norway',
+    'Denmark',
+    'Finland',
+    'Poland',
+    'Czech Republic',
+    'Hungary',
+    'Romania',
+    'Bulgaria',
+    'Greece',
+    'Portugal',
+    'Ireland',
+    'Croatia',
+    'Slovenia',
+    'Slovakia',
+    'Estonia',
+    'Latvia',
+    'Lithuania',
+    'Luxembourg',
+    'Malta',
+    'Cyprus',
+    'Russia',
+    'Ukraine',
+    'Belarus',
+    'Moldova',
+    'Serbia',
+    'Montenegro',
+    'Bosnia and Herzegovina',
+    'North Macedonia',
+    'Albania',
+    'Kosovo',
+  ],
+  north_america: [
+    'United States',
+    'Canada',
+    'Mexico',
+    'Guatemala',
+    'Belize',
+    'Honduras',
+    'El Salvador',
+    'Nicaragua',
+    'Costa Rica',
+    'Panama',
+    'Cuba',
+    'Jamaica',
+    'Haiti',
+    'Dominican Republic',
+    'Bahamas',
+    'Barbados',
+    'Trinidad and Tobago',
+    'Saint Lucia',
+    'Saint Vincent and the Grenadines',
+    'Grenada',
+    'Antigua and Barbuda',
+    'Saint Kitts and Nevis',
+    'Dominica',
+  ],
+  south_america: [
+    'Brazil',
+    'Argentina',
+    'Chile',
+    'Peru',
+    'Colombia',
+    'Venezuela',
+    'Ecuador',
+    'Bolivia',
+    'Paraguay',
+    'Uruguay',
+    'Guyana',
+    'Suriname',
+    'French Guiana',
+  ],
+  africa: [
+    'Nigeria',
+    'Ethiopia',
+    'Egypt',
+    'Democratic Republic of the Congo',
+    'Tanzania',
+    'South Africa',
+    'Kenya',
+    'Uganda',
+    'Algeria',
+    'Sudan',
+    'Morocco',
+    'Angola',
+    'Ghana',
+    'Mozambique',
+    'Madagascar',
+    'Cameroon',
+    'Ivory Coast',
+    'Niger',
+    'Burkina Faso',
+    'Mali',
+    'Malawi',
+    'Zambia',
+    'Somalia',
+    'Senegal',
+    'Chad',
+    'Zimbabwe',
+    'Guinea',
+    'Rwanda',
+    'Benin',
+    'Tunisia',
+    'Burundi',
+    'South Sudan',
+    'Togo',
+    'Sierra Leone',
+    'Libya',
+    'Liberia',
+    'Central African Republic',
+    'Mauritania',
+    'Eritrea',
+    'Gambia',
+    'Botswana',
+    'Namibia',
+    'Gabon',
+    'Lesotho',
+    'Guinea-Bissau',
+    'Equatorial Guinea',
+    'Mauritius',
+    'Eswatini',
+    'Djibouti',
+    'Comoros',
+    'Cape Verde',
+    'São Tomé and Príncipe',
+    'Seychelles',
+  ],
+  oceania: [
+    'Australia',
+    'Papua New Guinea',
+    'New Zealand',
+    'Fiji',
+    'Solomon Islands',
+    'Vanuatu',
+    'Samoa',
+    'Micronesia',
+    'Tonga',
+    'Kiribati',
+    'Palau',
+    'Marshall Islands',
+    'Tuvalu',
+    'Nauru',
+  ],
+  antarctica: [
+    // Antarctica has no permanent countries, only research stations
+    // But we can include it for completeness
+  ],
+};
+
+/**
+ * Get countries by continent
+ */
+export function getCountriesByContinent(continent: ContinentValue): string[] {
+  return CONTINENT_COUNTRY_MAPPING[continent] || [];
+}
+
+/**
+ * Get continent by country name
+ */
+export function getContinentByCountry(
+  countryName: string
+): ContinentValue | null {
+  for (const [continent, countries] of Object.entries(
+    CONTINENT_COUNTRY_MAPPING
+  )) {
+    if (countries.includes(countryName)) {
+      return continent as ContinentValue;
+    }
+  }
+  return null;
+}
+
+/**
+ * Check if a country belongs to a continent
+ */
+export function isCountryInContinent(
+  countryName: string,
+  continent: ContinentValue
+): boolean {
+  return CONTINENT_COUNTRY_MAPPING[continent]?.includes(countryName) || false;
+}
