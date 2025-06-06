@@ -5,13 +5,15 @@ import PopularDestinationsSection from '@/components/organisms/PopularDestinatio
 import PartnerFlightSection from './PartnerFlightSection';
 import TopPriceTableSection from './TopPriceTableSection';
 import TouristAttractionsSection from './TouristAttractionsSection';
+import BannerCarouselSection from './BannerCarouselSection';
 
 interface ListTicketsTemplateProps {
   path: string;
 }
 
 const ListTicketsTemplate: React.FC<ListTicketsTemplateProps> = () => {  return (
-    <div className="min-h-screen bg-gray-50 py-10">
+    <div className="min-h-screen bg-gray-50">
+      <BannerCarouselSection />
       <FlightListSection />
             <TravelGuidanceSection />
       <FlightListSection 
