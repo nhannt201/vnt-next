@@ -73,7 +73,7 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
     <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-6 md:py-8">
       <div className="flex flex-col mb-4 md:mb-6">
         <div className="flex flex-col md:flex-row md:items-center">
-          <h2 className="text-[20px] md:text-[23px] font-semibold text-black mb-3 md:mb-0 md:mr-6">
+          <h2 className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-black mb-3 md:mb-0 md:mr-6">
             {title}
           </h2>
 
