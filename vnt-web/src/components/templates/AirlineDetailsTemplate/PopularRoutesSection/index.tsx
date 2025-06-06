@@ -73,78 +73,76 @@ const POPULAR_ROUTES: FlightRoute[] = [
 
 const PopularRoutesSection = () => {
   return (
-    <section className="py-8 md:py-12 px-4 md:px-8 lg:px-12">
-      <div className="max-w-7xl mx-auto">
-        <div
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(46, 128, 228, 0) 0%, rgba(46, 128, 228, 0.15) 100%)',
-          }}
-          className="rounded-lg p-4 md:p-6 lg:p-8"
-        >
-          {' '}
-          <h2 className="text-left text-black mb-3 text-[16px] sm:text-[20px] md:text-[23px] font-semibold">
-            NHỮNG ĐƯỜNG BAY PHỔ BIẾN CỦA HÃNG HÀNG T&apos;WAY AIR
-          </h2>
-          <p className="text-left text-black mb-6 md:mb-8 text-sm md:text-base text-gray-700">
-            Khám phá những điểm đến nổi tiếng do T&apos;Way Air cung cấp dịch vụ
-            và mua vé máy bay cho hành trình tiếp theo của bạn!
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
-            {POPULAR_ROUTES.map((route) => (
-              <Link
-                key={route.id}
-                href={route.url || '#'}
-                className="block group"
-              >
-                <div className="relative rounded-lg overflow-hidden h-[170px]">
-                  <Image
-                    src={route.imageUrl}
-                    alt={`${route.from} to ${route.to}`}
-                    width={285}
-                    height={170}
-                    className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent py-4 px-4">
-                    <div className="flex items-center">
-                      <span className="text-white font-bold text-[16px]">
-                        {route.from}
-                      </span>
-                      <div className="mx-2">
-                        <Image
-                          src="/images/common/vector-go-plane.svg"
-                          alt="Flight direction"
-                          width={25}
-                          height={9}
-                          className="invert" /* Make SVG white */
-                        />
-                      </div>
-                      <span className="text-white font-bold text-[16px]">
-                        {route.to}
-                      </span>
+    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-8 md:py-12 px-4 md:px-8 lg:px-12">
+      <div
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(46, 128, 228, 0) 0%, rgba(46, 128, 228, 0.15) 100%)',
+        }}
+        className="rounded-lg p-4 md:p-6 lg:p-8"
+      >
+        {' '}
+        <h2 className="text-left text-black mb-3 text-[16px] sm:text-[20px] md:text-[23px] font-semibold">
+          NHỮNG ĐƯỜNG BAY PHỔ BIẾN CỦA HÃNG HÀNG T&apos;WAY AIR
+        </h2>
+        <p className="text-left text-black mb-6 md:mb-8 text-sm md:text-base text-gray-700">
+          Khám phá những điểm đến nổi tiếng do T&apos;Way Air cung cấp dịch vụ
+          và mua vé máy bay cho hành trình tiếp theo của bạn!
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
+          {POPULAR_ROUTES.map((route) => (
+            <Link
+              key={route.id}
+              href={route.url || '#'}
+              className="block group"
+            >
+              <div className="relative rounded-lg overflow-hidden h-[170px]">
+                <Image
+                  src={route.imageUrl}
+                  alt={`${route.from} to ${route.to}`}
+                  width={285}
+                  height={170}
+                  className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                />
+                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent py-4 px-4">
+                  <div className="flex items-center">
+                    <span className="text-white font-bold text-[16px]">
+                      {route.from}
+                    </span>
+                    <div className="mx-2">
+                      <Image
+                        src="/images/common/vector-go-plane.svg"
+                        alt="Flight direction"
+                        width={25}
+                        height={9}
+                        className="invert" /* Make SVG white */
+                      />
                     </div>
+                    <span className="text-white font-bold text-[16px]">
+                      {route.to}
+                    </span>
                   </div>
                 </div>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-6 md:mt-8">
-            <Link
-              href="#"
-              className="text-blue-600 font-medium hover:underline flex items-center justify-center text-sm md:text-base"
-            >
-              Tìm thêm chuyến bay và hãng hàng không
-              <svg className="ml-1 w-4 h-4" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M9 18L15 12L9 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              </div>
             </Link>
-          </div>
+          ))}
+        </div>
+        <div className="text-center mt-6 md:mt-8">
+          <Link
+            href="#"
+            className="text-blue-600 font-medium hover:underline flex items-center justify-center text-sm md:text-base"
+          >
+            Tìm thêm chuyến bay và hãng hàng không
+            <svg className="ml-1 w-4 h-4" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9 18L15 12L9 6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
         </div>
       </div>
     </section>

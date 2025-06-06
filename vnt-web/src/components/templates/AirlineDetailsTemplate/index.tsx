@@ -1,6 +1,8 @@
 'use client';
 import PopularRoutesSection from './PopularRoutesSection';
 import AirlineServicesSection from './AirlineServicesSection';
+import AirportsSection from './AirportsSection';
+import PriceTableSection from './PriceTableSection';
 
 const AirlineDetailsTemplate = () => {
   return (
@@ -8,7 +10,8 @@ const AirlineDetailsTemplate = () => {
       <main>
         <PopularRoutesSection />
         <AirlineServicesSection />
-        {/* Add more sections here as needed */}
+        <AirportsSection />
+        <PriceTableSection />
       </main>
     </div>
   );

@@ -24,8 +24,8 @@ const SERVICE_CLASSES: ServiceClass[] = [
 
 const AirlineServicesSection = () => {
   return (
-    <section className="py-8 md:py-12">
-      <div className="max-w-7xl mx-auto px-[35px] bg-white py-[35px] rounded-lg">
+    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-8 md:py-12">
+      <div className="px-[35px] bg-white py-[35px] rounded-lg">
         {/* Text description part with 3 repetitions */}
         <div className="mb-[35px]">
           <p className="text-black text-base mb-[30px]">
