@@ -77,13 +77,28 @@ const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({
   flights = MOCK_PARTNER_FLIGHTS,
 }) => {
   return (
-    <div className="py-10">
-      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-[65px]">
-        <h2 className="font-semibold text-[23px] mb-6 text-black">
+    <div className="py-6 lg:py-10">
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-8 lg:my-[65px]">
+        <h2 className="font-semibold text-[16px] sm:text-[20px] md:text-[23px] mb-4 lg:mb-6 text-black">
           Bay cùng hãng hàng không đối tác của chúng tôi
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {/* Mobile & Tablet: Horizontal scroll */}
+        <div className="lg:hidden">
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-4 px-4">
+            {flights.map((flight, index) => (
+              <div
+                key={index}
+                className="flex-shrink-0 w-[260px] sm:w-[300px] md:w-[320px]"
+              >
+                <PartnerFlightCard {...flight} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: Grid layout */}
+        <div className="hidden lg:grid lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {flights.map((flight, index) => (
             <div key={index} className="w-full">
               <PartnerFlightCard {...flight} />
@@ -92,10 +107,10 @@ const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({
         </div>
 
         {/* "See more flights" button at bottom */}
-        <div className="mt-8 flex justify-center">
+        <div className="mt-6 lg:mt-8 flex justify-center">
           <a
             href="#"
-            className="flex items-center text-blue-600 font-medium hover:underline"
+            className="flex items-center text-blue-600 font-medium hover:underline text-sm sm:text-base"
           >
             Xem thêm chuyến bay
             <svg className="ml-1 w-5 h-5" viewBox="0 0 24 24" fill="none">
