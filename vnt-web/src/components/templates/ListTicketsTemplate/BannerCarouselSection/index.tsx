@@ -54,9 +54,9 @@ const BannerCarouselSection: React.FC = () => {
   return (
     <div className="w-full relative overflow-hidden pb-4 pt-4">
       <div className="w-full relative flex items-center justify-center">
-        <div className="flex items-center justify-center h-[350px] w-full">
-          {/* Previous Banner (Dimmed) */}
-          <div className="relative h-[350px] flex-grow overflow-hidden">
+        <div className="flex items-center justify-center h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] w-full">
+          {/* Previous Banner (Dimmed) - Hidden on mobile, visible on tablet and desktop */}
+          <div className="relative hidden sm:block h-full flex-grow overflow-hidden">
             <Image
               src={bannerImages[prevIndex]}
               alt="Previous Banner"
@@ -67,10 +67,11 @@ const BannerCarouselSection: React.FC = () => {
               unoptimized
             />
           </div>
-          {/* Current Banner */}{' '}
-          <div className="relative flex-shrink-0 mx-[21px] h-[350px] w-[1046px]">
-            {/* Background image to prevent white flash */}
-            <div className="absolute inset-0 z-0">
+
+          {/* Current Banner */}
+          <div className="relative flex-shrink-0 mx-0 sm:mx-[10px] md:mx-[15px] lg:mx-[21px] h-full w-full sm:w-[90%] md:w-[80%] lg:w-[1046px]">
+            {/* Background image to prevent white flash - hidden on very small screens */}
+            <div className="absolute inset-0 z-0 hidden sm:block">
               <Image
                 src={bannerImages[prevIndex]}
                 alt="Background Banner"
@@ -104,21 +105,21 @@ const BannerCarouselSection: React.FC = () => {
             <button
               onClick={handlePrev}
               className={cn(
-                'absolute left-0 top-1/2 -translate-y-1/2 z-20 -ml-5',
-                'flex items-center justify-center w-10 h-10 rounded-full',
+                'absolute left-2 sm:left-0 top-1/2 -translate-y-1/2 z-20 sm:-ml-5',
+                'flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full',
                 'bg-white bg-opacity-70 hover:bg-opacity-100 transition-all',
                 'shadow-lg'
               )}
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
             </button>
 
             <button
               onClick={handleNext}
               className={cn(
-                'absolute right-0 top-1/2 -translate-y-1/2 z-20 -mr-5',
-                'flex items-center justify-center w-10 h-10 rounded-full',
+                'absolute right-2 sm:right-0 top-1/2 -translate-y-1/2 z-20 sm:-mr-5',
+                'flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full',
                 'bg-white bg-opacity-70 hover:bg-opacity-100 transition-all',
                 'shadow-lg'
               )}
@@ -127,8 +128,9 @@ const BannerCarouselSection: React.FC = () => {
               <ChevronRight className="w-6 h-6" />
             </button>
           </div>
-          {/* Next Banner (Dimmed) */}
-          <div className="relative h-[350px] flex-grow overflow-hidden">
+
+          {/* Next Banner (Dimmed) - Hidden on mobile, visible on tablet and desktop */}
+          <div className="relative hidden sm:block h-full flex-grow overflow-hidden">
             <Image
               src={bannerImages[nextIndex]}
               alt="Next Banner"

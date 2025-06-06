@@ -10,6 +10,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@strapi/client": "^1.4.0",
     "@types/react-world-flags": "^1.6.0",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.15.0",
