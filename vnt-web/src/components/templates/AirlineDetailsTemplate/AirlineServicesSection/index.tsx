@@ -1,0 +1,124 @@
+'use client';
+import Image from 'next/image';
+
+// Define service class interface
+interface ServiceClass {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  features: string[];
+}
+
+// Mock data for T'Way Air service classes
+const SERVICE_CLASSES: ServiceClass[] = [
+  {
+    id: 1,
+    title: 'HẠNG PHỔ THÔNG',
+    description:
+      "Trải nghiệm sự thoải mái và tiện lợi khi bay Hạng Phổ Thông của T'Way Air, mang đến hành trình bay suôn sẻ cho những du khách có ngân sách tiết kiệm.",
+    imageUrl: '/images/thumbnails/hang-pho-thong.png',
+    features: ['Đồ ăn và đồ uống miễn phí', 'Giải trí trên chuyến bay'],
+  },
+];
+
+const AirlineServicesSection = () => {
+  return (
+    <section className="py-8 md:py-12">
+      <div className="max-w-7xl mx-auto px-[35px] bg-white py-[35px] rounded-lg">
+        {/* Text description part with 3 repetitions */}
+        <div className="mb-[35px]">
+          <p className="text-black text-base mb-[30px]">
+            T&apos;Way Air là một trong những hãng hàng không nổi tiếng tại Việt
+            Nam, mang đến cho du khách những trải nghiệm bay tuyệt vời và giá cả
+            hợp lý. Với mạng lưới bay rộng khắp cả nước và quốc tế, T&apos;Way
+            Air là sự lựa chọn hàng đầu cho những ai muốn khám phá những địa
+            điểm du lịch hấp dẫn.
+          </p>
+          <p className="text-black text-base mb-[30px]">
+            T&apos;Way Air là một trong những hãng hàng không nổi tiếng tại Việt
+            Nam, mang đến cho du khách những trải nghiệm bay tuyệt vời và giá cả
+            hợp lý. Với mạng lưới bay rộng khắp cả nước và quốc tế, T&apos;Way
+            Air là sự lựa chọn hàng đầu cho những ai muốn khám phá những địa
+            điểm du lịch hấp dẫn.
+          </p>
+          <p className="text-black text-base">
+            T&apos;Way Air là một trong những hãng hàng không nổi tiếng tại Việt
+            Nam, mang đến cho du khách những trải nghiệm bay tuyệt vời và giá cả
+            hợp lý. Với mạng lưới bay rộng khắp cả nước và quốc tế, T&apos;Way
+            Air là sự lựa chọn hàng đầu cho những ai muốn khám phá những địa
+            điểm du lịch hấp dẫn.
+          </p>
+        </div>
+
+        {/* Service Classes Heading */}
+        <h2 className="text-left text-black mb-[25px] text-[23px] font-medium">
+          Các hạng dịch vụ của T&apos;Way Air
+        </h2>
+
+        {/* Service Class Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SERVICE_CLASSES.map((serviceClass) => (
+            <div
+              key={serviceClass.id}
+              className="w-[552px] h-[518px] border border-gray-200 rounded-[15px] overflow-hidden shadow-sm"
+            >
+              {/* Card Image */}
+              <div className="w-full h-[284px] relative">
+                <Image
+                  src={serviceClass.imageUrl}
+                  alt={serviceClass.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent py-6 px-6">
+                  <h3 className="text-white font-bold text-xl md:text-2xl">
+                    {serviceClass.title}
+                  </h3>
+                </div>
+              </div>
+
+              {/* Card Content */}
+              <div className="p-6">
+                <p className="text-black text-[16px] font-normal mb-6 line-clamp-3">
+                  {serviceClass.description}
+                </p>
+
+                {/* Divider line */}
+                <div className="w-full h-[1px] bg-[#E6E6E6] mb-6"></div>
+
+                {/* Features */}
+                <div className="space-y-3">
+                  {serviceClass.features.map((feature, idx) => (
+                    <p
+                      key={idx}
+                      className="text-[#9C6B4D] text-[14px] font-normal flex items-center"
+                    >
+                      <svg
+                        className="w-4 h-4 mr-2"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M13.3334 4L6.00002 11.3333L2.66669 8"
+                          stroke="#9C6B4D"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      {feature}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AirlineServicesSection;
