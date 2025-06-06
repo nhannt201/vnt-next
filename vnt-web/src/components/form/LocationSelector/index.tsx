@@ -143,12 +143,12 @@ const LocationSelector = ({
           ref={selectorRef}
           className={
             isMobile
-              ? 'fixed inset-0 z-50 flex flex-col bg-white'
+              ? 'fixed inset-0 z-50 flex flex-col bg-white overflow-hidden'
               : 'absolute top-[calc(100%+8px)] left-0 bg-white rounded-2xl w-full min-w-[320px] max-w-[420px] z-50 overflow-hidden'
           }
           style={
             isMobile
-              ? {}
+              ? { maxWidth: '100vw', overflowX: 'hidden' }
               : {
                   boxShadow: '0px 0px 10px 0px rgba(0, 0, 0, 0.15)',
                   border: '1px solid #E5E5E5',
@@ -161,13 +161,16 @@ const LocationSelector = ({
           {/* Search bar with blue background */}
           {isMobile ? (
             <>
-              <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
-                <h2 className="text-white font-semibold text-lg">
+              <div
+                className="bg-blue-600 px-4 py-3 flex items-center justify-between overflow-hidden"
+                style={{ maxWidth: '100vw' }}
+              >
+                <h2 className="text-white font-semibold text-lg break-words">
                   {label.toUpperCase()}
                 </h2>
                 <button
                   onClick={onClose}
-                  className="text-white"
+                  className="text-white flex-shrink-0"
                   aria-label="Đóng"
                 >
                   <svg
@@ -187,12 +190,18 @@ const LocationSelector = ({
                   </svg>
                 </button>
               </div>
-              <div className="px-4 py-3 bg-gray-50">
-                <div className="bg-white rounded-full flex items-center p-2 px-4 border">
+              <div
+                className="px-4 py-3 bg-gray-50 overflow-hidden"
+                style={{ maxWidth: '100vw' }}
+              >
+                <div
+                  className="bg-white rounded-full flex items-center p-2 px-4 border overflow-hidden"
+                  style={{ maxWidth: '100%' }}
+                >
                   <input
                     type="text"
                     placeholder="Chọn sân bay khởi hành..."
-                    className="flex-1 outline-none text-base"
+                    className="flex-1 outline-none text-base break-words"
                     onChange={handleSearchChange}
                     style={{
                       background: 'transparent',
@@ -228,12 +237,13 @@ const LocationSelector = ({
           <div
             className={
               isMobile
-                ? 'flex-1 overflow-y-auto'
-                : 'overflow-y-auto max-h-[300px]'
+                ? 'flex-1 overflow-y-auto overflow-hidden'
+                : 'overflow-y-auto max-h-[300px] overflow-hidden'
             }
             style={{
               scrollbarWidth: 'thin',
               msOverflowStyle: 'none',
+              maxWidth: '100%',
             }}
           >
             <style jsx>{`
@@ -257,10 +267,14 @@ const LocationSelector = ({
               filteredLocations.map((location) => (
                 <div
                   key={location.code}
-                  className="flex items-center justify-between py-2 px-3 hover:bg-gray-50 cursor-pointer"
+                  className="flex items-center justify-between py-2 px-3 hover:bg-gray-50 cursor-pointer overflow-hidden"
                   onClick={() => handleSelect(location.code)}
+                  style={{ maxWidth: '100%' }}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div
+                    className="flex items-center gap-2.5 overflow-hidden"
+                    style={{ maxWidth: '100%' }}
+                  >
                     <div className="w-7 h-5">
                       <Flag
                         code={location.countryCode}
@@ -273,10 +287,10 @@ const LocationSelector = ({
                       />
                     </div>
                     <div>
-                      <span className="font-medium text-sm">
+                      <span className="font-medium text-sm break-words">
                         {location.cityName}{' '}
                       </span>
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-gray-500 text-sm break-words">
                         {location.code}
                       </span>
                     </div>

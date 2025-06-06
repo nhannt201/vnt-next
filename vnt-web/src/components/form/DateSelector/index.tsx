@@ -262,21 +262,33 @@ const DateSelector = ({
     return (
       <>
         {renderDateDisplay()}
-        <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 bg-white overflow-y-auto overflow-hidden"
+          style={{ maxWidth: '100vw', overflowX: 'hidden' }}
+        >
           {' '}
           {/* Simple header */}
-          <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
-            <h2 className="text-white font-semibold text-lg">
+          <div
+            className="bg-blue-600 px-4 py-3 flex items-center justify-between overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
+            <h2 className="text-white font-semibold text-lg break-words">
               Chọn ngày khởi hành
             </h2>
-            <button onClick={onClose} className="text-white">
+            <button onClick={onClose} className="text-white flex-shrink-0">
               <X size={24} />
             </button>
           </div>
           {/* Content */}
-          <div className="px-[20px] pt-5 pb-5">
+          <div
+            className="px-[20px] pt-5 pb-5 overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
             <div className="w-full mb-6">
-              <div className="flex justify-between items-center px-5 py-3 shadow-[0_2px_4px_rgba(0,0,0,0.05)] w-full bg-white rounded-lg">
+              <div
+                className="flex justify-between items-center px-5 py-3 shadow-[0_2px_4px_rgba(0,0,0,0.05)] w-full bg-white rounded-lg overflow-hidden"
+                style={{ maxWidth: '100%' }}
+              >
                 <div className="pl-1">
                   <button
                     className="w-8 h-8 rounded-full bg-[#F2F2F2] flex items-center justify-center cursor-pointer shadow-sm"
@@ -424,9 +436,12 @@ const DateSelector = ({
             </div>
           </div>
           {/* Fixed bottom button */}
-          <div className="fixed bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-200">
+          <div
+            className="fixed bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-200 overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
             <button
-              className="w-full py-4 text-white font-semibold rounded cursor-pointer hover:bg-blue-700"
+              className="w-full py-4 text-white font-semibold rounded cursor-pointer hover:bg-blue-700 break-words"
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfirm();

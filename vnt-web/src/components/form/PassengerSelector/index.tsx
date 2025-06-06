@@ -333,22 +333,31 @@ const PassengerSelector = ({
 
       {/* Mobile fullscreen modal - only show when onConfirm is provided and is mobile */}
       {isOpen && onConfirm && isMobile && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300">
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-white transition-opacity duration-300 overflow-hidden"
+          style={{ maxWidth: '100vw', overflowX: 'hidden' }}
+        >
           {/* Simple header */}
-          <div className="bg-blue-600 px-4 py-3 flex items-center justify-between">
-            <h2 className="text-white font-semibold text-lg">
+          <div
+            className="bg-blue-600 px-4 py-3 flex items-center justify-between overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
+            <h2 className="text-white font-semibold text-lg break-words">
               CHỌN HÀNH KHÁCH
             </h2>
             <button
               onClick={onClose || (() => setInternalIsOpen(false))}
-              className="text-white"
+              className="text-white flex-shrink-0"
               aria-label="Đóng"
             >
               <X size={24} />
             </button>
           </div>
           {/* Content với padding giống MobileMenu */}
-          <div className="flex-1 overflow-y-auto px-[20px] pt-[17px] pb-20">
+          <div
+            className="flex-1 overflow-y-auto px-[20px] pt-[17px] pb-20 overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
             <div className="space-y-6">
               {/* Adult passengers */}
               <div className="flex items-center justify-between">
@@ -435,10 +444,13 @@ const PassengerSelector = ({
             </div>
           </div>{' '}
           {/* Fixed bottom button */}
-          <div className="absolute bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-100">
+          <div
+            className="absolute bottom-0 left-0 right-0 p-[20px] bg-white border-t border-gray-100 overflow-hidden"
+            style={{ maxWidth: '100vw' }}
+          >
             <button
               type="button"
-              className="w-full bg-[#1D4DE1] text-white py-3 rounded-full font-medium text-lg"
+              className="w-full bg-[#1D4DE1] text-white py-3 rounded-full font-medium text-lg break-words"
               onClick={handleDone}
             >
               Xác nhận
