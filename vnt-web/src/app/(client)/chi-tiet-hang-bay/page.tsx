@@ -1,10 +1,14 @@
+import { Metadata } from 'next';
+import AirlineDetailsTemplate from '@/components/templates/AirlineDetailsTemplate';
+
+export const metadata: Metadata = {
+  title: 'Chi tiết hãng bay T&apos;Way Air | VietnamTickets',
+  description:
+    'Khám phá các đường bay phổ biến và dịch vụ của hãng hàng không T&apos;Way Air. Đặt vé máy bay giá rẻ và tiện lợi.',
+};
+
 function AirlineDetailPage() {
-  return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <h1 className="text-2xl font-bold mb-4">Chi tiết chuyến bay</h1>
-      <p className="text-lg">Thông tin chuyến bay sẽ được hiển thị tại đây.</p>
-    </div>
-  );
+  return <AirlineDetailsTemplate />;
 }
 
 export default AirlineDetailPage;
