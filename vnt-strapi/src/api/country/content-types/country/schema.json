@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "countries",
+  "info": {
+    "singularName": "country",
+    "pluralName": "countries",
+    "displayName": "Country"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "required": true,
+      "unique": true
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^[A-Z]{2}$"
+    },
+    "continent": {
+      "type": "enumeration",
+      "required": true,
+      "default": "asia",
+      "enum": [
+        "asia",
+        "europe",
+        "north_america",
+        "south_america",
+        "africa",
+        "oceania",
+        "antarctica"
+      ]
+    },
+    "is_active": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}
