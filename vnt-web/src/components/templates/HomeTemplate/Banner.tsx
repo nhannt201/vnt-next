@@ -79,7 +79,7 @@ const Banner = () => {
           <div key={idx} className="relative min-w-full h-full">
             <Image
               src={img}
-              alt={`Banner image ${((idx % bannerImages.length) + 1)}`}
+              alt={`Banner image ${(idx % bannerImages.length) + 1}`}
               fill
               sizes="100vw"
               style={{ objectFit: 'cover', objectPosition: 'center top' }}

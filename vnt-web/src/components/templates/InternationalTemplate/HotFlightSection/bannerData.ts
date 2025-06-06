@@ -53,7 +53,7 @@ export const bannerContents: BannerContent[] = [
         seatClass: 'Phổ thông',
         price: '2.050.000đ',
       },
-    ]
+    ],
   },
   {
     leftImage: '/images/banner/korean-hot.png',
@@ -97,7 +97,7 @@ export const bannerContents: BannerContent[] = [
         seatClass: 'Phổ thông',
         price: '2.150.000đ',
       },
-    ]
+    ],
   },
   {
     leftImage: '/images/banner/taiwan-hot.png',
@@ -141,6 +141,6 @@ export const bannerContents: BannerContent[] = [
         seatClass: 'Phổ thông',
         price: '1.950.000đ',
       },
-    ]
-  }
+    ],
+  },
 ];

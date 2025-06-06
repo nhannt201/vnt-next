@@ -14,8 +14,8 @@ export interface PartnerFlightCardProps {
 
 const airlineLogoMap = {
   'vietnam-airline': '/images/airlines-icons/vietnam-airline.svg',
-  'vietjet': '/images/airlines-icons/vietjet.svg',
-  'bamboo': '/images/airlines-icons/bamboo.svg',
+  vietjet: '/images/airlines-icons/vietjet.svg',
+  bamboo: '/images/airlines-icons/bamboo.svg',
   'vietravel-airlines': '/images/airlines-icons/viettravel.svg',
 };
 
@@ -35,7 +35,10 @@ const PartnerFlightCard: React.FC<PartnerFlightCardProps> = ({
         <div className="flex items-center mb-3">
           <div className="w-[46px] h-[46px] rounded-full overflow-hidden relative mr-3 flex items-center justify-center bg-gray-50">
             <Image
-              src={airlineLogoMap[airline] || `/images/airlines-icons/${airline}.svg`}
+              src={
+                airlineLogoMap[airline] ||
+                `/images/airlines-icons/${airline}.svg`
+              }
               alt={airlineName}
               width={36}
               height={36}

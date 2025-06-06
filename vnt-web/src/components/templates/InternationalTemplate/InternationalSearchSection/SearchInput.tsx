@@ -7,9 +7,17 @@ interface SearchInputProps {
   placeholder?: string;
 }
 
-const SearchInput = ({ value, onChange, placeholder = "Nhập tên thành phố/tỉnh bạn muốn đi..." }: SearchInputProps) => {  return (
+const SearchInput = ({
+  value,
+  onChange,
+  placeholder = 'Nhập tên thành phố/tỉnh bạn muốn đi...',
+}: SearchInputProps) => {
+  return (
     <div className="relative flex-1">
-      <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-black" size={18} />
+      <Search
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-black"
+        size={18}
+      />
       <input
         type="text"
         placeholder={placeholder}

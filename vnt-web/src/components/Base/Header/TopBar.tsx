@@ -15,7 +15,9 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
   };
 
   return (
-    <div className={`bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px] h-[50px] xss:h-[75px] ${pathname !== '/' ? 'hidden xss:block' : ''}`}>
+    <div
+      className={`bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] w-auto h-[50px] xss:h-[75px] rounded-[0px] xss:rounded-[50px] relative mx-[0px] xss:mx-[50px] h-[50px] xss:h-[75px] ${pathname !== '/' ? 'hidden xss:block' : ''}`}
+    >
       {/* Left side: Logo and Search */}
       <div className="h-full relative">
         {/* Logo with text - always show */}

@@ -18,10 +18,11 @@ const PopularDestinationsSection = () => {
   }, []);
 
   return (
-    <section 
+    <section
       className="w-full py-12 sm:py-16 md:py-20"
       style={{
-        background: 'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #CEE6F8 100%)'
+        background:
+          'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #CEE6F8 100%)',
       }}
     >
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
@@ -34,12 +35,12 @@ const PopularDestinationsSection = () => {
             Kiểm tra những tuyến đường phổ biến trên Vietnam Tickets
           </p>
         </div>
-        
+
         {/* Cards Container - 4 columns grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-[25px]">
           {destinations.map((destination, index) => (
-            <Link 
-              key={index} 
+            <Link
+              key={index}
               href={destination.url}
               className="bg-white rounded-[5px] flex items-center overflow-hidden shadow-sm hover:shadow-md transition-shadow"
               style={{ width: '262px', height: '65px' }}
@@ -54,7 +55,7 @@ const PopularDestinationsSection = () => {
                   className="object-cover"
                 />
               </div>
-              
+
               {/* Destination Name */}
               <div className="flex-grow px-3">
                 <p className="text-sm font-medium text-gray-800 line-clamp-2">

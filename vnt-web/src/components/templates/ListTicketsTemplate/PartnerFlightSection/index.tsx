@@ -73,12 +73,16 @@ const MOCK_PARTNER_FLIGHTS: PartnerFlightCardProps[] = [
   },
 ];
 
-const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({ flights = MOCK_PARTNER_FLIGHTS }) => {
+const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({
+  flights = MOCK_PARTNER_FLIGHTS,
+}) => {
   return (
     <div className="py-10">
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-[65px]">
-        <h2 className="font-semibold text-[23px] mb-6 text-black">Bay cùng hãng hàng không đối tác của chúng tôi</h2>
-        
+        <h2 className="font-semibold text-[23px] mb-6 text-black">
+          Bay cùng hãng hàng không đối tác của chúng tôi
+        </h2>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {flights.map((flight, index) => (
             <div key={index} className="w-full">
@@ -86,11 +90,11 @@ const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({ flights = M
             </div>
           ))}
         </div>
-        
+
         {/* "See more flights" button at bottom */}
         <div className="mt-8 flex justify-center">
-          <a 
-            href="#" 
+          <a
+            href="#"
             className="flex items-center text-blue-600 font-medium hover:underline"
           >
             Xem thêm chuyến bay

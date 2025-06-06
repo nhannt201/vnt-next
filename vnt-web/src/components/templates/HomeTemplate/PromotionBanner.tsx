@@ -141,7 +141,7 @@ const PromotionBanner = () => {
                 >
                   <Image
                     src={src}
-                    alt={`Mini Banner ${((idx % miniBanners.length) + 1)}`}
+                    alt={`Mini Banner ${(idx % miniBanners.length) + 1}`}
                     fill
                     className="object-cover pointer-events-none rounded-[10px]"
                     draggable={false}

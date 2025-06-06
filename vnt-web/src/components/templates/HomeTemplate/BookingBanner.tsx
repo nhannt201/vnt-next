@@ -112,7 +112,7 @@ const BookingBanner = () => {
               <div key={idx} className="relative min-w-full h-full">
                 <Image
                   src={img}
-                  alt={`Banner ${((idx % bannerImages.length) + 1)}`}
+                  alt={`Banner ${(idx % bannerImages.length) + 1}`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 100vw, 1260px"
                   className="object-cover"
@@ -154,7 +154,9 @@ const BookingBanner = () => {
               <button
                 key={index}
                 className={`w-[8px] h-[8px] sm:w-[9px] sm:h-[9px] md:w-[10px] md:h-[10px] rounded-full transition-all duration-300 ${
-                  currentIndex % bannerImages.length === index ? 'bg-white scale-125' : 'bg-white/50'
+                  currentIndex % bannerImages.length === index
+                    ? 'bg-white scale-125'
+                    : 'bg-white/50'
                 }`}
                 onClick={() => {
                   setCurrentIndex(index);

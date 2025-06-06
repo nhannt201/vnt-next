@@ -11,13 +11,56 @@ interface DestinationItem {
 }
 
 const POPULAR_LABELS = [
-  'Hà Nội', 'Đà Nẵng', 'Nha Trang', 'Phú Quốc', 'Đà Lạt', 'Phú Yên', 'Hà Giang',
-  'Sapa', 'Hội An', 'Huế', 'Vũng Tàu', 'Cần Thơ', 'Quy Nhơn', 'Bình Thuận', 'Buôn Ma Thuột',
-  'Cao Bằng', 'Bắc Giang', 'Thái Nguyên', 'Lạng Sơn', 'Quảng Ninh', 'Hải Phòng', 'Nam Định',
-  'Ninh Bình', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Bình', 'Quảng Trị', 'Thừa Thiên Huế',
-  'Quảng Nam', 'Quảng Ngãi', 'Bình Định', 'Phú Yên', 'Khánh Hòa', 'Ninh Thuận', 'Lâm Đồng',
-  'Bình Phước', 'Tây Ninh', 'Bình Dương', 'Đồng Nai', 'Bà Rịa', 'Long An', 'Tiền Giang',
-  'Bến Tre', 'Trà Vinh', 'Vĩnh Long', 'Đồng Tháp', 'An Giang', 'Kiên Giang', 'Cà Mau'
+  'Hà Nội',
+  'Đà Nẵng',
+  'Nha Trang',
+  'Phú Quốc',
+  'Đà Lạt',
+  'Phú Yên',
+  'Hà Giang',
+  'Sapa',
+  'Hội An',
+  'Huế',
+  'Vũng Tàu',
+  'Cần Thơ',
+  'Quy Nhơn',
+  'Bình Thuận',
+  'Buôn Ma Thuột',
+  'Cao Bằng',
+  'Bắc Giang',
+  'Thái Nguyên',
+  'Lạng Sơn',
+  'Quảng Ninh',
+  'Hải Phòng',
+  'Nam Định',
+  'Ninh Bình',
+  'Thanh Hóa',
+  'Nghệ An',
+  'Hà Tĩnh',
+  'Quảng Bình',
+  'Quảng Trị',
+  'Thừa Thiên Huế',
+  'Quảng Nam',
+  'Quảng Ngãi',
+  'Bình Định',
+  'Phú Yên',
+  'Khánh Hòa',
+  'Ninh Thuận',
+  'Lâm Đồng',
+  'Bình Phước',
+  'Tây Ninh',
+  'Bình Dương',
+  'Đồng Nai',
+  'Bà Rịa',
+  'Long An',
+  'Tiền Giang',
+  'Bến Tre',
+  'Trà Vinh',
+  'Vĩnh Long',
+  'Đồng Tháp',
+  'An Giang',
+  'Kiên Giang',
+  'Cà Mau',
 ];
 const POPULAR_IMAGES = [
   '/images/popuplar/ha-noi.png',
@@ -45,7 +88,7 @@ const AUTO_SCROLL_INTERVAL = 4500; // ms
 const IMAGES_PER_VIEW = {
   desktop: 7,
   tablet: 4,
-  mobile: 2
+  mobile: 2,
 };
 
 const PopularDestinationsSection = () => {
@@ -59,7 +102,9 @@ const PopularDestinationsSection = () => {
   for (let i = 0; i < destinations.length; i += IMAGES_PER_VIEW.desktop) {
     let slide = destinations.slice(i, i + IMAGES_PER_VIEW.desktop);
     if (slide.length < IMAGES_PER_VIEW.desktop) {
-      slide = slide.concat(destinations.slice(0, IMAGES_PER_VIEW.desktop - slide.length));
+      slide = slide.concat(
+        destinations.slice(0, IMAGES_PER_VIEW.desktop - slide.length)
+      );
     }
     slides.push(slide);
   }
@@ -124,7 +169,6 @@ const PopularDestinationsSection = () => {
             Điểm đến phổ biến
           </h2>
         </div>
-
         {/* Desktop: auto scroll với 7 ảnh, hiệu ứng slide seamless */}
         <div className="hidden lg:block w-full overflow-hidden">
           <motion.div
@@ -142,10 +186,26 @@ const PopularDestinationsSection = () => {
               // Chỉ padding left cho slide đầu thực, padding right cho slide cuối thực
               // Slide clone (cuối cùng) không padding để seamless
               let slideStyle: React.CSSProperties = { minWidth: '100%' };
-              if (slideIdx === 0) slideStyle = { ...slideStyle, paddingLeft: 0, paddingRight: 15 };
-              else if (slideIdx === slides.length - 1) slideStyle = { ...slideStyle, paddingLeft: 15, paddingRight: 0 };
-              else if (slideIdx === slidesWithClone.length - 1) slideStyle = { minWidth: '100%', padding: 0 };
-              else slideStyle = { ...slideStyle, paddingLeft: 15, paddingRight: 15 };
+              if (slideIdx === 0)
+                slideStyle = {
+                  ...slideStyle,
+                  paddingLeft: 0,
+                  paddingRight: 15,
+                };
+              else if (slideIdx === slides.length - 1)
+                slideStyle = {
+                  ...slideStyle,
+                  paddingLeft: 15,
+                  paddingRight: 0,
+                };
+              else if (slideIdx === slidesWithClone.length - 1)
+                slideStyle = { minWidth: '100%', padding: 0 };
+              else
+                slideStyle = {
+                  ...slideStyle,
+                  paddingLeft: 15,
+                  paddingRight: 15,
+                };
               return (
                 <div
                   key={slideIdx}
@@ -153,8 +213,14 @@ const PopularDestinationsSection = () => {
                   style={slideStyle}
                 >
                   {slide.map((destination, idx) => (
-                    <div key={destination.name + idx} className="flex-1 min-w-0">
-                      <Link href={destination.url} className="block relative group">
+                    <div
+                      key={destination.name + idx}
+                      className="flex-1 min-w-0"
+                    >
+                      <Link
+                        href={destination.url}
+                        className="block relative group"
+                      >
                         <div className="relative w-full h-[249px]">
                           <Image
                             src={destination.image}
@@ -187,10 +253,14 @@ const PopularDestinationsSection = () => {
               );
             })}
           </motion.div>
-        </div>        {/* Tablet: 4 ảnh với manual scroll, ẩn thanh cuộn */}
+        </div>{' '}
+        {/* Tablet: 4 ảnh với manual scroll, ẩn thanh cuộn */}
         <div className="hidden md:flex lg:hidden overflow-x-auto gap-[15px] py-4 scrollbar-hide">
           {destinations.map((destination, idx) => (
-            <div key={destination.name + idx} className="flex-shrink-0 w-[180px]">
+            <div
+              key={destination.name + idx}
+              className="flex-shrink-0 w-[180px]"
+            >
               <Link href={destination.url} className="block relative group">
                 <div className="relative w-full h-[220px]">
                   <Image
@@ -220,12 +290,14 @@ const PopularDestinationsSection = () => {
             </div>
           ))}
         </div>
-
         {/* Mobile: manual scroll horizontal, sát lề, ẩn thanh cuộn */}
         <div className="md:hidden overflow-x-auto scrollbar-hide">
           <div className="flex gap-[15px] py-4 pl-4 pr-4 min-w-max">
             {destinations.map((destination, idx) => (
-              <div key={destination.name + idx} className="flex-shrink-0 w-[140px]">
+              <div
+                key={destination.name + idx}
+                className="flex-shrink-0 w-[140px]"
+              >
                 <Link href={destination.url} className="block relative group">
                   <div className="relative w-full h-[190px]">
                     <Image
@@ -258,7 +330,6 @@ const PopularDestinationsSection = () => {
         </div>
       </div>
     </section>
-    
   );
 };
 

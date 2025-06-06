@@ -246,7 +246,7 @@ const BookingFormMobile = ({
         )}
         {/* Passenger & Class Selection */}
         <div className="flex gap-2 mb-4">
-          <div 
+          <div
             className="flex-1 border border-gray-300 rounded-xl p-3 cursor-pointer"
             onClick={() => setActiveScreen('passengers')}
           >

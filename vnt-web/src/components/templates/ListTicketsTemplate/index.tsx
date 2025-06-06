@@ -11,12 +11,13 @@ interface ListTicketsTemplateProps {
   path: string;
 }
 
-const ListTicketsTemplate: React.FC<ListTicketsTemplateProps> = () => {  return (
+const ListTicketsTemplate: React.FC<ListTicketsTemplateProps> = () => {
+  return (
     <div className="min-h-screen bg-gray-50">
       <BannerCarouselSection />
       <FlightListSection />
-            <TravelGuidanceSection />
-      <FlightListSection 
+      <TravelGuidanceSection />
+      <FlightListSection
         title="Các chuyến bay đi Hà Nội"
         bannerImage="/images/banner/banner-green-2.png"
         bannerPosition="left"

@@ -16,9 +16,9 @@ const bannerImages = [
 const BannerCarouselSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [autoplayPaused, setAutoplayPaused] = useState(false);
-  
+
   const handlePrev = useCallback(() => {
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? bannerImages.length - 1 : prevIndex - 1
     );
     setAutoplayPaused(true);
@@ -26,46 +26,49 @@ const BannerCarouselSection: React.FC = () => {
   }, []);
 
   const handleNext = useCallback(() => {
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === bannerImages.length - 1 ? 0 : prevIndex + 1
     );
     setAutoplayPaused(true);
     setTimeout(() => setAutoplayPaused(false), 5000); // Resume autoplay after 5 seconds
   }, []);
-  
+
   // Setup autoplay
   useEffect(() => {
     if (autoplayPaused) return;
-    
+
     const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => 
+      setCurrentIndex((prevIndex) =>
         prevIndex === bannerImages.length - 1 ? 0 : prevIndex + 1
       );
     }, 5000); // Change slide every 5 seconds
-    
+
     return () => clearInterval(interval);
   }, [autoplayPaused]);
 
   // Calculate prev and next indices
-  const prevIndex = currentIndex === 0 ? bannerImages.length - 1 : currentIndex - 1;
-  const nextIndex = currentIndex === bannerImages.length - 1 ? 0 : currentIndex + 1;  return (
+  const prevIndex =
+    currentIndex === 0 ? bannerImages.length - 1 : currentIndex - 1;
+  const nextIndex =
+    currentIndex === bannerImages.length - 1 ? 0 : currentIndex + 1;
+  return (
     <div className="w-full relative overflow-hidden pb-4 pt-4">
       <div className="w-full relative flex items-center justify-center">
         <div className="flex items-center justify-center h-[350px] w-full">
-          {/* Previous Banner (Dimmed) */}       
-           <div className="relative h-[350px] flex-grow overflow-hidden">
-  <Image
-    src={bannerImages[prevIndex]}
-    alt="Previous Banner"
-    width={400}
-    height={350}
-    className="object-cover h-full w-full filter grayscale"
-    priority={false}
-    unoptimized
-  />
-</div>
-
-          {/* Current Banner */}          <div className="relative flex-shrink-0 mx-[21px] h-[350px] w-[1046px]">
+          {/* Previous Banner (Dimmed) */}
+          <div className="relative h-[350px] flex-grow overflow-hidden">
+            <Image
+              src={bannerImages[prevIndex]}
+              alt="Previous Banner"
+              width={400}
+              height={350}
+              className="object-cover h-full w-full filter grayscale"
+              priority={false}
+              unoptimized
+            />
+          </div>
+          {/* Current Banner */}{' '}
+          <div className="relative flex-shrink-0 mx-[21px] h-[350px] w-[1046px]">
             {/* Background image to prevent white flash */}
             <div className="absolute inset-0 z-0">
               <Image
@@ -77,7 +80,7 @@ const BannerCarouselSection: React.FC = () => {
                 priority={false}
               />
             </div>
-            
+
             <AnimatePresence mode="sync">
               <motion.div
                 key={currentIndex}
@@ -97,49 +100,46 @@ const BannerCarouselSection: React.FC = () => {
                 />
               </motion.div>
             </AnimatePresence>
-              {/* Navigation Buttons positioned half off the edges of the center banner */}
-            <button 
+            {/* Navigation Buttons positioned half off the edges of the center banner */}
+            <button
               onClick={handlePrev}
               className={cn(
-                "absolute left-0 top-1/2 -translate-y-1/2 z-20 -ml-5",
-                "flex items-center justify-center w-10 h-10 rounded-full",
-                "bg-white bg-opacity-70 hover:bg-opacity-100 transition-all",
-                "shadow-lg"
+                'absolute left-0 top-1/2 -translate-y-1/2 z-20 -ml-5',
+                'flex items-center justify-center w-10 h-10 rounded-full',
+                'bg-white bg-opacity-70 hover:bg-opacity-100 transition-all',
+                'shadow-lg'
               )}
               aria-label="Previous slide"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
 
-            <button 
+            <button
               onClick={handleNext}
               className={cn(
-                "absolute right-0 top-1/2 -translate-y-1/2 z-20 -mr-5",
-                "flex items-center justify-center w-10 h-10 rounded-full",
-                "bg-white bg-opacity-70 hover:bg-opacity-100 transition-all",
-                "shadow-lg"
+                'absolute right-0 top-1/2 -translate-y-1/2 z-20 -mr-5',
+                'flex items-center justify-center w-10 h-10 rounded-full',
+                'bg-white bg-opacity-70 hover:bg-opacity-100 transition-all',
+                'shadow-lg'
               )}
               aria-label="Next slide"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
           </div>
-
           {/* Next Banner (Dimmed) */}
- 
-<div className="relative h-[350px] flex-grow overflow-hidden">
-  <Image
-    src={bannerImages[nextIndex]}
-    alt="Next Banner"
-    width={400}
-    height={350}
-    className="object-cover h-full w-full filter grayscale"
-    priority={false}
-    unoptimized
-  />
-</div>
-          
-               </div>
+          <div className="relative h-[350px] flex-grow overflow-hidden">
+            <Image
+              src={bannerImages[nextIndex]}
+              alt="Next Banner"
+              width={400}
+              height={350}
+              className="object-cover h-full w-full filter grayscale"
+              priority={false}
+              unoptimized
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

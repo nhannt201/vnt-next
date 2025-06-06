@@ -12,7 +12,7 @@ interface MenuItem {
 const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-    
+
   const menuItems: MenuItem[] = [
     { href: '/', label: 'TRANG CHỦ' },
     { href: '/ve-may-bay-noi-dia', label: 'VÉ MÁY BAY NỘI ĐỊA' },

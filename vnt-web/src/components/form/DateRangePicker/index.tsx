@@ -43,17 +43,23 @@ const DateRangePicker = ({
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedRange, setSelectedRange] = useState<DateRange>(initialValue);
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
-  const calendarRef = useRef<HTMLDivElement>(null);  // Format display string
+  const calendarRef = useRef<HTMLDivElement>(null); // Format display string
   const displayValue = () => {
     if (selectedRange.startDate && selectedRange.endDate) {
       const startDay = format(selectedRange.startDate, 'ccccc', { locale: vi });
       const endDay = format(selectedRange.endDate, 'ccccc', { locale: vi });
-      const startDate = format(selectedRange.startDate, "d 'tháng' M", { locale: vi });
-      const endDate = format(selectedRange.endDate, "d 'tháng' M", { locale: vi });
+      const startDate = format(selectedRange.startDate, "d 'tháng' M", {
+        locale: vi,
+      });
+      const endDate = format(selectedRange.endDate, "d 'tháng' M", {
+        locale: vi,
+      });
       return `${startDay}, ${startDate} - ${endDay}, ${endDate}`;
     } else if (selectedRange.startDate) {
       const startDay = format(selectedRange.startDate, 'ccccc', { locale: vi });
-      const startDate = format(selectedRange.startDate, "d 'tháng' M", { locale: vi });
+      const startDate = format(selectedRange.startDate, "d 'tháng' M", {
+        locale: vi,
+      });
       return `${startDay}, ${startDate} - Chọn ngày`;
     }
     return placeholder;
@@ -68,9 +74,7 @@ const DateRangePicker = ({
     // Calculate the day of the week (0 - Sunday, 1 - Monday, ...) of the first day
     const firstDayOfMonth = getDay(start);
     // Create empty slots for days before the first of the month
-    const daysWithPadding = Array(firstDayOfMonth)
-      .fill(null)
-      .concat(days);
+    const daysWithPadding = Array(firstDayOfMonth).fill(null).concat(days);
 
     return daysWithPadding;
   };
@@ -87,7 +91,10 @@ const DateRangePicker = ({
 
   // Handle day selection
   const handleDayClick = (day: Date) => {
-    if (!selectedRange.startDate || (selectedRange.startDate && selectedRange.endDate)) {
+    if (
+      !selectedRange.startDate ||
+      (selectedRange.startDate && selectedRange.endDate)
+    ) {
       setSelectedRange({ startDate: day, endDate: null });
     } else {
       if (isBefore(day, selectedRange.startDate)) {
@@ -101,7 +108,10 @@ const DateRangePicker = ({
   // Check if a day is in the selected range
   const isDayInRange = (day: Date) => {
     if (selectedRange.startDate && selectedRange.endDate) {
-      return isWithinInterval(day, { start: selectedRange.startDate, end: selectedRange.endDate });
+      return isWithinInterval(day, {
+        start: selectedRange.startDate,
+        end: selectedRange.endDate,
+      });
     }
     return false;
   };
@@ -110,9 +120,9 @@ const DateRangePicker = ({
   const isDayInHoverRange = (day: Date) => {
     if (selectedRange.startDate && !selectedRange.endDate && hoverDate) {
       return (
-        isAfter(day, selectedRange.startDate) &&
-        isBefore(day, hoverDate)
-      ) || isSameDay(day, hoverDate);
+        (isAfter(day, selectedRange.startDate) && isBefore(day, hoverDate)) ||
+        isSameDay(day, hoverDate)
+      );
     }
     return false;
   };
@@ -120,7 +130,10 @@ const DateRangePicker = ({
   // Close the calendar when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
+      if (
+        calendarRef.current &&
+        !calendarRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -138,7 +151,9 @@ const DateRangePicker = ({
     }
   }, [selectedRange, onChange]);
   return (
-    <div className={`relative ${className}`}>      <div
+    <div className={`relative ${className}`}>
+      {' '}
+      <div
         className="flex items-center h-[45px] bg-white rounded-[5px] border border-gray-100 cursor-pointer relative"
         onClick={() => setIsOpen(!isOpen)}
       >
@@ -146,11 +161,10 @@ const DateRangePicker = ({
           {displayValue()}
         </span>
         <div className="absolute right-[20px] flex items-center h-full">
-          <Calendar 
-            className="w-[18px] h-[18px] text-black"
-          />
+          <Calendar className="w-[18px] h-[18px] text-black" />
         </div>
-      </div>{isOpen && (
+      </div>
+      {isOpen && (
         <div
           ref={calendarRef}
           className="absolute z-20 mt-1 bg-white border border-gray-100 rounded-lg p-4 w-[320px]"
@@ -161,8 +175,18 @@ const DateRangePicker = ({
               className="p-1 hover:bg-gray-100 rounded-full"
             >
               <span className="sr-only">Previous month</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
               </svg>
             </button>
             <h2 className="text-lg font-medium">
@@ -173,8 +197,18 @@ const DateRangePicker = ({
               className="p-1 hover:bg-gray-100 rounded-full"
             >
               <span className="sr-only">Next month</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </button>
           </div>
@@ -188,20 +222,34 @@ const DateRangePicker = ({
             {generateDays().map((day, idx) =>
               day ? (
                 <div
-                  key={idx}                  className={cn(
-                    "h-8 w-8 flex items-center justify-center text-sm rounded-full cursor-pointer",
-                    isToday(day) && "border border-blue-300",
-                    (selectedRange.startDate !== null && isSameDay(day, selectedRange.startDate)) && "bg-blue-600 text-white",
-                    (selectedRange.endDate !== null && isSameDay(day, selectedRange.endDate)) && "bg-blue-600 text-white",
-                    isDayInRange(day) && 
-                      (selectedRange.startDate !== null ? !isSameDay(day, selectedRange.startDate) : true) && 
-                      (selectedRange.endDate !== null ? !isSameDay(day, selectedRange.endDate) : true) && 
-                      "bg-blue-100",
-                    isDayInHoverRange(day) && "bg-blue-50",
-                    !isDayInRange(day) && 
-                      (selectedRange.startDate !== null ? !isSameDay(day, selectedRange.startDate) : true) && 
-                      (selectedRange.endDate !== null ? !isSameDay(day, selectedRange.endDate) : true) && 
-                      !isDayInHoverRange(day) && "hover:bg-gray-100"
+                  key={idx}
+                  className={cn(
+                    'h-8 w-8 flex items-center justify-center text-sm rounded-full cursor-pointer',
+                    isToday(day) && 'border border-blue-300',
+                    selectedRange.startDate !== null &&
+                      isSameDay(day, selectedRange.startDate) &&
+                      'bg-blue-600 text-white',
+                    selectedRange.endDate !== null &&
+                      isSameDay(day, selectedRange.endDate) &&
+                      'bg-blue-600 text-white',
+                    isDayInRange(day) &&
+                      (selectedRange.startDate !== null
+                        ? !isSameDay(day, selectedRange.startDate)
+                        : true) &&
+                      (selectedRange.endDate !== null
+                        ? !isSameDay(day, selectedRange.endDate)
+                        : true) &&
+                      'bg-blue-100',
+                    isDayInHoverRange(day) && 'bg-blue-50',
+                    !isDayInRange(day) &&
+                      (selectedRange.startDate !== null
+                        ? !isSameDay(day, selectedRange.startDate)
+                        : true) &&
+                      (selectedRange.endDate !== null
+                        ? !isSameDay(day, selectedRange.endDate)
+                        : true) &&
+                      !isDayInHoverRange(day) &&
+                      'hover:bg-gray-100'
                   )}
                   onClick={() => handleDayClick(day)}
                   onMouseEnter={() => setHoverDate(day)}
@@ -230,16 +278,18 @@ const DateRangePicker = ({
                   // If only start date is selected, make it a single-day selection
                   setSelectedRange({
                     startDate: selectedRange.startDate,
-                    endDate: selectedRange.startDate
+                    endDate: selectedRange.startDate,
                   });
                   onChange({
                     startDate: selectedRange.startDate,
-                    endDate: selectedRange.startDate
+                    endDate: selectedRange.startDate,
                   });
                 }
               }}
               className={`px-3 py-1 text-sm text-white rounded ${
-                selectedRange.startDate ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400 cursor-not-allowed'
+                selectedRange.startDate
+                  ? 'bg-blue-600 hover:bg-blue-700'
+                  : 'bg-gray-400 cursor-not-allowed'
               }`}
             >
               Áp dụng

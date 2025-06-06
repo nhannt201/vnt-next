@@ -1,4 +1,3 @@
-
 'use client';
 import React from 'react';
 import Image from 'next/image';
@@ -12,11 +11,11 @@ interface FlightListSectionProps {
   destination?: string;
 }
 
-const FlightListSection: React.FC<FlightListSectionProps> = ({ 
-  title = "Các chuyến bay đi Đà Nẵng",
-  bannerImage = "/images/banner/banner-green-1.png",
+const FlightListSection: React.FC<FlightListSectionProps> = ({
+  title = 'Các chuyến bay đi Đà Nẵng',
+  bannerImage = '/images/banner/banner-green-1.png',
   bannerPosition = 'right',
-  destination = 'Đà Nẵng'
+  destination = 'Đà Nẵng',
 }) => {
   const [activeTab, setActiveTab] = React.useState('direct');
 
@@ -73,9 +72,9 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
   return (
     <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-8">
       <div className="flex flex-col mb-6">
-        <div className="flex flex-wrap items-center">          <h2 className="text-[23px] font-semibold text-black mr-6">
-            {title}
-          </h2>
+        <div className="flex flex-wrap items-center">
+          {' '}
+          <h2 className="text-[23px] font-semibold text-black mr-6">{title}</h2>
           <div className="flex space-x-4 mt-2 sm:mt-0">
             {tabs.map((tab) => (
               <TabButton
@@ -88,19 +87,20 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
             ))}
           </div>
         </div>
-      </div>      <div className="flex flex-col lg:flex-row gap-5">
+      </div>{' '}
+      <div className="flex flex-col lg:flex-row gap-5">
         {/* Conditional layout based on banner position */}
         {bannerPosition === 'left' ? (
           <>
             {/* Left side - Banner */}
             <div className="w-full lg:w-[283px]">
               <div className="w-full h-[393px] rounded-[10px] relative">
-                <Image 
-                  src={bannerImage} 
-                  alt="Promotion Banner" 
+                <Image
+                  src={bannerImage}
+                  alt="Promotion Banner"
                   fill
                   className="object-cover rounded-[10px]"
-                  priority 
+                  priority
                 />
               </div>
             </div>
@@ -110,7 +110,7 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
               {/* First row of flight cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {flights.slice(0, 3).map((flight) => (
-                  <FlightCard 
+                  <FlightCard
                     key={flight.id}
                     from={flight.from}
                     to={flight.to}
@@ -119,11 +119,11 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
                   />
                 ))}
               </div>
-              
+
               {/* Second row of flight cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {flights.slice(3, 6).map((flight) => (
-                  <FlightCard 
+                  <FlightCard
                     key={flight.id}
                     from={flight.from}
                     to={flight.to}
@@ -134,10 +134,22 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
               </div>
 
               <div className="flex justify-center mt-8">
-                <a href="#" className="flex items-center text-blue-500 font-medium">
+                <a
+                  href="#"
+                  className="flex items-center text-blue-500 font-medium"
+                >
                   Xem thêm chuyến bay
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5 ml-1"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </a>
               </div>
@@ -150,7 +162,7 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
               {/* First row of flight cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {flights.slice(0, 3).map((flight) => (
-                  <FlightCard 
+                  <FlightCard
                     key={flight.id}
                     from={flight.from}
                     to={flight.to}
@@ -159,11 +171,11 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
                   />
                 ))}
               </div>
-              
+
               {/* Second row of flight cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {flights.slice(3, 6).map((flight) => (
-                  <FlightCard 
+                  <FlightCard
                     key={flight.id}
                     from={flight.from}
                     to={flight.to}
@@ -174,10 +186,22 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
               </div>
 
               <div className="flex justify-center mt-8">
-                <a href="#" className="flex items-center text-blue-500 font-medium">
+                <a
+                  href="#"
+                  className="flex items-center text-blue-500 font-medium"
+                >
                   Xem thêm chuyến bay
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5 ml-1"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </a>
               </div>
@@ -186,20 +210,18 @@ const FlightListSection: React.FC<FlightListSectionProps> = ({
             {/* Right side - Banner */}
             <div className="w-full lg:w-[283px]">
               <div className="w-full h-[393px] rounded-[10px] relative">
-                <Image 
-                  src={bannerImage} 
-                  alt="Promotion Banner" 
+                <Image
+                  src={bannerImage}
+                  alt="Promotion Banner"
                   fill
                   className="object-cover rounded-[10px]"
-                  priority 
+                  priority
                 />
               </div>
             </div>
           </>
         )}
       </div>
-      
-
     </section>
   );
 };

@@ -12,13 +12,17 @@ interface ResultsCounterProps {
   className?: string;
 }
 
-const ResultsCounter = ({ total, showing, dateRange, className }: ResultsCounterProps) => {
-  return (    
-    <div className={cn("text-sm text-gray-500 mb-4 text-right", className)}>
-      {dateRange.startDate && dateRange.endDate 
+const ResultsCounter = ({
+  total,
+  showing,
+  dateRange,
+  className,
+}: ResultsCounterProps) => {
+  return (
+    <div className={cn('text-sm text-gray-500 mb-4 text-right', className)}>
+      {dateRange.startDate && dateRange.endDate
         ? `Hiển thị ${showing.start} - ${showing.end} trên tổng số ${total} kết quả (${format(dateRange.startDate, 'dd/MM')} - ${format(dateRange.endDate, 'dd/MM')})`
-        : `Hiển thị ${showing.start} - ${showing.end} trên tổng số ${total} kết quả`
-      }
+        : `Hiển thị ${showing.start} - ${showing.end} trên tổng số ${total} kết quả`}
     </div>
   );
 };

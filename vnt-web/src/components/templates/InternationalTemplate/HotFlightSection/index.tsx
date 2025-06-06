@@ -5,7 +5,6 @@ import DestinationBanner from './DestinationBanner';
 import FlightGrid from './FlightGrid';
 import { bannerContents } from './bannerData';
 
-
 const AUTO_SCROLL_INTERVAL = 6000;
 
 const HotFlightSection = () => {
@@ -75,17 +74,20 @@ const HotFlightSection = () => {
                 className="flex w-full min-w-full gap-5 sm:gap-[18px] flex-col lg:flex-row"
               >
                 {slide.map((banner, idx) => (
-                  <div key={banner.title + idx} className="flex w-full flex-col lg:flex-row">
+                  <div
+                    key={banner.title + idx}
+                    className="flex w-full flex-col lg:flex-row"
+                  >
                     {/* Left column - Hot destination banner */}
                     <div className="w-full lg:w-[45%]">
-                      <DestinationBanner 
+                      <DestinationBanner
                         imageUrl={banner.leftImage}
                         isAnimating={false}
                       />
                     </div>
                     {/* Right column - Hot flights */}
                     <div className="w-full lg:w-[55%] flex">
-                      <FlightGrid 
+                      <FlightGrid
                         title={banner.title}
                         flights={banner.flights}
                         backgroundImage={banner.rightBackground}

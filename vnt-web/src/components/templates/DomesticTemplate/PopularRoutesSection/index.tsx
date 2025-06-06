@@ -10,35 +10,39 @@ interface RouteItem {
 
 const PopularRoutesSection = () => {
   // Mock data for popular flight routes
-  const popularRoutes = useMemo(() => [
-    { from: 'Hà Nội', to: 'TP Hồ Chí Minh', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Đà Nẵng', url: '#' },
-    { from: 'Hà Nội', to: 'Đà Nẵng', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Nha Trang', url: '#' },
-    { from: 'Hà Nội', to: 'Phú Quốc', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Phú Quốc', url: '#' },    { from: 'TP Hồ Chí Minh', to: 'Hải Phòng', url: '#' },
-    { from: 'Đà Nẵng', to: 'Đà Lạt', url: '#' },
-    { from: 'Hà Nội', to: 'Nha Trang', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Huế', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Pleiku', url: '#' },
-    { from: 'Hà Nội', to: 'Quy Nhơn', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Quy Nhơn', url: '#' },
-    { from: 'Hà Nội', to: 'Điện Biên', url: '#' },
-    { from: 'Hà Nội', to: 'Côn Đảo', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Côn Đảo', url: '#' },
-    { from: 'Đà Nẵng', to: 'TP Hồ Chí Minh', url: '#' },
-    { from: 'Đà Nẵng', to: 'Hà Nội', url: '#' },
-    { from: 'Cần Thơ', to: 'Hà Nội', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Vinh', url: '#' },
-    { from: 'Đà Lạt', to: 'Hà Nội', url: '#' },
-    { from: 'Buôn Ma Thuột', to: 'Hà Nội', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Buôn Ma Thuột', url: '#' },
-    { from: 'TP Hồ Chí Minh', to: 'Thanh Hóa', url: '#' },
-  ], []);
+  const popularRoutes = useMemo(
+    () => [
+      { from: 'Hà Nội', to: 'TP Hồ Chí Minh', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Đà Nẵng', url: '#' },
+      { from: 'Hà Nội', to: 'Đà Nẵng', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Nha Trang', url: '#' },
+      { from: 'Hà Nội', to: 'Phú Quốc', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Phú Quốc', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Hải Phòng', url: '#' },
+      { from: 'Đà Nẵng', to: 'Đà Lạt', url: '#' },
+      { from: 'Hà Nội', to: 'Nha Trang', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Huế', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Pleiku', url: '#' },
+      { from: 'Hà Nội', to: 'Quy Nhơn', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Quy Nhơn', url: '#' },
+      { from: 'Hà Nội', to: 'Điện Biên', url: '#' },
+      { from: 'Hà Nội', to: 'Côn Đảo', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Côn Đảo', url: '#' },
+      { from: 'Đà Nẵng', to: 'TP Hồ Chí Minh', url: '#' },
+      { from: 'Đà Nẵng', to: 'Hà Nội', url: '#' },
+      { from: 'Cần Thơ', to: 'Hà Nội', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Vinh', url: '#' },
+      { from: 'Đà Lạt', to: 'Hà Nội', url: '#' },
+      { from: 'Buôn Ma Thuột', to: 'Hà Nội', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Buôn Ma Thuột', url: '#' },
+      { from: 'TP Hồ Chí Minh', to: 'Thanh Hóa', url: '#' },
+    ],
+    []
+  );
 
   // We'll organize the routes into columns for desktop view
   const [columnsData, setColumnsData] = useState<RouteItem[][]>([]);
-    
+
   // Custom scrollbar states and ref
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [scrollbarWidth, setScrollbarWidth] = useState<number>(0);
@@ -48,32 +52,33 @@ const PopularRoutesSection = () => {
     // Organize data into 4 columns, 6 items each
     const itemsPerColumn = 6;
     const columns: RouteItem[][] = [];
-    
+
     for (let i = 0; i < 4; i++) {
       columns.push(
         popularRoutes.slice(i * itemsPerColumn, (i + 1) * itemsPerColumn)
       );
     }
     setColumnsData(columns);
-  }, [popularRoutes]);  // Handle scrollbar click to position the scroll
+  }, [popularRoutes]); // Handle scrollbar click to position the scroll
   const handleScrollbarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (scrollContainerRef.current) {
       const { clientWidth, scrollWidth } = scrollContainerRef.current;
-      
+
       // If there's no need for scrolling, exit early
       if (scrollWidth <= clientWidth) return;
-      
+
       const { left, width } = e.currentTarget.getBoundingClientRect();
       const clickPosition = e.clientX - left;
 
       // Calculate new scroll position based on click position
       const clickPositionRatio = clickPosition / width;
-      const newScrollPosition = (scrollWidth - clientWidth) * clickPositionRatio;
+      const newScrollPosition =
+        (scrollWidth - clientWidth) * clickPositionRatio;
 
       // Smooth scroll to the new position
       scrollContainerRef.current.scrollTo({
         left: newScrollPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
   };
@@ -129,21 +134,24 @@ const PopularRoutesSection = () => {
       }
       window.removeEventListener('resize', updateScrollbarWidth);
     };
-  }, [scrollbarWidth]);return (
+  }, [scrollbarWidth]);
+  return (
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pb-[20px] xss:pb-[60px] pt-[30px] sm:pt-[20px] md:pt-[53px]">
       <div className="text-center mb-2 xss:mb-8">
-        <h2 
+        <h2
           className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-[#1D4DE1]"
           style={{ fontWeight: 600 }}
         >
           Chặng bay nổi bật
         </h2>
-      </div>{/* Desktop view - 4 columns grid */}
+      </div>
+      {/* Desktop view - 4 columns grid */}
       <div className="hidden lg:grid grid-cols-4 gap-x-8 gap-y-4">
         {columnsData.map((column, colIndex) => (
           <div key={colIndex} className="flex flex-col space-y-4">
-            {column.map((route, index) => (              <Link 
-                key={`${colIndex}-${index}`} 
+            {column.map((route, index) => (
+              <Link
+                key={`${colIndex}-${index}`}
                 href={route.url}
                 className="text-black hover:text-gray-700 hover:underline transition-colors text-[14px] xss:text-[16px]"
                 style={{ fontWeight: 400 }}
@@ -153,18 +161,18 @@ const PopularRoutesSection = () => {
             ))}
           </div>
         ))}
-      </div>     
-      
-       {/* Mobile view - horizontal scrolling */}
+      </div>
+
+      {/* Mobile view - horizontal scrolling */}
       <div className="relative lg:hidden">
         {/* Scrollable container */}
-        <div 
+        <div
           ref={scrollContainerRef}
           className="flex flex-row overflow-x-auto gap-6 py-4 px-2"
-          style={{ 
-            scrollBehavior: 'smooth', 
-            scrollbarWidth: 'none', 
-            msOverflowStyle: 'none' 
+          style={{
+            scrollBehavior: 'smooth',
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
           }}
         >
           <style jsx>{`
@@ -173,13 +181,13 @@ const PopularRoutesSection = () => {
             }
           `}</style>
           {columnsData.map((column, colIndex) => (
-            <div 
-              key={colIndex} 
+            <div
+              key={colIndex}
               className="flex-shrink-0 flex flex-col space-y-4 min-w-[260px]"
             >
               {column.map((route, index) => (
-                <Link 
-                  key={`${colIndex}-${index}`} 
+                <Link
+                  key={`${colIndex}-${index}`}
                   href={route.url}
                   className="text-black hover:text-gray-700 hover:underline transition-colors whitespace-nowrap text-[16px]"
                   style={{ fontWeight: 400 }}
@@ -189,7 +197,8 @@ const PopularRoutesSection = () => {
               ))}
             </div>
           ))}
-        </div>          {/* Custom scrollbar */}
+        </div>{' '}
+        {/* Custom scrollbar */}
         <div
           className="relative h-[6px] bg-[#E8E8E8] rounded-full mt-6 cursor-pointer mx-[110px] sm:mx-[80px] md:mx-[60px]"
           onClick={handleScrollbarClick}

@@ -1,4 +1,3 @@
-
 import ExploreMoreSection from './ExploreMoreSection';
 import PopularRoutesSection from './PopularRoutesSection';
 import LatestRoutesSection from '@/components/organisms/LatestRoutesSection';
@@ -8,16 +7,16 @@ import PopularDestinationsSection from '@/components/organisms/PopularDestinatio
 function DomesticTemplate() {
   return (
     <>
-        <FlightBookingSection/>
- 
-         {/* Explore More Flights Section */}
-         <ExploreMoreSection />
-          {/* Popular Flight Routes Section */}
-         <PopularRoutesSection />
-         {/* Popular Destinations Section */}
-         <PopularDestinationsSection />
-         {/* Latest Routes Section */}
-         <LatestRoutesSection />
+      <FlightBookingSection />
+
+      {/* Explore More Flights Section */}
+      <ExploreMoreSection />
+      {/* Popular Flight Routes Section */}
+      <PopularRoutesSection />
+      {/* Popular Destinations Section */}
+      <PopularDestinationsSection />
+      {/* Latest Routes Section */}
+      <LatestRoutesSection />
     </>
   );
 }

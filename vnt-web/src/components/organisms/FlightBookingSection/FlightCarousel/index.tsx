@@ -13,7 +13,7 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleItems, setVisibleItems] = useState(4);
   const [isDesktop, setIsDesktop] = useState(true);
-  
+
   // Fixed constants to ensure consistent rendering
   const GAP_SIZE = 14; // Fixed gap between cards in pixels
   const CARD_WIDTH = 260; // Fixed card width matching FlightCard's min-width    // Effect to handle responsive behavior
@@ -30,10 +30,10 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
         setIsDesktop(true);
       }
     };
-    
+
     // Set initial value
     handleResize();
-    
+
     // Add resize listener
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -54,10 +54,13 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
         flights.length - visibleItems
       );
       setCurrentIndex(newIndex);
-    }  };
+    }
+  };
 
   return (
-    <div className="relative w-full">      {/* Left Arrow - hidden on mobile and tablet (lg:block) */}
+    <div className="relative w-full">
+      {' '}
+      {/* Left Arrow - hidden on mobile and tablet (lg:block) */}
       <button
         className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-r-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
           currentIndex <= 0 ? 'opacity-50 cursor-not-allowed' : ''
@@ -67,16 +70,21 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
         aria-label="Previous flights"
       >
         <ChevronLeft size={30} color="black" />
-      </button>      {/* Carousel Container with padding for arrow spacing on desktop */}
+      </button>{' '}
+      {/* Carousel Container with padding for arrow spacing on desktop */}
       <div className="px-0 lg:px-[56px]">
         <motion.div
           ref={carouselRef}
           className="overflow-x-auto lg:overflow-x-hidden scrollbar-hide py-4 w-full"
           initial={false}
-        >          <motion.div
+        >
+          {' '}
+          <motion.div
             className="flex"
             style={{ gap: `${GAP_SIZE}px` }}
-            animate={{ x: isDesktop ? -currentIndex * (CARD_WIDTH + GAP_SIZE) : 0 }}
+            animate={{
+              x: isDesktop ? -currentIndex * (CARD_WIDTH + GAP_SIZE) : 0,
+            }}
             transition={{ type: 'tween', duration: 0.3 }}
           >
             {flights.map((flight, index) => (
@@ -90,7 +98,8 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
             ))}
           </motion.div>
         </motion.div>
-      </div>      {/* Right Arrow - hidden on mobile and tablet (lg:block) */}
+      </div>{' '}
+      {/* Right Arrow - hidden on mobile and tablet (lg:block) */}
       <button
         className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-l-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
           currentIndex + visibleItems >= flights.length

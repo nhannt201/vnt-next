@@ -15,10 +15,10 @@ interface SEOProps {
  */
 export function createMetadata(props: SEOProps): Metadata {
   const { title, description, keywords, url, ogImage } = props;
-  
+
   const basePath = 'https://vietnam-tickets.com';
   const fullUrl = url ? `${basePath}${url}` : basePath;
-    return {
+  return {
     title,
     description,
     keywords,
@@ -29,26 +29,33 @@ export function createMetadata(props: SEOProps): Metadata {
       siteName: 'Vietnam Tickets',
       locale: 'vi_VN',
       type: 'website',
-      images: ogImage ? [
-        {
-          url: ogImage.startsWith('http') ? ogImage : `${basePath}${ogImage}`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        }
-      ] : undefined,
+      images: ogImage
+        ? [
+            {
+              url: ogImage.startsWith('http')
+                ? ogImage
+                : `${basePath}${ogImage}`,
+              width: 1200,
+              height: 630,
+              alt: title,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ogImage ? [ogImage.startsWith('http') ? ogImage : `${basePath}${ogImage}`] : undefined,
+      images: ogImage
+        ? [ogImage.startsWith('http') ? ogImage : `${basePath}${ogImage}`]
+        : undefined,
     },
     alternates: {
       canonical: fullUrl,
-    },    robots: {
+    },
+    robots: {
       index: true,
       follow: true,
-    }
+    },
   };
 }

@@ -89,7 +89,10 @@ const PromotionsSection = () => {
 
   return (
     <div className="w-full max-w-[1260px] pb-[49px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto relative mt-5">
-      <h2 className="text-black text-[16px] sm:text-[20px] md:text-[23px] font-semibold mb-5" style={{ fontWeight: 600 }}>
+      <h2
+        className="text-black text-[16px] sm:text-[20px] md:text-[23px] font-semibold mb-5"
+        style={{ fontWeight: 600 }}
+      >
         Ưu đãi đặc biệt đặc quyền của Vietnam Tickets
       </h2>
       <div className="relative overflow-hidden">
@@ -114,7 +117,14 @@ const PromotionsSection = () => {
                 <div
                   key={promo.id + '-' + idx}
                   className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-[7.5px] box-border"
-                  style={{ maxWidth: itemsToShow === 1 ? '100%' : itemsToShow === 2 ? '50%' : '33.3333%' }}
+                  style={{
+                    maxWidth:
+                      itemsToShow === 1
+                        ? '100%'
+                        : itemsToShow === 2
+                          ? '50%'
+                          : '33.3333%',
+                  }}
                 >
                   <Link href={promo.link} className="block">
                     <div className="relative overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow">

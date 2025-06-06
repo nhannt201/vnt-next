@@ -34,29 +34,29 @@ export const metadata: Metadata = {
     'application/ld+json': JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      'name': 'Vietnam Tickets',
-      'url': 'https://vietnam-tickets.com',
-      'logo': 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
-      'sameAs': [
+      name: 'Vietnam Tickets',
+      url: 'https://vietnam-tickets.com',
+      logo: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+      sameAs: [
         'https://www.facebook.com/vietnamtickets',
         'https://twitter.com/vietnamtickets',
-        'https://www.instagram.com/vietnamtickets'
+        'https://www.instagram.com/vietnamtickets',
       ],
-      'contactPoint': {
+      contactPoint: {
         '@type': 'ContactPoint',
-        'telephone': '+84-1900-3173',
-        'contactType': 'customer service',
-        'areaServed': 'VN',
-        'availableLanguage': ['Vietnamese']
+        telephone: '+84-1900-3173',
+        contactType: 'customer service',
+        areaServed: 'VN',
+        availableLanguage: ['Vietnamese'],
       },
-      'address': {
+      address: {
         '@type': 'PostalAddress',
-        'addressCountry': 'VN',
-        'addressLocality': 'Hà Nội',
-        'streetAddress': '123 Đường Nguyễn Văn Linh, Quận Đống Đa'
-      }
-    })
-  }
+        addressCountry: 'VN',
+        addressLocality: 'Hà Nội',
+        streetAddress: '123 Đường Nguyễn Văn Linh, Quận Đống Đa',
+      },
+    }),
+  },
 };
 
 export default function RootLayout({

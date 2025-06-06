@@ -7,7 +7,7 @@ interface SchemaScriptsProps {
 
 /**
  * Component for adding multiple JSON-LD structured data scripts to a page
- * 
+ *
  * @example
  * ```tsx
  * <SchemaScripts schemas={[
@@ -24,7 +24,11 @@ const SchemaScripts: React.FC<SchemaScriptsProps> = ({ schemas }) => {
           key={`schema-${index}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema, null, process.env.NODE_ENV === 'development' ? 2 : 0)
+            __html: JSON.stringify(
+              schema,
+              null,
+              process.env.NODE_ENV === 'development' ? 2 : 0
+            ),
           }}
         />
       ))}
@@ -41,19 +45,19 @@ export default SchemaScripts;
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  'name': 'Vietnam Tickets',
-  'url': 'https://vietnam-tickets.com',
-  'logo': 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
-  'contactPoint': {
+  name: 'Vietnam Tickets',
+  url: 'https://vietnam-tickets.com',
+  logo: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+  contactPoint: {
     '@type': 'ContactPoint',
-    'telephone': '+84-1900-3173',
-    'contactType': 'customer service',
-    'areaServed': 'VN',
-    'availableLanguage': ['Vietnamese', 'English']
+    telephone: '+84-1900-3173',
+    contactType: 'customer service',
+    areaServed: 'VN',
+    availableLanguage: ['Vietnamese', 'English'],
   },
-  'sameAs': [
+  sameAs: [
     'https://www.facebook.com/vietnamtickets',
     'https://www.instagram.com/vietnamtickets',
-    'https://www.youtube.com/vietnamtickets'
-  ]
+    'https://www.youtube.com/vietnamtickets',
+  ],
 };

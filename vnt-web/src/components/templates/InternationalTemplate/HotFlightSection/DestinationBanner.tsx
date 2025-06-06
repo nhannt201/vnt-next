@@ -10,12 +10,13 @@ const DestinationBanner: React.FC<DestinationBannerProps> = ({
   imageUrl,
   isAnimating,
 }) => {
-  return (    <motion.div 
+  return (
+    <motion.div
       className="relative h-[250px] sm:h-[350px] lg:h-[418px] w-full rounded-[5px] overflow-hidden"
       animate={{ opacity: isAnimating ? 0 : 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Image 
+      <Image
         src={imageUrl}
         alt="Hot Flight Deal"
         fill

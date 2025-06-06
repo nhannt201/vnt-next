@@ -24,12 +24,16 @@ const ExploreCard = ({ card }: { card: ExploreCardProps }) => {
           className="w-full h-full object-cover"
         />
       </div>
-      
+
       {/* Card Content */}
       <div className="p-2 sm:p-3 md:p-4 flex flex-col flex-grow">
-        <h3 className="font-bold text-[11px] sm:text-sm md:text-base line-clamp-2 mb-1 sm:mb-1 md:mb-2 text-black">{card.title}</h3>
-        <p className="text-[9px] sm:text-xs md:text-sm text-gray-600 line-clamp-2 sm:line-clamp-3 mb-1 sm:mb-1 md:mb-3">{card.description}</p>
-        
+        <h3 className="font-bold text-[11px] sm:text-sm md:text-base line-clamp-2 mb-1 sm:mb-1 md:mb-2 text-black">
+          {card.title}
+        </h3>
+        <p className="text-[9px] sm:text-xs md:text-sm text-gray-600 line-clamp-2 sm:line-clamp-3 mb-1 sm:mb-1 md:mb-3">
+          {card.description}
+        </p>
+
         {/* Button at the bottom */}
         <div className="mt-auto">
           <Link href={card.link} className="block">

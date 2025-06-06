@@ -1,6 +1,8 @@
 'use client';
 import Link from 'next/link';
-import ExploreCard, { ExploreCardProps } from '@/components/organisms/ExploreCard';
+import ExploreCard, {
+  ExploreCardProps,
+} from '@/components/organisms/ExploreCard';
 
 interface ExploreResultsProps {
   cards: ExploreCardProps[];
@@ -17,10 +19,13 @@ const ExploreResults = ({ cards }: ExploreResultsProps) => {
           </div>
         ))}
       </div>
-      
+
       {/* See More Link at the bottom */}
       <div className="mt-6 sm:mt-8 text-center">
-        <Link href="#" className="text-[#1D4DE1] text-xs sm:text-sm md:text-base font-medium hover:underline">
+        <Link
+          href="#"
+          className="text-[#1D4DE1] text-xs sm:text-sm md:text-base font-medium hover:underline"
+        >
           Xem thêm
         </Link>
       </div>

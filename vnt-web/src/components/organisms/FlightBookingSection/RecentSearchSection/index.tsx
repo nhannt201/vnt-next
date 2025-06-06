@@ -1,8 +1,6 @@
 'use client';
 
-import FlightCarousel from "../FlightCarousel";
-
-
+import FlightCarousel from '../FlightCarousel';
 
 const sampleFlights = [
   {
@@ -90,9 +88,10 @@ const RecentSearchSection = () => {
       {/* Background styling for desktop only */}
       <div className="absolute inset-0 w-full h-full">
         {/* Desktop background with partial blue */}
-        <div className="hidden md:block absolute inset-0 w-full h-full" 
+        <div
+          className="hidden md:block absolute inset-0 w-full h-full"
           style={{
-            background: 'linear-gradient(to bottom, #3163fe 51%, white 51%)'
+            background: 'linear-gradient(to bottom, #3163fe 51%, white 51%)',
           }}
         ></div>
       </div>
