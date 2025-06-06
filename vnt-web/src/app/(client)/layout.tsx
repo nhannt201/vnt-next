@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Roboto, Hahmlet } from 'next/font/google';
-import './globals.css';
+import '@/app/globals.css';
 import Header from '@/components/base/Header';
 import Footer from '@/components/base/Footer';
 
