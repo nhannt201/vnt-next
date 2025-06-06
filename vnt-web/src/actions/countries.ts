@@ -13,14 +13,42 @@ import type { BaseQueryParams } from '@/types/strapi';
 
 // Get all countries with optional filters
 export async function getCountries(
-  params?: BaseQueryParams
+  params?: BaseQueryParams & {
+    page?: number;
+    pageSize?: number;
+    search?: string;
+    continent?: string;
+    isActive?: string;
+  }
 ): Promise<CountryListResponse> {
   try {
     const countries = strapiClient.collection('countries');
+
+    const filters: Record<string, unknown> = {};
+
+    // Add search filter
+    if (params?.search?.trim()) {
+      filters.$or = [
+        { name: { $containsi: params.search.trim() } },
+        { code: { $containsi: params.search.trim() } },
+      ];
+    }
+
+    // Add continent filter
+    if (params?.continent) {
+      filters.continent = { $eq: params.continent };
+    } // Add active status filter
+    if (params?.isActive) {
+      const isActiveFlag = params.isActive === 'active';
+      filters.is_active = { $eq: isActiveFlag };
+    }
     const response = await countries.find({
       sort: ['name:asc'],
-      pagination: { pageSize: 100 },
-      ...params,
+      pagination: {
+        page: params?.page || 1,
+        pageSize: params?.pageSize || 20,
+      },
+      filters: Object.keys(filters).length > 0 ? filters : undefined,
     });
 
     return response as CountryListResponse;

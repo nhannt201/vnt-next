@@ -2,22 +2,43 @@ import { useState } from 'react';
 import { Country } from '@/types/countryTemplate';
 import Button from '@/components/atoms/Button';
 import Flag from 'react-world-flags';
+import { getContinentLabel } from '@/utils/countryHelpers';
 
 interface CountriesTableProps {
   countries: Country[];
+  totalPages?: number;
+  currentPage?: number;
+  totalCount?: number;
   isLoading: boolean;
   onEdit: (country: Country) => void;
   onDelete: (country: Country) => void;
+  onPageChange?: (page: number) => void;
 }
 
 const CountriesTable: React.FC<CountriesTableProps> = ({
   countries,
+  totalPages: externalTotalPages,
+  currentPage: externalCurrentPage,
+  totalCount,
   isLoading,
   onEdit,
   onDelete,
+  onPageChange,
 }) => {
   const [sortField, setSortField] = useState<keyof Country>('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [internalCurrentPage, setInternalCurrentPage] = useState(1);
+  const itemsPerPage = 20;
+  // Use external pagination if provided, otherwise use internal pagination
+  const useExternalPagination = !!(externalTotalPages && onPageChange);
+
+  // Determine current page and total pages based on pagination mode
+  const activePage = useExternalPagination
+    ? externalCurrentPage || 1
+    : internalCurrentPage;
+  const activePageCount = useExternalPagination
+    ? externalTotalPages || 1
+    : Math.ceil(countries.length / itemsPerPage);
 
   const handleSort = (field: keyof Country) => {
     if (sortField === field) {
@@ -26,20 +47,47 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
       setSortField(field);
       setSortDirection('asc');
     }
+    // Reset to first page when sorting
+    if (useExternalPagination && onPageChange) {
+      onPageChange(1);
+    } else {
+      setInternalCurrentPage(1);
+    }
   };
-  const sortedCountries = [...countries].sort((a, b) => {
-    const aValue = a[sortField];
-    const bValue = b[sortField];
 
-    // Handle undefined values
-    if (aValue == null && bValue == null) return 0;
-    if (aValue == null) return sortDirection === 'asc' ? 1 : -1;
-    if (bValue == null) return sortDirection === 'asc' ? -1 : 1;
+  // Sort and paginate for internal pagination only
+  const sortedCountries = useExternalPagination
+    ? countries
+    : [...countries].sort((a, b) => {
+        const aValue = a[sortField];
+        const bValue = b[sortField];
 
-    if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
-    if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
-    return 0;
-  });
+        // Handle undefined values
+        if (aValue == null && bValue == null) return 0;
+        if (aValue == null) return sortDirection === 'asc' ? 1 : -1;
+        if (bValue == null) return sortDirection === 'asc' ? -1 : 1;
+
+        if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+        if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+        return 0;
+      });
+  // Calculate pagination values
+  const startIndex = (activePage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const displayedCountries = useExternalPagination
+    ? countries
+    : sortedCountries.slice(startIndex, endIndex);
+  const totalItems = useExternalPagination
+    ? totalCount || 0
+    : sortedCountries.length;
+
+  const handlePageChange = (page: number) => {
+    if (useExternalPagination && onPageChange) {
+      onPageChange(page);
+    } else {
+      setInternalCurrentPage(page);
+    }
+  };
 
   const getSortIcon = (field: keyof Country) => {
     if (sortField !== field) return '↕';
@@ -118,7 +166,7 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
-            {sortedCountries.map((country) => (
+            {displayedCountries.map((country) => (
               <tr key={country.id} className="hover:bg-gray-50">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="w-8 h-6 rounded">
@@ -142,7 +190,7 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
-                    {country.continent}
+                    {getContinentLabel(country.continent)}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -181,6 +229,148 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
           </tbody>
         </table>
       </div>
+      {/* Pagination */}
+      {activePageCount > 1 && (
+        <div className="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+          <div className="flex-1 flex justify-between sm:hidden">
+            <button
+              onClick={() => handlePageChange(activePage - 1)}
+              disabled={activePage === 1}
+              className={`relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${
+                activePage === 1
+                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                  : 'bg-white text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              Trước
+            </button>
+            <button
+              onClick={() => handlePageChange(activePage + 1)}
+              disabled={activePage === activePageCount}
+              className={`relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${
+                activePage === activePageCount
+                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                  : 'bg-white text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              Sau
+            </button>
+          </div>
+          <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm text-gray-700">
+                Hiển thị <span className="font-medium">{startIndex + 1}</span>{' '}
+                đến{' '}
+                <span className="font-medium">
+                  {Math.min(
+                    endIndex,
+                    useExternalPagination
+                      ? startIndex + countries.length
+                      : totalItems
+                  )}
+                </span>{' '}
+                trong tổng số <span className="font-medium">{totalItems}</span>{' '}
+                quốc gia
+              </p>
+            </div>
+            <div>
+              <nav
+                className="relative z-0 inline-flex rounded-md shadow-sm"
+                aria-label="Pagination"
+              >
+                <button
+                  onClick={() => handlePageChange(activePage - 1)}
+                  disabled={activePage === 1}
+                  className={`relative inline-flex items-center px-3 py-2 rounded-l-md border text-sm font-medium ${
+                    activePage === 1
+                      ? 'border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed'
+                      : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                  }`}
+                >
+                  <span className="sr-only">Trang trước</span>
+                  <svg
+                    className="h-5 w-5"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+
+                {/* Page numbers */}
+                {Array.from({ length: activePageCount }, (_, i) => i + 1).map(
+                  (page) => {
+                    // Show first page, last page, current page and adjacent pages
+                    if (
+                      page === 1 ||
+                      page === activePageCount ||
+                      (page >= activePage - 1 && page <= activePage + 1)
+                    ) {
+                      return (
+                        <button
+                          key={page}
+                          onClick={() => handlePageChange(page)}
+                          className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ml-0.5 ${
+                            page === activePage
+                              ? 'z-10 bg-blue-50 border-blue-500 text-blue-600 font-semibold'
+                              : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      );
+                    } else if (
+                      page === activePage - 2 ||
+                      page === activePage + 2
+                    ) {
+                      return (
+                        <span
+                          key={page}
+                          className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 ml-0.5"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+                    return null;
+                  }
+                )}
+
+                <button
+                  onClick={() => handlePageChange(activePage + 1)}
+                  disabled={activePage === activePageCount}
+                  className={`relative inline-flex items-center px-3 py-2 rounded-r-md border text-sm font-medium ml-0.5 ${
+                    activePage === activePageCount
+                      ? 'border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed'
+                      : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                  }`}
+                >
+                  <span className="sr-only">Trang sau</span>
+                  <svg
+                    className="h-5 w-5"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </nav>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

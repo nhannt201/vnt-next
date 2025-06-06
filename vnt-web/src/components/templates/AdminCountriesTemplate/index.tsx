@@ -1,82 +1,145 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
-import AdminBaseTemplate from '../AdminBaseTemplate';
+import { debounce } from 'lodash';
 import CountriesTable from './CountriesTable';
 import CountryFormModal from './CountryFormModal';
 import CountryDeleteModal from './CountryDeleteModal';
 import Input from '@/components/atoms/Input';
 import Select from '@/components/atoms/Select';
+import AdminPageHeader from '@/components/molecules/AdminPageHeader';
 import {
   Country,
   CreateCountryDto,
   UpdateCountryDto,
 } from '@/types/countryTemplate';
 import { CONTINENTS } from '@/constants/continents';
-import AdminPageHeader from '@/components/molecules/AdminPageHeader';
 
 interface AdminCountriesTemplateProps {
   initialCountries: Country[];
+  totalCount: number;
+  currentPage: number;
+  totalPages: number;
+  initialSearchTerm?: string;
+  initialContinent?: string;
+  initialStatus?: string;
   onCreateCountry: (data: CreateCountryDto) => Promise<Country>;
   onUpdateCountry: (id: string, data: UpdateCountryDto) => Promise<Country>;
   onDeleteCountry: (id: string) => Promise<void>;
+  onPageChange: (
+    page: number,
+    search?: string,
+    continent?: string,
+    status?: string
+  ) => Promise<void>;
 }
 
 const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
   initialCountries,
+  totalCount,
+  currentPage,
+  totalPages,
+  initialSearchTerm = '',
+  initialContinent = '',
+  initialStatus = '',
   onCreateCountry,
   onUpdateCountry,
   onDeleteCountry,
+  onPageChange,
 }) => {
-  // State management
-  const [countries, setCountries] = useState<Country[]>(initialCountries);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedContinent, setSelectedContinent] = useState('');
-  const [selectedStatus, setSelectedStatus] = useState('');
+  const router = useRouter();
+  // State management - khởi tạo từ URL params
+  const [searchTerm, setSearchTerm] = useState(initialSearchTerm);
+  const [selectedContinent, setSelectedContinent] = useState(initialContinent);
+  const [selectedStatus, setSelectedStatus] = useState(initialStatus);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  // Debounced filter change handler với loading state
+  const debouncedFiltersChange = useMemo(
+    () =>
+      debounce((searchValue: string, continent: string, status: string) => {
+        setIsSearching(true);
+        const params = new URLSearchParams();
+        params.set('page', '1'); // Reset to page 1 when filters change
+        if (searchValue) params.set('search', searchValue);
+        if (continent) params.set('continent', continent);
+        if (status) params.set('status', status);
 
-  // Update countries when initialCountries prop changes
+        router.push(`/admin/countries?${params.toString()}`);
+      }, 500),
+    [router]
+  );
+
+  // Effect để trigger debounced search khi filters change
   useEffect(() => {
-    setCountries(initialCountries);
+    // Skip the initial render to avoid triggering on component mount
+    if (
+      searchTerm === initialSearchTerm &&
+      selectedContinent === initialContinent &&
+      selectedStatus === initialStatus
+    ) {
+      setIsSearching(false);
+      return;
+    }
+
+    debouncedFiltersChange(searchTerm, selectedContinent, selectedStatus);
+
+    return () => {
+      debouncedFiltersChange.cancel();
+    };
+  }, [
+    searchTerm,
+    selectedContinent,
+    selectedStatus,
+    debouncedFiltersChange,
+    initialSearchTerm,
+    initialContinent,
+    initialStatus,
+  ]);
+  // Reset searching state when page loads new data
+  useEffect(() => {
+    setIsSearching(false);
   }, [initialCountries]);
 
-  // Filtered and searched countries
-  const filteredCountries = useMemo(() => {
-    return countries.filter((country) => {
-      const matchesSearch =
-        country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        country.code.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesContinent =
-        !selectedContinent || country.continent === selectedContinent;
-      const matchesStatus =
-        !selectedStatus || country.status === selectedStatus;
-
-      return matchesSearch && matchesContinent && matchesStatus;
-    });
-  }, [countries, searchTerm, selectedContinent, selectedStatus]);
-  // Handle create country
+  // Handle page change
+  const handlePageChange = async (page: number) => {
+    setIsLoading(true);
+    try {
+      await onPageChange(page, searchTerm, selectedContinent, selectedStatus);
+    } catch (error) {
+      console.error('Error changing page:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }; // Handle create country
   const handleCreateCountry = async (
     data: CreateCountryDto | UpdateCountryDto
   ) => {
     setIsLoading(true);
     try {
-      const newCountry = await onCreateCountry(data as CreateCountryDto);
-      setCountries((prev) => [...prev, newCountry]);
+      await onCreateCountry(data as CreateCountryDto);
       toast.success('Thêm quốc gia thành công!');
       setIsCreateModalOpen(false);
+      // Refresh current page
+      await onPageChange(
+        currentPage,
+        searchTerm,
+        selectedContinent,
+        selectedStatus
+      );
     } catch (error) {
       console.error('Error creating country:', error);
       toast.error('Có lỗi xảy ra khi thêm quốc gia');
     } finally {
       setIsLoading(false);
     }
-  };
-  // Handle update country
+  }; // Handle update country
   const handleUpdateCountry = async (
     data: CreateCountryDto | UpdateCountryDto
   ) => {
@@ -84,18 +147,17 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
 
     setIsLoading(true);
     try {
-      const updatedCountry = await onUpdateCountry(
-        selectedCountry.id,
-        data as UpdateCountryDto
-      );
-      setCountries((prev) =>
-        prev.map((country) =>
-          country.id === selectedCountry.id ? updatedCountry : country
-        )
-      );
+      await onUpdateCountry(selectedCountry.id, data as UpdateCountryDto);
       toast.success('Cập nhật quốc gia thành công!');
       setIsEditModalOpen(false);
       setSelectedCountry(null);
+      // Refresh current page
+      await onPageChange(
+        currentPage,
+        searchTerm,
+        selectedContinent,
+        selectedStatus
+      );
     } catch (error) {
       console.error('Error updating country:', error);
       toast.error('Có lỗi xảy ra khi cập nhật quốc gia');
@@ -103,7 +165,6 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
       setIsLoading(false);
     }
   };
-
   // Handle delete country
   const handleDeleteCountry = async () => {
     if (!selectedCountry) return;
@@ -111,12 +172,16 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
     setIsLoading(true);
     try {
       await onDeleteCountry(selectedCountry.id);
-      setCountries((prev) =>
-        prev.filter((country) => country.id !== selectedCountry.id)
-      );
       toast.success('Xóa quốc gia thành công!');
       setIsDeleteModalOpen(false);
       setSelectedCountry(null);
+      // Refresh current page
+      await onPageChange(
+        currentPage,
+        searchTerm,
+        selectedContinent,
+        selectedStatus
+      );
     } catch (error) {
       console.error('Error deleting country:', error);
       toast.error('Có lỗi xảy ra khi xóa quốc gia');
@@ -159,31 +224,40 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
     { value: 'active', label: 'Hoạt động' },
     { value: 'inactive', label: 'Không hoạt động' },
   ];
-
   return (
-    <AdminBaseTemplate title="Quản lý quốc gia">
+    <>
       <AdminPageHeader
         title="Quản lý quốc gia"
-        subtitle={`Tổng cộng ${filteredCountries.length} quốc gia`}
+        subtitle={`Tổng cộng ${totalCount} quốc gia`}
         primaryAction={{
           label: 'Thêm quốc gia',
           onClick: openCreateModal,
         }}
-      >
-        {/* Search and Filters */}
+      />
+
+      {/* Search and Filters */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 m-6 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Input
-            placeholder="Tìm kiếm theo tên hoặc mã quốc gia..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full"
-          />
+          <div className="relative">
+            <Input
+              placeholder="Tìm kiếm theo tên hoặc mã quốc gia..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full"
+            />
+            {isSearching && (
+              <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
+              </div>
+            )}
+          </div>
 
           <Select
             value={selectedContinent}
             onChange={(e) => setSelectedContinent(e.target.value)}
             options={continentOptions}
             placeholder="Lọc theo châu lục"
+            disabled={isSearching}
           />
 
           <Select
@@ -191,17 +265,30 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
             onChange={(e) => setSelectedStatus(e.target.value)}
             options={statusOptions}
             placeholder="Lọc theo trạng thái"
+            disabled={isSearching}
           />
         </div>
-      </AdminPageHeader>
+        {isSearching && (
+          <div className="mt-4 text-sm text-blue-600 flex items-center">
+            <div className="animate-spin h-3 w-3 border-2 border-blue-500 border-t-transparent rounded-full mr-2"></div>
+            Đang tìm kiếm...
+          </div>
+        )}
+      </div>
 
       {/* Countries Table */}
-      <CountriesTable
-        countries={filteredCountries}
-        isLoading={false}
-        onEdit={openEditModal}
-        onDelete={openDeleteModal}
-      />
+      <div className="mx-6">
+        <CountriesTable
+          countries={initialCountries}
+          totalPages={totalPages}
+          currentPage={currentPage}
+          totalCount={totalCount}
+          isLoading={isLoading}
+          onEdit={openEditModal}
+          onDelete={openDeleteModal}
+          onPageChange={handlePageChange}
+        />
+      </div>
 
       {/* Create Country Modal */}
       <CountryFormModal
@@ -228,7 +315,7 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
         country={selectedCountry}
         isLoading={isLoading}
       />
-    </AdminBaseTemplate>
+    </>
   );
 };
 

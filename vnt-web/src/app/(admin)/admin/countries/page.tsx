@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Toaster } from 'react-hot-toast';
+import { redirect } from 'next/navigation';
 import {
   getCountries,
   createCountry,
@@ -18,10 +19,50 @@ import {
   adaptUpdateCountryDto,
 } from '@/utils/countryAdapters';
 
-async function CountriesContent() {
-  // Fetch initial data
-  const initialData = await getCountries();
+interface CountriesPageProps {
+  searchParams: {
+    page?: string;
+    search?: string;
+    continent?: string;
+    status?: string;
+  };
+}
+
+async function CountriesContent({ searchParams }: CountriesPageProps) {
+  // Parse search params
+  const page = parseInt(searchParams.page || '1', 10);
+  const search = searchParams.search || '';
+  const continent = searchParams.continent || '';
+  const status = searchParams.status || ''; // Fetch data with pagination and filters
+  const initialData = await getCountries({
+    page,
+    pageSize: 20,
+    ...(search && { search }),
+    ...(continent && { continent }),
+    ...(status && { isActive: status }),
+  });
+
   const initialCountries = initialData.data.map(adaptCountryDocumentToCountry);
+  const totalCount = initialData.meta?.pagination?.total || 0;
+  const totalPages = initialData.meta?.pagination?.pageCount || 1;
+  const currentPage = initialData.meta?.pagination?.page || 1;
+
+  // Handle page change with filters
+  const handlePageChange = async (
+    page: number,
+    search?: string,
+    continent?: string,
+    status?: string
+  ): Promise<void> => {
+    'use server';
+    const params = new URLSearchParams();
+    params.set('page', page.toString());
+    if (search) params.set('search', search);
+    if (continent) params.set('continent', continent);
+    if (status) params.set('status', status);
+
+    redirect(`/admin/countries?${params.toString()}`);
+  };
 
   // Server action wrappers for AdminCountriesTemplate
   const handleCreateCountry = async (
@@ -56,21 +97,27 @@ async function CountriesContent() {
       throw new Error(result.error || 'Failed to delete country');
     }
   };
-
   return (
     <>
-      <Toaster position="top-right" />
+      <Toaster position="top-right" />{' '}
       <AdminCountriesTemplate
         initialCountries={initialCountries}
+        totalCount={totalCount}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        initialSearchTerm={search}
+        initialContinent={continent}
+        initialStatus={status}
         onCreateCountry={handleCreateCountry}
         onUpdateCountry={handleUpdateCountry}
         onDeleteCountry={handleDeleteCountry}
+        onPageChange={handlePageChange}
       />
     </>
   );
 }
 
-export default function CountriesPage() {
+export default function CountriesPage({ searchParams }: CountriesPageProps) {
   return (
     <Suspense
       fallback={
@@ -87,7 +134,7 @@ export default function CountriesPage() {
         </div>
       }
     >
-      <CountriesContent />
+      <CountriesContent searchParams={searchParams} />
     </Suspense>
   );
 }

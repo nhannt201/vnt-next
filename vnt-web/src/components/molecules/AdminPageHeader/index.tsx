@@ -17,23 +17,21 @@ const AdminPageHeader: React.FC<AdminPageHeaderProps> = ({
   children,
 }) => {
   return (
-    <div className="mb-6">
-      <div className="flex justify-between items-start">
+    <div className="bg-white shadow-sm border-b border-gray-200 w-full px-6 py-6">
+      <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
-          {subtitle && <p className="mt-2 text-gray-600">{subtitle}</p>}
+          <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+          {subtitle && <p className="mt-1 text-sm text-gray-500">{subtitle}</p>}
         </div>
         {primaryAction && (
-          <Button
-            onClick={primaryAction.onClick}
-            variant="primary"
-            className="px-6 py-3"
-          >
-            {primaryAction.label}
-          </Button>
+          <div>
+            <Button onClick={primaryAction.onClick} variant="primary">
+              {primaryAction.label}
+            </Button>
+          </div>
         )}
       </div>
-      {children && <div className="mt-4">{children}</div>}
+      {children && <div className="mt-6">{children}</div>}
     </div>
   );
 };
