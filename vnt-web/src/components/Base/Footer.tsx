@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
 
-function Footer() {
+interface FooterProps {
+  domain?: string;
+}
+
+function Footer({ domain = 'vietnam-tickets.com' }: FooterProps) {
   const controls = useAnimationControls();
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(0);
@@ -145,11 +149,7 @@ function Footer() {
                 info@vietnam-tickets.com
               </p>{' '}
               <p>
-                <span className="font-bold">Website:</span>{' '}
-                {process.env.BASE_DOMAIN_URL?.replace('https://', '').replace(
-                  'http://',
-                  ''
-                ) || 'vietnam-tickets.com'}
+                <span className="font-bold">Website:</span> {domain}
               </p>
               <p>
                 <span className="font-bold">GPKD:</span> 0314558363

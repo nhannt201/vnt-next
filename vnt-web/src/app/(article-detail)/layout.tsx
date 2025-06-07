@@ -48,13 +48,18 @@ export default function Layout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Get domain from environment variable
+  const domain = process.env.BASE_DOMAIN_URL
+    ? new URL(process.env.BASE_DOMAIN_URL).hostname
+    : 'vietnam-tickets.com';
+
   return (
     <>
       <div className="hidden md:block">
         <Header />
       </div>
       <main>{children}</main>
-      <Footer />
+      <Footer domain={domain} />
     </>
   );
 }

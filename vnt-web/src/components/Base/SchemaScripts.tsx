@@ -24,11 +24,7 @@ const SchemaScripts: React.FC<SchemaScriptsProps> = ({ schemas }) => {
           key={`schema-${index}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              schema,
-              null,
-              process.env.NODE_ENV === 'development' ? 2 : 0
-            ),
+            __html: JSON.stringify(schema),
           }}
         />
       ))}
@@ -46,8 +42,8 @@ export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Vietnam Tickets',
-  url: process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com',
-  logo: `${process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com'}/images/common/vietnam-tickets-logo.png`,
+  url: 'https://vietnam-tickets.com',
+  logo: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
   description:
     'Đại lý vé máy bay uy tín tại Việt Nam, cung cấp dịch vụ đặt vé máy bay trong nước và quốc tế với giá tốt nhất',
   foundingDate: '2010',

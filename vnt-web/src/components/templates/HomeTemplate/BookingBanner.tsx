@@ -1,8 +1,15 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import type { Swiper as SwiperType } from 'swiper';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/autoplay';
 
 // Banner images
 const bannerImages = [
@@ -12,78 +19,58 @@ const bannerImages = [
   '/images/thumbnails/dat-ve-4.png',
 ];
 
-// Thêm clone ảnh đầu cuối để loop vô tận
-const banners = [...bannerImages, bannerImages[0]];
-
 const BookingBanner = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLargeScreen, setIsLargeScreen] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
-  const [isTouched, setIsTouched] = useState(false);
-  const [isInstant, setIsInstant] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
-  // Next/previous slide functions (loop vô tận)
-  const nextSlide = () => {
-    setCurrentIndex((prev) => prev + 1);
-  };
-
-  const prevSlide = () => {
-    if (currentIndex === 0) {
-      setIsInstant(true);
-      setCurrentIndex(bannerImages.length);
-      setTimeout(() => {
-        setIsInstant(false);
-        setCurrentIndex(bannerImages.length - 1);
-      }, 20);
-    } else {
-      setCurrentIndex((prev) => prev - 1);
-    }
-  };
-
-  // Auto-rotate banners every 5 seconds (hoặc sau khi chạm, hover thì dừng)
+  // Check if screen size is large enough for auto-slide
   useEffect(() => {
-    if (isHovered || isTouched) {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      return;
-    }
-    timeoutRef.current = setTimeout(() => {
-      nextSlide();
-    }, 5000);
+    const checkSize = () => {
+      const isLarge = window.innerWidth >= 640; // sm breakpoint
+      setIsLargeScreen(isLarge);
 
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      // Control autoplay based on screen size and hover state
+      if (swiperRef.current) {
+        if (isLarge && !isHovered) {
+          swiperRef.current.autoplay.start();
+        } else {
+          swiperRef.current.autoplay.stop();
+        }
+      }
     };
-  }, [currentIndex, isHovered, isTouched]);
 
-  // Reset touch state sau 3s
-  useEffect(() => {
-    if (isTouched) {
-      const touchTimeout = setTimeout(() => {
-        setIsTouched(false);
-      }, 3000);
-      return () => clearTimeout(touchTimeout);
-    }
-  }, [isTouched]);
+    checkSize();
+    window.addEventListener('resize', checkSize);
+    return () => window.removeEventListener('resize', checkSize);
+  }, [isHovered]);
 
-  // Khi animation tới clone đầu thì nhảy tức thì về đầu
-  const handleTransitionEnd = () => {
-    if (currentIndex === bannerImages.length) {
-      setIsInstant(true);
-      setCurrentIndex(0);
+  // Handle mouse events
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (swiperRef.current) {
+      swiperRef.current.autoplay.stop();
     }
   };
 
-  // Sau khi nhảy tức thì thì bỏ hiệu ứng instant
-  useEffect(() => {
-    if (isInstant && currentIndex === 0) {
-      const t = setTimeout(() => setIsInstant(false), 20);
-      return () => clearTimeout(t);
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    if (swiperRef.current && isLargeScreen) {
+      swiperRef.current.autoplay.start();
     }
-  }, [isInstant, currentIndex]);
+  };
 
   // Handle touch events for mobile
   const handleTouchStart = () => {
-    setIsTouched(true);
+    if (swiperRef.current) {
+      swiperRef.current.autoplay.stop();
+      // Restart autoplay after 3 seconds
+      setTimeout(() => {
+        if (swiperRef.current && isLargeScreen) {
+          swiperRef.current.autoplay.start();
+        }
+      }, 3000);
+    }
   };
 
   return (
@@ -91,43 +78,60 @@ const BookingBanner = () => {
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
         {/* Banner Carousel */}
         <div
-          className="relative w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] rounded-[8px] sm:rounded-[12px] md:rounded-[15px] overflow-hidden shadow-md"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+          className="relative w-full h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] rounded-[8px] sm:rounded-[12px] md:rounded-[15px] overflow-hidden shadow-md z-0"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
           onTouchStart={handleTouchStart}
         >
-          {/* Slide ngang từng ảnh, loop vô tận */}
-          <motion.div
-            className="flex h-full w-full"
-            animate={{ x: `-${currentIndex * 100}%` }}
-            transition={
-              isInstant
-                ? { duration: 0, ease: 'linear' }
-                : { type: 'tween', duration: 0.5, ease: 'easeInOut' }
-            }
-            style={{ willChange: 'transform' }}
-            onTransitionEnd={handleTransitionEnd}
+          {/* Swiper Carousel */}
+          <Swiper
+            modules={[Autoplay, Navigation]}
+            slidesPerView={1}
+            spaceBetween={0}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            navigation={{
+              prevEl: '.booking-banner-prev',
+              nextEl: '.booking-banner-next',
+            }}
+            loop={true}
+            speed={600}
+            className="w-full h-full"
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+              // Start autoplay only if large screen
+              if (isLargeScreen && !isHovered) {
+                swiper.autoplay.start();
+              } else {
+                swiper.autoplay.stop();
+              }
+            }}
           >
-            {banners.map((img, idx) => (
-              <div key={idx} className="relative min-w-full h-full">
+            {bannerImages.map((img, idx) => (
+              <SwiperSlide key={idx} className="relative w-full h-full">
                 <Image
                   src={img}
-                  alt={`Banner ${(idx % bannerImages.length) + 1}`}
+                  alt={`Banner ${idx + 1}`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 100vw, 1260px"
-                  className="object-cover"
+                  style={{
+                    objectFit: 'cover',
+                  }}
                   priority={idx === 0}
                 />
-              </div>
+              </SwiperSlide>
             ))}
-          </motion.div>
+          </Swiper>
+
           {/* Navigation Arrows - Hidden on mobile, visible on hover for larger screens */}
           <div
             className={`absolute inset-y-0 left-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
           >
             <button
-              onClick={prevSlide}
-              className="ml-[8px] sm:ml-[10px] md:ml-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
+              className="booking-banner-prev ml-[8px] sm:ml-[10px] md:ml-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
               aria-label="Previous slide"
             >
               <ChevronLeft size={20} className="sm:hidden" />
@@ -139,32 +143,13 @@ const BookingBanner = () => {
             className={`absolute inset-y-0 right-0 hidden sm:flex items-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
           >
             <button
-              onClick={nextSlide}
-              className="mr-[8px] sm:mr-[10px] md:mr-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
+              className="booking-banner-next mr-[8px] sm:mr-[10px] md:mr-[15px] w-[35px] h-[35px] sm:w-[40px] sm:h-[40px] md:w-[45px] md:h-[45px] rounded-full bg-white/75 backdrop-blur-[5px] flex items-center justify-center hover:bg-white"
               aria-label="Next slide"
             >
               <ChevronRight size={20} className="sm:hidden" />
               <ChevronRight size={22} className="hidden sm:block md:hidden" />
               <ChevronRight size={24} className="hidden md:block" />
             </button>
-          </div>
-          {/* Dot Indicators */}
-          <div className="absolute bottom-[10px] sm:bottom-[12px] md:bottom-[15px] left-0 right-0 flex justify-center gap-[6px] sm:gap-[8px] md:gap-[10px]">
-            {bannerImages.map((_, index) => (
-              <button
-                key={index}
-                className={`w-[8px] h-[8px] sm:w-[9px] sm:h-[9px] md:w-[10px] md:h-[10px] rounded-full transition-all duration-300 ${
-                  currentIndex % bannerImages.length === index
-                    ? 'bg-white scale-125'
-                    : 'bg-white/50'
-                }`}
-                onClick={() => {
-                  setCurrentIndex(index);
-                  setIsTouched(true);
-                }}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
           </div>
         </div>
       </div>
