@@ -1,3 +1,5 @@
+'use client';
+import { useState, useEffect } from 'react';
 import ArticleContent from '@/components/organisms/ArticleContent';
 import ArticleSidebar from '@/components/organisms/ArticleSidebar';
 import { ChevronLeft } from 'lucide-react';
@@ -8,6 +10,31 @@ interface ArticleLayoutProps {
 }
 
 function ArticleLayout({ title }: ArticleLayoutProps) {
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Nếu scroll xuống và đã scroll hơn 100px thì ẩn header
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setIsHeaderVisible(false);
+      }
+      // Nếu scroll lên thì hiện header
+      else if (currentScrollY < lastScrollY) {
+        setIsHeaderVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [lastScrollY]);
   return (
     <>
       {/* Desktop Layout - Large screens only */}
@@ -35,11 +62,16 @@ function ArticleLayout({ title }: ArticleLayoutProps) {
             </div>
           </div>
         </div>
-      </div>
+      </div>{' '}
       {/* Mobile Layout */}
       <div className="block md:hidden">
+        {' '}
         {/* Mobile Header */}
-        <div className="flex items-center justify-center relative p-4 bg-white">
+        <div
+          className={`flex items-center justify-center relative p-4 bg-white sticky top-0 z-50 transition-transform duration-300 shadow-md ${
+            isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
+          }`}
+        >
           <button className="absolute left-4">
             <ChevronLeft className="w-6 h-6 text-black" />
           </button>
