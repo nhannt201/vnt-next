@@ -3,6 +3,7 @@ import PopularRoutesSection from './PopularRoutesSection';
 import AirlineServicesSection from './AirlineServicesSection';
 import AirportsSection from './AirportsSection';
 import PriceTableSection from './PriceTableSection';
+import PopularDestinationsSection from './PopularDestinationsSection';
 
 const AirlineDetailsTemplate = () => {
   return (
@@ -12,6 +13,7 @@ const AirlineDetailsTemplate = () => {
         <AirlineServicesSection />
         <AirportsSection />
         <PriceTableSection />
+        <PopularDestinationsSection />
       </main>
     </div>
   );
