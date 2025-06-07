@@ -3,6 +3,7 @@ import ArticleCategoryCard from '@/components/molecules/ArticleCategoryCard';
 import Breadcrumb from '@/components/molecules/Breadcrumb';
 import RelatedArticles from '@/components/organisms/RelatedArticles';
 import RegistrationForm from '@/components/organisms/RegistrationForm';
+import FlightLinksSection from '@/components/organisms/FlightLinksSection';
 import { ExploreCardProps } from '@/components/organisms/ExploreCard';
 import { ThumbsUp, Share2 } from 'lucide-react';
 
@@ -213,12 +214,14 @@ function ArticleContent({ title }: ArticleContentProps) {
               />{' '}
             </div>
           ))}
-        </div>      </div>{' '}
+        </div>{' '}
+      </div>{' '}
       {/* Second Row - Related Articles Section */}
-      <RelatedArticles articles={relatedArticles} />
-      
+      <RelatedArticles articles={relatedArticles} />{' '}
       {/* Third Row - Registration Form Section */}
       <RegistrationForm />
+      {/* Fourth Row - Flight Links Section */}
+      <FlightLinksSection />
     </div>
   );
 }
