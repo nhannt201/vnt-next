@@ -86,41 +86,38 @@ const LATEST_ROUTES_ROW4: Destination[] = [
 
 const PopularDestinationsSection = () => {
   return (
-    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-8 md:py-12">
-      {' '}
+    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto py-6 sm:py-8 md:py-12">
       {/* Popular Destinations Section */}
-      <div className="mb-12">
+      <div className="mb-8 sm:mb-10 md:mb-12">
         <h2
           style={{
             fontWeight: 600,
-            fontSize: '32px',
             color: '#00314D',
           }}
-          className="text-left mb-4"
+          className="text-left mb-3 sm:mb-4 text-[24px] sm:text-[28px] md:text-[32px] leading-tight"
         >
           Các địa điểm nổi bật T&apos;Way Air
         </h2>
         <p
           style={{
             fontWeight: 600,
-            fontSize: '18px',
             color: '#00314D',
           }}
-          className="text-left mb-6"
+          className="text-left mb-4 sm:mb-5 md:mb-6 text-[16px] sm:text-[17px] md:text-[18px]"
         >
           Các địa điểm nổi bật
         </p>
         {/* First row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
+          {' '}
           {POPULAR_DESTINATIONS_ROW1.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -129,16 +126,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Second row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
           {POPULAR_DESTINATIONS_ROW2.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -147,16 +143,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Third row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
           {POPULAR_DESTINATIONS_ROW3.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -165,16 +160,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Fourth row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
           {POPULAR_DESTINATIONS_ROW4.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -187,25 +181,24 @@ const PopularDestinationsSection = () => {
         <p
           style={{
             fontWeight: 600,
-            fontSize: '18px',
             color: '#00314D',
           }}
-          className="text-left mb-6"
+          className="text-left mb-4 sm:mb-5 md:mb-6 text-[16px] sm:text-[17px] md:text-[18px]"
         >
           Gợi ý đường bay mới nhất của T&apos;Way Air
         </p>
 
         {/* First row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
           {LATEST_ROUTES_ROW1.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
+              {' '}
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -214,16 +207,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Second row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
           {LATEST_ROUTES_ROW2.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -232,16 +224,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Third row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5 md:mb-6">
           {LATEST_ROUTES_ROW3.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>
@@ -250,16 +241,15 @@ const PopularDestinationsSection = () => {
         </div>
 
         {/* Fourth row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
           {LATEST_ROUTES_ROW4.map((destination) => (
             <Link key={destination.id} href={destination.url} className="block">
               <span
                 style={{
                   fontWeight: 500,
-                  fontSize: '16px',
                   color: '#000000',
                 }}
-                className="hover:text-blue-600 hover:underline"
+                className="hover:text-blue-600 hover:underline text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
               >
                 {destination.name}
               </span>

@@ -71,38 +71,37 @@ const AIRLINES: Airline[] = [
 
 const AirlinesSection = () => {
   return (
-    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pt-8 md:pt-12 pb-20">
+    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto pt-6 sm:pt-8 md:pt-12 pb-12 sm:pb-16 md:pb-20">
       <h2
         style={{
           fontWeight: 600,
-          fontSize: '23px',
           color: '#000000',
         }}
-        className="text-left mb-4"
+        className="text-left mb-3 sm:mb-4 text-[18px] sm:text-[20px] md:text-[23px]"
       >
         Đối tác hãng hàng không khác của chúng tôi
       </h2>
       <p
         style={{
           fontWeight: 400,
-          fontSize: '16px',
           color: '#000000',
         }}
-        className="text-left mb-6"
+        className="text-left mb-4 sm:mb-5 md:mb-6 text-sm sm:text-[15px] md:text-[16px] leading-relaxed"
       >
         Chúng tôi hợp tác với nhiều hàng không trong nước và ngoài nước. Sẽ chắp
         cánh đưa bạn đến mọi địa điểm trên thế giới
       </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
         {AIRLINES.map((airline) => (
           <Link key={airline.id} href={airline.url} className="block">
+            {' '}
             <Image
               src={airline.logoPath}
               alt={airline.name}
               width={209}
               height={40}
-              style={{ width: 'auto', height: '40px' }}
-              className="object-contain"
+              style={{ width: 'auto', height: '32px' }}
+              className="object-contain sm:h-[36px] md:h-[40px] hover:opacity-80 transition-opacity"
             />
           </Link>
         ))}
