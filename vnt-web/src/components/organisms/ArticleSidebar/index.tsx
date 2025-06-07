@@ -14,10 +14,23 @@ function ArticleSidebar() {
           className="rounded-[10px] w-full h-auto"
           style={{ borderRadius: '10px' }}
         />
-      </div>
-
+      </div>{' '}
       {/* Popular Flights Component */}
       <PopularFlights className="mb-6" />
+      {/* VN Pay Banner */}
+      <div className="mb-6">
+        <Image
+          src="/images/banner/vn-pay.png"
+          alt="VN Pay banner"
+          width={395}
+          height={395}
+          className="w-full h-auto"
+          style={{
+            width: '395px',
+            height: '395px',
+          }}
+        />
+      </div>
     </div>
   );
 }
