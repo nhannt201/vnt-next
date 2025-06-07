@@ -468,7 +468,7 @@ const DestinationSection = () => {
         }}
       >
         {/* Country Filter Buttons */}
-        <div className="flex flex-wrap gap-[10px] sm:gap-[15px]">
+        <div className="flex flex-wrap gap-[5px] sm:gap-[8px]">
           {countries.map((country) => (
             <button
               key={country.id}
@@ -489,20 +489,30 @@ const DestinationSection = () => {
         </div>
       </div>{' '}
       {/* Destination Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]">
+      <div
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]"
+        style={{ width: '100%' }}
+      >
         {destinationImages
           .slice(0, showAllItems ? destinationImages.length : itemsToDisplay)
           .map((image, index) => (
-            <div key={image.id} className="relative group">
+            <div
+              key={image.id}
+              className="relative group"
+              style={{ width: '100%', minWidth: '0', maxWidth: '100%' }}
+            >
               {/* Destination Image */}
-              <div className="w-full h-[300px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden">
+              <div
+                className="w-full h-[320px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden"
+                style={{ maxWidth: '100%', minWidth: '0' }}
+              >
                 <Image
                   src={image.image}
                   alt={activeCountryName}
                   width={300}
                   height={400}
-                  className="h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  style={{ width: 'auto', height: '100%' }}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  style={{ width: '100%', height: '100%' }}
                 />
                 {/* Country Tag */}{' '}
                 <div
@@ -520,11 +530,15 @@ const DestinationSection = () => {
                 </div>
                 {/* Flight Info Overlay (always visible on mobile/tablet, visible on hover for desktop) */}
                 <div
-                  className={`absolute inset-0 ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5`}
+                  className={`absolute inset-0 ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-2 xs:p-3 sm:p-4 md:p-5`}
+                  style={{ width: '100%', height: '100%' }}
                 >
-                  <div className="rounded-lg p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)] backdrop-blur-xs will-change-backdrop">
+                  <div
+                    className="rounded-lg p-2 xs:p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)] backdrop-blur-xs will-change-backdrop w-full overflow-hidden"
+                    style={{ maxWidth: '100%', minWidth: '0' }}
+                  >
                     <div
-                      className="text-black mb-1 sm:mb-2 text-xs sm:text-sm md:text-base"
+                      className="text-black mb-1 text-[8px] xs:text-[9px] sm:text-xs md:text-sm leading-tight"
                       style={{
                         fontFamily: 'Roboto',
                         fontWeight: 500,
@@ -532,45 +546,40 @@ const DestinationSection = () => {
                     >
                       Chuyến bay từ Hà Nội
                     </div>
-                    <div className="flex items-center mb-3">
-                      <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 mr-2">
+                    <div className="flex items-center mb-1 xs:mb-2 min-w-0 w-full">
+                      <div className="w-3 h-3 xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 mr-1 flex-shrink-0">
                         <Image
                           src="/images/common/plane-hoz.svg"
                           alt="Plane"
-                          width={32}
-                          height={32}
+                          width={24}
+                          height={24}
                           className="text-black w-full h-full"
                           style={{ width: '100%', height: '100%' }}
                         />
                       </div>
                       <div
-                        className="text-black whitespace-nowrap overflow-hidden text-ellipsis text-xs sm:text-sm md:text-lg"
+                        className="text-black truncate text-[8px] xs:text-[9px] sm:text-xs md:text-sm lg:text-base min-w-0 flex-1"
                         style={{
-                          maxWidth: 'calc(100% - 32px)',
                           fontFamily: 'Roboto',
                           fontWeight: 700,
-                          lineHeight: '1.2',
+                          lineHeight: '1.1',
                         }}
                       >
                         {destinationCities[activeCountryName] || 'Thành phố'},{' '}
                         {activeCountryName}
                       </div>
-                    </div>{' '}
-                    <div className="text-gray-700 text-[10px] xs:text-xs sm:text-sm mb-1">
+                    </div>
+                    <div className="text-gray-700 text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs mb-1 xs:mb-2 leading-tight">
                       Chỉ từ:
                     </div>
-                    <div className="text-black font-bold text-sm sm:text-base md:text-xl mb-2 sm:mb-3">
+                    <div className="text-black font-bold text-[10px] xs:text-[12px] sm:text-sm md:text-base lg:text-lg mb-2 xs:mb-3 leading-tight">
                       {flightInfos[index].price}
                     </div>
-                    <div className="flex justify-center">
+                    <div className="flex justify-center w-full px-1 xs:px-2">
                       <button
-                        className="cursor-pointer bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-xs sm:text-sm md:text-base"
+                        className="cursor-pointer bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs lg:text-sm px-2 xs:px-3 sm:px-4 py-1.5 xs:py-2 rounded-lg xs:rounded-xl w-full"
                         style={{
-                          width: '100%',
-                          maxWidth: '240px',
-                          height: '30px',
-                          minHeight: '30px',
-                          borderRadius: '15px',
+                          minHeight: '20px',
                           fontFamily: 'Roboto',
                           fontWeight: 500,
                         }}
