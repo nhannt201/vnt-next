@@ -520,9 +520,12 @@ const DestinationSection = () => {
                 </div>
                 {/* Flight Info Overlay (always visible on mobile/tablet, visible on hover for desktop) */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5`}
+                  className={`absolute inset-0 flex flex-col justify-end p-3 sm:p-5 transition-opacity duration-300
+    ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'}
+    pointer-events-none lg:group-hover:pointer-events-auto
+  `}
                 >
-                  <div className="rounded-lg p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)]">
+                  <div className="rounded-lg p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)] backdrop-blur-xs will-change-transform will-change-backdrop transition-all duration-300">
                     <div
                       className="text-black mb-1 sm:mb-2 text-xs sm:text-sm md:text-base"
                       style={{
@@ -533,7 +536,6 @@ const DestinationSection = () => {
                       Chuyến bay từ Hà Nội
                     </div>
                     <div className="flex items-center mb-3">
-                      {' '}
                       <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 mr-2">
                         <Image
                           src="/images/common/plane-hoz.svg"
