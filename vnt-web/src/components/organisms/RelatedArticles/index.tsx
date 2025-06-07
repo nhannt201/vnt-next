@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ExploreCard, {
   ExploreCardProps,
@@ -12,8 +12,29 @@ interface RelatedArticlesProps {
 function RelatedArticles({ articles }: RelatedArticlesProps) {
   // State for carousel navigation
   const [currentSlide, setCurrentSlide] = useState(0);
-  const articlesPerSlide = 3;
+
+  // Responsive articles per slide
+  const getArticlesPerSlide = () => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 768 ? 3 : 1; // 3 on desktop, 1 on mobile
+    }
+    return 3; // default for SSR
+  };
+
+  const [articlesPerSlide, setArticlesPerSlide] = useState(
+    getArticlesPerSlide()
+  );
   const totalSlides = Math.ceil(articles.length / articlesPerSlide);
+
+  // Update articles per slide on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setArticlesPerSlide(getArticlesPerSlide());
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Navigation functions
   const goToPrevSlide = () => {
@@ -29,9 +50,8 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
     const startIndex = currentSlide * articlesPerSlide;
     return articles.slice(startIndex, startIndex + articlesPerSlide);
   };
-
   return (
-    <div className="w-[840px] bg-white p-[25px]">
+    <div className="w-full bg-white p-4 md:p-[25px]">
       <div className="flex items-center justify-between mb-6">
         <h2
           className="text-black"
@@ -61,7 +81,7 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
           </button>
         </div>
       </div>{' '}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         {getCurrentArticles().map((article) => (
           <ExploreCard key={article.id} card={article} />
         ))}

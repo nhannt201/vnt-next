@@ -120,9 +120,9 @@ function ArticleContent({ title }: ArticleContentProps) {
   return (
     <div className="space-y-6">
       {/* First Row - Main Article Content */}
-      <div className="w-[840px] bg-white p-[25px]">
-        {/* Breadcrumb */}
-        <div className="flex items-center justify-between mb-6">
+      <div className="w-full bg-white p-4 md:p-[25px]">
+        {/* Breadcrumb - Hidden on mobile */}
+        <div className="hidden md:flex items-center justify-between mb-6">
           <Breadcrumb items={breadcrumbItems} />{' '}
           {/* Share and Rating buttons */}
           <div className="flex items-center space-x-2">
@@ -173,10 +173,10 @@ function ArticleContent({ title }: ArticleContentProps) {
           Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
           Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
           trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
-          được gọi là Konohanasakuya-hime.
+          được gọi là Konohanasakuya-hime.{' '}
         </p>
-        {/* Thumbnail Image */}
-        <div className="mb-6">
+        {/* Thumbnail Image - Hidden on mobile */}
+        <div className="mb-6 hidden md:block">
           <Image
             src="/images/thumbnails/seoul-thumb.png"
             alt="Seoul thumbnail"

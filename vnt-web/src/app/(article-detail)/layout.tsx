@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import Header from '@/components/base/Header';
+import Footer from '@/components/base/Footer';
+
+export const metadata: Metadata = {
+  title: 'Vietnam Tickets',
+  description: 'Đặt vé máy bay nội địa và quốc tế',
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  manifest: '/site.webmanifest',
+  other: {
+    'application/ld+json': JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Vietnam Tickets',
+      url: 'https://vietnam-tickets.com',
+      logo: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+      sameAs: [
+        'https://www.facebook.com/vietnamtickets',
+        'https://twitter.com/vietnamtickets',
+        'https://www.instagram.com/vietnamtickets',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+84-1900-3173',
+        contactType: 'customer service',
+        areaServed: 'VN',
+        availableLanguage: ['Vietnamese'],
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'VN',
+        addressLocality: 'Hà Nội',
+        streetAddress: '123 Đường Nguyễn Văn Linh, Quận Đống Đa',
+      },
+    }),
+  },
+};
+
+export default function Layout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <>
+      <div className="hidden md:block">
+        <Header />
+      </div>
+      <main>{children}</main>
+      <Footer />
+    </>
+  );
+}

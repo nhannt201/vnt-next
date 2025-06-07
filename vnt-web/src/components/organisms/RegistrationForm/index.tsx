@@ -34,12 +34,12 @@ function RegistrationForm() {
 
   return (
     <div
-      className="w-[840px] h-[554px] bg-cover bg-center bg-no-repeat"
+      className="w-full max-w-[840px] md:w-[840px] h-auto md:h-[554px] bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: "url('/images/common/bg-form.png')",
       }}
     >
-      <div className="w-full h-full px-[50px] py-[45px]">
+      <div className="w-full h-full px-4 py-6 md:px-[50px] md:py-[45px]">
         <form onSubmit={handleSubmit} className="h-full flex flex-col">
           {/* Title */}
           <h2
@@ -51,7 +51,6 @@ function RegistrationForm() {
           >
             Đăng ký đặt vé máy bay ngay
           </h2>
-
           {/* Full Name Input */}
           <div className="mb-4">
             <label
@@ -72,10 +71,9 @@ function RegistrationForm() {
               variant="outlined"
               className="bg-white"
             />
-          </div>
-
+          </div>{' '}
           {/* Phone and Email Row */}
-          <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
               <label
                 className="block text-white mb-2"
@@ -117,7 +115,6 @@ function RegistrationForm() {
               />
             </div>
           </div>
-
           {/* Content TextArea */}
           <div className="mb-6 flex-1">
             <label
@@ -140,7 +137,6 @@ function RegistrationForm() {
               className="bg-white h-[120px]"
             />
           </div>
-
           {/* Submit Button */}
           <div className="flex justify-end">
             <Button

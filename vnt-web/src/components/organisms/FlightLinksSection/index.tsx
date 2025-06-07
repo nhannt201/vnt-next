@@ -62,7 +62,7 @@ function FlightLinksSection() {
     flightLinks[activeTab as keyof typeof flightLinks] || flightLinks.vietnam;
 
   return (
-    <div className="w-[840px] bg-white p-[25px]">
+    <div className="w-full max-w-[840px] md:w-[840px] bg-white p-4 md:p-[25px]">
       {/* Title */}
       <h2
         className="text-black text-left mb-6"
@@ -101,7 +101,7 @@ function FlightLinksSection() {
           boxShadow: '0px 0px 5px 0px #0000001A',
         }}
       >
-        <div className="grid grid-cols-3 gap-x-[40px] gap-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 md:gap-x-[40px] gap-y-4">
           {currentLinks.map((link, index) => (
             <div key={index} className="flex items-center">
               <a

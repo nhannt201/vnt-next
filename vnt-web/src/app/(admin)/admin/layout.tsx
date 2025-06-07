@@ -1,22 +1,6 @@
 import type { Metadata } from 'next';
-import { Roboto, Hahmlet } from 'next/font/google';
-import '@/app/globals.css';
 import AdminLayoutTemplate from '@/components/templates/AdminLayoutTemplate';
 import { getSession } from '@/actions/auth';
-
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
-  variable: '--font-roboto',
-  display: 'swap',
-});
-
-const hahmlet = Hahmlet({
-  subsets: ['latin'],
-  weight: ['700'],
-  variable: '--font-hahmlet',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Admin Panel - Vietnam Tickets',
@@ -43,17 +27,15 @@ export default async function AdminLayout({
   const session = await getSession();
 
   return (
-    <html lang="vi">
-      <body className={`${roboto.variable} ${hahmlet.variable} antialiased`}>
-        {session?.user ? (
-          <AdminLayoutTemplate user={session.user}>
-            {children}
-          </AdminLayoutTemplate>
-        ) : (
-          // No layout wrapper for login page - just the page content
-          children
-        )}
-      </body>
-    </html>
+    <>
+      {session?.user ? (
+        <AdminLayoutTemplate user={session.user}>
+          {children}
+        </AdminLayoutTemplate>
+      ) : (
+        // No layout wrapper for login page - just the page content
+        children
+      )}
+    </>
   );
 }

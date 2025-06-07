@@ -4,9 +4,9 @@ import BookingMethods from '@/components/molecules/BookingMethods';
 
 function ArticleSidebar() {
   return (
-    <div className="w-[395px]">
+    <div className="w-full lg:max-w-[395px] space-y-6">
       {/* Hotline Banner */}
-      <div className="mb-6">
+      <div>
         <Image
           src="/images/banner/hotline.png"
           alt="Hotline banner"
@@ -15,24 +15,24 @@ function ArticleSidebar() {
           className="rounded-[10px] w-full h-auto"
           style={{ borderRadius: '10px' }}
         />
-      </div>{' '}
+      </div>
+
       {/* Popular Flights Component */}
-      <PopularFlights className="mb-6" /> {/* VN Pay Banner */}
-      <div className="mb-6">
+      <PopularFlights />
+
+      {/* VN Pay Banner */}
+      <div>
         <Image
           src="/images/banner/vn-pay.png"
           alt="VN Pay banner"
           width={395}
           height={395}
-          className="w-full h-auto"
-          style={{
-            width: '395px',
-            height: '395px',
-          }}
+          className="w-full h-auto aspect-square"
         />
       </div>
+
       {/* Booking Methods */}
-      <BookingMethods className="mb-6" />
+      <BookingMethods />
     </div>
   );
 }
