@@ -20,20 +20,23 @@ import {
 } from '@/utils/countryAdapters';
 
 interface CountriesPageProps {
-  searchParams: {
+  searchParams: Promise<{
     page?: string;
     search?: string;
     continent?: string;
     status?: string;
-  };
+  }>;
 }
 
 async function CountriesContent({ searchParams }: CountriesPageProps) {
+  // Await search params
+  const params = await searchParams;
+
   // Parse search params
-  const page = parseInt(searchParams.page || '1', 10);
-  const search = searchParams.search || '';
-  const continent = searchParams.continent || '';
-  const status = searchParams.status || ''; // Fetch data with pagination and filters
+  const page = parseInt(params.page || '1', 10);
+  const search = params.search || '';
+  const continent = params.continent || '';
+  const status = params.status || ''; // Fetch data with pagination and filters
   const initialData = await getCountries({
     page,
     pageSize: 20,
