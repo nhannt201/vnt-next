@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import ArticleCategoryCard from '@/components/molecules/ArticleCategoryCard';
 import Breadcrumb from '@/components/molecules/Breadcrumb';
+import RelatedArticles from '@/components/organisms/RelatedArticles';
+import { ExploreCardProps } from '@/components/organisms/ExploreCard';
 import { ThumbsUp, Share2 } from 'lucide-react';
 
 interface ArticleContentProps {
@@ -45,6 +47,61 @@ function ArticleContent({ title }: ArticleContentProps) {
                 <li>Chính sách hoàn hủy linh hoạt</li></ul>`,
     },
   ];
+  // Mock data for related articles
+  const relatedArticles: ExploreCardProps[] = [
+    {
+      id: '1',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title:
+        'Chỉ từ 64 USD có ngay vé máy bay Đà Nẵng - Hàn Quốc: Lịch bay rẻ nhất tháng 10',
+      description:
+        'Vé máy bay Đà Nẵng - Hàn Quốc giá siêu ưu đãi chỉ từ 64 USD ngay hôm nay bay đến xứ sở kim chi.',
+      link: '/article/1',
+    },
+    {
+      id: '2',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title:
+        'Vé máy bay Hà Nội - Tokyo giá ưu đãi: Khám phá đất nước mặt trời mọc',
+      description:
+        'Đặt vé máy bay Hà Nội - Tokyo với giá tốt nhất, trải nghiệm văn hóa Nhật Bản độc đáo.',
+      link: '/article/2',
+    },
+    {
+      id: '3',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title: 'Du lịch Singapore với vé máy bay siêu tiết kiệm từ TP.HCM',
+      description:
+        'Khám phá đảo quốc sư tử với vé máy bay TP.HCM - Singapore giá ưu đãi nhất.',
+      link: '/article/3',
+    },
+    {
+      id: '4',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title:
+        'Vé máy bay đi Thái Lan: Bangkok - Phuket với giá không thể tốt hơn',
+      description:
+        'Trải nghiệm xứ sở chùa vàng với vé máy bay đi Thái Lan giá rẻ nhất thị trường.',
+      link: '/article/4',
+    },
+    {
+      id: '5',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title: 'Malaysia - điểm đến lý tưởng với vé máy bay ưu đãi từ Việt Nam',
+      description:
+        'Khám phá Malaysia với vé máy bay giá rẻ, trải nghiệm đất nước đa văn hóa.',
+      link: '/article/5',
+    },
+    {
+      id: '6',
+      image: '/images/thumbnails/di-quoc-te-1.png',
+      title: 'Vé máy bay đi Úc: Sydney - Melbourne với ưu đãi đặc biệt',
+      description:
+        'Khám phá nước Úc xinh đẹp với vé máy bay giá ưu đãi, trải nghiệm thiên nhiên hoang dã.',
+      link: '/article/6',
+    },
+  ];
+
   // Function to truncate title for breadcrumb
   const truncateTitle = (text: string, maxLength: number = 50) => {
     return text.length > maxLength
@@ -58,102 +115,107 @@ function ArticleContent({ title }: ArticleContentProps) {
     { label: 'Vé quốc tế', href: '/ve-quoc-te' },
     { label: truncateTitle(title) }, // No href for current page
   ];
-
   return (
-    <div className="w-[840px] bg-white p-[25px]">
-      {/* Breadcrumb */}
-      <div className="flex items-center justify-between mb-6">
-        <Breadcrumb items={breadcrumbItems} /> {/* Share and Rating buttons */}
-        <div className="flex items-center space-x-2">
-          <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
-            <ThumbsUp className="w-5 h-5" />
-            <span
-              style={{
-                fontWeight: 400,
-                fontSize: '14px',
-              }}
-            >
-              1,2k đánh giá
-            </span>
-          </button>
-          <div className="w-px h-4 bg-gray-300"></div>
-          <button className="flex items-center text-gray-700 hover:text-gray-900">
-            <Share2 className="w-5 h-5" />
-          </button>
+    <div className="space-y-6">
+      {/* First Row - Main Article Content */}
+      <div className="w-[840px] bg-white p-[25px]">
+        {/* Breadcrumb */}
+        <div className="flex items-center justify-between mb-6">
+          <Breadcrumb items={breadcrumbItems} />{' '}
+          {/* Share and Rating buttons */}
+          <div className="flex items-center space-x-2">
+            <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+              <ThumbsUp className="w-5 h-5" />
+              <span
+                style={{
+                  fontWeight: 400,
+                  fontSize: '14px',
+                }}
+              >
+                1,2k đánh giá
+              </span>
+            </button>
+            <div className="w-px h-4 bg-gray-300"></div>
+            <button className="flex items-center text-gray-700 hover:text-gray-900">
+              <Share2 className="w-5 h-5" />
+            </button>
+          </div>
+        </div>{' '}
+        {/* Article Title */}
+        <h1
+          className="text-black text-left mb-4"
+          style={{
+            fontWeight: 600,
+            fontSize: '23px',
+          }}
+        >
+          {title}
+        </h1>
+        {/* Separator Line */}
+        <div
+          className="mb-6"
+          style={{
+            border: '1px solid #E8E8E8',
+            width: '100%',
+          }}
+        ></div>
+        {/* Article Description */}
+        <p
+          className="text-black mb-4"
+          style={{
+            fontWeight: 600,
+            fontStyle: 'italic',
+            fontSize: '16px',
+          }}
+        >
+          Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
+          Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
+          trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
+          được gọi là Konohanasakuya-hime.
+        </p>
+        {/* Thumbnail Image */}
+        <div className="mb-6">
+          <Image
+            src="/images/thumbnails/seoul-thumb.png"
+            alt="Seoul thumbnail"
+            width={790}
+            height={443}
+            className="w-full h-auto rounded-[5px]"
+            priority
+          />
+        </div>
+        {/* Article Category Card */}
+        <div className="mb-8">
+          <ArticleCategoryCard categories={categories} />
+        </div>
+        {/* Article Content */}
+        <div className="space-y-8">
+          {contentSections.map((section, index) => (
+            <div key={index}>
+              <h2
+                className="mb-4"
+                style={{
+                  fontWeight: 600,
+                  fontSize: '23px',
+                  color: '#3E67B2',
+                }}
+              >
+                {section.title}
+              </h2>
+              <div
+                className="text-black"
+                style={{
+                  fontWeight: 400,
+                  fontSize: '16px',
+                }}
+                dangerouslySetInnerHTML={{ __html: section.content }}
+              />{' '}
+            </div>
+          ))}
         </div>
       </div>{' '}
-      {/* Article Title */}
-      <h1
-        className="text-black text-left mb-4"
-        style={{
-          fontWeight: 600,
-          fontSize: '23px',
-        }}
-      >
-        {title}
-      </h1>
-      {/* Separator Line */}
-      <div
-        className="mb-6"
-        style={{
-          border: '1px solid #E8E8E8',
-          width: '100%',
-        }}
-      ></div>
-      {/* Article Description */}
-      <p
-        className="text-black mb-4"
-        style={{
-          fontWeight: 600,
-          fontStyle: 'italic',
-          fontSize: '16px',
-        }}
-      >
-        Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
-        Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
-        trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
-        được gọi là Konohanasakuya-hime.
-      </p>
-      {/* Thumbnail Image */}
-      <div className="mb-6">
-        <Image
-          src="/images/thumbnails/seoul-thumb.png"
-          alt="Seoul thumbnail"
-          width={790}
-          height={443}
-          className="w-full h-auto"
-          priority
-        />
-      </div>
-      {/* Article Category Card */}
-      <div className="mb-8">
-        <ArticleCategoryCard categories={categories} />
-      </div>
-      {/* Article Content */}
-      <div className="space-y-8">
-        {contentSections.map((section, index) => (
-          <div key={index}>
-            <h2
-              className="mb-4"
-              style={{
-                fontWeight: 600,
-                fontSize: '23px',
-                color: '#3E67B2',
-              }}
-            >
-              {section.title}
-            </h2>
-            <div
-              className="text-black"
-              style={{
-                fontWeight: 400,
-                fontSize: '16px',
-              }}
-              dangerouslySetInnerHTML={{ __html: section.content }}
-            />
-          </div>
-        ))}
-      </div>
+      {/* Second Row - Related Articles Section */}
+      <RelatedArticles articles={relatedArticles} />
     </div>
   );
 }
