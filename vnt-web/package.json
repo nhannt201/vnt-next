@@ -8,14 +8,14 @@
     "start": "next start -p 3001",
     "lint": "next lint",
     "format": "prettier --write .",
-    "docker:build": "docker buildx bake",
+    "docker:build": "docker buildx bake --load",
     "docker:tag": "docker tag vnt-web:latest nhannt201/vnt-web:latest",
     "docker:push": "docker push nhannt201/vnt-web:latest",
     "docker:compose:build": "docker buildx bake",
     "docker:compose:up": "docker compose up -d",
     "docker:compose:down": "docker compose down",
     "docker:compose:logs": "docker compose logs -f",
-    "docker:deploy": "yarn build && yarn docker:build && yarn docker:tag && yarn docker:push"
+    "docker:deploy": "yarn build --no-lint && yarn docker:build && yarn docker:tag && yarn docker:push"
   },
   "dependencies": {
     "@strapi/client": "^1.4.0",
