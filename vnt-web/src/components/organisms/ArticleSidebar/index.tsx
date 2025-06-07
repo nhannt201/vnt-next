@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import PopularFlights from '@/components/molecules/PopularFlights';
+import BookingMethods from '@/components/molecules/BookingMethods';
 
 function ArticleSidebar() {
   return (
@@ -16,8 +17,7 @@ function ArticleSidebar() {
         />
       </div>{' '}
       {/* Popular Flights Component */}
-      <PopularFlights className="mb-6" />
-      {/* VN Pay Banner */}
+      <PopularFlights className="mb-6" /> {/* VN Pay Banner */}
       <div className="mb-6">
         <Image
           src="/images/banner/vn-pay.png"
@@ -31,6 +31,8 @@ function ArticleSidebar() {
           }}
         />
       </div>
+      {/* Booking Methods */}
+      <BookingMethods className="mb-6" />
     </div>
   );
 }
