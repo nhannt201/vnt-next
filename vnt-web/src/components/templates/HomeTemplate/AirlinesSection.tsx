@@ -1,7 +1,12 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper/modules';
+import type { Swiper as SwiperType } from 'swiper';
+import 'swiper/css';
+import 'swiper/css/navigation';
 import AirlineFlightCard from './AirlineFlightCard';
 
 interface AirlineCard {
@@ -17,31 +22,16 @@ interface AirlineCard {
 
 const AirlinesSection = () => {
   const [activeAirline, setActiveAirline] = useState('vietjet');
-  const [cardStartIndex, setCardStartIndex] = useState(0);
-  const [cardsToShow, setCardsToShow] = useState(3); // Default for desktop
-  // Handle responsive card display
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setCardsToShow(3); // Desktop: 3 cards + banner
-      }
-      // Mobile and tablet will use horizontal scroll, no need for cardsToShow limit
-    };
-
-    // Set initial value
-    handleResize();
-
-    // Add event listener
-    window.addEventListener('resize', handleResize);
-
-    // Cleanup
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Reset card index when airline changes
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+  const swiperRef = useRef<SwiperType | null>(null);
+  // Reset swiper when airline changes
   const handleAirlineChange = (airlineId: string) => {
     setActiveAirline(airlineId);
-    setCardStartIndex(0); // Reset to show first cards when switching airlines
+    // Reset swiper to first slide when switching airlines
+    if (swiperRef.current) {
+      swiperRef.current.slideTo(0);
+    }
   };
 
   // Define the airline options
@@ -64,7 +54,7 @@ const AirlinesSection = () => {
     {
       id: 'eva',
       name: 'Eva Airways',
-      icon: '/images/airlines/eva-airways.png',
+      icon: '/images/airlines-icons/eva.svg',
     },
     {
       id: 'korean',
@@ -206,7 +196,7 @@ const AirlinesSection = () => {
         id: 'eva-1',
         thumbnail: '/images/thumbnails/chuyen-bay-tokyo.png',
         airlineName: 'Eva Airways',
-        airlineLogo: '/images/airlines/eva-airways.png',
+        airlineLogo: '/images/airlines-icons/eva.svg',
         from: 'TP Hồ Chí Minh',
         to: 'Tokyo',
         price: '4,190,000đ',
@@ -216,7 +206,7 @@ const AirlinesSection = () => {
         id: 'eva-2',
         thumbnail: '/images/thumbnails/chuyen-bay-seoul.png',
         airlineName: 'Eva Airways',
-        airlineLogo: '/images/airlines/eva-airways.png',
+        airlineLogo: '/images/airlines-icons/eva.svg',
         from: 'TP Hồ Chí Minh',
         to: 'Seoul',
         price: '3,490,000đ',
@@ -260,6 +250,11 @@ const AirlinesSection = () => {
       },
     ],
   };
+
+  // Check if current airline has enough cards to scroll (more than 3 cards)
+  const currentAirlineCards = flightCards[activeAirline] || [];
+  const needsNavigation = currentAirlineCards.length > 3;
+
   return (
     <div className="w-full pb-[60px] md:pb-[95px] bg-white">
       <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
@@ -329,64 +324,73 @@ const AirlinesSection = () => {
                   </div>
                 ))}
               </div>
-            </div>
-            {/* Desktop grid layout only */}
+            </div>{' '}
+            {/* Desktop swiper layout */}
             <div className="hidden lg:block">
               <div className="grid grid-cols-4 gap-[25px]">
-                {/* Flight cards - responsive card display */}
-                {flightCards[activeAirline]
-                  ?.slice(cardStartIndex, cardStartIndex + cardsToShow)
-                  .map((card, index) => (
-                    <div key={card.id} className="col-span-1 relative">
-                      <AirlineFlightCard
-                        thumbnail={card.thumbnail}
-                        airlineName={card.airlineName}
-                        airlineLogo={card.airlineLogo}
-                        from={card.from}
-                        to={card.to}
-                        price={card.price}
-                        date={card.date}
-                      />
-
-                      {/* Back navigation arrow */}
-                      {index === 0 && cardStartIndex > 0 && (
-                        <button
-                          className="absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 cursor-pointer"
-                          style={{
-                            boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.15)',
-                          }}
-                          onClick={() => {
-                            setCardStartIndex(Math.max(0, cardStartIndex - 1));
-                          }}
-                        >
-                          <ChevronLeft size={20} color="#FFFFFF" />
-                        </button>
-                      )}
-
-                      {/* Forward navigation arrow */}
-                      {index === cardsToShow - 1 &&
-                        cardStartIndex + cardsToShow <
-                          flightCards[activeAirline].length && (
-                          <button
-                            className="absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 cursor-pointer"
-                            style={{
-                              boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.15)',
-                            }}
-                            onClick={() => {
-                              setCardStartIndex(
-                                Math.min(
-                                  flightCards[activeAirline].length -
-                                    cardsToShow,
-                                  cardStartIndex + 1
-                                )
-                              );
-                            }}
-                          >
-                            <ChevronRight size={20} color="#FFFFFF" />
-                          </button>
-                        )}
-                    </div>
-                  ))}{' '}
+                {/* Flight cards with Swiper */}
+                <div className="col-span-3 relative">
+                  {' '}
+                  <Swiper
+                    modules={[Navigation]}
+                    spaceBetween={25}
+                    slidesPerView={3}
+                    navigation={{
+                      prevEl: '.swiper-button-prev-custom',
+                      nextEl: '.swiper-button-next-custom',
+                    }}
+                    onSwiper={(swiper) => {
+                      swiperRef.current = swiper;
+                      // Check initial state
+                      setIsBeginning(swiper.isBeginning);
+                      setIsEnd(swiper.isEnd);
+                    }}
+                    onSlideChange={(swiper) => {
+                      setIsBeginning(swiper.isBeginning);
+                      setIsEnd(swiper.isEnd);
+                    }}
+                    className="h-[320px]"
+                  >
+                    {flightCards[activeAirline]?.map((card) => (
+                      <SwiperSlide key={card.id}>
+                        <AirlineFlightCard
+                          thumbnail={card.thumbnail}
+                          airlineName={card.airlineName}
+                          airlineLogo={card.airlineLogo}
+                          from={card.from}
+                          to={card.to}
+                          price={card.price}
+                          date={card.date}
+                        />
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>{' '}
+                  {/* Custom Navigation Arrows - show only when there are more than 3 cards */}
+                  <button
+                    className={`swiper-button-prev-custom absolute w-[35px] h-[35px] top-[151px] left-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 transition-all duration-300 ease-in-out hover:bg-[#2555e8] hover:scale-105 ${
+                      !needsNavigation || isBeginning
+                        ? 'opacity-0 pointer-events-none'
+                        : 'opacity-100 cursor-pointer'
+                    }`}
+                    style={{
+                      boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.15)',
+                    }}
+                  >
+                    <ChevronLeft size={20} color="#FFFFFF" />
+                  </button>
+                  <button
+                    className={`swiper-button-next-custom absolute w-[35px] h-[35px] top-[151px] right-[-17.5px] bg-[#3264FF] rounded-[5px] flex items-center justify-center z-50 transition-all duration-300 ease-in-out hover:bg-[#2555e8] hover:scale-105 ${
+                      !needsNavigation || isEnd
+                        ? 'opacity-0 pointer-events-none'
+                        : 'opacity-100 cursor-pointer'
+                    }`}
+                    style={{
+                      boxShadow: '0px 2px 6px rgba(0, 0, 0, 0.15)',
+                    }}
+                  >
+                    <ChevronRight size={20} color="#FFFFFF" />
+                  </button>
+                </div>
                 {/* Mini Banner - only on desktop */}
                 <div className="relative w-full h-[320px] col-span-1">
                   <Image
