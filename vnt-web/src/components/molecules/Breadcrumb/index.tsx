@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
 
 interface BreadcrumbItem {
   label: string;
@@ -13,24 +12,29 @@ interface BreadcrumbProps {
 
 function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
   return (
-    <nav className={`flex items-center text-sm ${className}`}>
+    <nav className={`flex items-center ${className}`}>
       {items.map((item, index) => (
         <div key={index} className="flex items-center">
-          {index > 0 && (
-            <ChevronRight
-              className="w-4 h-4 text-gray-400 mx-0.5"
-              strokeWidth={1.5}
-            />
-          )}
+          {index > 0 && <span className="text-gray-400 mx-2">/</span>}
           {item.href ? (
             <Link
               href={item.href}
-              className="text-gray-600 hover:text-blue-600 transition-colors ml-0.5"
+              className="text-black hover:text-blue-600 transition-colors"
+              style={{
+                fontWeight: 500,
+                fontSize: '14px',
+              }}
             >
               {item.label}
             </Link>
           ) : (
-            <span className="text-gray-800 font-medium ml-0.5">
+            <span
+              className="text-[#006BF6]"
+              style={{
+                fontWeight: 700,
+                fontSize: '14px',
+              }}
+            >
               {item.label}
             </span>
           )}

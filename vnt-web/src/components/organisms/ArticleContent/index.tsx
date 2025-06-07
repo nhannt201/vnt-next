@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import ArticleCategoryCard from '@/components/molecules/ArticleCategoryCard';
 import Breadcrumb from '@/components/molecules/Breadcrumb';
+import { ThumbsUp, Share2 } from 'lucide-react';
 
 interface ArticleContentProps {
   title: string;
@@ -60,30 +61,30 @@ function ArticleContent({ title }: ArticleContentProps) {
 
   return (
     <div className="w-[840px] bg-white p-[25px]">
-      {' '}
       {/* Breadcrumb */}
       <div className="flex items-center justify-between mb-6">
-        <Breadcrumb items={breadcrumbItems} />
-
-        {/* Share and Rating buttons */}
-        <div className="flex items-center space-x-3">
-          <button className="flex items-center space-x-1 text-blue-600 hover:text-blue-800">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
-            </svg>
-            <span>Chia sẻ</span>
+        <Breadcrumb items={breadcrumbItems} /> {/* Share and Rating buttons */}
+        <div className="flex items-center space-x-2">
+          <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+            <ThumbsUp className="w-5 h-5" />
+            <span
+              style={{
+                fontWeight: 400,
+                fontSize: '14px',
+              }}
+            >
+              1,2k đánh giá
+            </span>
           </button>
-          <button className="flex items-center space-x-1 text-yellow-600 hover:text-yellow-800">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-            </svg>
-            <span>Đánh giá</span>
+          <div className="w-px h-4 bg-gray-300"></div>
+          <button className="flex items-center text-gray-700 hover:text-gray-900">
+            <Share2 className="w-5 h-5" />
           </button>
         </div>
-      </div>
+      </div>{' '}
       {/* Article Title */}
       <h1
-        className="text-black text-left mb-6"
+        className="text-black text-left mb-4"
         style={{
           fontWeight: 600,
           fontSize: '23px',
@@ -91,6 +92,28 @@ function ArticleContent({ title }: ArticleContentProps) {
       >
         {title}
       </h1>
+      {/* Separator Line */}
+      <div
+        className="mb-6"
+        style={{
+          border: '1px solid #E8E8E8',
+          width: '100%',
+        }}
+      ></div>
+      {/* Article Description */}
+      <p
+        className="text-black mb-4"
+        style={{
+          fontWeight: 600,
+          fontStyle: 'italic',
+          fontSize: '16px',
+        }}
+      >
+        Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
+        Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
+        trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
+        được gọi là Konohanasakuya-hime.
+      </p>
       {/* Thumbnail Image */}
       <div className="mb-6">
         <Image
