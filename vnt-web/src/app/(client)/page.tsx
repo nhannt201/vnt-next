@@ -16,8 +16,7 @@ const homeSchema = {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate:
-        `${baseDomain}/danh-sach-chuyen-bay?from={from}&to={to}&date={date}`,
+      urlTemplate: `${baseDomain}/danh-sach-chuyen-bay?from={from}&to={to}&date={date}`,
     },
     'query-input': [
       'required name=from',

@@ -21,7 +21,8 @@ function DetailTicketPage() {
   const currentDate = new Date().toISOString();
   const articleTitle =
     'Vé máy bay đi Hàn Quốc Tháng 4 chỉ từ 55 USD | Vietnam Tickets';
-  const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
+  const baseDomain =
+    process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 
   const schemas = [
     // Organization Schema
@@ -63,7 +64,7 @@ function DetailTicketPage() {
           },
         ],
       },
-    },    // Article Schema
+    }, // Article Schema
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -119,7 +120,8 @@ function DetailTicketPage() {
       '@context': 'https://schema.org',
       '@type': 'TravelAction',
       name: 'Đặt vé máy bay đi Hàn Quốc',
-      description: 'Đặt vé máy bay từ Việt Nam đi Hàn Quốc với giá ưu đãi',      agent: {
+      description: 'Đặt vé máy bay từ Việt Nam đi Hàn Quốc với giá ưu đãi',
+      agent: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
         url: baseDomain,
@@ -147,7 +149,7 @@ function DetailTicketPage() {
           name: 'Chuyến bay đi Hàn Quốc',
         },
       },
-    },    // Product Schema cho vé máy bay
+    }, // Product Schema cho vé máy bay
     {
       '@context': 'https://schema.org',
       '@type': 'Product',

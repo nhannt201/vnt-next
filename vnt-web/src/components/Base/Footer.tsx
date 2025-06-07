@@ -145,7 +145,11 @@ function Footer() {
                 info@vietnam-tickets.com
               </p>{' '}
               <p>
-                <span className="font-bold">Website:</span> {process.env.BASE_DOMAIN_URL?.replace('https://', '').replace('http://', '') || 'vietnam-tickets.com'}
+                <span className="font-bold">Website:</span>{' '}
+                {process.env.BASE_DOMAIN_URL?.replace('https://', '').replace(
+                  'http://',
+                  ''
+                ) || 'vietnam-tickets.com'}
               </p>
               <p>
                 <span className="font-bold">GPKD:</span> 0314558363

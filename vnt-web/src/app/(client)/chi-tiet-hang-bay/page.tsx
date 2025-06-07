@@ -18,7 +18,8 @@ export const metadata: Metadata = createMetadata({
 
 function AirlineDetailPage() {
   // Tạo schemas cho structured data
-  const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
+  const baseDomain =
+    process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
   const schemas = [
     // Organization Schema
     organizationSchema,
@@ -59,7 +60,7 @@ function AirlineDetailPage() {
           },
         ],
       },
-    },    // Airline Organization Schema
+    }, // Airline Organization Schema
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -119,7 +120,7 @@ function AirlineDetailPage() {
           },
         ],
       },
-    },    // Service Schema cho dịch vụ đặt vé
+    }, // Service Schema cho dịch vụ đặt vé
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
