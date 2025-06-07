@@ -73,40 +73,39 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
 
   const currentFlights =
     activeTab === 'cheapest' ? cheapestFlights : directFlights;
-
   return (
     <div
-      className={`bg-white rounded-lg p-0 ${className}`}
+      className={`bg-white rounded-lg p-0 w-full max-w-full ${className}`}
       style={{
         boxShadow: '0px 3px 5px 0px #0000001A',
         borderRadius: '8px',
       }}
     >
       {/* Content with padding */}
-      <div style={{ padding: '20px 25px' }}>
+      <div style={{ padding: '16px 20px' }} className="sm:p-6 md:p-[25px]">
+        {' '}
         {/* Title */}
         <h3
-          className="text-black text-left mb-4"
+          className="text-black text-left mb-3 sm:mb-4 text-base sm:text-lg"
           style={{
             fontWeight: 500,
-            fontSize: '18px',
           }}
         >
           Chặng bay phổ biến
-        </h3>
-
+        </h3>{' '}
         {/* Tabs */}
-        <div className="mb-4">
-          <div className="flex">
+        <div className="mb-3 sm:mb-4">
+          <div className="flex flex-col sm:flex-row">
             <button
               onClick={() => setActiveTab('cheapest')}
               className={`${
                 activeTab === 'cheapest'
                   ? 'bg-[#1D4DE1] text-white'
                   : 'bg-gray-100 text-gray-700'
-              } transition-colors`}
+              } transition-colors text-sm sm:text-base mb-1 sm:mb-0`}
               style={{
-                width: '172px',
+                width: '100%',
+                maxWidth: '172px',
                 height: '35px',
                 borderTopLeftRadius: '5px',
                 borderTopRightRadius: '5px',
@@ -120,9 +119,10 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
                 activeTab === 'direct'
                   ? 'bg-[#1D4DE1] text-white'
                   : 'bg-gray-100 text-gray-700'
-              } transition-colors`}
+              } transition-colors text-sm sm:text-base`}
               style={{
-                width: '172px',
+                width: '100%',
+                maxWidth: '172px',
                 height: '35px',
                 borderTopLeftRadius: '5px',
                 borderTopRightRadius: '5px',
@@ -130,21 +130,17 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
             >
               Chuyến bay thẳng
             </button>
-          </div>
-
+          </div>{' '}
           {/* Separator line */}
-          <div className="w-full h-px bg-gray-200 mb-4"></div>
-        </div>
-
+          <div className="w-full h-px bg-gray-200 mb-3 sm:mb-4"></div>
+        </div>{' '}
         {/* Flight Cards */}
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 lg:space-y-3 lg:gap-0">
           {currentFlights.map((flight, index) => (
             <div
               key={index}
-              className="bg-white border border-[#E7E7E7] p-3"
+              className="bg-white border border-[#E7E7E7] p-3 w-full lg:max-w-[345px]"
               style={{
-                width: '345px',
-
                 borderRadius: '5px',
                 borderWidth: '1px',
               }}
@@ -152,10 +148,9 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
               {/* Route and destination */}
               <div className="flex items-center mb-2">
                 <span
-                  className="text-black"
+                  className="text-black text-sm sm:text-base"
                   style={{
                     fontWeight: 600,
-                    fontSize: '16px',
                   }}
                 >
                   {flight.from}
@@ -165,62 +160,55 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
                   alt="plane"
                   width={14}
                   height={14}
-                  className="mx-2"
+                  className="mx-2 flex-shrink-0"
                   style={{
                     width: '13.971410512232264px',
                     height: '13.973755597336172px',
                   }}
                 />
                 <span
-                  className="text-black"
+                  className="text-black text-sm sm:text-base"
                   style={{
                     fontWeight: 600,
-                    fontSize: '16px',
                   }}
                 >
                   {flight.to}
                 </span>
-              </div>
-
+              </div>{' '}
               {/* Price and description */}
               <div className="flex items-center justify-between mb-2">
                 <span
-                  className="text-black"
+                  className="text-black text-xs sm:text-sm"
                   style={{
                     fontWeight: 400,
-                    fontSize: '14px',
                   }}
                 >
                   Các chuyến bay có giá từ
                 </span>
                 <span
-                  className="text-[#ED1C24]"
+                  className="text-[#ED1C24] text-sm sm:text-base"
                   style={{
                     fontWeight: 600,
-                    fontSize: '16px',
                     textAlign: 'right',
                   }}
                 >
                   {flight.price}
                 </span>
-              </div>
-
+              </div>{' '}
               {/* Flight type and view more */}
               <div className="flex items-center justify-between">
                 <span
-                  className="text-black"
+                  className="text-black text-xs sm:text-sm"
                   style={{
                     fontWeight: 400,
-                    fontSize: '14px',
                   }}
                 >
                   {flight.type}
                 </span>
                 <span
-                  className="text-[#1D4DE1] cursor-pointer hover:underline"
+                  className="text-[#1D4DE1] cursor-pointer hover:underline text-xs sm:text-sm"
                   style={{
                     fontWeight: 500,
-                    fontSize: '14px',
                     textAlign: 'right',
                   }}
                 >

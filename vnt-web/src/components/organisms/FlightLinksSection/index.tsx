@@ -60,56 +60,53 @@ function FlightLinksSection() {
 
   const currentLinks =
     flightLinks[activeTab as keyof typeof flightLinks] || flightLinks.vietnam;
-
   return (
-    <div className="w-full max-w-[840px] md:w-[840px] bg-white p-4 md:p-[25px]">
+    <div className="w-full max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[840px] bg-white p-4 sm:p-6 md:p-8 lg:p-[25px] mx-auto">
       {/* Title */}
       <h2
-        className="text-black text-left mb-6"
+        className="text-black text-left mb-4 sm:mb-6"
         style={{
           fontWeight: 600,
-          fontSize: '23px',
+          fontSize: '20px',
         }}
       >
         Vé máy bay giá rẻ
-      </h2>
-
+      </h2>{' '}
       {/* Tabs */}
-      <div className="flex flex-wrap gap-[10px] mb-6">
+      <div className="flex flex-wrap gap-2 sm:gap-[10px] mb-4 sm:mb-6">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 h-[34px] rounded-[3px] transition-colors ${
+            className={`px-3 sm:px-4 h-[32px] sm:h-[34px] rounded-[3px] transition-colors text-sm sm:text-base ${
               activeTab === tab.id ? 'text-[#F5F5F5]' : 'text-black'
             }`}
             style={{
               backgroundColor: activeTab === tab.id ? '#0577CA' : '#F5F5F5',
               fontWeight: 500,
-              fontSize: '16px',
+              fontSize: '14px',
             }}
           >
             {tab.label}
           </button>
         ))}
-      </div>
-
+      </div>{' '}
       {/* Flight Links Grid */}
       <div
-        className="bg-white p-6 rounded-md"
+        className="bg-white p-4 sm:p-6 rounded-md"
         style={{
           boxShadow: '0px 0px 5px 0px #0000001A',
         }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 md:gap-x-[40px] gap-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 lg:gap-x-[40px] gap-y-3 sm:gap-y-4">
           {currentLinks.map((link, index) => (
             <div key={index} className="flex items-center">
               <a
                 href="#"
-                className="text-black hover:text-blue-600 transition-colors truncate block"
+                className="text-black hover:text-blue-600 transition-colors truncate block w-full"
                 style={{
                   fontWeight: 400,
-                  fontSize: '16px',
+                  fontSize: '14px',
                 }}
                 title={link}
               >

@@ -10,7 +10,6 @@ interface ArticleLayoutProps {
 function ArticleLayout({ title }: ArticleLayoutProps) {
   return (
     <>
-      {' '}
       {/* Desktop Layout - Large screens only */}
       <div className="hidden lg:block">
         <div className="max-w-[1260px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 py-8">

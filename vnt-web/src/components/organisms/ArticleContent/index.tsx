@@ -103,9 +103,8 @@ function ArticleContent({ title }: ArticleContentProps) {
       link: '/article/6',
     },
   ];
-
   // Function to truncate title for breadcrumb
-  const truncateTitle = (text: string, maxLength: number = 50) => {
+  const truncateTitle = (text: string, maxLength: number = 30) => {
     return text.length > maxLength
       ? text.substring(0, maxLength) + '...'
       : text;
@@ -118,44 +117,54 @@ function ArticleContent({ title }: ArticleContentProps) {
     { label: truncateTitle(title) }, // No href for current page
   ];
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* First Row - Main Article Content */}
-      <div className="w-full bg-white p-4 md:p-[25px]">
-        {/* Breadcrumb - Hidden on mobile */}
-        <div className="hidden md:flex items-center justify-between mb-6">
-          <Breadcrumb items={breadcrumbItems} />{' '}
-          {/* Share and Rating buttons */}
-          <div className="flex items-center space-x-2">
-            <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
-              <ThumbsUp className="w-5 h-5" />
-              <span
-                style={{
-                  fontWeight: 400,
-                  fontSize: '14px',
-                }}
-              >
-                1,2k đánh giá
-              </span>
-            </button>
-            <div className="w-px h-4 bg-gray-300"></div>
-            <button className="flex items-center text-gray-700 hover:text-gray-900">
-              <Share2 className="w-5 h-5" />
-            </button>
+      <div className="w-full bg-white p-3 sm:p-4 md:p-[25px]">
+        {' '}
+        {/* Breadcrumb and Share/Rating Section */}
+        <div className="mb-4 sm:mb-6">
+          {/* Desktop: Same row, Mobile/Tablet: Stack when needed */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            {/* Breadcrumb */}
+            <div className="flex-1 min-w-0">
+              <Breadcrumb items={breadcrumbItems} />
+            </div>
+
+            {/* Share and Rating buttons */}
+            <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+              <button className="flex items-center space-x-1 sm:space-x-2 text-gray-700 hover:text-gray-900 text-xs sm:text-sm">
+                <ThumbsUp className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span
+                  style={{
+                    fontWeight: 400,
+                  }}
+                  className="text-xs sm:text-sm"
+                >
+                  1,2k đánh giá
+                </span>
+              </button>
+              <div className="w-px h-3 sm:h-4 bg-gray-300"></div>
+              <button className="flex items-center text-gray-700 hover:text-gray-900">
+                <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span className="ml-1 text-xs sm:text-sm lg:hidden">
+                  Chia sẻ
+                </span>
+              </button>
+            </div>
           </div>
-        </div>{' '}
+        </div>
         {/* Article Title */}
         <h1
-          className="text-black text-left mb-4"
+          className="text-black text-left mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
           style={{
             fontWeight: 600,
-            fontSize: '23px',
           }}
         >
           {title}
         </h1>
         {/* Separator Line */}
         <div
-          className="mb-6"
+          className="mb-4 sm:mb-6"
           style={{
             border: '1px solid #E8E8E8',
             width: '100%',
@@ -163,20 +172,19 @@ function ArticleContent({ title }: ArticleContentProps) {
         ></div>
         {/* Article Description */}
         <p
-          className="text-black mb-4"
+          className="text-black mb-3 sm:mb-4 text-sm sm:text-base"
           style={{
             fontWeight: 600,
             fontStyle: 'italic',
-            fontSize: '16px',
           }}
         >
           Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
           Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
           trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
           được gọi là Konohanasakuya-hime.{' '}
-        </p>
+        </p>{' '}
         {/* Thumbnail Image - Hidden on mobile */}
-        <div className="mb-6 hidden md:block">
+        <div className="mb-4 sm:mb-6 hidden sm:block">
           <Image
             src="/images/thumbnails/seoul-thumb.png"
             alt="Seoul thumbnail"
@@ -187,28 +195,26 @@ function ArticleContent({ title }: ArticleContentProps) {
           />
         </div>
         {/* Article Category Card */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <ArticleCategoryCard categories={categories} />
         </div>
         {/* Article Content */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {contentSections.map((section, index) => (
             <div key={index}>
               <h2
-                className="mb-4"
+                className="mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
                 style={{
                   fontWeight: 600,
-                  fontSize: '23px',
                   color: '#3E67B2',
                 }}
               >
                 {section.title}
               </h2>
               <div
-                className="text-black"
+                className="text-black text-sm sm:text-base"
                 style={{
                   fontWeight: 400,
-                  fontSize: '16px',
                 }}
                 dangerouslySetInnerHTML={{ __html: section.content }}
               />{' '}

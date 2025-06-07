@@ -12,30 +12,30 @@ interface BreadcrumbProps {
 
 function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
   return (
-    <nav className={`flex items-center ${className}`}>
+    <nav className={`flex items-center flex-wrap ${className}`}>
       {items.map((item, index) => (
         <div key={index} className="flex items-center">
-          {index > 0 && <span className="text-gray-400 mx-2">/</span>}
+          {index > 0 && <span className="text-gray-400 mx-1 sm:mx-2">/</span>}
           {item.href ? (
             <Link
               href={item.href}
-              className="text-black hover:text-blue-600 transition-colors"
+              className="text-black hover:text-blue-600 transition-colors truncate"
               style={{
                 fontWeight: 500,
-                fontSize: '14px',
+                fontSize: '12px',
               }}
             >
-              {item.label}
+              <span className="text-xs sm:text-sm">{item.label}</span>
             </Link>
           ) : (
             <span
-              className="text-[#006BF6]"
+              className="text-[#006BF6] truncate"
               style={{
                 fontWeight: 700,
-                fontSize: '14px',
+                fontSize: '12px',
               }}
             >
-              {item.label}
+              <span className="text-xs sm:text-sm">{item.label}</span>
             </span>
           )}
         </div>

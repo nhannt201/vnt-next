@@ -31,33 +31,32 @@ function RegistrationForm() {
     console.log('Form submitted:', formData);
     // Handle form submission logic here
   };
-
   return (
     <div
-      className="w-full max-w-[840px] md:w-[840px] h-auto md:h-[554px] bg-cover bg-center bg-no-repeat"
+      className="w-full max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[840px] h-auto bg-cover bg-center bg-no-repeat mx-auto"
       style={{
         backgroundImage: "url('/images/common/bg-form.png')",
       }}
     >
-      <div className="w-full h-full px-4 py-6 md:px-[50px] md:py-[45px]">
+      <div className="w-full h-full px-4 py-6 sm:px-6 md:px-8 lg:px-[50px] md:py-[45px]">
         <form onSubmit={handleSubmit} className="h-full flex flex-col">
-          {/* Title */}
+          {/* Title */}{' '}
           <h2
-            className="text-white text-left mb-6"
+            className="text-white text-left mb-4 sm:mb-6"
             style={{
               fontWeight: 600,
-              fontSize: '23px',
+              fontSize: '20px',
             }}
           >
             Đăng ký đặt vé máy bay ngay
-          </h2>
+          </h2>{' '}
           {/* Full Name Input */}
-          <div className="mb-4">
+          <div className="mb-3 sm:mb-4">
             <label
               className="block text-white mb-2"
               style={{
                 fontWeight: 600,
-                fontSize: '16px',
+                fontSize: '14px',
               }}
             >
               Họ và tên
@@ -73,13 +72,13 @@ function RegistrationForm() {
             />
           </div>{' '}
           {/* Phone and Email Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
             <div>
               <label
                 className="block text-white mb-2"
                 style={{
                   fontWeight: 600,
-                  fontSize: '16px',
+                  fontSize: '14px',
                 }}
               >
                 Số điện thoại
@@ -93,13 +92,13 @@ function RegistrationForm() {
                 variant="outlined"
                 className="bg-white"
               />
-            </div>
+            </div>{' '}
             <div>
               <label
                 className="block text-white mb-2"
                 style={{
                   fontWeight: 600,
-                  fontSize: '16px',
+                  fontSize: '14px',
                 }}
               >
                 Email
@@ -114,40 +113,42 @@ function RegistrationForm() {
                 className="bg-white"
               />
             </div>
-          </div>
+          </div>{' '}
           {/* Content TextArea */}
-          <div className="mb-6 flex-1">
+          <div className="mb-4 sm:mb-6 flex-1">
             <label
               className="block text-white mb-2"
               style={{
                 fontWeight: 600,
-                fontSize: '16px',
+                fontSize: '14px',
               }}
             >
               Nội dung
-            </label>
+            </label>{' '}
             <TextArea
               name="content"
               placeholder="Nhập họ và tên"
               value={formData.content}
               onChange={handleInputChange}
               variant="outlined"
-              rows={6}
+              rows={4}
               resize="none"
-              className="bg-white h-[120px]"
+              className="bg-white h-[100px] sm:h-[120px]"
             />
-          </div>
+          </div>{' '}
           {/* Submit Button */}
-          <div className="flex justify-end">
+          <div className="flex justify-center sm:justify-end">
             <Button
               type="submit"
-              className="text-white"
+              className="text-white w-full sm:w-auto"
               style={{
-                width: '136px',
+                width: 'auto',
+                minWidth: '120px',
                 height: '40px',
                 borderRadius: '5px',
                 backgroundColor: '#FE9900',
                 fontWeight: 600,
+                padding: '0 20px',
               }}
             >
               Gửi

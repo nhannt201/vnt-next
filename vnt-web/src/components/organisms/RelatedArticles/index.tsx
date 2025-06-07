@@ -12,7 +12,6 @@ interface RelatedArticlesProps {
 function RelatedArticles({ articles }: RelatedArticlesProps) {
   // State for carousel navigation
   const [currentSlide, setCurrentSlide] = useState(0);
-
   // Responsive articles per slide
   const getArticlesPerSlide = () => {
     if (typeof window !== 'undefined') {
@@ -25,6 +24,10 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
     getArticlesPerSlide()
   );
   const totalSlides = Math.ceil(articles.length / articlesPerSlide);
+
+  // Check if arrows should be disabled
+  const isPrevDisabled = currentSlide === 0;
+  const isNextDisabled = currentSlide === totalSlides - 1;
 
   // Update articles per slide on window resize
   useEffect(() => {
@@ -61,30 +64,55 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
           }}
         >
           Có thể bạn sẽ thích
-        </h2>
-
-        {/* Navigation arrows */}
-        <div className="flex items-center space-x-2">
+        </h2>{' '}
+        {/* Navigation arrows - Hidden on mobile */}
+        <div className="hidden md:flex items-center space-x-2">
           <button
             onClick={goToPrevSlide}
-            className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-colors"
-            disabled={currentSlide === 0}
+            className={`flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
+              isPrevDisabled
+                ? 'border-gray-200 bg-gray-100 cursor-not-allowed opacity-50'
+                : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
+            }`}
+            disabled={isPrevDisabled}
           >
-            <ChevronLeft className="w-5 h-5 text-gray-600" />
+            <ChevronLeft
+              className={`w-5 h-5 ${isPrevDisabled ? 'text-gray-400' : 'text-gray-600'}`}
+            />
           </button>
           <button
             onClick={goToNextSlide}
-            className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-colors"
-            disabled={currentSlide === totalSlides - 1}
+            className={`flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
+              isNextDisabled
+                ? 'border-gray-200 bg-gray-100 cursor-not-allowed opacity-50'
+                : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
+            }`}
+            disabled={isNextDisabled}
           >
-            <ChevronRight className="w-5 h-5 text-gray-600" />
+            <ChevronRight
+              className={`w-5 h-5 ${isNextDisabled ? 'text-gray-400' : 'text-gray-600'}`}
+            />
           </button>
-        </div>
+        </div>{' '}
       </div>{' '}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+      {/* Desktop grid layout */}
+      <div className="hidden md:grid md:grid-cols-3 gap-4 md:gap-6">
         {getCurrentArticles().map((article) => (
           <ExploreCard key={article.id} card={article} />
         ))}
+      </div>
+      {/* Mobile horizontal scroll layout */}
+      <div className="md:hidden overflow-x-auto scrollbar-hide">
+        <div
+          className="flex gap-4 pb-2"
+          style={{ width: `${articles.length * 280}px` }}
+        >
+          {articles.map((article) => (
+            <div key={article.id} className="flex-none w-64">
+              <ExploreCard card={article} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
