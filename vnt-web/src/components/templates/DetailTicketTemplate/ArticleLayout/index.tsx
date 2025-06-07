@@ -47,7 +47,6 @@ function ArticleLayout({ title }: ArticleLayoutProps) {
             Chi tiết bài viết
           </h1>
         </div>
-
         {/* Mobile Thumbnail */}
         <div className="w-full">
           <Image
@@ -58,23 +57,9 @@ function ArticleLayout({ title }: ArticleLayoutProps) {
             className="w-full h-auto"
             priority
           />
-        </div>
-
+        </div>{' '}
         {/* Mobile Article Content */}
-        <div className="w-full">
-          <div
-            className="w-auto bg-white"
-            style={{
-              borderTopLeftRadius: '15px',
-              borderTopRightRadius: '15px',
-              marginTop: '-15px',
-              position: 'relative',
-              zIndex: 10,
-            }}
-          >
-            <ArticleContent title={title} />
-          </div>
-        </div>
+        <ArticleContent title={title} />
       </div>
     </>
   );

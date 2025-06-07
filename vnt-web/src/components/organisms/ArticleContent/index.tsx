@@ -109,9 +109,9 @@ function ArticleContent({ title }: ArticleContentProps) {
     { label: title }, // No href for current page - let Breadcrumb handle truncation
   ];
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="space-y-4 sm:space-y-6 md:bg-transparent md:shadow-none md:mt-0 md:relative md:z-auto md:rounded-none bg-white shadow-lg -mt-6 relative z-10 rounded-t-[15px]">
       {/* First Row - Main Article Content */}
-      <div className="w-full bg-white p-3 sm:p-4 md:p-[25px]">
+      <div className="w-full bg-transparent md:bg-white p-3 sm:p-4 md:p-[25px]">
         {' '}
         {/* Breadcrumb and Share/Rating Section */}
         <div className="mb-4 sm:mb-6">
