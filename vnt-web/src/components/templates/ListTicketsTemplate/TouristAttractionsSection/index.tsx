@@ -77,7 +77,7 @@ const attractions: TouristAttractionProps[] = [
 const TouristAttractionsSection: React.FC = () => {
   return (
     <section className="py-6 md:py-12">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-[45px] py-6 md:py-[50px] bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-[45px] py-6 md:py-[40px] bg-white">
         <h2 className="text-center text-black mb-6 md:mb-8 text-[16px] sm:text-[20px] md:text-[23px] font-semibold">
           NHỮNG ĐỊA ĐIỂM VUI CHƠI, CHECK IN HÓT NHẤT
         </h2>

@@ -78,7 +78,7 @@ const PartnerFlightSection: React.FC<PartnerFlightSectionProps> = ({
 }) => {
   return (
     <div className="py-6 lg:py-10">
-      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-8 lg:my-[65px]">
+      <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mt-8 lg:mt-[52px]">
         <h2 className="font-semibold text-[16px] sm:text-[20px] md:text-[23px] mb-4 lg:mb-6 text-black">
           Bay cùng hãng hàng không đối tác của chúng tôi
         </h2>

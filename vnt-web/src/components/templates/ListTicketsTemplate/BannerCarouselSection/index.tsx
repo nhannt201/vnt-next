@@ -52,7 +52,7 @@ const BannerCarouselSection: React.FC = () => {
   const nextIndex =
     currentIndex === bannerImages.length - 1 ? 0 : currentIndex + 1;
   return (
-    <div className="w-full relative overflow-hidden pb-4 pt-4">
+    <div className="w-full relative overflow-hidden pt-4">
       <div className="w-full relative flex items-center justify-center">
         <div className="flex items-center justify-center h-[200px] sm:h-[250px] md:h-[300px] lg:h-[350px] w-full">
           {/* Previous Banner (Dimmed) - Hidden on mobile, visible on tablet and desktop */}

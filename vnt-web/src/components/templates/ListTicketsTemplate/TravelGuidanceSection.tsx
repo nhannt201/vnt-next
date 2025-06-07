@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 function TravelGuidanceSection() {
   return (
-    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-8 sm:my-12 md:my-16 lg:my-[65px]">
+    <section className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto my-4 sm:mt-4 md:mt-8 lg:mt-16">
       <div
         className="flex flex-col sm:flex-row items-center min-h-[75px] px-4 sm:px-6 md:px-8 lg:px-[50px] py-4 sm:py-[15px] border border-[#FFAB38] rounded-lg sm:rounded-none gap-4 sm:gap-0"
         style={{
