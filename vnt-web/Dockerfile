@@ -23,6 +23,9 @@ COPY ./.next-prod ./.next-prod
 COPY ./public ./public
 COPY package.json next.config.ts ./
 
+# KHÔNG copy file .env vào image để bảo mật
+# Environment variables sẽ được truyền từ ngoài khi run container
+
 RUN chown -R nextuser:nextgroup /app
 
 ENV NODE_ENV=production \

@@ -5,8 +5,12 @@ services:
       context: .
       dockerfile: Dockerfile
     image: vnt-web:latest
-    # env_file sẽ được mount từ host khi chạy container
-    # hoặc truyền trực tiếp qua environment variables
+    # KHÔNG sử dụng env_file ở đây để bảo mật
+    # Environment variables sẽ được truyền từ ngoài khi deploy
+    environment:
+      - NODE_ENV=production
+      - PORT=3002
+      - NEXT_TELEMETRY_DISABLED=1
     ports:
       - '127.0.0.1:3002:3002'
     networks:
