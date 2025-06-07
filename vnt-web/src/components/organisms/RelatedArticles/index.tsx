@@ -56,15 +56,9 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
   return (
     <div className="w-full bg-white p-4 md:p-[25px]">
       <div className="flex items-center justify-between mb-6">
-        <h2
-          className="text-black"
-          style={{
-            fontWeight: 600,
-            fontSize: '23px',
-          }}
-        >
+        <h2 className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-black text-left">
           Có thể bạn sẽ thích
-        </h2>{' '}
+        </h2>
         {/* Navigation arrows - Hidden on mobile */}
         <div className="hidden md:flex items-center space-x-2">
           <button

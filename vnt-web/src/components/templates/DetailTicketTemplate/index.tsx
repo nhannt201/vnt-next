@@ -1,5 +1,4 @@
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
-import BookingFormMobile from '@/components/form/BookingForm/Mobile';
 import ArticleLayout from './ArticleLayout';
 
 interface DetailTicketTemplateProps {

@@ -102,19 +102,11 @@ function ArticleContent({ title }: ArticleContentProps) {
         'Khám phá nước Úc xinh đẹp với vé máy bay giá ưu đãi, trải nghiệm thiên nhiên hoang dã.',
       link: '/article/6',
     },
-  ];
-  // Function to truncate title for breadcrumb
-  const truncateTitle = (text: string, maxLength: number = 30) => {
-    return text.length > maxLength
-      ? text.substring(0, maxLength) + '...'
-      : text;
-  };
-
-  // Breadcrumb items
+  ]; // Breadcrumb items
   const breadcrumbItems = [
     { label: 'Trang chủ', href: '/' },
     { label: 'Vé quốc tế', href: '/ve-quoc-te' },
-    { label: truncateTitle(title) }, // No href for current page
+    { label: title }, // No href for current page - let Breadcrumb handle truncation
   ];
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -220,8 +212,8 @@ function ArticleContent({ title }: ArticleContentProps) {
               />{' '}
             </div>
           ))}
-        </div>{' '}
-      </div>{' '}
+        </div>
+      </div>
       {/* Second Row - Related Articles Section */}
       <RelatedArticles articles={relatedArticles} />{' '}
       {/* Third Row - Registration Form Section */}

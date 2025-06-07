@@ -33,7 +33,7 @@ function RegistrationForm() {
   };
   return (
     <div
-      className="w-full max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[840px] h-auto bg-cover bg-center bg-no-repeat mx-auto"
+      className="w-full lg:max-w-[840px] h-auto bg-cover bg-center bg-no-repeat mx-auto"
       style={{
         backgroundImage: "url('/images/common/bg-form.png')",
       }}
@@ -41,13 +41,7 @@ function RegistrationForm() {
       <div className="w-full h-full px-4 py-6 sm:px-6 md:px-8 lg:px-[50px] md:py-[45px]">
         <form onSubmit={handleSubmit} className="h-full flex flex-col">
           {/* Title */}{' '}
-          <h2
-            className="text-white text-left mb-4 sm:mb-6"
-            style={{
-              fontWeight: 600,
-              fontSize: '20px',
-            }}
-          >
+          <h2 className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-white text-left mb-4 sm:mb-6">
             Đăng ký đặt vé máy bay ngay
           </h2>{' '}
           {/* Full Name Input */}

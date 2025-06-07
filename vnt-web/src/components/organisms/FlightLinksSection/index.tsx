@@ -61,15 +61,9 @@ function FlightLinksSection() {
   const currentLinks =
     flightLinks[activeTab as keyof typeof flightLinks] || flightLinks.vietnam;
   return (
-    <div className="w-full max-w-full sm:max-w-[600px] md:max-w-[700px] lg:max-w-[840px] bg-white p-4 sm:p-6 md:p-8 lg:p-[25px] mx-auto">
+    <div className="w-full lg:max-w-[840px] bg-white p-4 sm:p-6 md:p-8 lg:p-[25px] mx-auto">
       {/* Title */}
-      <h2
-        className="text-black text-left mb-4 sm:mb-6"
-        style={{
-          fontWeight: 600,
-          fontSize: '20px',
-        }}
-      >
+      <h2 className="text-[16px] sm:text-[20px] md:text-[23px] font-semibold text-black text-left mb-4 sm:mb-6">
         Vé máy bay giá rẻ
       </h2>{' '}
       {/* Tabs */}
@@ -98,7 +92,29 @@ function FlightLinksSection() {
           boxShadow: '0px 0px 5px 0px #0000001A',
         }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 lg:gap-x-[40px] gap-y-3 sm:gap-y-4">
+        {' '}
+        {/* Mobile: Horizontal Scroll with Multiple Columns */}
+        <div className="block sm:hidden overflow-x-auto">
+          <div className="grid grid-cols-3 gap-x-4 gap-y-3 min-w-max">
+            {currentLinks.map((link, index) => (
+              <div key={index} className="flex items-center min-w-[200px]">
+                <a
+                  href="#"
+                  className="text-black hover:text-blue-600 transition-colors block w-full"
+                  style={{
+                    fontWeight: 400,
+                    fontSize: '14px',
+                  }}
+                  title={link}
+                >
+                  {link}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* Desktop/Tablet: Grid Layout */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 lg:gap-x-[40px] gap-y-3 sm:gap-y-4">
           {currentLinks.map((link, index) => (
             <div key={index} className="flex items-center">
               <a
