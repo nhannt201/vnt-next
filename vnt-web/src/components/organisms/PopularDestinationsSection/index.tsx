@@ -78,7 +78,7 @@ const getMockDestinations = (): DestinationItem[] => {
     arr.push({
       name: POPULAR_LABELS[i],
       image: POPULAR_IMAGES[i % POPULAR_IMAGES.length],
-      url: '#',
+      url: '/ve-may-bay-di-ha-noi',
     });
   }
   return arr;

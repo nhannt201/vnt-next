@@ -102,7 +102,7 @@ const AirlineFlightCard = ({
                 </span>
               </div>
               {/* CTA Button */}{' '}
-              <Link href="#" passHref>
+              <Link href="/chi-tiet-ve-may-bay" passHref>
                 <div className="text-[#1D4DE1] font-medium text-xs md:text-[14px] flex items-center hover:text-[#1a3db8] transition-colors duration-200 flex-shrink-0">
                   Xem thêm
                   <svg

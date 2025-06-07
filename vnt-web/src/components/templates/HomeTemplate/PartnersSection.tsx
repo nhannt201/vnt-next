@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useAnimationControls } from 'framer-motion';
 
 const PartnersSection: React.FC = () => {
@@ -178,8 +179,9 @@ const PartnersSection: React.FC = () => {
               style={{ width: 'max-content' }}
             >
               {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-                <div
+                <Link
                   key={index}
+                  href="/chi-tiet-hang-bay"
                   className="airline-logo flex-shrink-0 flex items-center justify-center"
                   style={{ height: '40px' }}
                 >
@@ -196,7 +198,7 @@ const PartnersSection: React.FC = () => {
                     className="h-[40px] w-auto"
                     unoptimized
                   />
-                </div>
+                </Link>
               ))}
             </motion.div>
           </div>

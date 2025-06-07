@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import FlightCard from './FlightCard';
 
@@ -412,9 +413,12 @@ const FlightCatalogSection = () => {
       </div>
       {/* View More Button */}
       <div className="flex justify-center mt-[25px] sm:mt-[30px]">
-        <button className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 py-2 cursor-pointer">
+        <Link
+          href="/danh-sach-bai-viet"
+          className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 py-2 cursor-pointer"
+        >
           Xem thêm chuyến bay
-        </button>
+        </Link>
       </div>
     </div>
   );

@@ -283,8 +283,9 @@ function Footer() {
             style={{ width: 'max-content' }}
           >
             {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-              <div
+              <Link
                 key={index}
+                href="/chi-tiet-hang-bay"
                 className="airline-logo flex-shrink-0 flex items-center justify-center"
                 style={{ height: '40px' }}
               >
@@ -301,7 +302,7 @@ function Footer() {
                   className="h-[40px] w-auto"
                   unoptimized
                 />
-              </div>
+              </Link>
             ))}
           </motion.div>
         </div>

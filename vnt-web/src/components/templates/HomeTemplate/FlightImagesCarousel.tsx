@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
 
 export interface FlightImageProps {
   src: string;
@@ -250,12 +251,12 @@ const FlightImagesCarousel = ({
 
         {/* See More Link */}
         <div className="flex justify-center mt-[35px]">
-          <a
-            href="#"
+          <Link
+            href="/danh-sach-bai-viet"
             className="text-[#1D4DE1] font-medium text-[16px] hover:underline"
           >
             {seeMoreText}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

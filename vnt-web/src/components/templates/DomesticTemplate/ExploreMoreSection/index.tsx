@@ -162,7 +162,7 @@ const ExploreMoreSection = () => {
         {/* See More Link at the bottom */}
         <div className="mt-6 sm:mt-8 text-center">
           <Link
-            href="#"
+            href="/chi-tiet-ve-may-bay"
             className="text-[#1D4DE1] text-xs sm:text-sm md:text-base font-medium hover:underline"
           >
             Xem thêm

@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 
 interface FlightRoute {
@@ -205,7 +206,8 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
                 >
                   {flight.type}
                 </span>
-                <span
+                <Link
+                  href="/chi-tiet-ve-may-bay"
                   className="text-[#1D4DE1] cursor-pointer hover:underline text-xs sm:text-sm"
                   style={{
                     fontWeight: 500,
@@ -213,7 +215,7 @@ function PopularFlights({ className = '' }: PopularFlightsProps) {
                   }}
                 >
                   xem thêm &gt;
-                </span>
+                </Link>
               </div>
             </div>
           ))}
