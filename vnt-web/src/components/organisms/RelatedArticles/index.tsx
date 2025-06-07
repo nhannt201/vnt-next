@@ -89,24 +89,17 @@ function RelatedArticles({ articles }: RelatedArticlesProps) {
           </button>
         </div>{' '}
       </div>{' '}
-      {/* Desktop grid layout */}
+      {/* Desktop grid layout with carousel */}
       <div className="hidden md:grid md:grid-cols-3 gap-4 md:gap-6">
         {getCurrentArticles().map((article) => (
           <ExploreCard key={article.id} card={article} />
         ))}
       </div>
-      {/* Mobile horizontal scroll layout */}
-      <div className="md:hidden overflow-x-auto scrollbar-hide">
-        <div
-          className="flex gap-4 pb-2"
-          style={{ width: `${articles.length * 280}px` }}
-        >
-          {articles.map((article) => (
-            <div key={article.id} className="flex-none w-64">
-              <ExploreCard card={article} />
-            </div>
-          ))}
-        </div>
+      {/* Mobile grid layout - 2 columns x 2 rows */}
+      <div className="md:hidden grid grid-cols-2 gap-3">
+        {articles.slice(0, 4).map((article) => (
+          <ExploreCard key={article.id} card={article} />
+        ))}
       </div>
     </div>
   );
