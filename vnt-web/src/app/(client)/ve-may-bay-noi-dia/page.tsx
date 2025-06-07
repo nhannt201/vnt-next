@@ -6,17 +6,18 @@ import SchemaScripts, {
 } from '@/components/base/SchemaScripts';
 
 // Schema for domestic flights page
+const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 const domesticFlightsSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Vé máy bay nội địa Vietnam Tickets',
   description:
     'Đặt vé máy bay nội địa giá rẻ tại Vietnam Tickets. Cung cấp vé máy bay nội địa đến tất cả các tỉnh thành Việt Nam với giá tốt nhất, dịch vụ chuyên nghiệp.',
-  url: 'https://vietnam-tickets.com/ve-may-bay-noi-dia',
+  url: `${baseDomain}/ve-may-bay-noi-dia`,
   provider: {
     '@type': 'Organization',
     name: 'Vietnam Tickets',
-    url: 'https://vietnam-tickets.com',
+    url: baseDomain,
   },
   areaServed: {
     '@type': 'Country',
@@ -31,7 +32,7 @@ const domesticFlightsSchema = {
     offerCount: '1000+',
     offers: {
       '@type': 'Offer',
-      url: 'https://vietnam-tickets.com/ve-may-bay-noi-dia',
+      url: `${baseDomain}/ve-may-bay-noi-dia`,
     },
   },
 };
@@ -45,13 +46,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Trang chủ',
-      item: 'https://vietnam-tickets.com/',
+      item: `${baseDomain}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Vé máy bay nội địa',
-      item: 'https://vietnam-tickets.com/ve-may-bay-noi-dia',
+      item: `${baseDomain}/ve-may-bay-noi-dia`,
     },
   ],
 };

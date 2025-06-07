@@ -6,13 +6,14 @@ import SchemaScripts, {
 } from '@/components/base/SchemaScripts';
 
 // Schema for flight list page
+const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 const flightListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Danh sách chuyến bay',
   description:
     'Xem danh sách chuyến bay, lịch trình và giá vé tại Vietnam Tickets.',
-  url: 'https://vietnam-tickets.com/danh-sach-chuyen-bay',
+  url: `${baseDomain}/danh-sach-chuyen-bay`,
   numberOfItems: 100,
   itemListElement: [
     {
@@ -21,7 +22,7 @@ const flightListSchema = {
       item: {
         '@type': 'Product',
         name: 'Vé máy bay Hà Nội - TP Hồ Chí Minh',
-        url: 'https://vietnam-tickets.com/danh-sach-chuyen-bay?from=HAN&to=SGN',
+        url: `${baseDomain}/danh-sach-chuyen-bay?from=HAN&to=SGN`,
       },
     },
     {
@@ -30,7 +31,7 @@ const flightListSchema = {
       item: {
         '@type': 'Product',
         name: 'Vé máy bay TP Hồ Chí Minh - Hà Nội',
-        url: 'https://vietnam-tickets.com/danh-sach-chuyen-bay?from=SGN&to=HAN',
+        url: `${baseDomain}/danh-sach-chuyen-bay?from=SGN&to=HAN`,
       },
     },
     {
@@ -39,7 +40,7 @@ const flightListSchema = {
       item: {
         '@type': 'Product',
         name: 'Vé máy bay Đà Nẵng - TP Hồ Chí Minh',
-        url: 'https://vietnam-tickets.com/danh-sach-chuyen-bay?from=DAD&to=SGN',
+        url: `${baseDomain}/danh-sach-chuyen-bay?from=DAD&to=SGN`,
       },
     },
   ],
@@ -54,13 +55,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Trang chủ',
-      item: 'https://vietnam-tickets.com/',
+      item: `${baseDomain}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Danh sách chuyến bay',
-      item: 'https://vietnam-tickets.com/danh-sach-chuyen-bay',
+      item: `${baseDomain}/danh-sach-chuyen-bay`,
     },
   ],
 };

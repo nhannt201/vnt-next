@@ -6,17 +6,18 @@ import SchemaScripts, {
 } from '@/components/base/SchemaScripts';
 
 // Schema for home page
+const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 const homeSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Vietnam Tickets',
-  url: 'https://vietnam-tickets.com/',
+  url: `${baseDomain}/`,
   potentialAction: {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
       urlTemplate:
-        'https://vietnam-tickets.com/danh-sach-chuyen-bay?from={from}&to={to}&date={date}',
+        `${baseDomain}/danh-sach-chuyen-bay?from={from}&to={to}&date={date}`,
     },
     'query-input': [
       'required name=from',
@@ -31,7 +32,7 @@ const homeSchema = {
     name: 'Vietnam Tickets',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+      url: `${baseDomain}/images/common/vietnam-tickets-logo.png`,
     },
   },
 };

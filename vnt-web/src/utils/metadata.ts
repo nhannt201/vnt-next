@@ -16,7 +16,7 @@ interface SEOProps {
 export function createMetadata(props: SEOProps): Metadata {
   const { title, description, keywords, url, ogImage } = props;
 
-  const basePath = 'https://vietnam-tickets.com';
+  const basePath = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
   const fullUrl = url ? `${basePath}${url}` : basePath;
   return {
     title,

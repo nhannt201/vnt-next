@@ -19,6 +19,8 @@ export const metadata: Metadata = createMetadata({
 function ListArticlesPage() {
   // Tạo schemas cho structured data
   const currentDate = new Date().toISOString();
+  const baseDomain =
+    process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 
   const schemas = [
     // Organization Schema
@@ -31,12 +33,12 @@ function ListArticlesPage() {
       name: 'Cẩm nang du lịch - Kinh nghiệm và Mẹo hay | Vietnam Tickets',
       description:
         'Khám phá cẩm nang du lịch với các bài viết về kinh nghiệm du lịch, review điểm đến, mẹo đặt vé máy bay giá rẻ và thông tin hữu ích cho chuyến đi.',
-      url: 'https://vietnam-tickets.com/danh-sach-bai-viet',
+      url: `${baseDomain}/danh-sach-bai-viet`,
       inLanguage: 'vi-VN',
       isPartOf: {
         '@type': 'WebSite',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -45,7 +47,7 @@ function ListArticlesPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Trang chủ',
-            item: 'https://vietnam-tickets.com',
+            item: baseDomain,
           },
           {
             '@type': 'ListItem',
@@ -54,28 +56,26 @@ function ListArticlesPage() {
           },
         ],
       },
-    },
-
-    // Blog Schema
+    }, // Blog Schema
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'Cẩm nang du lịch Vietnam Tickets',
       description:
         'Blog du lịch chuyên cung cấp kinh nghiệm, mẹo hay và thông tin hữu ích về du lịch và đặt vé máy bay',
-      url: 'https://vietnam-tickets.com/danh-sach-bai-viet',
+      url: `${baseDomain}/danh-sach-bai-viet`,
       inLanguage: 'vi-VN',
       author: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       publisher: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+          url: `${baseDomain}/images/common/vietnam-tickets-logo.png`,
           width: 200,
           height: 60,
         },
@@ -83,7 +83,7 @@ function ListArticlesPage() {
       dateModified: currentDate,
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://vietnam-tickets.com/danh-sach-bai-viet',
+        '@id': `${baseDomain}/danh-sach-bai-viet`,
       },
       about: [
         {
@@ -97,15 +97,13 @@ function ListArticlesPage() {
           description: 'Mẹo và hướng dẫn đặt vé máy bay',
         },
       ],
-    },
-
-    // CollectionPage Schema
+    }, // CollectionPage Schema
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Danh sách bài viết du lịch',
       description: 'Tổng hợp các bài viết về du lịch, kinh nghiệm và mẹo hay',
-      url: 'https://vietnam-tickets.com/danh-sach-bai-viet',
+      url: `${baseDomain}/danh-sach-bai-viet`,
       mainEntity: {
         '@type': 'ItemList',
         name: 'Bài viết du lịch',
@@ -117,19 +115,19 @@ function ListArticlesPage() {
             '@type': 'Article',
             position: 1,
             name: 'Kinh nghiệm du lịch Hàn Quốc tự túc',
-            url: 'https://vietnam-tickets.com/bai-viet/kinh-nghiem-du-lich-han-quoc',
+            url: `${baseDomain}/bai-viet/kinh-nghiem-du-lich-han-quoc`,
           },
           {
             '@type': 'Article',
             position: 2,
             name: 'Mẹo đặt vé máy bay giá rẻ',
-            url: 'https://vietnam-tickets.com/bai-viet/meo-dat-ve-may-bay-gia-re',
+            url: `${baseDomain}/bai-viet/meo-dat-ve-may-bay-gia-re`,
           },
           {
             '@type': 'Article',
             position: 3,
             name: 'Top 10 điểm đến châu Á phải đi một lần',
-            url: 'https://vietnam-tickets.com/bai-viet/top-10-diem-den-chau-a',
+            url: `${baseDomain}/bai-viet/top-10-diem-den-chau-a`,
           },
         ],
       },
@@ -145,7 +143,7 @@ function ListArticlesPage() {
       provider: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       serviceType: 'Thông tin du lịch',
       areaServed: {

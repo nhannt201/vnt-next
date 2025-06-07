@@ -6,17 +6,18 @@ import SchemaScripts, {
 } from '@/components/base/SchemaScripts';
 
 // Schema for international flights page
+const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 const internationalFlightsSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Vé máy bay quốc tế Vietnam Tickets',
   description:
     'Đặt vé máy bay quốc tế tại Vietnam Tickets. Cung cấp vé máy bay đi các nước Châu Á, Châu Âu, Châu Mỹ, Châu Phi, Châu Đại Dương với giá tốt nhất.',
-  url: 'https://vietnam-tickets.com/ve-may-bay-quoc-te',
+  url: `${baseDomain}/ve-may-bay-quoc-te`,
   provider: {
     '@type': 'Organization',
     name: 'Vietnam Tickets',
-    url: 'https://vietnam-tickets.com',
+    url: baseDomain,
   },
   areaServed: [
     {
@@ -49,7 +50,7 @@ const internationalFlightsSchema = {
     offerCount: '1000+',
     offers: {
       '@type': 'Offer',
-      url: 'https://vietnam-tickets.com/ve-may-bay-quoc-te',
+      url: `${baseDomain}/ve-may-bay-quoc-te`,
     },
   },
 };
@@ -63,13 +64,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Trang chủ',
-      item: 'https://vietnam-tickets.com/',
+      item: `${baseDomain}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Vé máy bay quốc tế',
-      item: 'https://vietnam-tickets.com/ve-may-bay-quoc-te',
+      item: `${baseDomain}/ve-may-bay-quoc-te`,
     },
   ],
 };

@@ -46,8 +46,8 @@ export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Vietnam Tickets',
-  url: 'https://vietnam-tickets.com',
-  logo: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+  url: process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com',
+  logo: `${process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com'}/images/common/vietnam-tickets-logo.png`,
   description:
     'Đại lý vé máy bay uy tín tại Việt Nam, cung cấp dịch vụ đặt vé máy bay trong nước và quốc tế với giá tốt nhất',
   foundingDate: '2010',

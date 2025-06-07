@@ -21,6 +21,7 @@ function DetailTicketPage() {
   const currentDate = new Date().toISOString();
   const articleTitle =
     'Vé máy bay đi Hàn Quốc Tháng 4 chỉ từ 55 USD | Vietnam Tickets';
+  const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
 
   const schemas = [
     // Organization Schema
@@ -33,12 +34,12 @@ function DetailTicketPage() {
       name: articleTitle,
       description:
         'Đặt vé máy bay đi Hàn Quốc tháng 4 với giá ưu đãi chỉ từ 55 USD. Khám phá xứ sở kim chi với vé máy bay giá rẻ, nhiều khung giờ bay và dịch vụ tốt nhất.',
-      url: 'https://vietnam-tickets.com/chi-tiet-ve-may-bay',
+      url: `${baseDomain}/chi-tiet-ve-may-bay`,
       inLanguage: 'vi-VN',
       isPartOf: {
         '@type': 'WebSite',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -47,13 +48,13 @@ function DetailTicketPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Trang chủ',
-            item: 'https://vietnam-tickets.com',
+            item: baseDomain,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Vé quốc tế',
-            item: 'https://vietnam-tickets.com/ve-quoc-te',
+            item: `${baseDomain}/ve-quoc-te`,
           },
           {
             '@type': 'ListItem',
@@ -62,9 +63,7 @@ function DetailTicketPage() {
           },
         ],
       },
-    },
-
-    // Article Schema
+    },    // Article Schema
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -73,7 +72,7 @@ function DetailTicketPage() {
         'Hướng dẫn đặt vé máy bay đi Hàn Quốc tháng 4 với giá ưu đãi từ 55 USD. Thông tin chi tiết về khuyến mãi, lịch bay và kinh nghiệm du lịch Hàn Quốc.',
       image: {
         '@type': 'ImageObject',
-        url: 'https://vietnam-tickets.com/images/thumbnails/seoul-thumb.png',
+        url: `${baseDomain}/images/thumbnails/seoul-thumb.png`,
         width: 1200,
         height: 630,
         caption: 'Vé máy bay đi Hàn Quốc giá rẻ',
@@ -81,14 +80,14 @@ function DetailTicketPage() {
       author: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       publisher: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://vietnam-tickets.com/images/common/vietnam-tickets-logo.png',
+          url: `${baseDomain}/images/common/vietnam-tickets-logo.png`,
           width: 200,
           height: 60,
         },
@@ -97,7 +96,7 @@ function DetailTicketPage() {
       dateModified: currentDate,
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://vietnam-tickets.com/chi-tiet-ve-may-bay',
+        '@id': `${baseDomain}/chi-tiet-ve-may-bay`,
       },
       articleSection: 'Du lịch quốc tế',
       keywords: [
@@ -120,11 +119,10 @@ function DetailTicketPage() {
       '@context': 'https://schema.org',
       '@type': 'TravelAction',
       name: 'Đặt vé máy bay đi Hàn Quốc',
-      description: 'Đặt vé máy bay từ Việt Nam đi Hàn Quốc với giá ưu đãi',
-      agent: {
+      description: 'Đặt vé máy bay từ Việt Nam đi Hàn Quốc với giá ưu đãi',      agent: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       fromLocation: {
         '@type': 'Place',
@@ -149,16 +147,14 @@ function DetailTicketPage() {
           name: 'Chuyến bay đi Hàn Quốc',
         },
       },
-    },
-
-    // Product Schema cho vé máy bay
+    },    // Product Schema cho vé máy bay
     {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: 'Vé máy bay đi Hàn Quốc',
       description:
         'Vé máy bay từ Việt Nam đi Hàn Quốc với nhiều hãng hàng không uy tín',
-      image: 'https://vietnam-tickets.com/images/thumbnails/seoul-thumb.png',
+      image: `${baseDomain}/images/thumbnails/seoul-thumb.png`,
       brand: {
         '@type': 'Brand',
         name: 'Vietnam Tickets',

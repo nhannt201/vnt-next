@@ -18,6 +18,7 @@ export const metadata: Metadata = createMetadata({
 
 function AirlineDetailPage() {
   // Tạo schemas cho structured data
+  const baseDomain = process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com';
   const schemas = [
     // Organization Schema
     organizationSchema,
@@ -29,12 +30,12 @@ function AirlineDetailPage() {
       name: "Chi tiết hãng bay T'Way Air | Vietnam Tickets",
       description:
         "Thông tin chi tiết hãng hàng không T'Way Air: lịch bay, chính sách hành lý, dịch vụ, đánh giá và đặt vé máy bay giá tốt nhất.",
-      url: 'https://vietnam-tickets.com/chi-tiet-hang-bay',
+      url: `${baseDomain}/chi-tiet-hang-bay`,
       inLanguage: 'vi-VN',
       isPartOf: {
         '@type': 'WebSite',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -43,13 +44,13 @@ function AirlineDetailPage() {
             '@type': 'ListItem',
             position: 1,
             name: 'Trang chủ',
-            item: 'https://vietnam-tickets.com',
+            item: baseDomain,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Hãng hàng không',
-            item: 'https://vietnam-tickets.com/hang-hang-khong',
+            item: `${baseDomain}/hang-hang-khong`,
           },
           {
             '@type': 'ListItem',
@@ -58,9 +59,7 @@ function AirlineDetailPage() {
           },
         ],
       },
-    },
-
-    // Airline Organization Schema
+    },    // Airline Organization Schema
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -72,11 +71,11 @@ function AirlineDetailPage() {
       url: 'https://www.twayair.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://vietnam-tickets.com/images/airlines/t-way-air.png',
+        url: `${baseDomain}/images/airlines/t-way-air.png`,
         width: 200,
         height: 100,
       },
-      image: 'https://vietnam-tickets.com/images/airlines/t-way-air-thumb.png',
+      image: `${baseDomain}/images/airlines/t-way-air-thumb.png`,
       foundingDate: '2010',
       headquarters: {
         '@type': 'Place',
@@ -120,9 +119,7 @@ function AirlineDetailPage() {
           },
         ],
       },
-    },
-
-    // Service Schema cho dịch vụ đặt vé
+    },    // Service Schema cho dịch vụ đặt vé
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
@@ -132,7 +129,7 @@ function AirlineDetailPage() {
       provider: {
         '@type': 'Organization',
         name: 'Vietnam Tickets',
-        url: 'https://vietnam-tickets.com',
+        url: baseDomain,
       },
       serviceType: 'Đặt vé máy bay',
       areaServed: {
