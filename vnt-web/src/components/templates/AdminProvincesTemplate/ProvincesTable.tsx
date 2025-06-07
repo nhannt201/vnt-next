@@ -3,6 +3,7 @@ import Button from '@/components/atoms/Button';
 import { Province } from '@/types/provinceTemplate';
 import { getProvinceStatusLabel } from '@/utils/provinceHelpers';
 import { CONTINENTS } from '@/constants/continents';
+import { getContinentByCountry } from '@/utils/continentCountryMapping';
 
 const getContinentLabel = (continentValue: string) => {
   const continent = CONTINENTS.find((c) => c.value === continentValue);
@@ -174,14 +175,11 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
                   Quốc gia
                   <span className="ml-1">{getSortIcon('country')}</span>
                 </div>
-              </th>
-              <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                onClick={() => handleSort('continent')}
+              </th>              <th
+                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
               >
                 <div className="flex items-center">
                   Châu lục
-                  <span className="ml-1">{getSortIcon('continent')}</span>
                 </div>
               </th>
               <th
@@ -219,10 +217,9 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
                   <div className="text-sm text-gray-500">
                     {province.country.code}
                   </div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
+                </td>                <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
-                    {getContinentLabel(province.continent)}
+                    {getContinentLabel(getContinentByCountry(province.country.name) || '')}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

@@ -1,22 +1,23 @@
 services:
   strapi:
-    container_name: vta-strapi
+    container_name: vnt-strapi
     build:
       context: .
       dockerfile: Dockerfile
-    image: vta-strapi:latest
+    image: vnt-strapi:latest
     env_file:
       - .env.production
     ports:
-      - "127.0.0.1:1337:1337" 
+      - "127.0.0.1:1337:1337"
     volumes:
       # Chỉ mount thư mục uploads để giữ dữ liệu upload persist
-      - /var/www/vta-strapi/public/uploads:/opt/app/public/uploads
+      - /var/www/vnt-strapi/public/uploads:/opt/app/public/uploads
     # Tự động chown folder uploads trước khi khởi chạy
-    entrypoint: ["sh", "-c", "chown -R node:node /opt/app/public/uploads && yarn start"]
+    entrypoint:
+      ["sh", "-c", "chown -R node:node /opt/app/public/uploads && yarn start"]
     networks:
-      - vta-app-internal
+      - vnt-app-internal
 
 networks:
-  vta-app-internal:
+  vnt-app-internal:
     external: true
