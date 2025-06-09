@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/base/Header';
-import Footer from '@/components/base/Footer';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
 import 'swiper/css/pagination';
+
+// Lazy load Footer component
+const Footer = dynamic(() => import('@/components/base/Footer'), {
+  ssr: true,
+});
 
 export const metadata: Metadata = {
   title: 'Vietnam Tickets',

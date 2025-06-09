@@ -1,16 +1,50 @@
 'use client';
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import Banner from './Banner';
-import AwardsBanner from './AwardsBanner';
-import PromotionBanner from './PromotionBanner';
-import AboutSection from './AboutSection';
-import FlightCatalogSection from './FlightCatalogSection';
-import AirlinesSection from './AirlinesSection';
-import DestinationSection from './DestinationSection';
-import FlightImagesCarousel, { FlightImageProps } from './FlightImagesCarousel';
-import BookingBanner from './BookingBanner';
-import PartnersSection from './PartnersSection';
-import TestimonialsSection from './TestimonialsSection';
 import BookingForm from '@/components/form/BookingForm';
+import { FlightImageProps } from './FlightImagesCarousel';
+
+// Dynamic import các component below-the-fold - có thể SSR
+const AwardsBanner = dynamic(() => import('./AwardsBanner'), {
+  ssr: true, // Awards có thể SSR
+});
+
+const PromotionBanner = dynamic(() => import('./PromotionBanner'), {
+  ssr: true, // Promotions có thể SSR
+});
+
+const AboutSection = dynamic(() => import('./AboutSection'), {
+  ssr: true, // About section có thể SSR
+});
+
+const FlightCatalogSection = dynamic(() => import('./FlightCatalogSection'), {
+  ssr: true, // Flight catalog có thể SSR
+});
+
+const AirlinesSection = dynamic(() => import('./AirlinesSection'), {
+  ssr: true, // Airlines có thể SSR
+});
+
+const DestinationSection = dynamic(() => import('./DestinationSection'), {
+  ssr: true, // Destinations có thể SSR
+});
+
+const FlightImagesCarousel = dynamic(() => import('./FlightImagesCarousel'), {
+  ssr: true, // Image carousel có thể SSR
+});
+
+const BookingBanner = dynamic(() => import('./BookingBanner'), {
+  ssr: true, // Booking banner có thể SSR
+});
+
+const PartnersSection = dynamic(() => import('./PartnersSection'), {
+  ssr: false, // Partner logos không cần SSR (có thể có external scripts)
+});
+
+const TestimonialsSection = dynamic(() => import('./TestimonialsSection'), {
+  ssr: false, // Testimonials không cần SSR (có thể có user interactions)
+});
 
 const HomeTemplate = () => {
   // International flights from Vietnam data
@@ -74,30 +108,64 @@ const HomeTemplate = () => {
   return (
     <div className="w-full">
       <div className="relative">
+        {/* Above-the-fold content - load ngay lập tức */}
         <Banner />
         <BookingForm />
-        <AwardsBanner />
-        <PromotionBanner />
-        <AboutSection />
-        <FlightCatalogSection />
-        <AirlinesSection />
-        <DestinationSection />
+
+        {/* Below-the-fold content - lazy load with Suspense */}
+        <Suspense fallback={<></>}>
+          <AwardsBanner />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <PromotionBanner />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <AboutSection />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <FlightCatalogSection />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <AirlinesSection />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <DestinationSection />
+        </Suspense>
 
         {/* International flights from Vietnam */}
-        <FlightImagesCarousel
-          title="Vé máy bay Việt Nam đi Quốc tế"
-          images={internationalFlightImages}
-          seeMoreText="Xem thêm"
-        />
+        <Suspense fallback={<></>}>
+          <FlightImagesCarousel
+            title="Vé máy bay Việt Nam đi Quốc tế"
+            images={internationalFlightImages}
+            seeMoreText="Xem thêm"
+          />
+        </Suspense>
+
         {/* International flights to Vietnam */}
-        <FlightImagesCarousel
-          title="Chặng bay Quốc Tế về Việt Nam"
-          images={flightsToVietnamImages}
-          seeMoreText="Xem thêm"
-        />
-        <BookingBanner />
-        <PartnersSection />
-        <TestimonialsSection />
+        <Suspense fallback={<></>}>
+          <FlightImagesCarousel
+            title="Chặng bay Quốc Tế về Việt Nam"
+            images={flightsToVietnamImages}
+            seeMoreText="Xem thêm"
+          />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <BookingBanner />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <PartnersSection />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <TestimonialsSection />
+        </Suspense>
       </div>
     </div>
   );
