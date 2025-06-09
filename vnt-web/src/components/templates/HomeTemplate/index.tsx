@@ -5,45 +5,45 @@ import Banner from './Banner';
 import BookingForm from '@/components/form/BookingForm';
 import { FlightImageProps } from './FlightImagesCarousel';
 
-// Dynamic import các component below-the-fold - có thể SSR
+// Dynamic import các component below-the-fold - không skeleton, load xong hiển thị thôi
 const AwardsBanner = dynamic(() => import('./AwardsBanner'), {
-  ssr: true, // Awards có thể SSR
+  ssr: true, // Awards có thể SSR cho SEO
 });
 
 const PromotionBanner = dynamic(() => import('./PromotionBanner'), {
-  ssr: true, // Promotions có thể SSR
+  ssr: false,
 });
 
 const AboutSection = dynamic(() => import('./AboutSection'), {
-  ssr: true, // About section có thể SSR
+  ssr: false,
 });
 
 const FlightCatalogSection = dynamic(() => import('./FlightCatalogSection'), {
-  ssr: true, // Flight catalog có thể SSR
+  ssr: false,
 });
 
 const AirlinesSection = dynamic(() => import('./AirlinesSection'), {
-  ssr: true, // Airlines có thể SSR
+  ssr: false,
 });
 
 const DestinationSection = dynamic(() => import('./DestinationSection'), {
-  ssr: true, // Destinations có thể SSR
+  ssr: false,
 });
 
 const FlightImagesCarousel = dynamic(() => import('./FlightImagesCarousel'), {
-  ssr: true, // Image carousel có thể SSR
+  ssr: false,
 });
 
 const BookingBanner = dynamic(() => import('./BookingBanner'), {
-  ssr: true, // Booking banner có thể SSR
+  ssr: false,
 });
 
 const PartnersSection = dynamic(() => import('./PartnersSection'), {
-  ssr: false, // Partner logos không cần SSR (có thể có external scripts)
+  ssr: false,
 });
 
 const TestimonialsSection = dynamic(() => import('./TestimonialsSection'), {
-  ssr: false, // Testimonials không cần SSR (có thể có user interactions)
+  ssr: false,
 });
 
 const HomeTemplate = () => {
@@ -112,33 +112,33 @@ const HomeTemplate = () => {
         <Banner />
         <BookingForm />
 
-        {/* Below-the-fold content - lazy load with Suspense */}
-        <Suspense fallback={<></>}>
+        {/* Below-the-fold content - lazy load, không hiển thị gì khi đang load */}
+        <Suspense fallback={null}>
           <AwardsBanner />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <PromotionBanner />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <AboutSection />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <FlightCatalogSection />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <AirlinesSection />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <DestinationSection />
         </Suspense>
 
         {/* International flights from Vietnam */}
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <FlightImagesCarousel
             title="Vé máy bay Việt Nam đi Quốc tế"
             images={internationalFlightImages}
@@ -147,7 +147,7 @@ const HomeTemplate = () => {
         </Suspense>
 
         {/* International flights to Vietnam */}
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <FlightImagesCarousel
             title="Chặng bay Quốc Tế về Việt Nam"
             images={flightsToVietnamImages}
@@ -155,15 +155,15 @@ const HomeTemplate = () => {
           />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <BookingBanner />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <PartnersSection />
         </Suspense>
 
-        <Suspense fallback={<></>}>
+        <Suspense fallback={null}>
           <TestimonialsSection />
         </Suspense>
       </div>

@@ -57,6 +57,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 height={22}
                 className="xs:w-[25px] xs:h-[25px]"
                 style={{ width: 'auto', height: 'auto' }}
+                priority
               />
             </div>
             <div className="flex flex-col">
@@ -89,6 +90,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 width={16}
                 height={16}
                 style={{ width: 'auto', height: 'auto' }}
+                priority
               />
             </div>
           </div>
@@ -104,6 +106,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
               width={20}
               height={20}
               style={{ width: 'auto', height: 'auto' }}
+              priority
             />
           </div>
         </div>
@@ -121,6 +124,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 width={20}
                 height={20}
                 style={{ width: 'auto', height: 'auto' }}
+                priority
               />
             </div>
             <div className="hidden xl:flex items-center">
@@ -147,6 +151,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 width={35}
                 height={35}
                 style={{ width: 'auto', height: 'auto' }}
+                priority
               />
             </div>
             <div className="hidden xl-lg:flex flex-col ml-2 mr-1">
@@ -171,6 +176,7 @@ const TopBar: React.FC<TopBarProps> = ({ searchOpen, setSearchOpen }) => {
                 width={35}
                 height={35}
                 style={{ width: 'auto', height: 'auto' }}
+                priority
               />
             </div>
             <span className="font-roboto font-medium text-[16px] leading-[100%] tracking-[1%] text-transparent bg-clip-text bg-gradient-to-r from-[#1D4DE1] to-[#0038AB] hidden 2xl:inline whitespace-nowrap pr-4">

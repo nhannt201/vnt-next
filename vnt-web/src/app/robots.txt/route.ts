@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export function GET() {
   const robotsTxt = `User-agent: *
-Allow: /`;
+Disallow: /`;
 
   return new NextResponse(robotsTxt, {
     headers: {
@@ -10,5 +10,3 @@ Allow: /`;
     },
   });
 }
-
-// Disallow: /

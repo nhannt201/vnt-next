@@ -7,14 +7,58 @@ import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
 import 'swiper/css/pagination';
 
-// Lazy load Footer component
-const Footer = dynamic(() => import('@/components/base/Footer'), {
-  ssr: true,
-});
+// Lazy load Footer component - không cần SSR vì ở cuối trang
+const Footer = dynamic(() => import('@/components/base/Footer'));
 
 export const metadata: Metadata = {
-  title: 'Vietnam Tickets',
-  description: 'Đặt vé máy bay nội địa và quốc tế',
+  title: 'Vietnam Tickets - Đặt vé máy bay giá rẻ nội địa và quốc tế',
+  description:
+    'Đặt vé máy bay nội địa và quốc tế giá rẻ tại Vietnam Tickets. So sánh giá vé từ nhiều hãng hàng không. Booking online nhanh chóng, an toàn.',
+  keywords:
+    'vé máy bay, vé máy bay giá rẻ, đặt vé máy bay, vietnam tickets, vé nội địa, vé quốc tế',
+  authors: [{ name: 'Vietnam Tickets' }],
+  publisher: 'Vietnam Tickets',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    title: 'Vietnam Tickets - Đặt vé máy bay giá rẻ',
+    description: 'Đặt vé máy bay nội địa và quốc tế giá rẻ tại Vietnam Tickets',
+    url: process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com',
+    siteName: 'Vietnam Tickets',
+    locale: 'vi_VN',
+    type: 'website',
+    images: [
+      {
+        url: `${process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com'}/images/common/vietnam-tickets-og.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Vietnam Tickets',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Vietnam Tickets - Đặt vé máy bay giá rẻ',
+    description: 'Đặt vé máy bay nội địa và quốc tế giá rẻ tại Vietnam Tickets',
+    images: [
+      `${process.env.BASE_DOMAIN_URL || 'https://vietnam-tickets.com'}/images/common/vietnam-tickets-og.png`,
+    ],
+    creator: '@vietnamtickets',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -66,7 +110,7 @@ export default function Layout({
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main className="min-h-screen">{children}</main>
       <Footer domain={domain} />
     </>
   );
