@@ -1,9 +1,14 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+
+// Import Swiper types
+import type { SwiperRef } from 'swiper/react';
+import type { Swiper as SwiperClass } from 'swiper';
 
 export interface FlightImageProps {
   src: string;
@@ -22,14 +27,19 @@ const FlightImagesCarousel = ({
   images,
   seeMoreText = 'Xem thêm bài viết',
 }: FlightImagesCarouselProps) => {
-  // State to keep track of current position in the carousel
-  const [currentIndex, setCurrentIndex] = useState(0);
+  // Swiper navigation refs
+  const prevRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const swiperRef = useRef<SwiperRef | null>(null);
 
   // Calculate how many images to show based on screen size
-  const [imagesPerView, setImagesPerView] = useState(4);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
-  const totalImages = images.length;
+
+  // Navigation state
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+  const [currentSlidesPerView, setCurrentSlidesPerView] = useState(2);
 
   // Handle responsive layout
   useEffect(() => {
@@ -37,27 +47,27 @@ const FlightImagesCarousel = ({
       if (typeof window !== 'undefined') {
         // Mobile view (< 640px)
         if (window.innerWidth < 640) {
-          setImagesPerView(1);
           setIsMobile(true);
           setIsTablet(false);
+          setCurrentSlidesPerView(1);
         }
         // Tablet view (640px - 767px)
         else if (window.innerWidth < 768) {
-          setImagesPerView(2);
           setIsMobile(false);
           setIsTablet(true);
+          setCurrentSlidesPerView(2);
         }
         // Small desktop (768px - 1023px)
         else if (window.innerWidth < 1024) {
-          setImagesPerView(3);
           setIsMobile(false);
           setIsTablet(true);
+          setCurrentSlidesPerView(3);
         }
         // Desktop view (≥ 1024px)
         else {
-          setImagesPerView(4);
           setIsMobile(false);
           setIsTablet(false);
+          setCurrentSlidesPerView(4);
         }
       }
     };
@@ -70,29 +80,23 @@ const FlightImagesCarousel = ({
     };
   }, []);
 
-  // Navigation functions
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) => {
-      // If at the beginning, loop to the last valid starting position
-      if (prevIndex <= 0) {
-        return Math.max(0, totalImages - imagesPerView);
-      }
-
-      // Otherwise, move to the previous image
-      return prevIndex - 1;
-    });
+  // Navigation handlers
+  const handlePrev = () => {
+    if (swiperRef.current?.swiper) {
+      swiperRef.current.swiper.slidePrev();
+    }
   };
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => {
-      // If we're at the last possible position, go back to 0
-      if (prevIndex >= totalImages - imagesPerView) {
-        return 0;
-      }
+  const handleNext = () => {
+    if (swiperRef.current?.swiper) {
+      swiperRef.current.swiper.slideNext();
+    }
+  };
 
-      // Otherwise, move to the next image
-      return prevIndex + 1;
-    });
+  // Update navigation state
+  const handleSlideChange = (swiper: SwiperClass) => {
+    setIsBeginning(swiper.isBeginning);
+    setIsEnd(swiper.isEnd);
   };
 
   // Function to render the carousel based on screen size
@@ -123,52 +127,92 @@ const FlightImagesCarousel = ({
       );
     }
 
-    // For tablet and desktop
+    // For tablet and desktop - use Swiper
     return (
       <div className="relative w-full mx-auto px-0">
-        {/* Navigation Arrows - Left */}
-        {!isMobile && currentIndex > 0 && (
+        {/* Custom Navigation Arrows - Left */}
+        <button
+          ref={prevRef}
+          onClick={handlePrev}
+          disabled={isBeginning}
+          className={`absolute inset-y-0 left-0 z-10 hidden md:flex items-center transition-opacity duration-200 ${
+            isBeginning
+              ? 'opacity-50 cursor-not-allowed'
+              : 'opacity-100 hover:opacity-80'
+          }`}
+          style={{ transform: 'translateX(-18px)' }}
+          aria-label="Previous slide"
+        >
           <div
-            className="absolute inset-y-0 left-0 flex items-center z-10 hidden md:flex"
-            style={{ transform: 'translateX(-18px)' }}
+            className={`w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center cursor-pointer transition-colors duration-200 ${
+              isBeginning ? 'bg-gray-100' : 'hover:bg-gray-100'
+            }`}
           >
-            <button
-              onClick={prevSlide}
-              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 cursor-pointer"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft size={24} />
-            </button>
+            <ChevronLeft
+              size={24}
+              className={isBeginning ? 'text-gray-400' : 'text-gray-700'}
+            />
           </div>
-        )}
+        </button>
 
-        {/* Images */}
-        <div className="overflow-hidden w-full">
-          <motion.div
-            animate={{ x: -currentIndex * (100 / imagesPerView) + '%' }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="flex w-full"
-            style={{ gap: '20px' }}
-          >
-            {images.map((image, index) => renderCard(image, index))}
-          </motion.div>
-        </div>
+        {/* Swiper Container */}
+        <Swiper
+          ref={swiperRef}
+          modules={[Navigation]}
+          spaceBetween={20}
+          slidesPerView={currentSlidesPerView}
+          onSlideChange={handleSlideChange}
+          onSwiper={(swiper) => {
+            setIsBeginning(swiper.isBeginning);
+            setIsEnd(swiper.isEnd);
+          }}
+          breakpoints={{
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+            768: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 20,
+            },
+          }}
+          className="w-full"
+        >
+          {images.map((image, index) => (
+            <SwiperSlide key={`image-${index}`}>
+              {renderCard(image, index)}
+            </SwiperSlide>
+          ))}
+        </Swiper>
 
-        {/* Navigation Arrows - Right */}
-        {!isMobile && currentIndex < totalImages - imagesPerView && (
+        {/* Custom Navigation Arrows - Right */}
+        <button
+          ref={nextRef}
+          onClick={handleNext}
+          disabled={isEnd}
+          className={`absolute inset-y-0 right-0 z-10 hidden md:flex items-center transition-opacity duration-200 ${
+            isEnd
+              ? 'opacity-50 cursor-not-allowed'
+              : 'opacity-100 hover:opacity-80'
+          }`}
+          style={{ transform: 'translateX(18px)' }}
+          aria-label="Next slide"
+        >
           <div
-            className="absolute inset-y-0 right-0 flex items-center z-10 hidden md:flex"
-            style={{ transform: 'translateX(18px)' }}
+            className={`w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center cursor-pointer transition-colors duration-200 ${
+              isEnd ? 'bg-gray-100' : 'hover:bg-gray-100'
+            }`}
           >
-            <button
-              onClick={nextSlide}
-              className="w-[37px] h-[37px] rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-100 cursor-pointer"
-              aria-label="Next slide"
-            >
-              <ChevronRight size={24} />
-            </button>
+            <ChevronRight
+              size={24}
+              className={isEnd ? 'text-gray-400' : 'text-gray-700'}
+            />
           </div>
-        )}
+        </button>
       </div>
     );
   };
@@ -178,14 +222,10 @@ const FlightImagesCarousel = ({
     return (
       <div
         key={`image-${index}`}
-        className={`flex-shrink-0 ${isMobile ? 'w-[calc(50%-8px)]' : isTablet ? (imagesPerView === 2 ? 'w-[calc(50%-10px)]' : 'w-[calc(33.33%-13.33px)]') : 'w-[calc(25%-15px)]'} h-[180px] relative group`}
-        style={{
-          flexBasis: isMobile
-            ? 'calc(50% - 8px)'
-            : `calc(${100 / imagesPerView}% - ${((imagesPerView - 1) * 20) / imagesPerView}px)`,
-        }}
+        className={`flex-shrink-0 ${
+          isMobile ? 'w-[calc(50%-8px)]' : isTablet ? 'w-full' : 'w-full'
+        } h-[180px] relative group`}
       >
-        {' '}
         <Image
           src={image.src}
           alt={image.alt}
@@ -199,7 +239,6 @@ const FlightImagesCarousel = ({
         <div
           className={`absolute inset-0 ${isMobile || isTablet ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}
         >
-          {' '}
           {/* Frame overlay */}
           <div className="absolute inset-0 w-full h-full">
             <Image
