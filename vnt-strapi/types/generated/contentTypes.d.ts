@@ -428,6 +428,48 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMediaVirtualFolderMediaVirtualFolder
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'media_virtual_folders';
+  info: {
+    description: '';
+    displayName: 'Media Virtual Folder';
+    pluralName: 'media-virtual-folders';
+    singularName: 'media-virtual-folder';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    children: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::media-virtual-folder.media-virtual-folder'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::media-virtual-folder.media-virtual-folder'
+    > &
+      Schema.Attribute.Private;
+    media_files: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    name: Schema.Attribute.String;
+    parent: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::media-virtual-folder.media-virtual-folder'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProvinceProvince extends Struct.CollectionTypeSchema {
   collectionName: 'provinces';
   info: {
@@ -977,6 +1019,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::country.country': ApiCountryCountry;
+      'api::media-virtual-folder.media-virtual-folder': ApiMediaVirtualFolderMediaVirtualFolder;
       'api::province.province': ApiProvinceProvince;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
