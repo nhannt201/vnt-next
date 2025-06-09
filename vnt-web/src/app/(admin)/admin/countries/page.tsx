@@ -49,7 +49,6 @@ async function CountriesContent({ searchParams }: CountriesPageProps) {
   const totalCount = initialData.meta?.pagination?.total || 0;
   const totalPages = initialData.meta?.pagination?.pageCount || 1;
   const currentPage = initialData.meta?.pagination?.page || 1;
-
   // Handle page change with filters
   const handlePageChange = async (
     page: number,
@@ -58,13 +57,26 @@ async function CountriesContent({ searchParams }: CountriesPageProps) {
     status?: string
   ): Promise<void> => {
     'use server';
-    const params = new URLSearchParams();
-    params.set('page', page.toString());
-    if (search) params.set('search', search);
-    if (continent) params.set('continent', continent);
-    if (status) params.set('status', status);
+    try {
+      const params = new URLSearchParams();
+      params.set('page', page.toString());
+      if (search) params.set('search', search);
+      if (continent) params.set('continent', continent);
+      if (status) params.set('status', status);
 
-    redirect(`/admin/countries?${params.toString()}`);
+      redirect(`/admin/countries?${params.toString()}`);
+    } catch (error) {
+      // Ignore NEXT_REDIRECT errors which are part of normal redirect flow
+      if (error && typeof error === 'object') {
+        const err = error as { digest?: string };
+        if (err.digest && err.digest.startsWith('NEXT_REDIRECT')) {
+          // This is a normal redirect, not an error
+          return;
+        }
+      }
+      // Log other actual errors
+      console.error('Error in handlePageChange redirect:', error);
+    }
   };
 
   // Server action wrappers for AdminCountriesTemplate

@@ -122,22 +122,36 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
     data: CreateCountryDto | UpdateCountryDto
   ) => {
     setIsLoading(true);
+
+    // First step: Create the country
+    let createSuccessful = false;
     try {
       await onCreateCountry(data as CreateCountryDto);
+      createSuccessful = true;
       toast.success('Thêm quốc gia thành công!');
       setIsCreateModalOpen(false);
-      // Refresh current page
-      await onPageChange(
-        currentPage,
-        searchTerm,
-        selectedContinent,
-        selectedStatus
-      );
     } catch (error) {
       console.error('Error creating country:', error);
       toast.error('Có lỗi xảy ra khi thêm quốc gia');
-    } finally {
       setIsLoading(false);
+      return; // Exit early if creation failed
+    }
+
+    // Second step: Only refresh the page if creation was successful
+    if (createSuccessful) {
+      try {
+        await onPageChange(
+          currentPage,
+          searchTerm,
+          selectedContinent,
+          selectedStatus
+        );
+      } catch (error) {
+        console.error('Error refreshing page after creation:', error);
+        // Don't show error toast here since creation was successful
+      } finally {
+        setIsLoading(false);
+      }
     }
   }; // Handle update country
   const handleUpdateCountry = async (
@@ -146,47 +160,74 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
     if (!selectedCountry) return;
 
     setIsLoading(true);
+
+    // First step: Update the country
+    let updateSuccessful = false;
     try {
       await onUpdateCountry(selectedCountry.id, data as UpdateCountryDto);
+      updateSuccessful = true;
       toast.success('Cập nhật quốc gia thành công!');
       setIsEditModalOpen(false);
       setSelectedCountry(null);
-      // Refresh current page
-      await onPageChange(
-        currentPage,
-        searchTerm,
-        selectedContinent,
-        selectedStatus
-      );
     } catch (error) {
       console.error('Error updating country:', error);
       toast.error('Có lỗi xảy ra khi cập nhật quốc gia');
-    } finally {
       setIsLoading(false);
+      return; // Exit early if update failed
     }
-  };
-  // Handle delete country
+
+    // Second step: Only refresh the page if update was successful
+    if (updateSuccessful) {
+      try {
+        await onPageChange(
+          currentPage,
+          searchTerm,
+          selectedContinent,
+          selectedStatus
+        );
+      } catch (error) {
+        console.error('Error refreshing page after update:', error);
+        // Don't show error toast here since update was successful
+      } finally {
+        setIsLoading(false);
+      }
+    }
+  }; // Handle delete country
   const handleDeleteCountry = async () => {
     if (!selectedCountry) return;
 
     setIsLoading(true);
+
+    // First step: Delete the country
+    let deleteSuccessful = false;
     try {
       await onDeleteCountry(selectedCountry.id);
+      deleteSuccessful = true;
       toast.success('Xóa quốc gia thành công!');
       setIsDeleteModalOpen(false);
       setSelectedCountry(null);
-      // Refresh current page
-      await onPageChange(
-        currentPage,
-        searchTerm,
-        selectedContinent,
-        selectedStatus
-      );
     } catch (error) {
       console.error('Error deleting country:', error);
       toast.error('Có lỗi xảy ra khi xóa quốc gia');
-    } finally {
       setIsLoading(false);
+      return; // Exit early if deletion failed
+    }
+
+    // Second step: Only refresh the page if deletion was successful
+    if (deleteSuccessful) {
+      try {
+        await onPageChange(
+          currentPage,
+          searchTerm,
+          selectedContinent,
+          selectedStatus
+        );
+      } catch (error) {
+        console.error('Error refreshing page after deletion:', error);
+        // Don't show error toast here since deletion was successful
+      } finally {
+        setIsLoading(false);
+      }
     }
   };
 
