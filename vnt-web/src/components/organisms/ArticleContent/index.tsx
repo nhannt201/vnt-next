@@ -1,11 +1,31 @@
 import Image from 'next/image';
 import ArticleCategoryCard from '@/components/molecules/ArticleCategoryCard';
 import Breadcrumb from '@/components/molecules/Breadcrumb';
-import RelatedArticles from '@/components/organisms/RelatedArticles';
-import RegistrationForm from '@/components/organisms/RegistrationForm';
-import FlightLinksSection from '@/components/organisms/FlightLinksSection';
 import { ExploreCardProps } from '@/components/organisms/ExploreCard';
 import { ThumbsUp, Share2 } from 'lucide-react';
+import dynamic from 'next/dynamic';
+
+// Lazy load non-critical components
+const RelatedArticles = dynamic(
+  () => import('@/components/organisms/RelatedArticles'),
+  {
+    loading: () => null,
+  }
+);
+
+const RegistrationForm = dynamic(
+  () => import('@/components/organisms/RegistrationForm'),
+  {
+    loading: () => null,
+  }
+);
+
+const FlightLinksSection = dynamic(
+  () => import('@/components/organisms/FlightLinksSection'),
+  {
+    loading: () => null,
+  }
+);
 
 interface ArticleContentProps {
   title: string;
@@ -102,125 +122,174 @@ function ArticleContent({ title }: ArticleContentProps) {
         'Khám phá nước Úc xinh đẹp với vé máy bay giá ưu đãi, trải nghiệm thiên nhiên hoang dã.',
       link: '/article/6',
     },
-  ]; // Breadcrumb items
+  ];
+
+  // Breadcrumb items
   const breadcrumbItems = [
     { label: 'Trang chủ', href: '/' },
     { label: 'Vé quốc tế', href: '/ve-quoc-te' },
     { label: title }, // No href for current page - let Breadcrumb handle truncation
   ];
-  return (
-    <div className="space-y-4 sm:space-y-6 md:bg-transparent md:shadow-none md:mt-0 md:relative md:z-auto md:rounded-none bg-white shadow-lg -mt-6 relative z-10 rounded-t-[15px]">
-      {/* First Row - Main Article Content */}
-      <div className="w-full bg-transparent md:bg-white p-3 sm:p-4 md:p-[25px]">
-        {' '}
-        {/* Breadcrumb and Share/Rating Section */}
-        <div className="mb-4 sm:mb-6">
-          {/* Desktop: Same row, Mobile/Tablet: Stack when needed */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-            {/* Breadcrumb */}
-            <div className="flex-1 min-w-0">
-              <Breadcrumb items={breadcrumbItems} />
-            </div>
 
-            {/* Share and Rating buttons */}
-            <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-              <button className="flex items-center space-x-1 sm:space-x-2 text-gray-700 hover:text-gray-900 text-xs sm:text-sm">
-                <ThumbsUp className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span
+  // Generate structured data for SEO
+  const generateStructuredData = () => {
+    const currentDate = new Date().toISOString();
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description: `Hướng dẫn chi tiết về ${title} với những thông tin hữu ích và cập nhật nhất`,
+      image: '/images/thumbnails/seoul-thumb.png',
+      author: {
+        '@type': 'Organization',
+        name: 'Vietnam Tickets',
+        url: 'https://vietnamtickets.vn',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Vietnam Tickets',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://vietnamtickets.vn/logo.png',
+        },
+      },
+      datePublished: currentDate,
+      dateModified: currentDate,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `https://vietnamtickets.vn/chi-tiet-bai-viet`,
+      },
+      articleSection: 'Du lịch',
+      keywords: [
+        'vé máy bay',
+        'du lịch',
+        'Vietnam Tickets',
+        title.toLowerCase(),
+      ],
+    };
+  };
+  return (
+    <>
+      {/* SEO Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateStructuredData()),
+        }}
+      />
+
+      <div className="space-y-4 sm:space-y-6 md:bg-transparent md:shadow-none md:mt-0 md:relative md:z-auto md:rounded-none bg-white shadow-lg -mt-6 relative z-10 rounded-t-[15px]">
+        {/* First Row - Main Article Content */}
+        <div className="w-full bg-transparent md:bg-white p-3 sm:p-4 md:p-[25px]">
+          {' '}
+          {/* Breadcrumb and Share/Rating Section */}
+          <div className="mb-4 sm:mb-6">
+            {/* Desktop: Same row, Mobile/Tablet: Stack when needed */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+              {/* Breadcrumb */}
+              <div className="flex-1 min-w-0">
+                <Breadcrumb items={breadcrumbItems} />
+              </div>
+
+              {/* Share and Rating buttons */}
+              <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+                <button className="flex items-center space-x-1 sm:space-x-2 text-gray-700 hover:text-gray-900 text-xs sm:text-sm">
+                  <ThumbsUp className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span
+                    style={{
+                      fontWeight: 400,
+                    }}
+                    className="text-xs sm:text-sm"
+                  >
+                    1,2k đánh giá
+                  </span>
+                </button>
+                <div className="w-px h-3 sm:h-4 bg-gray-300"></div>
+                <button className="flex items-center text-gray-700 hover:text-gray-900">
+                  <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span className="ml-1 text-xs sm:text-sm lg:hidden">
+                    Chia sẻ
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          {/* Article Title */}
+          <h1
+            className="text-black text-left mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
+            style={{
+              fontWeight: 600,
+            }}
+          >
+            {title}
+          </h1>
+          {/* Separator Line */}
+          <div
+            className="mb-4 sm:mb-6"
+            style={{
+              border: '1px solid #E8E8E8',
+              width: '100%',
+            }}
+          ></div>
+          {/* Article Description */}
+          <p
+            className="text-black mb-3 sm:mb-4 text-sm sm:text-base"
+            style={{
+              fontWeight: 600,
+              fontStyle: 'italic',
+            }}
+          >
+            Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền
+            Sengen. Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây
+            là một trong những ngôi đền Asama được xây dựng để thờ thần núi Phú
+            Sĩ, người được gọi là Konohanasakuya-hime.{' '}
+          </p>{' '}
+          {/* Thumbnail Image - Hidden on mobile */}
+          <div className="mb-4 sm:mb-6 hidden sm:block">
+            <Image
+              src="/images/thumbnails/seoul-thumb.png"
+              alt="Seoul thumbnail"
+              width={790}
+              height={443}
+              className="w-full h-auto rounded-[5px]"
+              priority
+            />
+          </div>
+          {/* Article Category Card */}
+          <div className="mb-6 sm:mb-8">
+            <ArticleCategoryCard categories={categories} />
+          </div>
+          {/* Article Content */}
+          <div className="space-y-6 sm:space-y-8">
+            {contentSections.map((section, index) => (
+              <div key={index}>
+                <h2
+                  className="mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
+                  style={{
+                    fontWeight: 600,
+                    color: '#3E67B2',
+                  }}
+                >
+                  {section.title}
+                </h2>
+                <div
+                  className="text-black text-sm sm:text-base"
                   style={{
                     fontWeight: 400,
                   }}
-                  className="text-xs sm:text-sm"
-                >
-                  1,2k đánh giá
-                </span>
-              </button>
-              <div className="w-px h-3 sm:h-4 bg-gray-300"></div>
-              <button className="flex items-center text-gray-700 hover:text-gray-900">
-                <Share2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span className="ml-1 text-xs sm:text-sm lg:hidden">
-                  Chia sẻ
-                </span>
-              </button>
-            </div>
+                  dangerouslySetInnerHTML={{ __html: section.content }}
+                />{' '}
+              </div>
+            ))}
           </div>
         </div>
-        {/* Article Title */}
-        <h1
-          className="text-black text-left mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
-          style={{
-            fontWeight: 600,
-          }}
-        >
-          {title}
-        </h1>
-        {/* Separator Line */}
-        <div
-          className="mb-4 sm:mb-6"
-          style={{
-            border: '1px solid #E8E8E8',
-            width: '100%',
-          }}
-        ></div>
-        {/* Article Description */}
-        <p
-          className="text-black mb-3 sm:mb-4 text-sm sm:text-base"
-          style={{
-            fontWeight: 600,
-            fontStyle: 'italic',
-          }}
-        >
-          Ẩn mình trong lòng một rừng cây tuyết tùng rậm rạp là ngôi đền Sengen.
-          Tên đầy đủ của nó là đền Kitaguchi Hongu Fuji Sengen, và đây là một
-          trong những ngôi đền Asama được xây dựng để thờ thần núi Phú Sĩ, người
-          được gọi là Konohanasakuya-hime.{' '}
-        </p>{' '}
-        {/* Thumbnail Image - Hidden on mobile */}
-        <div className="mb-4 sm:mb-6 hidden sm:block">
-          <Image
-            src="/images/thumbnails/seoul-thumb.png"
-            alt="Seoul thumbnail"
-            width={790}
-            height={443}
-            className="w-full h-auto rounded-[5px]"
-            priority
-          />
-        </div>
-        {/* Article Category Card */}
-        <div className="mb-6 sm:mb-8">
-          <ArticleCategoryCard categories={categories} />
-        </div>
-        {/* Article Content */}
-        <div className="space-y-6 sm:space-y-8">
-          {contentSections.map((section, index) => (
-            <div key={index}>
-              <h2
-                className="mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl"
-                style={{
-                  fontWeight: 600,
-                  color: '#3E67B2',
-                }}
-              >
-                {section.title}
-              </h2>
-              <div
-                className="text-black text-sm sm:text-base"
-                style={{
-                  fontWeight: 400,
-                }}
-                dangerouslySetInnerHTML={{ __html: section.content }}
-              />{' '}
-            </div>
-          ))}
-        </div>
+        {/* Second Row - Related Articles Section */}
+        <RelatedArticles articles={relatedArticles} />{' '}
+        {/* Third Row - Registration Form Section */} <RegistrationForm />
+        {/* Fourth Row - Flight Links Section */}
+        <FlightLinksSection />
       </div>
-      {/* Second Row - Related Articles Section */}
-      <RelatedArticles articles={relatedArticles} />{' '}
-      {/* Third Row - Registration Form Section */}
-      <RegistrationForm />
-      {/* Fourth Row - Flight Links Section */}
-      <FlightLinksSection />
-    </div>
+    </>
   );
 }
 

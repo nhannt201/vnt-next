@@ -1,40 +1,27 @@
-'use client';
-import { useState, useEffect } from 'react';
 import ArticleContent from '@/components/organisms/ArticleContent';
 import ArticleSidebar from '@/components/organisms/ArticleSidebar';
-import { ChevronLeft } from 'lucide-react';
-import Image from 'next/image';
+import MobileArticleThumbnail from '@/components/molecules/MobileArticleThumbnail';
+import dynamic from 'next/dynamic';
+
+// Dynamic import for client-side components
+const MobileArticleHeader = dynamic(
+  () => import('@/components/organisms/MobileArticleHeader'),
+  {
+    loading: () => null,
+  }
+);
 
 interface ArticleLayoutProps {
   title: string;
+  thumbnailSrc?: string;
+  thumbnailAlt?: string;
 }
 
-function ArticleLayout({ title }: ArticleLayoutProps) {
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Nếu scroll xuống và đã scroll hơn 100px thì ẩn header
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsHeaderVisible(false);
-      }
-      // Nếu scroll lên thì hiện header
-      else if (currentScrollY < lastScrollY) {
-        setIsHeaderVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [lastScrollY]);
+function ArticleLayout({
+  title,
+  thumbnailSrc = '/images/thumbnails/seoul-thumb.png',
+  thumbnailAlt = 'Article thumbnail',
+}: ArticleLayoutProps) {
   return (
     <>
       {/* Desktop Layout - Large screens only */}
@@ -65,32 +52,19 @@ function ArticleLayout({ title }: ArticleLayoutProps) {
       </div>{' '}
       {/* Mobile Layout */}
       <div className="block md:hidden">
-        {' '}
-        {/* Mobile Header */}
-        <div
-          className={`flex items-center justify-center relative p-4 bg-white sticky top-0 z-50 transition-transform duration-300 shadow-md ${
-            isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
-          }`}
-        >
-          <button className="absolute left-4">
-            <ChevronLeft className="w-6 h-6 text-black" />
-          </button>
-          <h1 className="text-black font-semibold text-lg">
-            Chi tiết bài viết
-          </h1>
-        </div>
-        {/* Mobile Thumbnail */}
-        <div className="w-full">
-          <Image
-            src="/images/thumbnails/seoul-thumb.png"
-            alt="Seoul thumbnail"
-            width={390}
-            height={220}
-            className="w-full h-auto"
-            priority
-          />
-        </div>{' '}
-        {/* Mobile Article Content */}
+        {/* Mobile Header - Client component */}
+        <MobileArticleHeader title="Chi tiết bài viết" />
+
+        {/* Mobile Thumbnail - Server component */}
+        <MobileArticleThumbnail
+          src={thumbnailSrc}
+          alt={thumbnailAlt}
+          width={390}
+          height={220}
+          priority
+        />
+
+        {/* Mobile Article Content - Server component */}
         <ArticleContent title={title} />
       </div>
     </>

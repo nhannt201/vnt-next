@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Header from '@/components/base/Header';
-import Footer from '@/components/base/Footer';
+import dynamic from 'next/dynamic';
+const Footer = dynamic(() => import('@/components/base/Footer'));
 
 export const metadata: Metadata = {
   title: 'Vietnam Tickets',

@@ -1,5 +1,10 @@
 import { Roboto, Hahmlet } from 'next/font/google';
 import '@/app/globals.css';
+import 'swiper/css';
+import 'swiper/css/free-mode';
+import 'swiper/css/navigation';
+import 'swiper/css/autoplay';
+import 'swiper/css/pagination';
 
 const roboto = Roboto({
   subsets: ['latin'],

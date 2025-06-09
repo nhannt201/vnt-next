@@ -1,6 +1,20 @@
 import Image from 'next/image';
-import PopularFlights from '@/components/molecules/PopularFlights';
-import BookingMethods from '@/components/molecules/BookingMethods';
+import dynamic from 'next/dynamic';
+
+// Lazy load non-critical components
+const PopularFlights = dynamic(
+  () => import('@/components/molecules/PopularFlights'),
+  {
+    loading: () => null,
+  }
+);
+
+const BookingMethods = dynamic(
+  () => import('@/components/molecules/BookingMethods'),
+  {
+    loading: () => null,
+  }
+);
 
 function ArticleSidebar() {
   return (
