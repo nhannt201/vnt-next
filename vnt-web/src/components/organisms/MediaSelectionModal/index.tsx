@@ -77,7 +77,6 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
   // Ref để track trạng thái loading và tránh gọi API trùng lặp
   const loadingRef = useRef(false);
   const lastLoadedFolderRef = useRef<string | null | undefined>(undefined);
-
   // Load folders on mount
   useEffect(() => {
     if (isOpen) {
@@ -86,6 +85,19 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, currentFolder]);
+
+  // Reset selection state when folder changes
+  useEffect(() => {
+    // Reset media selection khi chuyển folder
+    setSelectedFile(null);
+    setSelectedFiles([]);
+    setShowDetails(false);
+    setFileAlt('');
+    setFileCaption('');
+    setSelectedSize('original');
+    // Reset loading refs để cho phép load folder mới
+    lastLoadedFolderRef.current = undefined;
+  }, [currentFolder]);
   // Reset state when modal opens
   useEffect(() => {
     if (isOpen) {
@@ -159,7 +171,15 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [search, currentFolder, loadMediaFiles, isOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, loadMediaFiles, isOpen]); // Bỏ currentFolder khỏi đây vì đã có useEffect riêng cho việc chuyển folder
+
+  // Load media files khi chuyển folder (không debounce)
+  useEffect(() => {
+    if (isOpen && currentFolder !== lastLoadedFolderRef.current) {
+      loadMediaFiles(currentFolder);
+    }
+  }, [currentFolder, loadMediaFiles, isOpen]);
   const handleFileSelect = (file: MediaFile) => {
     if (multiple) {
       const isSelected = selectedFiles.some((f) => f.id === file.id);
@@ -175,7 +195,6 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       setShowDetails(true);
     }
   };
-
   const handleUpload = async (files: FileList) => {
     if (!files.length) return;
 
@@ -195,7 +214,11 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
         setUploadProgress(((i + 1) / files.length) * 100);
       }
 
-      // Reload media files
+      // Reset loading refs để force reload media files
+      loadingRef.current = false;
+      lastLoadedFolderRef.current = undefined;
+
+      // Reload media files để hiển thị ảnh mới upload
       await loadMediaFiles(currentFolder);
     } catch (error) {
       console.error('Error uploading files:', error);
