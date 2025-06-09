@@ -1,19 +1,40 @@
+import { Suspense } from 'react';
+import dynamic from 'next/dynamic';
 import FlightBookingSection from '@/components/organisms/FlightBookingSection';
-import HotFlightSection from './HotFlightSection';
-import PopularDestinationsSection from '@/components/organisms/PopularDestinationsSection';
-import LatestRoutesSection from '@/components/organisms/LatestRoutesSection';
-import CustomPopularDestinationsSection from './PopularDestinationsSection';
-import InternationalSearchSection from './InternationalSearchSection';
+
+const HotFlightSection = dynamic(() => import('./HotFlightSection'));
+const PopularDestinationsSection = dynamic(
+  () => import('@/components/organisms/PopularDestinationsSection')
+);
+const LatestRoutesSection = dynamic(
+  () => import('@/components/organisms/LatestRoutesSection')
+);
+const CustomPopularDestinationsSection = dynamic(
+  () => import('./PopularDestinationsSection')
+);
+const InternationalSearchSection = dynamic(
+  () => import('./InternationalSearchSection')
+);
 
 function InternationalTemplate() {
   return (
     <>
       <FlightBookingSection />
-      <HotFlightSection />
-      <InternationalSearchSection />
-      <CustomPopularDestinationsSection />
-      <PopularDestinationsSection />
-      <LatestRoutesSection />
+      <Suspense fallback={null}>
+        <HotFlightSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <InternationalSearchSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CustomPopularDestinationsSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PopularDestinationsSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <LatestRoutesSection />
+      </Suspense>
     </>
   );
 }
