@@ -1,7 +1,9 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
+import 'swiper/css';
 import FlightCard, { FlightCardProps } from '../../FlightCard';
 
 interface FlightCarouselProps {
@@ -9,25 +11,20 @@ interface FlightCarouselProps {
 }
 
 const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
   const [visibleItems, setVisibleItems] = useState(4);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
 
-  // Fixed constants to ensure consistent rendering
-  const GAP_SIZE = 14; // Fixed gap between cards in pixels
-  const CARD_WIDTH = 260; // Fixed card width matching FlightCard's min-width    // Effect to handle responsive behavior
+  // Effect to handle responsive behavior
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
         setVisibleItems(1);
-        setIsDesktop(false);
       } else if (window.innerWidth < 1024) {
         setVisibleItems(2);
-        setIsDesktop(false);
       } else {
         setVisibleItems(4);
-        setIsDesktop(true);
       }
     };
 
@@ -38,76 +35,95 @@ const FlightCarousel: React.FC<FlightCarouselProps> = ({ flights }) => {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
   const scroll = (direction: 'left' | 'right') => {
-    // Move by the number of visible items at a time
-    if (direction === 'left' && currentIndex > 0) {
-      // Move back by visibleItems items (show previous page)
-      const newIndex = Math.max(currentIndex - visibleItems, 0);
-      setCurrentIndex(newIndex);
-    } else if (
-      direction === 'right' &&
-      currentIndex + visibleItems < flights.length
-    ) {
-      // Move forward by visibleItems items (show next page)
-      const newIndex = Math.min(
-        currentIndex + visibleItems,
-        flights.length - visibleItems
-      );
-      setCurrentIndex(newIndex);
+    if (!swiperRef.current) return;
+
+    if (direction === 'left') {
+      // Move back by visibleItems slides
+      for (let i = 0; i < visibleItems && !swiperRef.current.isBeginning; i++) {
+        swiperRef.current.slidePrev();
+      }
+    } else {
+      // Move forward by visibleItems slides
+      for (let i = 0; i < visibleItems && !swiperRef.current.isEnd; i++) {
+        swiperRef.current.slideNext();
+      }
     }
+  };
+
+  const handleSlideChange = (swiper: SwiperType) => {
+    setIsBeginning(swiper.isBeginning);
+    setIsEnd(swiper.isEnd);
   };
 
   return (
     <div className="relative w-full">
-      {' '}
       {/* Left Arrow - hidden on mobile and tablet (lg:block) */}
       <button
         className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-r-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
-          currentIndex <= 0 ? 'opacity-50 cursor-not-allowed' : ''
+          isBeginning ? 'opacity-50 cursor-not-allowed' : ''
         }`}
         onClick={() => scroll('left')}
-        disabled={currentIndex <= 0}
+        disabled={isBeginning}
         aria-label="Previous flights"
       >
         <ChevronLeft size={30} color="black" />
-      </button>{' '}
+      </button>
+
       {/* Carousel Container with padding for arrow spacing on desktop */}
       <div className="px-0 lg:px-[56px]">
-        <motion.div
-          ref={carouselRef}
-          className="overflow-x-auto lg:overflow-x-hidden scrollbar-hide py-4 w-full"
-          initial={false}
-        >
-          {' '}
-          <motion.div
-            className="flex"
-            style={{ gap: `${GAP_SIZE}px` }}
-            animate={{
-              x: isDesktop ? -currentIndex * (CARD_WIDTH + GAP_SIZE) : 0,
+        <div className="py-4 pb-8 w-full overflow-hidden">
+          <Swiper
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
             }}
-            transition={{ type: 'tween', duration: 0.3 }}
+            onSlideChange={handleSlideChange}
+            spaceBetween={14}
+            slidesPerView={1}
+            slidesPerGroup={1}
+            width={260}
+            breakpoints={{
+              640: {
+                slidesPerView: 2,
+                slidesPerGroup: 2,
+                width: 548, // (260 * 2) + (14 * 1)
+              },
+              1024: {
+                slidesPerView: 4,
+                slidesPerGroup: 4,
+                width: 1082, // (260 * 4) + (14 * 3)
+              },
+            }}
+            className="!overflow-hidden w-full"
+            style={{
+              overflow: 'hidden',
+              width: '100%',
+            }}
           >
             {flights.map((flight, index) => (
-              <motion.div
+              <SwiperSlide
                 key={index}
-                style={{ width: `${CARD_WIDTH}px` }}
                 className="flex-shrink-0"
+                style={{
+                  width: '260px',
+                  maxWidth: '260px',
+                }}
               >
                 <FlightCard {...flight} />
-              </motion.div>
+              </SwiperSlide>
             ))}
-          </motion.div>
-        </motion.div>
-      </div>{' '}
+          </Swiper>
+        </div>
+      </div>
+
       {/* Right Arrow - hidden on mobile and tablet (lg:block) */}
       <button
         className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md rounded-l-md h-[55px] w-[42px] hidden lg:flex items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors duration-200 ${
-          currentIndex + visibleItems >= flights.length
-            ? 'opacity-50 cursor-not-allowed'
-            : ''
+          isEnd ? 'opacity-50 cursor-not-allowed' : ''
         }`}
         onClick={() => scroll('right')}
-        disabled={currentIndex + visibleItems >= flights.length}
+        disabled={isEnd}
         aria-label="Next flights"
       >
         <ChevronRight size={30} color="black" />
