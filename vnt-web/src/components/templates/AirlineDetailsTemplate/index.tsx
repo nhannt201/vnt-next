@@ -1,12 +1,19 @@
 'use client';
-import PopularRoutesSection from './PopularRoutesSection';
-import AirlineServicesSection from './AirlineServicesSection';
-import AirportsSection from './AirportsSection';
-import PriceTableSection from './PriceTableSection';
-import PopularDestinationsSection from './PopularDestinationsSection';
-import AirlinesSection from './AirlinesSection';
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
 import BookingFormMobile from '@/components/form/BookingForm/Mobile';
+import PopularRoutesSection from './PopularRoutesSection';
+
+const AirlineServicesSection = dynamic(
+  () => import('./AirlineServicesSection')
+);
+const AirportsSection = dynamic(() => import('./AirportsSection'));
+const PriceTableSection = dynamic(() => import('./PriceTableSection'));
+const PopularDestinationsSection = dynamic(
+  () => import('./PopularDestinationsSection')
+);
+const AirlinesSection = dynamic(() => import('./AirlinesSection'));
 
 const AirlineDetailsTemplate = () => {
   return (
@@ -24,11 +31,21 @@ const AirlineDetailsTemplate = () => {
         />
       </div>
       <PopularRoutesSection />
-      <AirlineServicesSection />
-      <AirportsSection />
-      <PriceTableSection />
-      <PopularDestinationsSection />
-      <AirlinesSection />
+      <Suspense fallback={null}>
+        <AirlineServicesSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <AirportsSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PriceTableSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PopularDestinationsSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <AirlinesSection />
+      </Suspense>
     </div>
   );
 };
