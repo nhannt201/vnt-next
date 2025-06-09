@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Search,
   Upload,
-  Folder,
   Image as ImageIcon,
   Video,
   FileText,
@@ -13,6 +12,7 @@ import {
 import Modal from '@/components/atoms/Modal';
 import Button from '@/components/atoms/Button';
 import Input from '@/components/atoms/Input';
+import FolderTreeSelection from './FolderTreeSelection';
 import { MediaFile } from '@/types/media';
 import { VirtualFolder } from '@/types/folder';
 import {
@@ -72,7 +72,13 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
   const [fileCaption, setFileCaption] = useState('');
   const [selectedSize, setSelectedSize] = useState<
     'thumbnail' | 'small' | 'medium' | 'large' | 'original'
-  >('original'); // Load folders on mount
+  >('original');
+
+  // Ref để track trạng thái loading và tránh gọi API trùng lặp
+  const loadingRef = useRef(false);
+  const lastLoadedFolderRef = useRef<string | null | undefined>(undefined);
+
+  // Load folders on mount
   useEffect(() => {
     if (isOpen) {
       loadFolders();
@@ -80,7 +86,6 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, currentFolder]);
-
   // Reset state when modal opens
   useEffect(() => {
     if (isOpen) {
@@ -91,6 +96,9 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       setFileAlt('');
       setFileCaption('');
       setSelectedSize('original');
+      // Reset loading refs
+      loadingRef.current = false;
+      lastLoadedFolderRef.current = undefined;
     }
   }, [isOpen]);
 
@@ -102,10 +110,17 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       console.error('Error loading folders:', error);
     }
   }, []);
-
   const loadMediaFiles = useCallback(
     async (folderId: string | null) => {
+      // Tránh gọi API trùng lặp
+      if (loadingRef.current || lastLoadedFolderRef.current === folderId) {
+        return;
+      }
+
+      loadingRef.current = true;
+      lastLoadedFolderRef.current = folderId;
       setLoading(true);
+
       try {
         const response = await getFilesFromVirtualFolder(
           folderId,
@@ -128,19 +143,23 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
         setMediaFiles([]);
       } finally {
         setLoading(false);
+        loadingRef.current = false;
       }
     },
     [search, mediaType]
-  );
-
-  // Debounced search
+  ); // Debounced search - chỉ search khi modal đang mở và search term thay đổi
   useEffect(() => {
+    if (!isOpen) return;
+
+    // Reset ref khi search thay đổi để cho phép search mới
+    lastLoadedFolderRef.current = undefined;
+
     const timer = setTimeout(() => {
       loadMediaFiles(currentFolder);
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [search, loadMediaFiles, currentFolder]);
+  }, [search, currentFolder, loadMediaFiles, isOpen]);
   const handleFileSelect = (file: MediaFile) => {
     if (multiple) {
       const isSelected = selectedFiles.some((f) => f.id === file.id);
@@ -221,38 +240,18 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       className="max-w-6xl"
     >
       <div className="flex h-[70vh]">
+        {' '}
         {/* Left Sidebar - Folders */}
         <div className="w-64 border-r border-gray-200 p-4 overflow-y-auto">
           <h3 className="font-medium text-gray-900 mb-3">Thư mục</h3>
 
-          {/* Root folder */}
-          <div
-            className={`flex items-center gap-2 p-2 rounded cursor-pointer hover:bg-gray-100 ${
-              currentFolder === null ? 'bg-blue-50 text-blue-700' : ''
-            }`}
-            onClick={() => setCurrentFolder(null)}
-          >
-            <Folder className="w-4 h-4" />
-            <span className="text-sm">Thư mục gốc</span>
-          </div>
-
-          {/* Folders list */}
-          {folders.map((folder) => (
-            <div
-              key={folder.documentId}
-              className={`flex items-center gap-2 p-2 rounded cursor-pointer hover:bg-gray-100 ${
-                currentFolder === folder.documentId
-                  ? 'bg-blue-50 text-blue-700'
-                  : ''
-              }`}
-              onClick={() => setCurrentFolder(folder.documentId)}
-            >
-              <Folder className="w-4 h-4" />
-              <span className="text-sm">{folder.name}</span>
-            </div>
-          ))}
+          {/* Hierarchical Folder Tree */}
+          <FolderTreeSelection
+            folders={folders}
+            selectedFolderId={currentFolder}
+            onSelectFolder={setCurrentFolder}
+          />
         </div>
-
         {/* Main Content */}
         <div className="flex-1 flex flex-col">
           {/* Toolbar */}
