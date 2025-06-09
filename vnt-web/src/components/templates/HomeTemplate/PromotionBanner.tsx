@@ -13,10 +13,16 @@ const miniBanners = [
   '/images/banner/mini-4.png',
 ];
 
+const mainBanners = [
+  '/images/banner/mega-sale.png',
+  '/images/banner/cheap-international-tickets.png',
+];
+
 const PromotionBanner = () => {
   const [isMiniBannerHovered, setIsMiniBannerHovered] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const swiperRef = useRef<SwiperType | null>(null);
+  const mainSwiperRef = useRef<SwiperType | null>(null);
 
   const nextSlide = () => {
     if (swiperRef.current) {
@@ -40,15 +46,49 @@ const PromotionBanner = () => {
     <div className="w-full max-w-[1260px] px-4 sm:px-6 md:px-8 lg:px-10 mx-auto mt-[35px] mb-[45px] select-none">
       <div className="flex flex-col lg:flex-row w-full gap-4 lg:gap-[15px] items-stretch">
         {/* Main Banner */}
-        <div className="w-full lg:flex-[840] h-[150px] sm:h-[180px] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm group relative">
-          <Image
-            src="/images/banner/mega-sale.png"
-            alt="Mega Sale"
-            fill
-            sizes="(max-width: 1024px) 100vw, 840px"
-            className="transition-transform duration-700 group-hover:scale-110 object-cover"
-            priority
-          />
+        <div className="w-full lg:flex-[840] h-[150px] sm:h-[180px] md:h-[203px] rounded-[15px] overflow-hidden shadow-sm relative">
+          <Swiper
+            modules={[Autoplay]}
+            onSwiper={(swiper) => {
+              mainSwiperRef.current = swiper;
+            }}
+            slidesPerView={1}
+            loop={true}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            speed={800}
+            className="w-full h-full rounded-[15px]"
+            allowTouchMove={true}
+            grabCursor={true}
+            touchRatio={1}
+            simulateTouch={true}
+            watchSlidesProgress={true}
+            observer={true}
+            observeParents={true}
+            centeredSlides={false}
+            spaceBetween={0}
+            resistanceRatio={0.85}
+          >
+            {mainBanners.map((src, index) => (
+              <SwiperSlide key={index} className="w-full h-full">
+                <div className="w-full h-full relative">
+                  <Image
+                    src={src}
+                    alt={
+                      index === 0 ? 'Mega Sale' : 'Cheap International Tickets'
+                    }
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 840px"
+                    className="object-cover"
+                    priority={index === 0}
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
 
         {/* Mini Banner Carousel */}
@@ -97,7 +137,7 @@ const PromotionBanner = () => {
                     src={src}
                     alt={`Mini Banner ${index + 1}`}
                     fill
-                    className="object-cover pointer-events-none select-none transition-transform duration-300 will-change-transform"
+                    className="object-cover pointer-events-none select-none"
                     draggable={false}
                     priority={index === 0}
                     sizes="405px"
