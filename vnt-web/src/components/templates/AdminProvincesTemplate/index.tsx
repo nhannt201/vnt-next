@@ -305,96 +305,95 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
           label: 'Thêm tỉnh/thành phố',
           onClick: openCreateModal,
         }}
-      />
+      >
+        {/* Search and Filters */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mx-6 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="relative">
+              <Input
+                placeholder="Tìm kiếm theo tên tỉnh/thành phố..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full"
+              />{' '}
+              {searchTerm && (
+                <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              )}
+            </div>
 
-      {/* Search and Filters */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mx-6 mb-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="relative">
-            <Input
-              placeholder="Tìm kiếm theo tên tỉnh/thành phố..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+            <Select
+              placeholder="Chọn châu lục"
+              value={selectedContinent}
+              onChange={(e) => {
+                setSelectedContinent(e.target.value);
+                // Reset country when continent changes
+                if (e.target.value !== selectedContinent) {
+                  setSelectedCountry('');
+                }
+              }}
+              options={continentOptions}
               className="w-full"
-            />{' '}
-            {searchTerm && (
-              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-            )}
+              disabled={isSearching}
+            />
+
+            <Select
+              placeholder="Chọn quốc gia"
+              value={selectedCountry}
+              onChange={(e) => setSelectedCountry(e.target.value)}
+              options={
+                selectedContinent
+                  ? [
+                      { value: '', label: 'Tất cả quốc gia trong châu lục' },
+                      ...countries
+                        .filter((country) => {
+                          const continentCountries = getCountriesByContinent(
+                            selectedContinent as ContinentValue
+                          );
+                          return continentCountries.includes(country.name);
+                        })
+                        .map((country) => ({
+                          value: country.id,
+                          label: `${country.name} (${country.code})`,
+                        })),
+                    ]
+                  : countryOptions
+              }
+              className="w-full"
+              disabled={isSearching}
+            />
+
+            <Select
+              placeholder="Chọn trạng thái"
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              options={statusOptions}
+              className="w-full"
+              disabled={isSearching}
+            />
           </div>
 
-          <Select
-            placeholder="Chọn châu lục"
-            value={selectedContinent}
-            onChange={(e) => {
-              setSelectedContinent(e.target.value);
-              // Reset country when continent changes
-              if (e.target.value !== selectedContinent) {
-                setSelectedCountry('');
-              }
-            }}
-            options={continentOptions}
-            className="w-full"
-            disabled={isSearching}
-          />
-
-          <Select
-            placeholder="Chọn quốc gia"
-            value={selectedCountry}
-            onChange={(e) => setSelectedCountry(e.target.value)}
-            options={
-              selectedContinent
-                ? [
-                    { value: '', label: 'Tất cả quốc gia trong châu lục' },
-                    ...countries
-                      .filter((country) => {
-                        const continentCountries = getCountriesByContinent(
-                          selectedContinent as ContinentValue
-                        );
-                        return continentCountries.includes(country.name);
-                      })
-                      .map((country) => ({
-                        value: country.id,
-                        label: `${country.name} (${country.code})`,
-                      })),
-                  ]
-                : countryOptions
-            }
-            className="w-full"
-            disabled={isSearching}
-          />
-
-          <Select
-            placeholder="Chọn trạng thái"
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            options={statusOptions}
-            className="w-full"
-            disabled={isSearching}
-          />
+          {isSearching && (
+            <div className="mt-4 text-sm text-blue-600 flex items-center">
+              <div className="animate-spin h-3 w-3 border-2 border-blue-500 border-t-transparent rounded-full mr-2"></div>
+              Đang tìm kiếm...
+            </div>
+          )}
         </div>
 
-        {isSearching && (
-          <div className="mt-4 text-sm text-blue-600 flex items-center">
-            <div className="animate-spin h-3 w-3 border-2 border-blue-500 border-t-transparent rounded-full mr-2"></div>
-            Đang tìm kiếm...
-          </div>
-        )}
-      </div>
-
-      {/* Provinces Table */}
-      <div className="px-6">
-        <ProvincesTable
-          provinces={initialProvinces}
-          totalPages={totalPages}
-          currentPage={currentPage}
-          totalCount={totalCount}
-          isLoading={isLoading}
-          onEdit={openEditModal}
-          onDelete={openDeleteModal}
-          onPageChange={handlePageChange}
-        />
-      </div>
-
+        {/* Provinces Table */}
+        <div className="px-6">
+          <ProvincesTable
+            provinces={initialProvinces}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            totalCount={totalCount}
+            isLoading={isLoading}
+            onEdit={openEditModal}
+            onDelete={openDeleteModal}
+            onPageChange={handlePageChange}
+          />
+        </div>
+      </AdminPageHeader>
       {/* Create Province Modal */}
       <ProvinceFormModal
         isOpen={isCreateModalOpen}
