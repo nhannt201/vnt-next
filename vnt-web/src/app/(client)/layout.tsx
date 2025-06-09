@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import Header from '@/components/base/Header';
 import Footer from '@/components/base/Footer';
+import 'swiper/css';
+import 'swiper/css/free-mode';
+import 'swiper/css/navigation';
+import 'swiper/css/autoplay';
 
 export const metadata: Metadata = {
   title: 'Vietnam Tickets',

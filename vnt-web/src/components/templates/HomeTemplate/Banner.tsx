@@ -5,10 +5,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/autoplay';
-
 const bannerImages = [
   '/images/banner/banner1.png',
   '/images/banner/banner2.png',
