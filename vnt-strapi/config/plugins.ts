@@ -1,6 +1,6 @@
 export default () => ({
   "strapi-cache": {
-    enabled: true,
+    enabled: false, // Disable the default cache plugin
     config: {
       debug: true,
       provider: "memory",
@@ -10,7 +10,7 @@ export default () => ({
       allowStale: false,
       cacheableRoutes: [], // cache toàn bộ GET /api/*
       cacheHeaders: true,
-      cacheAuthorizedRequests: true,
+      cacheAuthorizedRequests: false,
     },
   },
 });
