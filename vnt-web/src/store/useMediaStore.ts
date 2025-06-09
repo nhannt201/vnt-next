@@ -108,6 +108,11 @@ export const useMediaStore = create<MediaStore>((set, get) => ({
     }
   },
   loadFiles: async () => {
+    const state = get();
+
+    // Prevent duplicate calls
+    if (state.loading) return;
+
     try {
       set({ loading: true });
       const { selectedFolderId, debouncedSearch, pagination } = get();
@@ -125,6 +130,7 @@ export const useMediaStore = create<MediaStore>((set, get) => ({
       });
     } catch (error) {
       console.error('Error loading files:', error);
+      set({ mediaFiles: [] });
     } finally {
       set({ loading: false });
     }

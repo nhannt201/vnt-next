@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import useMediaStore from '@/store/useMediaStore';
 import MediaGrid from './MediaGrid';
 import MediaList from './MediaList';
@@ -21,6 +21,11 @@ type ViewType = 'grid' | 'list';
 const LOCAL_STORAGE_VIEW_KEY = 'vietnameTickets_mediaViewType';
 
 function AdminMediaTemplate() {
+  // Refs để track trạng thái loading và tránh gọi API trùng lặp
+  const loadingRef = useRef(false);
+  const lastSearchRef = useRef<string>('');
+  const lastFolderRef = useRef<string | null | undefined>(undefined);
+
   // View type state - with localStorage persistence
   const [viewType, setViewType] = useState<ViewType>(() => {
     // Try to get saved preference from localStorage, default to 'grid'
@@ -78,25 +83,70 @@ function AdminMediaTemplate() {
     getFolderById,
   } = useMediaStore();
 
-  // Debounce search input
-  useEffect(() => {
-    const timer = setTimeout(() => {
+  // Optimized load function with memoization
+  const loadFilesCallback = useCallback(async () => {
+    // Tránh gọi API trùng lặp
+    if (
+      loadingRef.current ||
+      (lastFolderRef.current === selectedFolderId &&
+        lastSearchRef.current === search)
+    ) {
+      return;
+    }
+
+    loadingRef.current = true;
+    lastFolderRef.current = selectedFolderId;
+    lastSearchRef.current = search;
+
+    try {
+      // Set debounced search first
       useMediaStore.getState().setDebouncedSearch(search);
-      loadFiles();
+      await loadFiles();
+    } finally {
+      loadingRef.current = false;
+    }
+  }, [selectedFolderId, search, loadFiles]);
+
+  // Debounced search với optimization
+  useEffect(() => {
+    // Reset refs khi search hoặc folder thay đổi để cho phép load mới
+    if (
+      lastSearchRef.current !== search ||
+      lastFolderRef.current !== selectedFolderId
+    ) {
+      lastFolderRef.current = undefined;
+      lastSearchRef.current = '';
+    }
+
+    const timer = setTimeout(() => {
+      loadFilesCallback();
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [search, loadFiles]);
-
-  // Load initial data
+  }, [search, selectedFolderId, loadFilesCallback]);
+  // Load initial data - chỉ chạy một lần khi component mount
   useEffect(() => {
-    loadFolders();
-  }, [loadFolders]);
+    let mounted = true;
 
-  // Load files when folder selection changes
-  useEffect(() => {
-    loadFiles();
-  }, [selectedFolderId, loadFiles]);
+    const initializeData = async () => {
+      if (loadingRef.current || !mounted) return;
+
+      loadingRef.current = true;
+      try {
+        await loadFolders();
+      } finally {
+        if (mounted) {
+          loadingRef.current = false;
+        }
+      }
+    };
+
+    initializeData();
+
+    return () => {
+      mounted = false;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleMediaSelect = (media: MediaFile) => {
     setSelectedMedia(media);
@@ -115,13 +165,18 @@ function AdminMediaTemplate() {
   ) => {
     updateFile(id, fields);
   };
-
-  const handleSearchChange = (value: string) => {
-    setSearch(value);
-    useMediaStore.setState((state) => ({
-      pagination: { ...state.pagination, page: 1 },
-    }));
-  };
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearch(value);
+      useMediaStore.setState((state) => ({
+        pagination: { ...state.pagination, page: 1 },
+      }));
+      // Reset refs để cho phép search mới
+      lastFolderRef.current = undefined;
+      lastSearchRef.current = '';
+    },
+    [setSearch]
+  );
 
   const handleViewTypeChange = (type: 'grid' | 'list') => {
     setViewType(type);
@@ -130,13 +185,21 @@ function AdminMediaTemplate() {
       localStorage.setItem(LOCAL_STORAGE_VIEW_KEY, type);
     }
   };
-
-  const handleSelectFolder = (folderId: string | null) => {
-    setSelectedFolderId(folderId);
-    useMediaStore.setState((state) => ({
-      pagination: { ...state.pagination, page: 1 },
-    }));
-  };
+  const handleSelectFolder = useCallback(
+    (folderId: string | null) => {
+      // Chỉ thay đổi nếu folder thực sự khác
+      if (selectedFolderId !== folderId) {
+        setSelectedFolderId(folderId);
+        useMediaStore.setState((state) => ({
+          pagination: { ...state.pagination, page: 1 },
+        }));
+        // Reset refs để cho phép load folder mới
+        lastFolderRef.current = undefined;
+        lastSearchRef.current = '';
+      }
+    },
+    [selectedFolderId, setSelectedFolderId]
+  );
 
   // Multi-select handlers
   const toggleItemSelection = (id: number) => {
@@ -211,10 +274,13 @@ function AdminMediaTemplate() {
       moveFile(fileToMove, targetFolderId);
     }
   };
-  const handleUploadComplete = () => {
-    loadFiles();
+  const handleUploadComplete = useCallback(() => {
+    // Reset refs để cho phép reload
+    lastFolderRef.current = undefined;
+    lastSearchRef.current = '';
+    loadFilesCallback();
     setUploaderOpen(false);
-  };
+  }, [loadFilesCallback, setUploaderOpen]);
 
   // Get current folder name
   const currentFolderName = selectedFolderId
