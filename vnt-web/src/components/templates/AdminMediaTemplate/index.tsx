@@ -405,6 +405,7 @@ function AdminMediaTemplate() {
           onClose={() => setUploaderOpen(false)}
           onUploadComplete={handleUploadComplete}
           folders={folders}
+          defaultFolderId={selectedFolderId}
         />
       </Modal>{' '}
       {/* Media Preview Modal */}

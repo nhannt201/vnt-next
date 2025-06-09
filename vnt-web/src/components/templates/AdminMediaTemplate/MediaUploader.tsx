@@ -1,5 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
-import { Upload, X, Image as ImageIcon, FolderIcon } from 'lucide-react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { Upload, X, Image as ImageIcon } from 'lucide-react';
 import Button from '@/components/atoms/Button';
 import { uploadMediaFile } from '@/actions/mediaActions';
 import { cn } from '@/utils/cn';
@@ -9,6 +9,7 @@ interface MediaUploaderProps {
   onClose: () => void;
   onUploadComplete: () => void;
   folders: VirtualFolder[];
+  defaultFolderId?: string | null;
 }
 
 interface UploadFile {
@@ -40,11 +41,20 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
   onClose,
   onUploadComplete,
   folders,
+  defaultFolderId = null,
 }) => {
   const [uploadFiles, setUploadFiles] = useState<UploadFile[]>([]);
   const [dragOver, setDragOver] = useState(false);
-  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
+  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(
+    defaultFolderId
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Update selectedFolderId when defaultFolderId changes
+  useEffect(() => {
+    setSelectedFolderId(defaultFolderId);
+  }, [defaultFolderId]);
+
   // Helper function to flatten folder tree for dropdown
   const flattenFolders = (
     folders: VirtualFolder[],
