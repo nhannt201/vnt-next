@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import { Country } from '@/types/countryTemplate';
 import Button from '@/components/atoms/Button';
 import Flag from 'react-world-flags';
@@ -29,7 +30,7 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [internalCurrentPage, setInternalCurrentPage] = useState(1);
   const itemsPerPage = 20;
-  
+
   // Use external pagination if provided, otherwise use internal pagination
   const useExternalPagination = !!(externalTotalPages && onPageChange);
 
@@ -72,7 +73,7 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
         if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
         return 0;
       });
-      
+
   // Calculate pagination values
   const startIndex = (activePage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -143,7 +144,7 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                   Mã quốc gia
                   <span className="ml-1">{getSortIcon('code')}</span>
                 </div>
-              </th>
+              </th>{' '}
               <th
                 className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('continent')}
@@ -152,6 +153,9 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                   Châu lục
                   <span className="ml-1">{getSortIcon('continent')}</span>
                 </div>
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Hình ảnh
               </th>
               <th
                 className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
@@ -189,10 +193,35 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                   <div className="text-sm text-gray-900 font-mono">
                     {country.code}
                   </div>
-                </td>
+                </td>{' '}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
                     {getContinentLabel(country.continent)}
+                  </div>
+                </td>{' '}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className="flex space-x-1">
+                    {country.images && country.images.length > 0 ? (
+                      country.images
+                        .slice(0, 3)
+                        .map((image) => (
+                          <Image
+                            key={image.id}
+                            src={image.url}
+                            alt={image.alternativeText || image.name}
+                            width={32}
+                            height={32}
+                            className="w-8 h-8 object-cover rounded border"
+                          />
+                        ))
+                    ) : (
+                      <span className="text-xs text-gray-400">Không có</span>
+                    )}
+                    {country.images && country.images.length > 3 && (
+                      <span className="text-xs text-gray-500">
+                        +{country.images.length - 3}
+                      </span>
+                    )}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -264,7 +293,12 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                 Hiển thị <span className="font-medium">{startIndex + 1}</span>{' '}
                 đến{' '}
                 <span className="font-medium">
-                  {Math.min(endIndex, useExternalPagination ? startIndex + countries.length : totalItems)}
+                  {Math.min(
+                    endIndex,
+                    useExternalPagination
+                      ? startIndex + countries.length
+                      : totalItems
+                  )}
                 </span>{' '}
                 trong tổng số <span className="font-medium">{totalItems}</span>{' '}
                 quốc gia
@@ -301,38 +335,43 @@ const CountriesTable: React.FC<CountriesTableProps> = ({
                 </button>
 
                 {/* Page numbers */}
-                {Array.from({ length: activePageCount }, (_, i) => i + 1).map((page) => {
-                  // Show first page, last page, current page and adjacent pages
-                  if (
-                    page === 1 ||
-                    page === activePageCount ||
-                    (page >= activePage - 1 && page <= activePage + 1)
-                  ) {
-                    return (
-                      <button
-                        key={page}
-                        onClick={() => handlePageChange(page)}
-                        className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ml-0.5 ${
-                          page === activePage
-                            ? 'z-10 bg-blue-50 border-blue-500 text-blue-600 font-semibold'
-                            : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-900'
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    );
-                  } else if (page === activePage - 2 || page === activePage + 2) {
-                    return (
-                      <span
-                        key={page}
-                        className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 ml-0.5"
-                      >
-                        ...
-                      </span>
-                    );
+                {Array.from({ length: activePageCount }, (_, i) => i + 1).map(
+                  (page) => {
+                    // Show first page, last page, current page and adjacent pages
+                    if (
+                      page === 1 ||
+                      page === activePageCount ||
+                      (page >= activePage - 1 && page <= activePage + 1)
+                    ) {
+                      return (
+                        <button
+                          key={page}
+                          onClick={() => handlePageChange(page)}
+                          className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ml-0.5 ${
+                            page === activePage
+                              ? 'z-10 bg-blue-50 border-blue-500 text-blue-600 font-semibold'
+                              : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      );
+                    } else if (
+                      page === activePage - 2 ||
+                      page === activePage + 2
+                    ) {
+                      return (
+                        <span
+                          key={page}
+                          className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 ml-0.5"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+                    return null;
                   }
-                  return null;
-                })}
+                )}
 
                 <button
                   onClick={() => handlePageChange(activePage + 1)}

@@ -1,14 +1,20 @@
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Modal from '@/components/atoms/Modal';
 import Input from '@/components/atoms/Input';
 import TextArea from '@/components/atoms/TextArea';
 import Select, { SelectOption } from '@/components/atoms/Select';
 import Button from '@/components/atoms/Button';
+import MediaSelectionModal, {
+  MediaSelectionResult,
+} from '@/components/organisms/MediaSelectionModal';
+import { Image as ImageIcon, X } from 'lucide-react';
 import {
   Country,
   CreateCountryDto,
   UpdateCountryDto,
 } from '@/types/countryTemplate';
+import { MediaFile } from '@/types/media';
 import { CONTINENTS, ContinentValue } from '@/constants/continents';
 
 interface CountryFormModalProps {
@@ -34,8 +40,9 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
     status: 'active' as 'active' | 'inactive',
   });
 
+  const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
+  const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
   useEffect(() => {
     if (country) {
       setFormData({
@@ -45,6 +52,7 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
         description: country.description || '',
         status: country.status,
       });
+      setSelectedImages(country.images || []);
     } else {
       setFormData({
         name: '',
@@ -53,6 +61,7 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
         description: '',
         status: 'active',
       });
+      setSelectedImages([]);
     }
     setErrors({});
   }, [country, isOpen]);
@@ -69,9 +78,12 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
     } else if (formData.code.length !== 2) {
       newErrors.code = 'Mã quốc gia phải có đúng 2 ký tự';
     }
-
     if (!formData.continent) {
       newErrors.continent = 'Châu lục là bắt buộc';
+    }
+
+    if (selectedImages.length > 3) {
+      newErrors.images = 'Tối đa 3 hình ảnh được phép';
     }
 
     setErrors(newErrors);
@@ -90,18 +102,29 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
         setErrors({ continent: 'Châu lục là bắt buộc' });
         return;
       }
-
       await onSubmit({
         name: formData.name.trim(),
         code: formData.code.trim().toUpperCase(),
         continent: formData.continent as ContinentValue,
         description: formData.description.trim() || undefined,
         status: formData.status,
+        images: selectedImages.map((img) => img.id),
       });
       onClose();
     } catch (error) {
       console.error('Form submission error:', error);
     }
+  };
+
+  const handleMediaSelect = (result: MediaSelectionResult) => {
+    if (selectedImages.length < 3) {
+      setSelectedImages((prev) => [...prev, result.file]);
+    }
+    setIsMediaModalOpen(false);
+  };
+
+  const removeImage = (imageId: number) => {
+    setSelectedImages((prev) => prev.filter((img) => img.id !== imageId));
   };
 
   const statusOptions = [
@@ -167,6 +190,45 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
           options={statusOptions}
           required
         />
+        {/* Images Section */}
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-gray-700">
+            Hình ảnh (tối đa 3)
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {' '}
+            {selectedImages.map((image) => (
+              <div key={image.id} className="relative">
+                <Image
+                  src={image.url}
+                  alt={image.alternativeText || image.name}
+                  width={80}
+                  height={80}
+                  className="w-20 h-20 object-cover rounded border"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeImage(image.id)}
+                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
+                >
+                  <X size={12} />
+                </button>
+              </div>
+            ))}
+            {selectedImages.length < 3 && (
+              <button
+                type="button"
+                onClick={() => setIsMediaModalOpen(true)}
+                className="w-20 h-20 border-2 border-dashed border-gray-300 rounded flex items-center justify-center hover:border-gray-400 transition-colors"
+              >
+                <ImageIcon size={20} className="text-gray-400" />
+              </button>
+            )}
+          </div>
+          {errors.images && (
+            <p className="text-sm text-red-600">{errors.images}</p>
+          )}
+        </div>
         <div className="flex justify-end space-x-3 pt-4">
           <Button type="button" onClick={onClose} variant="outline">
             Hủy
@@ -178,9 +240,18 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
             loading={isLoading}
           >
             {country ? 'Cập nhật' : 'Thêm mới'}
-          </Button>
+          </Button>{' '}
         </div>
       </form>
+
+      <MediaSelectionModal
+        isOpen={isMediaModalOpen}
+        onClose={() => setIsMediaModalOpen(false)}
+        onSelect={handleMediaSelect}
+        mediaType="image"
+        title="Chọn hình ảnh cho quốc gia"
+        multiple={false}
+      />
     </Modal>
   );
 };

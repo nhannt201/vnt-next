@@ -117,6 +117,22 @@ Advanced settings:
   📝 Default value: (empty)
 ```
 
+#### 6. Images Field (Media Relation)
+
+```
+Field name: images
+Type: Media
+Configuration:
+  📁 Type of media: Images and files
+  ✅ Allow multiple attachments
+  📊 Maximum files: 3
+Advanced settings:
+  ❌ Required field
+  📝 Default value: (empty)
+```
+
+**Note**: This field creates a relationship with the Media Library, allowing countries to have multiple images (up to 3). The frontend uses the MediaSelectionModal component to manage image selection.
+
 ### API Endpoints Generated
 
 After creating the collection, Strapi automatically generates these endpoints:
@@ -156,10 +172,36 @@ DELETE /api/countries/:id       # Delete country
 
 ### Media & Relations
 
-- **Media**: File uploads (images, documents)
+- **Media**: File uploads (images, documents, videos)
+  - Single media: One file per field
+  - Multiple media: Array of files (set maximum limit)
+  - File types: Images, Videos, Documents, or All
 - **Relation**: Links to other collection types
 - **Component**: Reusable field groups
 - **Dynamic Zone**: Flexible content blocks
+
+#### Media Field Configuration Options
+
+```
+Type of media:
+  📸 Images only (.jpg, .png, .gif, .webp)
+  🎥 Videos only (.mp4, .avi, .mov)
+  📄 Files only (.pdf, .doc, .txt)
+  📁 Images and files (most common)
+
+Multiple attachments:
+  ✅ Allow multiple files
+  ❌ Single file only
+
+Maximum files: (when multiple is enabled)
+  Enter number: 1-10 recommended
+```
+
+**Frontend Integration**:
+
+- Use `MediaSelectionModal` component for file selection
+- Files are stored in Strapi's Media Library
+- API returns full media objects with URLs and metadata
 
 ## ⚙️ API Configuration
 

@@ -1,4 +1,5 @@
 import type { ContinentValue } from '@/constants/continents';
+import type { MediaFile } from './media';
 
 // Template-specific country interfaces that work with our AdminCountriesTemplate
 export interface Country {
@@ -8,6 +9,7 @@ export interface Country {
   continent: ContinentValue;
   description?: string;
   status: 'active' | 'inactive';
+  images?: MediaFile[];
 }
 
 export interface CreateCountryDto {
@@ -16,6 +18,7 @@ export interface CreateCountryDto {
   continent: ContinentValue;
   description?: string;
   status: 'active' | 'inactive';
+  images?: number[]; // Array of media file IDs
 }
 
 export interface UpdateCountryDto {
@@ -24,4 +27,5 @@ export interface UpdateCountryDto {
   continent?: ContinentValue;
   description?: string;
   status?: 'active' | 'inactive';
+  images?: number[]; // Array of media file IDs
 }

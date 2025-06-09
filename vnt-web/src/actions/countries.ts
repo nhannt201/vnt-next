@@ -49,6 +49,7 @@ export async function getCountries(
         pageSize: params?.pageSize || 20,
       },
       filters: Object.keys(filters).length > 0 ? filters : undefined,
+      populate: ['images'],
     });
 
     return response as CountryListResponse;
@@ -62,7 +63,9 @@ export async function getCountries(
 export async function getCountry(documentId: string): Promise<CountryResponse> {
   try {
     const countries = strapiClient.collection('countries');
-    const response = await countries.findOne(documentId);
+    const response = await countries.findOne(documentId, {
+      populate: ['images'],
+    });
 
     return response as CountryResponse;
   } catch (error) {
@@ -114,6 +117,7 @@ export async function createCountry(
       continent: data.continent,
       is_active: data.is_active ?? true,
       description: data.description?.trim() || undefined,
+      images: data.images || [],
     };
 
     const response = await countries.create(countryData);
@@ -194,9 +198,12 @@ export async function updateCountry(
     if (typeof data.is_active === 'boolean') {
       updateData.is_active = data.is_active;
     }
-
     if (data.description !== undefined) {
       updateData.description = data.description?.trim() || null;
+    }
+
+    if (data.images !== undefined) {
+      updateData.images = data.images;
     }
 
     if (Object.keys(updateData).length === 0) {

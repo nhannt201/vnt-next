@@ -18,6 +18,7 @@ export function adaptCountryDocumentToCountry(doc: CountryDocument): Country {
     continent: doc.continent,
     description: doc.description || undefined,
     status: doc.is_active ? 'active' : 'inactive',
+    images: doc.images || [],
   };
 }
 
@@ -31,6 +32,7 @@ export function adaptCreateCountryDto(
     continent: dto.continent,
     is_active: dto.status === 'active',
     description: dto.description,
+    images: dto.images,
   };
 }
 
@@ -55,9 +57,12 @@ export function adaptUpdateCountryDto(
   if (dto.status !== undefined) {
     result.is_active = dto.status === 'active';
   }
-
   if (dto.description !== undefined) {
     result.description = dto.description;
+  }
+
+  if (dto.images !== undefined) {
+    result.images = dto.images;
   }
 
   return result;

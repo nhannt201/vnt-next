@@ -236,8 +236,7 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
                 {'  '.repeat(folder.level)}📁 {folder.name}
               </option>
             ))}
-          </select>
-          <FolderIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+          </select>{' '}
         </div>
       </div>
 
@@ -277,10 +276,7 @@ const MediaUploader: React.FC<MediaUploaderProps> = ({
           />
         </div>{' '}
         <div className="mt-4 text-xs text-gray-500">
-          <p>
-            Hỗ trợ file ảnh và video: JPG, PNG, GIF, WebP, SVG, MP4, WebM, AVI,
-            MOV
-          </p>
+          <p>Hỗ trợ file ảnh và video: JPG, PNG, MP4</p>
           <p>Kích thước tối đa: 10MB mỗi file</p>
           {selectedFolderId ? (
             <p className="text-blue-600 font-medium">

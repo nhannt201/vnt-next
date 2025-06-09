@@ -4,6 +4,7 @@ import type {
   DocumentResponse,
   DocumentResponseCollection,
 } from './strapi';
+import type { MediaFile } from './media';
 
 // Country specific interfaces - extends Strapi Document
 export interface CountryDocument extends Document {
@@ -12,6 +13,7 @@ export interface CountryDocument extends Document {
   continent: ContinentValue;
   is_active: boolean;
   description?: string;
+  images?: MediaFile[];
 }
 
 // Use the base types directly instead of empty interfaces
@@ -25,6 +27,7 @@ export interface CreateCountryData {
   continent: ContinentValue;
   is_active?: boolean;
   description?: string;
+  images?: number[]; // Array of media file IDs
 }
 
 // Use Partial directly instead of creating empty interface

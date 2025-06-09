@@ -51,6 +51,14 @@
       "relation": "oneToMany",
       "target": "api::province.province",
       "mappedBy": "country"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
     }
   }
 }
