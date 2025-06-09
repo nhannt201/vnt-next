@@ -37,12 +37,14 @@ export async function getProvinces(
       const isActiveFlag = params.isActive === 'active';
       filters.is_active = { $eq: isActiveFlag };
     }
-
     const response = await provinces.find({
       sort: ['name:asc'],
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
+        },
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
       pagination: {
@@ -69,6 +71,9 @@ export async function getProvince(
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
+        },
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
     });
@@ -120,12 +125,16 @@ export async function createProvince(
       country: data.country,
       is_active: data.is_active ?? true,
       description: data.description?.trim() || undefined,
+      images: data.images,
     };
 
     const response = await provinces.create(provinceData, {
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
+        },
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
     });
@@ -193,18 +202,24 @@ export async function updateProvince(
     if (typeof data.is_active === 'boolean') {
       updateData.is_active = data.is_active;
     }
-
     if (data.description !== undefined) {
       updateData.description = data.description?.trim() || null;
     }
+
+    if (data.images !== undefined) {
+      updateData.images = data.images;
+    }
+
     if (Object.keys(updateData).length === 0) {
       return { success: false, error: 'Không có dữ liệu để cập nhật' };
     }
-
     const response = await provinces.update(documentId, updateData, {
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
+        },
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
     });
@@ -294,7 +309,6 @@ export async function searchProvinces(
     if (typeof isActive === 'boolean') {
       filters.is_active = { $eq: isActive };
     }
-
     const response = await provinces.find({
       filters: Object.keys(filters).length > 0 ? filters : undefined,
       sort: ['name:asc'],
@@ -302,6 +316,9 @@ export async function searchProvinces(
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
+        },
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
     });

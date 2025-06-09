@@ -1,14 +1,20 @@
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Modal from '@/components/atoms/Modal';
 import Input from '@/components/atoms/Input';
 import TextArea from '@/components/atoms/TextArea';
 import Select from '@/components/atoms/Select';
 import Button from '@/components/atoms/Button';
+import MediaSelectionModal, {
+  MediaSelectionResult,
+} from '@/components/organisms/MediaSelectionModal';
+import { Image as ImageIcon, X } from 'lucide-react';
 import {
   Province,
   CreateProvinceDto,
   UpdateProvinceDto,
 } from '@/types/provinceTemplate';
+import { MediaFile } from '@/types/media';
 import { CONTINENTS, ContinentValue } from '@/constants/continents';
 import {
   getContinentByCountry,
@@ -40,6 +46,8 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
     status: 'active' as 'active' | 'inactive',
   });
 
+  const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
+  const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   useEffect(() => {
     if (isOpen) {
@@ -47,7 +55,6 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
         // Auto-detect continent based on country when editing
         const detectedContinent =
           getContinentByCountry(province.country.name) || '';
-
         setFormData({
           name: province.name,
           country: province.country.id,
@@ -55,6 +62,7 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
           description: province.description || '',
           status: province.status,
         });
+        setSelectedImages(province.images || []);
       } else {
         setFormData({
           name: '',
@@ -63,6 +71,7 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
           description: '',
           status: 'active',
         });
+        setSelectedImages([]);
       }
       setErrors({});
     }
@@ -72,9 +81,12 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
     if (!formData.name.trim()) {
       newErrors.name = 'Tên tỉnh/thành phố là bắt buộc';
     }
-
     if (!formData.country) {
       newErrors.country = 'Quốc gia là bắt buộc';
+    }
+
+    if (selectedImages.length > 3) {
+      newErrors.images = 'Tối đa 3 hình ảnh được phép';
     }
 
     setErrors(newErrors);
@@ -93,12 +105,25 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
         country: formData.country,
         description: formData.description.trim() || undefined,
         status: formData.status,
+        images: selectedImages.map((img) => img.id),
       });
       onClose();
     } catch (error) {
       console.error('Form submission error:', error);
     }
   };
+
+  const handleMediaSelect = (result: MediaSelectionResult) => {
+    if (selectedImages.length < 3) {
+      setSelectedImages((prev) => [...prev, result.file]);
+    }
+    setIsMediaModalOpen(false);
+  };
+
+  const removeImage = (imageId: number) => {
+    setSelectedImages((prev) => prev.filter((img) => img.id !== imageId));
+  };
+
   const statusOptions = [
     { value: 'active', label: 'Hoạt động' },
     { value: 'inactive', label: 'Không hoạt động' },
@@ -195,6 +220,44 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
           options={statusOptions}
           required
         />
+        {/* Images Section */}
+        <div className="space-y-2">
+          <label className="block text-sm font-medium text-gray-700">
+            Hình ảnh (tối đa 3)
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {selectedImages.map((image) => (
+              <div key={image.id} className="relative">
+                <Image
+                  src={image.url}
+                  alt={image.alternativeText || image.name}
+                  width={80}
+                  height={80}
+                  className="w-20 h-20 object-cover rounded border"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeImage(image.id)}
+                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
+                >
+                  <X size={12} />
+                </button>
+              </div>
+            ))}
+            {selectedImages.length < 3 && (
+              <button
+                type="button"
+                onClick={() => setIsMediaModalOpen(true)}
+                className="w-20 h-20 border-2 border-dashed border-gray-300 rounded flex items-center justify-center hover:border-gray-400 transition-colors"
+              >
+                <ImageIcon size={20} className="text-gray-400" />
+              </button>
+            )}
+          </div>
+          {errors.images && (
+            <p className="text-sm text-red-600">{errors.images}</p>
+          )}
+        </div>
         <div className="flex justify-end space-x-3 pt-4">
           <Button type="button" onClick={onClose} variant="outline">
             Hủy
@@ -206,9 +269,17 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
             loading={isLoading}
           >
             {province ? 'Cập nhật' : 'Thêm mới'}
-          </Button>
+          </Button>{' '}
         </div>
       </form>
+
+      <MediaSelectionModal
+        isOpen={isMediaModalOpen}
+        onClose={() => setIsMediaModalOpen(false)}
+        onSelect={handleMediaSelect}
+        title="Chọn hình ảnh cho tỉnh/thành phố"
+        multiple={false}
+      />
     </Modal>
   );
 };

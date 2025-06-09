@@ -33,6 +33,7 @@ export function adaptProvinceDocumentToProvince(
     country: countryData,
     description: provinceDoc.description,
     status: provinceDoc.is_active ? 'active' : 'inactive',
+    images: provinceDoc.images || [],
   };
 }
 
@@ -45,6 +46,7 @@ export function adaptCreateProvinceDto(
     country: dto.country,
     is_active: dto.status === 'active',
     description: dto.description,
+    images: dto.images,
   };
 }
 
@@ -57,6 +59,7 @@ export function adaptUpdateProvinceDto(
   if (dto.country !== undefined) data.country = dto.country;
   if (dto.status !== undefined) data.is_active = dto.status === 'active';
   if (dto.description !== undefined) data.description = dto.description;
+  if (dto.images !== undefined) data.images = dto.images;
 
   return data;
 }

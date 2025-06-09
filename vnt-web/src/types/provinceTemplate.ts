@@ -1,4 +1,5 @@
 // Template-specific province interfaces that work with our AdminProvincesTemplate
+import type { MediaFile } from './media';
 
 export interface Province {
   id: string;
@@ -10,6 +11,7 @@ export interface Province {
   };
   description?: string;
   status: 'active' | 'inactive';
+  images?: MediaFile[];
 }
 
 export interface CreateProvinceDto {
@@ -17,6 +19,7 @@ export interface CreateProvinceDto {
   country: string; // Country ID
   description?: string;
   status: 'active' | 'inactive';
+  images?: number[]; // Array of media file IDs
 }
 
 export interface UpdateProvinceDto {
@@ -24,4 +27,5 @@ export interface UpdateProvinceDto {
   country?: string;
   description?: string;
   status?: 'active' | 'inactive';
+  images?: number[]; // Array of media file IDs
 }

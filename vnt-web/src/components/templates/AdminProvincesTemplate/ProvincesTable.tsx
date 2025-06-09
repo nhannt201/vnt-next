@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import Button from '@/components/atoms/Button';
 import { Province } from '@/types/provinceTemplate';
 import { getProvinceStatusLabel } from '@/utils/provinceHelpers';
@@ -175,12 +176,12 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
                   Quốc gia
                   <span className="ml-1">{getSortIcon('country')}</span>
                 </div>
-              </th>              <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-              >
-                <div className="flex items-center">
-                  Châu lục
-                </div>
+              </th>{' '}
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div className="flex items-center">Châu lục</div>
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Hình ảnh
               </th>
               <th
                 className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
@@ -217,9 +218,30 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
                   <div className="text-sm text-gray-500">
                     {province.country.code}
                   </div>
-                </td>                <td className="px-6 py-4 whitespace-nowrap">
+                </td>{' '}
+                <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
-                    {getContinentLabel(getContinentByCountry(province.country.name) || '')}
+                    {getContinentLabel(
+                      getContinentByCountry(province.country.name) || ''
+                    )}
+                  </div>
+                </td>{' '}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className="flex space-x-1">
+                    {province.images?.slice(0, 3).map((image) => (
+                      <div key={image.id} className="relative">
+                        <Image
+                          src={image.url}
+                          alt={image.alternativeText || image.name}
+                          width={40}
+                          height={40}
+                          className="w-10 h-10 object-cover rounded border"
+                        />
+                      </div>
+                    ))}
+                    {(!province.images || province.images.length === 0) && (
+                      <span className="text-sm text-gray-400">Không có</span>
+                    )}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

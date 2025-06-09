@@ -4,6 +4,7 @@ import type {
   DocumentResponseCollection,
 } from './strapi';
 import type { CountryDocument } from './country';
+import type { MediaFile } from './media';
 
 // Province specific interfaces - extends Strapi Document
 export interface ProvinceDocument extends Document {
@@ -11,6 +12,7 @@ export interface ProvinceDocument extends Document {
   country: CountryDocument | string; // Relation to Country
   is_active: boolean;
   description?: string;
+  images?: MediaFile[];
 }
 
 // Use the base types directly
@@ -23,6 +25,7 @@ export interface CreateProvinceData {
   country: string; // Country documentId
   is_active?: boolean;
   description?: string;
+  images?: number[]; // Array of media file IDs
 }
 
 // Use Partial directly

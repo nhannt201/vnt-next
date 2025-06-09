@@ -411,6 +411,64 @@ Multiple: No
 Allowed types: Images only
 ```
 
+### Media Relation Fields (Countries & Provinces)
+
+Both Countries and Provinces collections include media relation fields for image management:
+
+#### Countries Collection - Images Field
+
+```json
+{
+  "images": {
+    "type": "media",
+    "multiple": true,
+    "allowedTypes": ["images", "files"]
+  }
+}
+```
+
+#### Provinces Collection - Images Field
+
+```json
+{
+  "images": {
+    "type": "media",
+    "multiple": true,
+    "allowedTypes": ["images", "files"]
+  }
+}
+```
+
+**Key Features:**
+
+- **Multiple**: `true` - Allows up to 3 images per record (enforced in frontend)
+- **Allowed Types**: Both images and files are supported
+- **Frontend Integration**: Uses MediaSelectionModal component for image selection
+- **Display**: Images are shown as thumbnails in admin tables
+- **API Population**: Images are populated with fields: `['name', 'alternativeText', 'url', 'width', 'height']`
+
+**Frontend Type Integration:**
+
+```typescript
+// In country.ts and province.ts types
+export interface CountryDocument extends Document {
+  // ...other fields...
+  images?: MediaFile[];
+}
+
+// In DTO interfaces
+export interface CreateCountryDto {
+  // ...other fields...
+  images?: number[]; // Array of media file IDs
+}
+```
+
+**Usage Example:**
+
+- Admin can select up to 3 images when creating/editing countries or provinces
+- Images are displayed as small thumbnails in the admin tables
+- Images are properly populated from Strapi API with all necessary metadata
+
 ## 🚀 Next Steps
 
 1. Create your collection types following this guide
