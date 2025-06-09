@@ -1,39 +1,13 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, useAnimationControls } from 'framer-motion';
+import AirlineCarousel from '@/components/molecules/AirlineCarousel';
 
 interface FooterProps {
   domain?: string;
 }
 
 function Footer({ domain = 'vietnam-tickets.com' }: FooterProps) {
-  const controls = useAnimationControls();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(0);
-  const [contentWidth, setContentWidth] = useState(0);
-
-  // List of airline logos
-  const airlineLogos = [
-    { src: '/images/airlines/vietnam-airlines.png', alt: 'Vietnam Airlines' },
-    { src: '/images/airlines/cathay-pacific.png', alt: 'Cathay Pacific' },
-    { src: '/images/airlines/malaysia-airines.png', alt: 'Malaysia Airlines' },
-    { src: '/images/airlines/bamboo-airways.png', alt: 'Bamboo Airways' },
-    { src: '/images/airlines/delta-airlines.png', alt: 'Delta Airlines' },
-    { src: '/images/airlines/korean-air.png', alt: 'Korean Air' },
-    {
-      src: '/images/airlines/philippine-airlines.png',
-      alt: 'Philippine Airlines',
-    },
-    {
-      src: '/images/airlines/singapore-airlines.png',
-      alt: 'Singapore Airlines',
-    },
-    { src: '/images/airlines/swiss.png', alt: 'Swiss Airlines' },
-    { src: '/images/airlines/turkish-airlines.png', alt: 'Turkish Airlines' },
-  ];
-
   // Social media icons
   const socialMedia = [
     { src: '/images/socials/facebook.svg', alt: 'Facebook', href: '#' },
@@ -43,45 +17,6 @@ function Footer({ domain = 'vietnam-tickets.com' }: FooterProps) {
     { src: '/images/socials/pinterest.svg', alt: 'Pinterest', href: '#' },
     { src: '/images/socials/x.svg', alt: 'X', href: '#' },
   ];
-  // Calculate widths for the animation
-  useEffect(() => {
-    if (containerRef.current) {
-      const containerWidth = containerRef.current.offsetWidth;
-      setContainerWidth(containerWidth);
-
-      // Calculate logos content width - all logos plus gaps
-      const logoElements =
-        containerRef.current.querySelectorAll('.airline-logo');
-      let totalWidth = 0;
-
-      logoElements.forEach((logo) => {
-        const element = logo as HTMLElement;
-        // Width + gap (24px equivalent to gap-6)
-        totalWidth += element.offsetWidth + 24;
-      });
-
-      setContentWidth(totalWidth);
-    }
-  }, []);
-
-  const startScrollAnimation = useCallback(() => {
-    controls.start({
-      x: -contentWidth / 2,
-      transition: {
-        duration: 60, // Slower animation (60 seconds per cycle)
-        ease: 'linear',
-        repeat: Infinity,
-        repeatType: 'loop',
-      },
-    });
-  }, [controls, contentWidth]);
-
-  // Start the animation
-  useEffect(() => {
-    if (contentWidth > 0 && containerWidth > 0) {
-      startScrollAnimation();
-    }
-  }, [containerWidth, contentWidth, startScrollAnimation]);
   return (
     <footer
       className="relative w-full bg-cover bg-center text-white"
@@ -275,37 +210,7 @@ function Footer({ domain = 'vietnam-tickets.com' }: FooterProps) {
           </div>
         </div>{' '}
         {/* Airlines Logo Carousel */}
-        <div className="overflow-hidden mb-0">
-          <motion.div
-            ref={containerRef}
-            className="flex gap-6 items-center"
-            animate={controls}
-            style={{ width: 'max-content' }}
-          >
-            {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-              <Link
-                key={index}
-                href="/chi-tiet-hang-bay"
-                className="airline-logo flex-shrink-0 flex items-center justify-center"
-                style={{ height: '40px' }}
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  height={40}
-                  width={120}
-                  style={{
-                    height: '40px',
-                    width: 'auto',
-                    objectFit: 'contain',
-                  }}
-                  className="h-[40px] w-auto"
-                  unoptimized
-                />
-              </Link>
-            ))}
-          </motion.div>
-        </div>
+        <AirlineCarousel className="mb-0" />
       </div>
       {/* Copyright Section */}
       <div className="border-t border-[#0577CA] max-w-[1260px] mx-auto">

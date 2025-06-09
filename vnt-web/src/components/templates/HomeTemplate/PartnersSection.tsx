@@ -1,14 +1,9 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { motion, useAnimationControls } from 'framer-motion';
+import AirlineCarousel from '@/components/molecules/AirlineCarousel';
 
 const PartnersSection: React.FC = () => {
-  const controls = useAnimationControls();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(0);
-  const [contentWidth, setContentWidth] = useState(0);
   // Create responsive background scaling for different device sizes
   const [backgroundStyle, setBackgroundStyle] = useState<React.CSSProperties>({
     objectFit: 'cover',
@@ -61,26 +56,6 @@ const PartnersSection: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // List of airline logos
-  const airlineLogos = [
-    { src: '/images/airlines/vietnam-airlines.png', alt: 'Vietnam Airlines' },
-    { src: '/images/airlines/cathay-pacific.png', alt: 'Cathay Pacific' },
-    { src: '/images/airlines/malaysia-airines.png', alt: 'Malaysia Airlines' },
-    { src: '/images/airlines/bamboo-airways.png', alt: 'Bamboo Airways' },
-    { src: '/images/airlines/delta-airlines.png', alt: 'Delta Airlines' },
-    { src: '/images/airlines/korean-air.png', alt: 'Korean Air' },
-    {
-      src: '/images/airlines/philippine-airlines.png',
-      alt: 'Philippine Airlines',
-    },
-    {
-      src: '/images/airlines/singapore-airlines.png',
-      alt: 'Singapore Airlines',
-    },
-    { src: '/images/airlines/swiss.png', alt: 'Swiss Airlines' },
-    { src: '/images/airlines/turkish-airlines.png', alt: 'Turkish Airlines' },
-  ];
-
   // List of news sources
   const newsSources = [
     { src: '/images/news/vnexpress.png', alt: 'VN Express' },
@@ -89,44 +64,6 @@ const PartnersSection: React.FC = () => {
     { src: '/images/news/vtv3.png', alt: 'VTV3' },
     { src: '/images/news/htv9.png', alt: 'HTV9' },
   ];
-  // List of awards with their exact dimensions
-  // Now hardcoded in the JSX for exact size control
-
-  // Calculate widths for the animation
-  useEffect(() => {
-    if (containerRef.current) {
-      const containerWidth = containerRef.current.offsetWidth;
-      setContainerWidth(containerWidth);
-
-      // Calculate logos content width - all logos plus gaps
-      const logoElements =
-        containerRef.current.querySelectorAll('.airline-logo');
-      let totalWidth = 0;
-
-      logoElements.forEach((logo) => {
-        const element = logo as HTMLElement;
-        // Width + gap (24px equivalent to gap-6)
-        totalWidth += element.offsetWidth + 24;
-      });
-
-      setContentWidth(totalWidth);
-    }
-  }, []);
-
-  // Start the animation - fixed ESLint warning by moving animation logic inside the useEffect
-  useEffect(() => {
-    if (contentWidth > 0 && containerWidth > 0) {
-      controls.start({
-        x: -contentWidth / 2,
-        transition: {
-          duration: 60, // Slower animation (60 seconds per cycle)
-          ease: 'linear',
-          repeat: Infinity,
-          repeatType: 'loop',
-        },
-      });
-    }
-  }, [containerWidth, contentWidth, controls]);
 
   return (
     <section className="w-full bg-white pb-[50px] sm:pb-[70px] md:pb-[95px] relative">
@@ -171,37 +108,11 @@ const PartnersSection: React.FC = () => {
             chắp cánh đưa bạn đến mọi địa điểm trên thế giới
           </p>
 
-          <div className="overflow-hidden">
-            <motion.div
-              ref={containerRef}
-              className="flex gap-6 items-center"
-              animate={controls}
-              style={{ width: 'max-content' }}
-            >
-              {[...airlineLogos, ...airlineLogos].map((logo, index) => (
-                <Link
-                  key={index}
-                  href="/chi-tiet-hang-bay"
-                  className="airline-logo flex-shrink-0 flex items-center justify-center"
-                  style={{ height: '40px' }}
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    height={40}
-                    width={120}
-                    style={{
-                      height: '40px',
-                      width: 'auto',
-                      objectFit: 'contain',
-                    }}
-                    className="h-[40px] w-auto"
-                    unoptimized
-                  />
-                </Link>
-              ))}
-            </motion.div>
-          </div>
+          <AirlineCarousel
+            linkHref="/chi-tiet-hang-bay"
+            autoplayDelay={2000}
+            className="text-white"
+          />
         </div>
         {/* Media Partners Section */}
         <div className="mb-10 sm:mb-12 md:mb-16">
