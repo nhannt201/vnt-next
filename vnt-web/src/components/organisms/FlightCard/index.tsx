@@ -30,7 +30,7 @@ const FlightCard: React.FC<FlightCardProps> = ({
   url = '#',
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-4 w-full min-w-[260px] h-full flex flex-col justify-between hover:shadow-xl transition-shadow duration-300 cursor-pointer mb-4">
+    <div className="bg-white rounded-2xl shadow-lg p-4 pb-6 w-full min-w-[260px] h-full flex flex-col justify-between hover:shadow-xl transition-shadow duration-300 cursor-pointer mb-4">
       <div>
         {/* Airline logo and name */}
         <div className="flex items-center mb-3">

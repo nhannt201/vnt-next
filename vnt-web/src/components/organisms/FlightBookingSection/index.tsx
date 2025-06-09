@@ -1,7 +1,9 @@
 import HorizontalDesktop from '@/components/form/BookingForm/HorizontalDesktop';
 import BookingFormMobile from '@/components/form/BookingForm/Mobile';
 import RecentSearchSection from './RecentSearchSection';
-import PromotionsSection from './PromotionsSection';
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
+const PromotionsSection = dynamic(() => import('./PromotionsSection'));
 
 function FlightBookingSection() {
   return (
@@ -19,9 +21,12 @@ function FlightBookingSection() {
         />
       </div>
       {/* Partner Airlines Section with gradient background */}
+
       <RecentSearchSection />
 
-      <PromotionsSection />
+      <Suspense fallback={null}>
+        <PromotionsSection />
+      </Suspense>
     </>
   );
 }

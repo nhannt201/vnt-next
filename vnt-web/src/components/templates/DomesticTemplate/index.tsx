@@ -1,22 +1,37 @@
-import ExploreMoreSection from './ExploreMoreSection';
-import PopularRoutesSection from './PopularRoutesSection';
-import LatestRoutesSection from '@/components/organisms/LatestRoutesSection';
+import dynamic from 'next/dynamic';
 import FlightBookingSection from '@/components/organisms/FlightBookingSection';
-import PopularDestinationsSection from '@/components/organisms/PopularDestinationsSection';
+import { Suspense } from 'react';
+
+const PopularRoutesSection = dynamic(() => import('./PopularRoutesSection'));
+
+const ExploreMoreSection = dynamic(() => import('./ExploreMoreSection'));
+const PopularDestinationsSection = dynamic(
+  () => import('@/components/organisms/PopularDestinationsSection')
+);
+const LatestRoutesSection = dynamic(
+  () => import('@/components/organisms/LatestRoutesSection')
+);
 
 function DomesticTemplate() {
   return (
     <>
       <FlightBookingSection />
 
-      {/* Explore More Flights Section */}
-      <ExploreMoreSection />
-      {/* Popular Flight Routes Section */}
-      <PopularRoutesSection />
-      {/* Popular Destinations Section */}
-      <PopularDestinationsSection />
-      {/* Latest Routes Section */}
-      <LatestRoutesSection />
+      <Suspense fallback={null}>
+        <ExploreMoreSection />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PopularRoutesSection />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PopularDestinationsSection />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <LatestRoutesSection />
+      </Suspense>
     </>
   );
 }
