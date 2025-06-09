@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 // Define interfaces for our component
@@ -32,12 +33,13 @@ type ScreenSize = 'mobile' | 'tablet' | 'desktop';
 // If not, you can use standard media queries in a CSS file
 
 const DestinationSection = () => {
+  const router = useRouter();
+
   // State for selected continent and country
   const [activeContinent, setActiveContinent] = useState('asia');
   const [activeCountry, setActiveCountry] = useState('south-korea');
   const [screenSize, setScreenSize] = useState<ScreenSize>('desktop');
   const [itemsToDisplay, setItemsToDisplay] = useState(4);
-  const [showAllItems, setShowAllItems] = useState(false);
   // Check screen size and set appropriate values
   useEffect(() => {
     const checkScreenSize = () => {
@@ -389,6 +391,25 @@ const DestinationSection = () => {
     }
   };
 
+  // Function to format current date as DDMMYYYY
+  const getCurrentDateFormatted = () => {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = String(now.getFullYear());
+    return `${day}${month}${year}`;
+  };
+
+  // Function to handle "Xem thêm chuyến bay" button click
+  const handleViewMoreFlights = () => {
+    const currentDate = getCurrentDateFormatted();
+    // HAN = Noi Bai (Hanoi), ICN = Incheon (Seoul)
+    const dtcr = `HANICN${currentDate}-ICNHAN${currentDate}`;
+    const dtcp = '100';
+
+    router.push(`/danh-sach-chuyen-bay?dtcr=${dtcr}&dtcp=${dtcp}`);
+  };
+
   // Get countries for the current active continent
   const countries = countriesByContinent[activeContinent] || [];
 
@@ -493,113 +514,111 @@ const DestinationSection = () => {
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[20px]"
         style={{ width: '100%' }}
       >
-        {destinationImages
-          .slice(0, showAllItems ? destinationImages.length : itemsToDisplay)
-          .map((image, index) => (
+        {destinationImages.slice(0, itemsToDisplay).map((image, index) => (
+          <div
+            key={image.id}
+            className="relative group"
+            style={{ width: '100%', minWidth: '0', maxWidth: '100%' }}
+          >
+            {/* Destination Image */}
             <div
-              key={image.id}
-              className="relative group"
-              style={{ width: '100%', minWidth: '0', maxWidth: '100%' }}
+              className="w-full h-[320px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden"
+              style={{ maxWidth: '100%', minWidth: '0' }}
             >
-              {/* Destination Image */}
+              <Image
+                src={image.image}
+                alt={activeCountryName}
+                width={300}
+                height={400}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                style={{ width: '100%', height: '100%' }}
+              />
+              {/* Country Tag */}{' '}
               <div
-                className="w-full h-[320px] sm:h-[350px] md:h-[400px] relative rounded-lg overflow-hidden"
-                style={{ maxWidth: '100%', minWidth: '0' }}
+                className="absolute top-[10px] left-[10px] sm:top-[15px] sm:left-[15px] bg-white rounded-[5px] py-[3px] sm:py-[5px] px-[8px] sm:px-[10px] flex items-center justify-center text-xs sm:text-base"
+                style={{
+                  minWidth: 'min-content',
+                  height: 'auto',
+                  fontWeight: 500,
+                  lineHeight: '140%',
+                  letterSpacing: '0%',
+                  color: 'black',
+                }}
               >
-                <Image
-                  src={image.image}
-                  alt={activeCountryName}
-                  width={300}
-                  height={400}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  style={{ width: '100%', height: '100%' }}
-                />
-                {/* Country Tag */}{' '}
+                {activeCountryName}
+              </div>
+              {/* Flight Info Overlay (always visible on mobile/tablet, visible on hover for desktop) */}
+              <div
+                className={`absolute inset-0 ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-2 xs:p-3 sm:p-4 md:p-5`}
+                style={{ width: '100%', height: '100%' }}
+              >
                 <div
-                  className="absolute top-[10px] left-[10px] sm:top-[15px] sm:left-[15px] bg-white rounded-[5px] py-[3px] sm:py-[5px] px-[8px] sm:px-[10px] flex items-center justify-center text-xs sm:text-base"
-                  style={{
-                    minWidth: 'min-content',
-                    height: 'auto',
-                    fontWeight: 500,
-                    lineHeight: '140%',
-                    letterSpacing: '0%',
-                    color: 'black',
-                  }}
-                >
-                  {activeCountryName}
-                </div>
-                {/* Flight Info Overlay (always visible on mobile/tablet, visible on hover for desktop) */}
-                <div
-                  className={`absolute inset-0 ${screenSize === 'desktop' ? 'lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-100'} transition-opacity duration-300 flex flex-col justify-end p-2 xs:p-3 sm:p-4 md:p-5`}
-                  style={{ width: '100%', height: '100%' }}
+                  className="rounded-lg p-2 xs:p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)] backdrop-blur-xs will-change-backdrop w-full overflow-hidden"
+                  style={{ maxWidth: '100%', minWidth: '0' }}
                 >
                   <div
-                    className="rounded-lg p-2 xs:p-3 sm:p-4 bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.095)_100%)] backdrop-blur-xs will-change-backdrop w-full overflow-hidden"
-                    style={{ maxWidth: '100%', minWidth: '0' }}
+                    className="text-black mb-1 text-[8px] xs:text-[9px] sm:text-xs md:text-sm leading-tight"
+                    style={{
+                      fontFamily: 'Roboto',
+                      fontWeight: 500,
+                    }}
                   >
+                    Chuyến bay từ Hà Nội
+                  </div>
+                  <div className="flex items-center mb-1 xs:mb-2 min-w-0 w-full">
+                    <div className="w-3 h-3 xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 mr-1 flex-shrink-0">
+                      <Image
+                        src="/images/common/plane-hoz.svg"
+                        alt="Plane"
+                        width={24}
+                        height={24}
+                        className="text-black w-full h-full"
+                        style={{ width: '100%', height: '100%' }}
+                      />
+                    </div>
                     <div
-                      className="text-black mb-1 text-[8px] xs:text-[9px] sm:text-xs md:text-sm leading-tight"
+                      className="text-black truncate text-[8px] xs:text-[9px] sm:text-xs md:text-sm lg:text-base min-w-0 flex-1"
                       style={{
+                        fontFamily: 'Roboto',
+                        fontWeight: 700,
+                        lineHeight: '1.1',
+                      }}
+                    >
+                      {destinationCities[activeCountryName] || 'Thành phố'},{' '}
+                      {activeCountryName}
+                    </div>
+                  </div>
+                  <div className="text-gray-700 text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs mb-1 xs:mb-2 leading-tight">
+                    Chỉ từ:
+                  </div>
+                  <div className="text-black font-bold text-[10px] xs:text-[12px] sm:text-sm md:text-base lg:text-lg mb-2 xs:mb-3 leading-tight">
+                    {flightInfos[index].price}
+                  </div>
+                  <div className="flex justify-center w-full px-1 xs:px-2">
+                    <button
+                      className="cursor-pointer bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs lg:text-sm px-2 xs:px-3 sm:px-4 py-1.5 xs:py-2 rounded-lg xs:rounded-xl w-full"
+                      style={{
+                        minHeight: '20px',
                         fontFamily: 'Roboto',
                         fontWeight: 500,
                       }}
                     >
-                      Chuyến bay từ Hà Nội
-                    </div>
-                    <div className="flex items-center mb-1 xs:mb-2 min-w-0 w-full">
-                      <div className="w-3 h-3 xs:w-4 xs:h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 mr-1 flex-shrink-0">
-                        <Image
-                          src="/images/common/plane-hoz.svg"
-                          alt="Plane"
-                          width={24}
-                          height={24}
-                          className="text-black w-full h-full"
-                          style={{ width: '100%', height: '100%' }}
-                        />
-                      </div>
-                      <div
-                        className="text-black truncate text-[8px] xs:text-[9px] sm:text-xs md:text-sm lg:text-base min-w-0 flex-1"
-                        style={{
-                          fontFamily: 'Roboto',
-                          fontWeight: 700,
-                          lineHeight: '1.1',
-                        }}
-                      >
-                        {destinationCities[activeCountryName] || 'Thành phố'},{' '}
-                        {activeCountryName}
-                      </div>
-                    </div>
-                    <div className="text-gray-700 text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs mb-1 xs:mb-2 leading-tight">
-                      Chỉ từ:
-                    </div>
-                    <div className="text-black font-bold text-[10px] xs:text-[12px] sm:text-sm md:text-base lg:text-lg mb-2 xs:mb-3 leading-tight">
-                      {flightInfos[index].price}
-                    </div>
-                    <div className="flex justify-center w-full px-1 xs:px-2">
-                      <button
-                        className="cursor-pointer bg-white text-black hover:bg-gray-100 transition-colors border border-gray-200 shadow-sm text-[8px] xs:text-[9px] sm:text-[11px] md:text-xs lg:text-sm px-2 xs:px-3 sm:px-4 py-1.5 xs:py-2 rounded-lg xs:rounded-xl w-full"
-                        style={{
-                          minHeight: '20px',
-                          fontFamily: 'Roboto',
-                          fontWeight: 500,
-                        }}
-                      >
-                        Đặt vé ngay
-                      </button>
-                    </div>
+                      Đặt vé ngay
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
+          </div>
+        ))}
       </div>{' '}
       {/* View More Button */}
       <div className="flex justify-center mt-[20px] sm:mt-[30px]">
         <button
-          onClick={() => setShowAllItems(!showAllItems)}
+          onClick={handleViewMoreFlights}
           className="text-[#1D4DE1] font-medium hover:underline text-sm sm:text-base"
         >
-          {showAllItems ? 'Thu gọn' : 'Xem thêm chuyến bay'}
+          Xem thêm chuyến bay
         </button>
       </div>
     </div>
