@@ -36,6 +36,18 @@
       "target": "api::province.province",
       "inversedBy": "airports"
     },
+    "departure_flights": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::flight-ticket.flight-ticket",
+      "mappedBy": "departure_airport"
+    },
+    "arrival_flights": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::flight-ticket.flight-ticket",
+      "mappedBy": "arrival_airport"
+    },
     "is_active": {
       "type": "boolean",
       "required": true,

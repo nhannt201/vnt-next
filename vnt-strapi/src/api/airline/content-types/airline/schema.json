@@ -59,6 +59,12 @@
       "type": "media",
       "multiple": true,
       "allowedTypes": ["images", "files"]
+    },
+    "flight_tickets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::flight-ticket.flight-ticket",
+      "mappedBy": "airline"
     }
   }
 }

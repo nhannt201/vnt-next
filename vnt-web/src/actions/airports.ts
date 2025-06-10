@@ -43,22 +43,21 @@ export async function getAirports(
     // Add province filter
     if (params?.province) {
       filters.province = { $eq: params.province };
-    }
-
-    // Add active status filter
+    } // Add active status filter
     if (params?.isActive) {
-      const isActiveFlag = params.isActive === 'active';
+      const isActiveFlag = params.isActive === 'true';
       filters.is_active = { $eq: isActiveFlag };
     }
-
     const response = await airports.find({
       sort: ['name:asc'],
       populate: {
-        country: {
-          fields: ['documentId', 'name', 'code'],
-        },
         province: {
           fields: ['documentId', 'name'],
+          populate: {
+            country: {
+              fields: ['documentId', 'name', 'code'],
+            },
+          },
         },
         images: {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],
@@ -84,11 +83,13 @@ export async function getAirport(documentId: string): Promise<AirportResponse> {
     const airports = strapiClient.collection('airports');
     const response = await airports.findOne(documentId, {
       populate: {
-        country: {
-          fields: ['documentId', 'name', 'code'],
-        },
         province: {
           fields: ['documentId', 'name'],
+          populate: {
+            country: {
+              fields: ['documentId', 'name', 'code'],
+            },
+          },
         },
         images: {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],

@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "flight_tickets",
+  "info": {
+    "singularName": "flight-ticket",
+    "pluralName": "flight-tickets",
+    "displayName": "Flight Ticket"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "departure_airport": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::airport.airport",
+      "inversedBy": "departure_flights",
+      "required": true
+    },
+    "arrival_airport": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::airport.airport",
+      "inversedBy": "arrival_flights",
+      "required": true
+    },
+    "airline": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::airline.airline",
+      "inversedBy": "flight_tickets",
+      "required": true
+    },
+    "price": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "VND",
+      "maxLength": 3
+    },
+    "flight_type": {
+      "type": "enumeration",
+      "enum": ["round-trip", "one-way", "multi-city"],
+      "required": true,
+      "default": "round-trip"
+    },
+    "seat_class": {
+      "type": "enumeration",
+      "enum": ["all", "economy", "premium-economy", "business", "first"],
+      "required": true,
+      "default": "economy"
+    },
+    "departure_date": {
+      "type": "date",
+      "required": true
+    },
+    "return_date": {
+      "type": "date"
+    },
+    "description": {
+      "type": "text"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "is_active": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    }
+  }
+}

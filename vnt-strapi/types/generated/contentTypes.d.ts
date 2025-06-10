@@ -401,6 +401,10 @@ export interface ApiAirlineAirline extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
+    flight_tickets: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::flight-ticket.flight-ticket'
+    >;
     images: Schema.Attribute.Media<'images' | 'files', true>;
     is_active: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
@@ -442,6 +446,10 @@ export interface ApiAirportAirport extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    arrival_flights: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::flight-ticket.flight-ticket'
+    >;
     code: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -453,6 +461,10 @@ export interface ApiAirportAirport extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    departure_flights: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::flight-ticket.flight-ticket'
+    >;
     description: Schema.Attribute.Text;
     images: Schema.Attribute.Media<'images' | 'files', true>;
     is_active: Schema.Attribute.Boolean &
@@ -530,6 +542,76 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
       }>;
     provinces: Schema.Attribute.Relation<'oneToMany', 'api::province.province'>;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiFlightTicketFlightTicket
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'flight_tickets';
+  info: {
+    displayName: 'Flight Ticket';
+    pluralName: 'flight-tickets';
+    singularName: 'flight-ticket';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    airline: Schema.Attribute.Relation<'manyToOne', 'api::airline.airline'> &
+      Schema.Attribute.Required;
+    arrival_airport: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::airport.airport'
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    currency: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+      }> &
+      Schema.Attribute.DefaultTo<'VND'>;
+    departure_airport: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::airport.airport'
+    > &
+      Schema.Attribute.Required;
+    departure_date: Schema.Attribute.Date & Schema.Attribute.Required;
+    description: Schema.Attribute.Text;
+    flight_type: Schema.Attribute.Enumeration<
+      ['round-trip', 'one-way', 'multi-city']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'round-trip'>;
+    is_active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::flight-ticket.flight-ticket'
+    > &
+      Schema.Attribute.Private;
+    price: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    publishedAt: Schema.Attribute.DateTime;
+    return_date: Schema.Attribute.Date;
+    seat_class: Schema.Attribute.Enumeration<
+      ['all', 'economy', 'premium-economy', 'business', 'first']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'economy'>;
+    thumbnail: Schema.Attribute.Media<'images'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1131,6 +1213,7 @@ declare module '@strapi/strapi' {
       'api::airline.airline': ApiAirlineAirline;
       'api::airport.airport': ApiAirportAirport;
       'api::country.country': ApiCountryCountry;
+      'api::flight-ticket.flight-ticket': ApiFlightTicketFlightTicket;
       'api::media-virtual-folder.media-virtual-folder': ApiMediaVirtualFolderMediaVirtualFolder;
       'api::province.province': ApiProvinceProvince;
       'plugin::content-releases.release': PluginContentReleasesRelease;

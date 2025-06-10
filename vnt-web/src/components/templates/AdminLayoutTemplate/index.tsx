@@ -17,6 +17,7 @@ const navigation = [
   { name: 'Tỉnh/Thành phố', href: '/admin/provinces', icon: '🏙️' },
   { name: 'Sân bay', href: '/admin/airports', icon: '🛬' },
   { name: 'Hãng bay', href: '/admin/airlines', icon: '✈️' },
+  { name: 'Vé máy bay', href: '/admin/flight-tickets', icon: '🎫' },
   { name: 'Quản lý Media', href: '/admin/media', icon: '📁' },
   { name: 'Cài đặt', href: '/admin/settings', icon: '⚙️' },
 ];
