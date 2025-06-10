@@ -127,7 +127,6 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
 
       if (initialData) {
         // EDIT MODE: Load existing data
-        console.log('Loading initial data for edit:', initialData);
 
         // Set form data
         setFormData({
@@ -144,10 +143,6 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
           isActive: initialData.isActive ?? true,
         }); // Set thumbnail
         if (initialData.thumbnail) {
-          console.log(
-            'Setting thumbnail from initial data:',
-            initialData.thumbnail
-          );
           setSelectedThumbnail({
             file: initialData.thumbnail,
             imageUrl: initialData.thumbnail.url,
@@ -159,22 +154,15 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
           const depAirport = airports.find(
             (a) => a.id === initialData.departureAirport.id
           );
-          console.log('Departure airport found:', depAirport);
 
           if (depAirport?.countryName) {
             const depCountry = countries.find(
               (c) => c.name === depAirport.countryName
             );
-            console.log('Departure country found:', depCountry);
 
             if (depCountry) {
               setDepartureContinent(depCountry.continent as ContinentEnum);
               setDepartureCountry(depCountry.id);
-              console.log(
-                'Set departure continent/country:',
-                depCountry.continent,
-                depCountry.id
-              );
             }
           }
         }
@@ -184,22 +172,15 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
           const arrAirport = airports.find(
             (a) => a.id === initialData.arrivalAirport.id
           );
-          console.log('Arrival airport found:', arrAirport);
 
           if (arrAirport?.countryName) {
             const arrCountry = countries.find(
               (c) => c.name === arrAirport.countryName
             );
-            console.log('Arrival country found:', arrCountry);
 
             if (arrCountry) {
               setArrivalContinent(arrCountry.continent as ContinentEnum);
               setArrivalCountry(arrCountry.id);
-              console.log(
-                'Set arrival continent/country:',
-                arrCountry.continent,
-                arrCountry.id
-              );
             }
           }
         }
@@ -340,12 +321,10 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
         isActive: formData.isActive,
       };
 
-      console.log('Submitting flight ticket data:', submitData);
       await onSubmit(submitData);
       onClose();
     } catch (error) {
       // Error handling is done in parent component
-      console.error('Error submitting form:', error);
     }
   };
 

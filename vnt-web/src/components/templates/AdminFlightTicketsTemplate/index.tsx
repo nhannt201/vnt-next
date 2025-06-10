@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
-import { debounce } from 'lodash';
+import debounce from 'lodash/debounce';
 import FlightTicketsTable from './FlightTicketsTable';
 import FlightTicketFormModal from './FlightTicketFormModal';
 import FlightTicketDeleteModal from './FlightTicketDeleteModal';
@@ -316,7 +316,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         selectedCountry
       );
     } catch (error) {
-      console.error('Error loading page:', error);
       toast.error('Lỗi khi tải dữ liệu');
     } finally {
       setIsLoading(false);
@@ -345,17 +344,9 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
     );
 
     if (originalFlightTicket) {
-      console.log(
-        'Found original flight ticket for edit:',
-        originalFlightTicket
-      );
       setSelectedFlightTicket(originalFlightTicket);
       setIsEditModalOpen(true);
     } else {
-      console.error(
-        'Could not find original flight ticket with ID:',
-        flightTicketTableData.id
-      );
       toast.error('Lỗi: Không thể tìm thấy thông tin vé máy bay');
     }
   };
@@ -387,10 +378,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setSelectedFlightTicket(originalFlightTicket);
       setIsDeleteModalOpen(true);
     } else {
-      console.error(
-        'Could not find original flight ticket with ID:',
-        flightTicketTableData.id
-      );
       toast.error('Lỗi: Không thể tìm thấy thông tin vé máy bay');
     }
   };
@@ -405,7 +392,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setSelectedFlightTicket(null);
       toast.success('Xóa vé máy bay thành công');
     } catch (error) {
-      console.error('Error deleting flight ticket:', error);
       toast.error('Lỗi khi xóa vé máy bay');
     } finally {
       setIsLoading(false);
@@ -450,7 +436,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
                 }
               }}
               options={continentOptions}
-              placeholder="Châu lục"
             />
           </div>
           {/* Country */}
@@ -459,7 +444,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
               options={countryOptions}
-              placeholder="Quốc gia"
             />
           </div>
           {/* Status */}
@@ -468,7 +452,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               options={statusOptions}
-              placeholder="Trạng thái"
             />
           </div>
         </div>
@@ -481,7 +464,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedDepartureAirport}
               onChange={(e) => setSelectedDepartureAirport(e.target.value)}
               options={airportOptions}
-              placeholder="Điểm đi"
             />
           </div>
           {/* Arrival Airport */}
@@ -490,7 +472,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedArrivalAirport}
               onChange={(e) => setSelectedArrivalAirport(e.target.value)}
               options={airportOptions}
-              placeholder="Điểm đến"
             />
           </div>
           {/* Airline */}
@@ -499,7 +480,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedAirline}
               onChange={(e) => setSelectedAirline(e.target.value)}
               options={airlineOptions}
-              placeholder="Hãng bay"
             />
           </div>
           {/* Flight Type */}
@@ -508,7 +488,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedFlightType}
               onChange={(e) => setSelectedFlightType(e.target.value)}
               options={flightTypeOptions}
-              placeholder="Loại vé"
             />
           </div>
           {/* Seat Class */}
@@ -517,7 +496,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               value={selectedSeatClass}
               onChange={(e) => setSelectedSeatClass(e.target.value)}
               options={seatClassOptions}
-              placeholder="Hạng ghế"
             />
           </div>
         </div>
