@@ -17,8 +17,7 @@ import {
 } from '@/types/airlineTemplate';
 import { ContinentEnum } from '@/types/airline';
 import { MediaFile } from '@/types/media';
-import { CONTINENTS, ContinentValue } from '@/constants/continents';
-import { getCountriesByContinent } from '@/utils/countryHelpers';
+import { CONTINENTS } from '@/constants/continents';
 
 interface AirlineFormModalProps {
   isOpen: boolean;
@@ -30,7 +29,7 @@ interface AirlineFormModalProps {
     id: string;
     name: string;
     code: string;
-    continent: string;
+    continent?: string;
   }>;
 }
 
@@ -56,7 +55,6 @@ const AirlineFormModal: React.FC<AirlineFormModalProps> = ({
   const [isLogoModalOpen, setIsLogoModalOpen] = useState(false);
   const [isImagesModalOpen, setIsImagesModalOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
   useEffect(() => {
     if (isOpen) {
       if (airline) {
@@ -84,7 +82,7 @@ const AirlineFormModal: React.FC<AirlineFormModalProps> = ({
       }
       setErrors({});
     }
-  }, [airline, isOpen]);
+  }, [airline, isOpen, countries]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -170,17 +168,12 @@ const AirlineFormModal: React.FC<AirlineFormModalProps> = ({
       value: continent.value,
       label: continent.label,
     })),
-  ];
-
-  // Filter countries by selected continent
+  ]; // Filter countries by selected continent
   const filteredCountries = formData.continent
-    ? countries.filter((country) => {
-        const continentCountries = getCountriesByContinent(
-          countries,
-          formData.continent as ContinentValue
-        );
-        return continentCountries.includes(country.name);
-      })
+    ? countries.filter(
+        (country) =>
+          country.continent && country.continent === formData.continent
+      )
     : countries;
 
   const countryOptions = [
