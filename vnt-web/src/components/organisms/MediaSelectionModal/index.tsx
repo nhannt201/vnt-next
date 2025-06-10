@@ -34,6 +34,9 @@ export interface MediaSelectionResult {
   size?: 'thumbnail' | 'small' | 'medium' | 'large' | 'original';
   alt?: string;
   caption?: string;
+  // For insertion mode
+  formattedMarkup?: string;
+  imageUrl?: string;
 }
 
 interface MediaSelectionModalProps {
@@ -45,6 +48,7 @@ interface MediaSelectionModalProps {
   allowUpload?: boolean;
   allowSizeSelection?: boolean;
   multiple?: boolean;
+  mode?: 'selection' | 'insertion'; // New prop for mode
 }
 
 const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
@@ -56,6 +60,7 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
   allowUpload = true,
   allowSizeSelection = true,
   multiple = false,
+  mode = 'selection', // Default to selection mode
 }) => {
   const [folders, setFolders] = useState<VirtualFolder[]>([]);
   const [currentFolder, setCurrentFolder] = useState<string | null>(null);
@@ -192,7 +197,21 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       setSelectedFile(file);
       setFileAlt(file.alternativeText || generateAltText(file.name));
       setFileCaption(file.caption || '');
-      setShowDetails(true);
+
+      // For selection mode, don't show details panel - just select immediately
+      if (mode === 'selection') {
+        const result: MediaSelectionResult = {
+          file,
+          size: 'thumbnail', // Default to thumbnail for selection mode
+          alt: file.alternativeText,
+          caption: file.caption,
+        };
+        onSelect(result);
+        onClose();
+      } else {
+        // For insertion mode, show details panel
+        setShowDetails(true);
+      }
     }
   };
   const handleUpload = async (files: FileList) => {
@@ -226,25 +245,42 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
       setUploadProgress(null);
     }
   };
-
   const handleConfirmSelection = () => {
     if (multiple && selectedFiles.length > 0) {
       // Handle multiple selection (for future extension)
       selectedFiles.forEach((file) => {
-        onSelect({
+        const result: MediaSelectionResult = {
           file,
           size: selectedSize,
           alt: file.alternativeText,
           caption: file.caption,
-        });
+        };
+
+        if (mode === 'insertion') {
+          // Add insertion-specific data
+          const imageUrl = getImageUrl(file, selectedSize);
+          result.imageUrl = imageUrl;
+          result.formattedMarkup = `<img src="${imageUrl}" alt="${file.alternativeText || ''}" ${file.caption ? `title="${file.caption}"` : ''} />`;
+        }
+
+        onSelect(result);
       });
     } else if (selectedFile) {
-      onSelect({
+      const result: MediaSelectionResult = {
         file: selectedFile,
         size: selectedSize,
         alt: fileAlt,
         caption: fileCaption,
-      });
+      };
+
+      if (mode === 'insertion') {
+        // Add insertion-specific data
+        const imageUrl = getImageUrl(selectedFile, selectedSize);
+        result.imageUrl = imageUrl;
+        result.formattedMarkup = `<img src="${imageUrl}" alt="${fileAlt || ''}" ${fileCaption ? `title="${fileCaption}"` : ''} />`;
+      }
+
+      onSelect(result);
     }
     onClose();
   };
@@ -410,7 +446,6 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                         </p>
                       </div>
                     </div>
-
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
                         Alt text
@@ -421,7 +456,6 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                         placeholder="Mô tả ảnh..."
                       />
                     </div>
-
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
                         Caption
@@ -431,14 +465,14 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                         onChange={(e) => setFileCaption(e.target.value)}
                         placeholder="Chú thích..."
                       />
-                    </div>
-
+                    </div>{' '}
                     {allowSizeSelection &&
-                      selectedFile.mime?.startsWith('image') && (
+                      selectedFile.mime?.startsWith('image') &&
+                      mode === 'insertion' && (
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">
                             Kích thước ảnh
-                          </label>{' '}
+                          </label>
                           <div className="space-y-2">
                             {getAvailableSizes(selectedFile).map((size) => (
                               <label key={size} className="flex items-center">
@@ -487,15 +521,15 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                           </div>
                         </div>
                       )}
-
                     <div className="pt-4 border-t border-gray-200">
+                      {' '}
                       <Button
                         variant="primary"
                         onClick={handleConfirmSelection}
                         className="w-full"
                         leftIcon={<Check className="w-4 h-4" />}
                       >
-                        Chọn Media
+                        {mode === 'insertion' ? 'Chèn Media' : 'Chọn Media'}
                       </Button>
                     </div>
                   </div>
@@ -521,7 +555,11 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                     {mediaFiles.map((file) => (
                       <div
                         key={file.id}
-                        className={`relative group cursor-pointer border-2 border-transparent rounded-lg overflow-hidden hover:border-blue-300 ${
+                        className={`relative group cursor-pointer border-2 border-transparent rounded-lg overflow-hidden transition-all duration-200 ${
+                          mode === 'selection'
+                            ? 'hover:border-green-400 hover:shadow-lg hover:scale-105'
+                            : 'hover:border-blue-300'
+                        } ${
                           multiple &&
                           selectedFiles.some((f) => f.id === file.id)
                             ? 'border-blue-500'
@@ -549,26 +587,53 @@ const MediaSelectionModal: React.FC<MediaSelectionModalProps> = ({
                           ) : (
                             <FileText className="w-8 h-8 text-gray-400" />
                           )}
-                        </div>
-
+                        </div>{' '}
                         {/* Overlay */}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-all duration-200 flex items-center justify-center">
+                        <div
+                          className={`absolute inset-0 transition-all duration-200 flex items-center justify-center ${
+                            mode === 'selection'
+                              ? 'bg-black/0 group-hover:bg-green-500/80'
+                              : 'bg-black/0 group-hover:bg-black/60'
+                          }`}
+                        >
                           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                            <Info className="w-6 h-6 text-white" />
+                            {mode === 'selection' ? (
+                              <div className="flex flex-col items-center gap-2">
+                                <Check className="w-8 h-8 text-white" />
+                                <span className="text-white text-sm font-medium">
+                                  Chọn
+                                </span>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center gap-2">
+                                <Info className="w-6 h-6 text-white" />
+                                <span className="text-white text-xs">
+                                  Chi tiết
+                                </span>
+                              </div>
+                            )}
                           </div>
                         </div>
-
                         {/* Selection indicator */}
                         {multiple &&
                           selectedFiles.some((f) => f.id === file.id) && (
                             <div className="absolute top-2 right-2 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
                               <Check className="w-4 h-4 text-white" />
                             </div>
-                          )}
-
-                        <div className="p-2">
+                          )}{' '}
+                        <div
+                          className={`p-2 transition-colors duration-200 ${
+                            mode === 'selection'
+                              ? 'group-hover:bg-green-50'
+                              : ''
+                          }`}
+                        >
                           <p
-                            className="text-xs text-gray-600 truncate"
+                            className={`text-xs truncate transition-colors duration-200 ${
+                              mode === 'selection'
+                                ? 'text-gray-600 group-hover:text-green-700 group-hover:font-medium'
+                                : 'text-gray-600'
+                            }`}
                             title={file.name}
                           >
                             {file.name}

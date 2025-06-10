@@ -24,6 +24,7 @@ const MediaInsertButton: React.FC<MediaInsertButtonProps> = ({
 }) => {
   const mediaSelection = useMediaSelection({
     mediaType,
+    mode: 'insertion', // Use insertion mode for content insertion
     allowSizeSelection: mediaType === 'image',
     allowUpload: true,
   });
@@ -80,21 +81,24 @@ const MediaInsertButton: React.FC<MediaInsertButtonProps> = ({
  */
 const RichTextToolbar: React.FC = () => {
   const [content, setContent] = useState('');
-
   const insertMedia = (result: MediaSelectionResult) => {
-    let mediaHtml = '';
+    // Use the pre-formatted markup if available (insertion mode)
+    let mediaHtml = result.formattedMarkup || '';
 
-    if (result.file.mime?.startsWith('image')) {
-      const imageUrl =
-        result.size &&
-        result.size !== 'original' &&
-        result.file.formats?.[result.size]?.url
-          ? result.file.formats[result.size]?.url
-          : result.file.url;
+    // Fallback for compatibility
+    if (!mediaHtml) {
+      if (result.file.mime?.startsWith('image')) {
+        const imageUrl =
+          result.size &&
+          result.size !== 'original' &&
+          result.file.formats?.[result.size]?.url
+            ? result.file.formats[result.size]?.url
+            : result.file.url;
 
-      mediaHtml = `<img src="${imageUrl}" alt="${result.alt || ''}" ${result.caption ? `title="${result.caption}"` : ''} />`;
-    } else if (result.file.mime?.startsWith('video')) {
-      mediaHtml = `<video src="${result.file.url}" controls ${result.caption ? `title="${result.caption}"` : ''}></video>`;
+        mediaHtml = `<img src="${imageUrl}" alt="${result.alt || ''}" ${result.caption ? `title="${result.caption}"` : ''} />`;
+      } else if (result.file.mime?.startsWith('video')) {
+        mediaHtml = `<video src="${result.file.url}" controls ${result.caption ? `title="${result.caption}"` : ''}></video>`;
+      }
     }
 
     setContent((prev) => prev + '\n' + mediaHtml);

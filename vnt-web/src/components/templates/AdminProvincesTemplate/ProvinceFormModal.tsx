@@ -271,14 +271,16 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
             {province ? 'Cập nhật' : 'Thêm mới'}
           </Button>{' '}
         </div>
-      </form>
-
+      </form>{' '}
       <MediaSelectionModal
         isOpen={isMediaModalOpen}
         onClose={() => setIsMediaModalOpen(false)}
         onSelect={handleMediaSelect}
         title="Chọn hình ảnh cho tỉnh/thành phố"
         multiple={false}
+        mode="selection"
+        allowSizeSelection={false}
+        mediaType="image"
       />
     </Modal>
   );

@@ -6,6 +6,7 @@ interface UseMediaSelectionOptions {
   allowUpload?: boolean;
   allowSizeSelection?: boolean;
   multiple?: boolean;
+  mode?: 'selection' | 'insertion';
 }
 
 export const useMediaSelection = (options: UseMediaSelectionOptions = {}) => {

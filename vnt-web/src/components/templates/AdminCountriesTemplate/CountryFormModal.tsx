@@ -242,8 +242,7 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
             {country ? 'Cập nhật' : 'Thêm mới'}
           </Button>{' '}
         </div>
-      </form>
-
+      </form>{' '}
       <MediaSelectionModal
         isOpen={isMediaModalOpen}
         onClose={() => setIsMediaModalOpen(false)}
@@ -251,6 +250,8 @@ const CountryFormModal: React.FC<CountryFormModalProps> = ({
         mediaType="image"
         title="Chọn hình ảnh cho quốc gia"
         multiple={false}
+        mode="selection"
+        allowSizeSelection={false}
       />
     </Modal>
   );

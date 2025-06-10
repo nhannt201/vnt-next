@@ -5,12 +5,21 @@ import Button from '@/components/atoms/Button';
 import { Image, Video, FileText } from 'lucide-react';
 
 /**
- * Example component showing how to use MediaSelectionModal
+ * Example component showing how to use MediaSelectionModal with different modes
  */
 const MediaSelectionExample: React.FC = () => {
-  // Hook for image selection
+  // Hook for image selection mode (for forms, galleries, thumbnails)
   const imageSelection = useMediaSelection({
     mediaType: 'image',
+    mode: 'selection',
+    allowSizeSelection: false,
+    allowUpload: true,
+  });
+
+  // Hook for image insertion mode (for rich text editors)
+  const imageInsertion = useMediaSelection({
+    mediaType: 'image',
+    mode: 'insertion',
     allowSizeSelection: true,
     allowUpload: true,
   });
@@ -18,20 +27,27 @@ const MediaSelectionExample: React.FC = () => {
   // Hook for video selection
   const videoSelection = useMediaSelection({
     mediaType: 'video',
+    mode: 'selection',
     allowUpload: true,
   });
 
   // Hook for multiple selection
   const multipleSelection = useMediaSelection({
     mediaType: 'all',
+    mode: 'selection',
     multiple: true,
     allowUpload: true,
   });
 
   const handleImageSelect = (result: MediaSelectionResult) => {
-    console.log('Selected image:', result);
+    console.log('Selected image for form:', result);
+    alert(`Đã chọn ảnh: ${result.file.name} (Mode: Selection)`);
+  };
+
+  const handleImageInsert = (result: MediaSelectionResult) => {
+    console.log('Insert image to content:', result);
     alert(
-      `Đã chọn ảnh: ${result.file.name} (Size: ${result.size}, Alt: ${result.alt})`
+      `Chèn ảnh: ${result.file.name}\nSize: ${result.size}\nMarkup: ${result.formattedMarkup}`
     );
   };
 
@@ -49,17 +65,16 @@ const MediaSelectionExample: React.FC = () => {
     <div className="p-6 space-y-4">
       <h2 className="text-2xl font-bold mb-6">
         Media Selection Modal Examples
-      </h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Image Selection */}
+      </h2>{' '}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {/* Image Selection Mode */}
         <div className="p-4 border rounded-lg">
           <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
             <Image className="w-5 h-5" />
             Chọn Ảnh
           </h3>
           <p className="text-sm text-gray-600 mb-4">
-            Cho phép chọn ảnh với các size khác nhau và chỉnh sửa thông tin.
+            Chọn ảnh để hiển thị (selection mode)
           </p>
           <Button
             variant="primary"
@@ -67,6 +82,24 @@ const MediaSelectionExample: React.FC = () => {
             leftIcon={<Image className="w-4 h-4" />}
           >
             Chọn Ảnh
+          </Button>
+        </div>
+
+        {/* Image Insertion Mode */}
+        <div className="p-4 border rounded-lg">
+          <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+            <Image className="w-5 h-5" />
+            Chèn Ảnh
+          </h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Chèn ảnh vào nội dung (insertion mode)
+          </p>
+          <Button
+            variant="secondary"
+            onClick={() => imageInsertion.openModal(handleImageInsert)}
+            leftIcon={<Image className="w-4 h-4" />}
+          >
+            Chèn Ảnh
           </Button>
         </div>
 
@@ -105,13 +138,14 @@ const MediaSelectionExample: React.FC = () => {
             Chọn Nhiều Media
           </Button>
         </div>
-      </div>
-
+      </div>{' '}
       {/* Modals */}
       <MediaSelectionModal {...imageSelection.modalProps} title="Chọn Ảnh" />
-
+      <MediaSelectionModal
+        {...imageInsertion.modalProps}
+        title="Chèn Ảnh vào Nội dung"
+      />
       <MediaSelectionModal {...videoSelection.modalProps} title="Chọn Video" />
-
       <MediaSelectionModal
         {...multipleSelection.modalProps}
         title="Chọn Media (Nhiều)"
