@@ -51,12 +51,11 @@ export async function getAirlines(
       const isActiveFlag = params.isActive === 'active';
       filters.is_active = { $eq: isActiveFlag };
     }
-
-    const response = await airlines.find({
+    const response = (await airlines.find({
       sort: ['name:asc'],
       populate: {
         country: {
-          fields: ['documentId', 'name', 'code'],
+          fields: ['documentId', 'name', 'code', 'continent'],
         },
         logo: {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],
@@ -70,7 +69,7 @@ export async function getAirlines(
         pageSize: params?.pageSize || 20,
       },
       filters,
-    });
+    })) as AirlineListResponse;
 
     return response;
   } catch (error) {
@@ -83,7 +82,7 @@ export async function getAirlines(
 export async function getAirline(documentId: string): Promise<AirlineResponse> {
   try {
     const airlines = strapiClient.collection('airlines');
-    const response = await airlines.findOne(documentId, {
+    const response = (await airlines.findOne(documentId, {
       populate: {
         country: {
           fields: ['documentId', 'name', 'code'],
@@ -95,7 +94,7 @@ export async function getAirline(documentId: string): Promise<AirlineResponse> {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],
         },
       },
-    });
+    })) as AirlineResponse;
 
     return response;
   } catch (error) {
@@ -289,7 +288,7 @@ export async function searchAirlines(
   country?: string,
   isActive?: boolean
 ): Promise<AirlineListResponse> {
-  const params: any = {
+  const params: Record<string, unknown> = {
     search: query,
     pageSize: 100,
   };

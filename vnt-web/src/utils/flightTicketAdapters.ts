@@ -78,8 +78,6 @@ export function adaptFlightTicketToTableData(
 export function adaptCreateFlightTicketDto(
   dto: CreateFlightTicketDto
 ): CreateFlightTicketData {
-  console.log('Input DTO:', dto);
-  
   const result: CreateFlightTicketData = {
     departure_airport: dto.departureAirport,
     arrival_airport: dto.arrivalAirport,
@@ -96,15 +94,15 @@ export function adaptCreateFlightTicketDto(
   if (dto.returnDate) {
     result.return_date = dto.returnDate;
   }
-  
+
   if (dto.description) {
     result.description = dto.description;
   }
-  
+
   if (dto.thumbnail) {
     result.thumbnail = dto.thumbnail;
   }
-  
+
   console.log('Adapted data:', result);
   return result;
 }

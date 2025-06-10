@@ -34,6 +34,8 @@ interface AdminFlightTicketsTemplateProps {
   initialFlightType?: string;
   initialSeatClass?: string;
   initialStatus?: string;
+  initialContinent?: string;
+  initialCountry?: string;
   airports: Array<{
     id: string;
     name: string;
@@ -45,6 +47,17 @@ interface AdminFlightTicketsTemplateProps {
     id: string;
     name: string;
     short_name: string;
+  }>;
+  countries: Array<{
+    id: string;
+    name: string;
+    code: string;
+    continent: string;
+    airlines?: Array<{
+      id: string;
+      name: string;
+      short_name: string;
+    }>;
   }>;
   onCreateFlightTicket: (data: CreateFlightTicketDto) => Promise<FlightTicket>;
   onUpdateFlightTicket: (
@@ -60,7 +73,9 @@ interface AdminFlightTicketsTemplateProps {
     airline?: string,
     flightType?: string,
     seatClass?: string,
-    status?: string
+    status?: string,
+    continent?: string,
+    country?: string
   ) => Promise<void>;
 }
 
@@ -76,8 +91,11 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
   initialFlightType = '',
   initialSeatClass = '',
   initialStatus = '',
+  initialContinent = '',
+  initialCountry = '',
   airports,
   airlines,
+  countries,
   onCreateFlightTicket,
   onUpdateFlightTicket,
   onDeleteFlightTicket,
@@ -98,6 +116,10 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
     useState(initialFlightType);
   const [selectedSeatClass, setSelectedSeatClass] = useState(initialSeatClass);
   const [selectedStatus, setSelectedStatus] = useState(initialStatus);
+  const [selectedContinent, setSelectedContinent] = useState(
+    initialContinent || ''
+  );
+  const [selectedCountry, setSelectedCountry] = useState(initialCountry);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -105,7 +127,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
     useState<FlightTicket | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
-
   // Debounced filter change handler
   const debouncedFiltersChange = useMemo(
     () =>
@@ -117,7 +138,9 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
           airline: string,
           flightType: string,
           seatClass: string,
-          status: string
+          status: string,
+          continent: string,
+          country: string
         ) => {
           setIsSearching(true);
           const params = new URLSearchParams();
@@ -130,6 +153,8 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
           if (flightType) params.set('flightType', flightType);
           if (seatClass) params.set('seatClass', seatClass);
           if (status) params.set('status', status);
+          if (continent) params.set('continent', continent);
+          if (country) params.set('country', country);
 
           router.push(`/admin/flight-tickets?${params.toString()}`);
         },
@@ -137,7 +162,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       ),
     [router]
   );
-
   // Handle filter changes
   useEffect(() => {
     debouncedFiltersChange(
@@ -147,7 +171,9 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       selectedAirline,
       selectedFlightType,
       selectedSeatClass,
-      selectedStatus
+      selectedStatus,
+      selectedContinent,
+      selectedCountry
     );
   }, [
     searchTerm,
@@ -157,6 +183,8 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
     selectedFlightType,
     selectedSeatClass,
     selectedStatus,
+    selectedContinent,
+    selectedCountry,
     debouncedFiltersChange,
   ]);
 
@@ -213,13 +241,41 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       ),
     ];
   }, []);
-
   // Status options
   const statusOptions = [
     { value: '', label: 'Tất cả trạng thái' },
     { value: 'true', label: 'Hoạt động' },
     { value: 'false', label: 'Không hoạt động' },
   ];
+
+  // Continent options
+  const continentOptions = useMemo(() => {
+    return [
+      { value: '', label: 'Tất cả châu lục' },
+      { value: 'asia', label: 'Châu Á' },
+      { value: 'europe', label: 'Châu Âu' },
+      { value: 'north-america', label: 'Bắc Mỹ' },
+      { value: 'south-america', label: 'Nam Mỹ' },
+      { value: 'africa', label: 'Châu Phi' },
+      { value: 'oceania', label: 'Châu Đại Dương' },
+    ];
+  }, []);
+
+  // Country options (filtered by continent)
+  const countryOptions = useMemo(() => {
+    const filteredCountries = selectedContinent
+      ? countries.filter((country) => country.continent === selectedContinent)
+      : countries;
+
+    return [
+      { value: '', label: 'Tất cả quốc gia' },
+      ...filteredCountries.map((country) => ({
+        value: country.id,
+        label: `${country.name} (${country.code})`,
+      })),
+    ];
+  }, [countries, selectedContinent]);
+
   // Convert flight tickets to table data
   const tableData: FlightTicketTableData[] = useMemo(() => {
     return initialFlightTickets.map((ticket) => ({
@@ -243,7 +299,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       updatedAt: ticket.updatedAt,
     }));
   }, [initialFlightTickets]);
-
   // Handle pagination
   const handlePageChange = async (page: number) => {
     setIsLoading(true);
@@ -256,7 +311,9 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         selectedAirline,
         selectedFlightType,
         selectedSeatClass,
-        selectedStatus
+        selectedStatus,
+        selectedContinent,
+        selectedCountry
       );
     } catch (error) {
       console.error('Error loading page:', error);
@@ -280,11 +337,27 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setIsLoading(false);
     }
   };
-
   // Handle edit
-  const handleEdit = (flightTicket: FlightTicket) => {
-    setSelectedFlightTicket(flightTicket);
-    setIsEditModalOpen(true);
+  const handleEdit = (flightTicketTableData: FlightTicketTableData) => {
+    // Find the original FlightTicket from initialFlightTickets using the ID
+    const originalFlightTicket = initialFlightTickets.find(
+      (ticket) => ticket.id === flightTicketTableData.id
+    );
+
+    if (originalFlightTicket) {
+      console.log(
+        'Found original flight ticket for edit:',
+        originalFlightTicket
+      );
+      setSelectedFlightTicket(originalFlightTicket);
+      setIsEditModalOpen(true);
+    } else {
+      console.error(
+        'Could not find original flight ticket with ID:',
+        flightTicketTableData.id
+      );
+      toast.error('Lỗi: Không thể tìm thấy thông tin vé máy bay');
+    }
   };
 
   const handleUpdate = async (data: UpdateFlightTicketDto) => {
@@ -303,11 +376,23 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setIsLoading(false);
     }
   };
-
   // Handle delete
-  const handleDelete = (flightTicket: FlightTicket) => {
-    setSelectedFlightTicket(flightTicket);
-    setIsDeleteModalOpen(true);
+  const handleDelete = (flightTicketTableData: FlightTicketTableData) => {
+    // Find the original FlightTicket from initialFlightTickets using the ID
+    const originalFlightTicket = initialFlightTickets.find(
+      (ticket) => ticket.id === flightTicketTableData.id
+    );
+
+    if (originalFlightTicket) {
+      setSelectedFlightTicket(originalFlightTicket);
+      setIsDeleteModalOpen(true);
+    } else {
+      console.error(
+        'Could not find original flight ticket with ID:',
+        flightTicketTableData.id
+      );
+      toast.error('Lỗi: Không thể tìm thấy thông tin vé máy bay');
+    }
   };
 
   const handleConfirmDelete = async () => {
@@ -338,10 +423,10 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
           label: 'Thêm vé mới',
           onClick: () => setIsCreateModalOpen(true),
         }}
-      />
+      />{' '}
       {/* Filters */}
       <div className="bg-white rounded-lg shadow p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {/* Search */}
           <div className="lg:col-span-2">
             <div className="relative">
@@ -353,7 +438,43 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
                 className="pl-10"
               />
             </div>
-          </div>{' '}
+          </div>
+          {/* Continent */}
+          <div>
+            <Select
+              value={selectedContinent}
+              onChange={(e) => {
+                setSelectedContinent(e.target.value);
+                if (e.target.value !== selectedContinent) {
+                  setSelectedCountry(''); // Reset country when continent changes
+                }
+              }}
+              options={continentOptions}
+              placeholder="Châu lục"
+            />
+          </div>
+          {/* Country */}
+          <div>
+            <Select
+              value={selectedCountry}
+              onChange={(e) => setSelectedCountry(e.target.value)}
+              options={countryOptions}
+              placeholder="Quốc gia"
+            />
+          </div>
+          {/* Status */}
+          <div>
+            <Select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              options={statusOptions}
+              placeholder="Trạng thái"
+            />
+          </div>
+        </div>
+
+        {/* Second row of filters */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mt-4">
           {/* Departure Airport */}
           <div>
             <Select
@@ -399,15 +520,6 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
               placeholder="Hạng ghế"
             />
           </div>
-          {/* Status */}
-          <div>
-            <Select
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              options={statusOptions}
-              placeholder="Trạng thái"
-            />
-          </div>
         </div>
       </div>
       {/* Table */}
@@ -420,7 +532,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         onEdit={handleEdit}
         onDelete={handleDelete}
         onPageChange={handlePageChange}
-      />
+      />{' '}
       {/* Modals */}
       <FlightTicketFormModal
         isOpen={isCreateModalOpen}
@@ -428,6 +540,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         onSubmit={handleCreate}
         airports={airports}
         airlines={airlines}
+        countries={countries}
         title="Thêm vé máy bay mới"
         submitText="Tạo vé"
         isLoading={isLoading}
@@ -441,6 +554,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         onSubmit={handleUpdate}
         airports={airports}
         airlines={airlines}
+        countries={countries}
         initialData={selectedFlightTicket}
         title="Chỉnh sửa vé máy bay"
         submitText="Cập nhật"

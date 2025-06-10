@@ -154,6 +154,7 @@ export interface FlightTicket {
 // Table-specific interface with flattened data
 export interface FlightTicketTableData {
   id: string;
+  route: string; // "HAN → SGN"
   departureAirportName: string;
   departureAirportCode: string;
   departureProvinceName: string;

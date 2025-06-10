@@ -18,7 +18,10 @@ import {
   FLIGHT_TYPE_OPTIONS,
   SEAT_CLASS_OPTIONS,
 } from '@/constants/flightFilters';
+import { CONTINENTS, ContinentValue } from '@/constants/continents';
+import { getCountriesByContinent } from '@/utils/countryHelpers';
 import type { FlightType, SeatClass } from '@/types/flightTicket';
+import type { ContinentEnum } from '@/types/airline';
 import { Plane, Upload, X } from 'lucide-react';
 import Image from 'next/image';
 
@@ -39,6 +42,24 @@ interface FlightTicketFormModalProps {
     id: string;
     name: string;
     short_name: string;
+    continent?: string;
+    country?: {
+      id: string;
+      name: string;
+      code: string;
+      continent: string;
+    };
+  }>;
+  countries: Array<{
+    id: string;
+    name: string;
+    code: string;
+    continent: string;
+    airlines?: Array<{
+      id: string;
+      name: string;
+      short_name: string;
+    }>;
   }>;
   initialData?: FlightTicket | null;
   title: string;
@@ -52,6 +73,7 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
   onSubmit,
   airports,
   airlines,
+  countries,
   initialData,
   title,
   submitText,
@@ -61,6 +83,16 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
   const [selectedThumbnail, setSelectedThumbnail] =
     useState<MediaSelectionResult | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Airport filtering state
+  const [departureContinent, setDepartureContinent] = useState<
+    ContinentEnum | ''
+  >('asia');
+  const [departureCountry, setDepartureCountry] = useState<string>('');
+  const [arrivalContinent, setArrivalContinent] = useState<ContinentEnum | ''>(
+    'asia'
+  );
+  const [arrivalCountry, setArrivalCountry] = useState<string>('');
 
   // Form state
   const [formData, setFormData] = useState<{
@@ -88,61 +120,156 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
     description: '',
     isActive: true,
   });
-
   useEffect(() => {
-    if (isOpen && initialData) {
-      // Populate form with initial data
-      setFormData({
-        departureAirport: initialData.departureAirport.id,
-        arrivalAirport: initialData.arrivalAirport.id,
-        airline: initialData.airline.id,
-        price: initialData.price,
-        currency: initialData.currency,
-        flightType: initialData.flightType,
-        seatClass: initialData.seatClass,
-        departureDate: initialData.departureDate || '',
-        returnDate: initialData.returnDate || '',
-        description: initialData.description || '',
-        isActive: initialData.isActive,
-      });
+    if (isOpen) {
+      // Clear errors first
+      setErrors({});
 
-      // Set media
-      if (initialData.thumbnail) {
-        setSelectedThumbnail({
-          file: initialData.thumbnail,
-          imageUrl: initialData.thumbnail.url,
+      if (initialData) {
+        // EDIT MODE: Load existing data
+        console.log('Loading initial data for edit:', initialData);
+
+        // Set form data
+        setFormData({
+          departureAirport: initialData.departureAirport?.id || '',
+          arrivalAirport: initialData.arrivalAirport?.id || '',
+          airline: initialData.airline?.id || '',
+          price: initialData.price || 0,
+          currency: initialData.currency || 'VND',
+          flightType: initialData.flightType || 'round-trip',
+          seatClass: initialData.seatClass || 'economy',
+          departureDate: initialData.departureDate || '',
+          returnDate: initialData.returnDate || '',
+          description: initialData.description || '',
+          isActive: initialData.isActive ?? true,
+        }); // Set thumbnail
+        if (initialData.thumbnail) {
+          console.log(
+            'Setting thumbnail from initial data:',
+            initialData.thumbnail
+          );
+          setSelectedThumbnail({
+            file: initialData.thumbnail,
+            imageUrl: initialData.thumbnail.url,
+          });
+        } else {
+          setSelectedThumbnail(null);
+        } // Find and set departure continent/country
+        if (initialData.departureAirport?.id && airports && countries) {
+          const depAirport = airports.find(
+            (a) => a.id === initialData.departureAirport.id
+          );
+          console.log('Departure airport found:', depAirport);
+
+          if (depAirport?.countryName) {
+            const depCountry = countries.find(
+              (c) => c.name === depAirport.countryName
+            );
+            console.log('Departure country found:', depCountry);
+
+            if (depCountry) {
+              setDepartureContinent(depCountry.continent as ContinentEnum);
+              setDepartureCountry(depCountry.id);
+              console.log(
+                'Set departure continent/country:',
+                depCountry.continent,
+                depCountry.id
+              );
+            }
+          }
+        }
+
+        // Find and set arrival continent/country
+        if (initialData.arrivalAirport?.id && airports && countries) {
+          const arrAirport = airports.find(
+            (a) => a.id === initialData.arrivalAirport.id
+          );
+          console.log('Arrival airport found:', arrAirport);
+
+          if (arrAirport?.countryName) {
+            const arrCountry = countries.find(
+              (c) => c.name === arrAirport.countryName
+            );
+            console.log('Arrival country found:', arrCountry);
+
+            if (arrCountry) {
+              setArrivalContinent(arrCountry.continent as ContinentEnum);
+              setArrivalCountry(arrCountry.id);
+              console.log(
+                'Set arrival continent/country:',
+                arrCountry.continent,
+                arrCountry.id
+              );
+            }
+          }
+        }
+      } else {
+        // CREATE MODE: Reset to defaults
+        setFormData({
+          departureAirport: '',
+          arrivalAirport: '',
+          airline: '',
+          price: 0,
+          currency: 'VND',
+          flightType: 'round-trip',
+          seatClass: 'economy',
+          departureDate: '',
+          returnDate: '',
+          description: '',
+          isActive: true,
         });
-      }
-    } else if (isOpen && !initialData) {
-      // Reset form for new entry
-      setFormData({
-        departureAirport: '',
-        arrivalAirport: '',
-        airline: '',
-        price: 0,
-        currency: 'VND',
-        flightType: 'round-trip',
-        seatClass: 'economy',
-        departureDate: '',
-        returnDate: '',
-        description: '',
-        isActive: true,
-      });
-      setSelectedThumbnail(null);
-    }
-    setErrors({});
-  }, [isOpen, initialData]);
 
+        setSelectedThumbnail(null);
+        setDepartureContinent('asia');
+        setDepartureCountry('');
+        setArrivalContinent('asia');
+        setArrivalCountry('');
+      }
+    }
+  }, [isOpen, initialData, airports, countries]);
   const handleInputChange = (
     field: string,
     value: string | number | boolean
   ) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+
+    // Clear airline when departure airport changes to force re-selection
+    if (field === 'departureAirport') {
+      setFormData((prev) => ({ ...prev, airline: '' }));
+    }
+
     // Clear error when user starts typing
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: '' }));
     }
   };
+
+  // Handle continent change - reset country and airport
+  const handleDepartureContinentChange = (continent: string) => {
+    setDepartureContinent(continent as ContinentEnum);
+    setDepartureCountry('');
+    handleInputChange('departureAirport', '');
+    handleInputChange('airline', ''); // Also clear airline since it depends on country
+  };
+
+  const handleArrivalContinentChange = (continent: string) => {
+    setArrivalContinent(continent as ContinentEnum);
+    setArrivalCountry('');
+    handleInputChange('arrivalAirport', '');
+  };
+
+  // Handle country change - reset airport
+  const handleDepartureCountryChange = (countryId: string) => {
+    setDepartureCountry(countryId);
+    handleInputChange('departureAirport', '');
+    handleInputChange('airline', ''); // Clear airline when country changes
+  };
+
+  const handleArrivalCountryChange = (countryId: string) => {
+    setArrivalCountry(countryId);
+    handleInputChange('arrivalAirport', '');
+  };
+
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
@@ -185,9 +312,12 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
       setIsMediaModalOpen(false);
     }
   };
+
   const handleRemoveThumbnail = () => {
     setSelectedThumbnail(null);
-  };  const handleSubmit = async (e: React.FormEvent) => {
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateForm()) {
@@ -218,28 +348,109 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
       console.error('Error submitting form:', error);
     }
   };
-  // Create airport options with city/province focus: "City/Province (Code) - Airport Name"
-  const airportOptions = airports.map((airport) => {
-    // Prioritize province name, fallback to airport name if no province
-    const locationName = airport.provinceName || airport.name;
-    return {
-      value: airport.id,
-      label: `${locationName} (${airport.code}) - ${airport.name}`,
-    };
-  });
 
-  // Filter arrival airports to exclude selected departure airport
-  const filteredArrivalAirports = airportOptions.filter(
-    (airport) => airport.value !== formData.departureAirport
-  );
+  // Filter departure airports by continent/country and exclude selected arrival airport
+  const departureCountries = departureContinent
+    ? countries.filter((country) => {
+        const continentCountries = getCountriesByContinent(
+          countries,
+          departureContinent as ContinentValue
+        );
+        return continentCountries.includes(country.name);
+      })
+    : countries;
 
-  // Filter departure airports to exclude selected arrival airport
-  const filteredDepartureAirports = airportOptions.filter(
-    (airport) => airport.value !== formData.arrivalAirport
-  );
+  const filteredDepartureAirportsByLocation = departureCountry
+    ? airports.filter(
+        (airport) =>
+          airport.countryName &&
+          departureCountries.some(
+            (country) => country.name === airport.countryName
+          )
+      )
+    : departureContinent
+      ? airports.filter(
+          (airport) =>
+            airport.countryName &&
+            departureCountries.some(
+              (country) => country.name === airport.countryName
+            )
+        )
+      : airports;
 
-  // Create airline options
-  const airlineOptions = airlines.map((airline) => ({
+  const filteredDepartureAirports = filteredDepartureAirportsByLocation
+    .filter((airport) => airport.id !== formData.arrivalAirport)
+    .map((airport) => {
+      const locationName = airport.provinceName || airport.name;
+      return {
+        value: airport.id,
+        label: `${locationName} (${airport.code}) - ${airport.name}`,
+      };
+    });
+
+  // Filter arrival airports by continent/country and exclude selected departure airport
+  const arrivalCountries = arrivalContinent
+    ? countries.filter((country) => {
+        const continentCountries = getCountriesByContinent(
+          countries,
+          arrivalContinent as ContinentValue
+        );
+        return continentCountries.includes(country.name);
+      })
+    : countries;
+
+  const filteredArrivalAirportsByLocation = arrivalCountry
+    ? airports.filter(
+        (airport) =>
+          airport.countryName &&
+          arrivalCountries.some(
+            (country) => country.name === airport.countryName
+          )
+      )
+    : arrivalContinent
+      ? airports.filter(
+          (airport) =>
+            airport.countryName &&
+            arrivalCountries.some(
+              (country) => country.name === airport.countryName
+            )
+        )
+      : airports;
+
+  const filteredArrivalAirports = filteredArrivalAirportsByLocation
+    .filter((airport) => airport.id !== formData.departureAirport)
+    .map((airport) => {
+      const locationName = airport.provinceName || airport.name;
+      return {
+        value: airport.id,
+        label: `${locationName} (${airport.code}) - ${airport.name}`,
+      };
+    });
+
+  // Create continent options
+  const continentOptions = [
+    { value: '', label: 'Chọn châu lục...' },
+    ...CONTINENTS.map((continent) => ({
+      value: continent.value,
+      label: continent.label,
+    })),
+  ]; // Filter airlines based on selected departure country (not waiting for airport selection)
+  const selectedDepartureCountry = departureCountry
+    ? countries.find((c) => c.id === departureCountry)
+    : null;
+
+  // NEW APPROACH: Use airlines from country's populated data instead of separate airlines list
+  const filteredAirlines =
+    selectedDepartureCountry && selectedDepartureCountry.airlines
+      ? selectedDepartureCountry.airlines.map((airline) => ({
+          id: airline.id,
+          name: airline.name,
+          short_name: airline.short_name,
+        }))
+      : airlines; // Fallback to all airlines if no country selected
+
+  // Create filtered airline options
+  const filteredAirlineOptions = filteredAirlines.map((airline) => ({
     value: airline.id,
     label: `${airline.name} (${airline.short_name})`,
   }));
@@ -261,46 +472,148 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
       <Modal isOpen={isOpen} onClose={onClose} size="lg" title={title}>
         <div className="space-y-6">
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Basic Information */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {' '}
-              {/* Departure Airport */}
-              <div>
-                <Select
-                  label="Điểm đi *"
-                  placeholder="Chọn thành phố/sân bay đi"
-                  options={filteredDepartureAirports}
-                  value={formData.departureAirport}
-                  onChange={(e) =>
-                    handleInputChange('departureAirport', e.target.value)
-                  }
-                  error={errors.departureAirport}
-                />
+            {/* Airport Selection with Filtering */}
+            <div className="space-y-6">
+              {/* Departure Airport Section */}
+              <div className="space-y-4 p-4 bg-blue-50 rounded-lg">
+                <h4 className="text-sm font-medium text-gray-700">Điểm đi</h4>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  {/* Departure Continent */}
+                  <div>
+                    <Select
+                      label="Châu lục"
+                      placeholder="Chọn châu lục"
+                      options={continentOptions}
+                      value={departureContinent}
+                      onChange={(e) =>
+                        handleDepartureContinentChange(e.target.value)
+                      }
+                    />
+                  </div>
+                  {/* Departure Country */}
+                  <div>
+                    <Select
+                      label="Quốc gia"
+                      placeholder="Chọn quốc gia"
+                      options={[
+                        { value: '', label: 'Chọn quốc gia...' },
+                        ...departureCountries.map((country) => ({
+                          value: country.id,
+                          label: `${country.name} (${country.code})`,
+                        })),
+                      ]}
+                      value={departureCountry}
+                      onChange={(e) =>
+                        handleDepartureCountryChange(e.target.value)
+                      }
+                      disabled={!departureContinent}
+                    />
+                  </div>
+                  {/* Departure Airport */}
+                  <div className="md:col-span-2">
+                    <Select
+                      label="Sân bay/Thành phố đi *"
+                      placeholder="Chọn thành phố/sân bay đi"
+                      options={filteredDepartureAirports}
+                      value={formData.departureAirport}
+                      onChange={(e) =>
+                        handleInputChange('departureAirport', e.target.value)
+                      }
+                      error={errors.departureAirport}
+                      disabled={!departureCountry}
+                    />
+                  </div>
+                </div>
               </div>
-              {/* Arrival Airport */}
-              <div>
-                <Select
-                  label="Điểm đến *"
-                  placeholder="Chọn thành phố/sân bay đến"
-                  options={filteredArrivalAirports}
-                  value={formData.arrivalAirport}
-                  onChange={(e) =>
-                    handleInputChange('arrivalAirport', e.target.value)
-                  }
-                  error={errors.arrivalAirport}
-                />
+
+              {/* Arrival Airport Section */}
+              <div className="space-y-4 p-4 bg-green-50 rounded-lg">
+                <h4 className="text-sm font-medium text-gray-700">Điểm đến</h4>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  {/* Arrival Continent */}
+                  <div>
+                    <Select
+                      label="Châu lục"
+                      placeholder="Chọn châu lục"
+                      options={continentOptions}
+                      value={arrivalContinent}
+                      onChange={(e) =>
+                        handleArrivalContinentChange(e.target.value)
+                      }
+                    />
+                  </div>
+                  {/* Arrival Country */}
+                  <div>
+                    <Select
+                      label="Quốc gia"
+                      placeholder="Chọn quốc gia"
+                      options={[
+                        { value: '', label: 'Chọn quốc gia...' },
+                        ...arrivalCountries.map((country) => ({
+                          value: country.id,
+                          label: `${country.name} (${country.code})`,
+                        })),
+                      ]}
+                      value={arrivalCountry}
+                      onChange={(e) =>
+                        handleArrivalCountryChange(e.target.value)
+                      }
+                      disabled={!arrivalContinent}
+                    />
+                  </div>
+                  {/* Arrival Airport */}
+                  <div className="md:col-span-2">
+                    <Select
+                      label="Sân bay/Thành phố đến *"
+                      placeholder="Chọn thành phố/sân bay đến"
+                      options={filteredArrivalAirports}
+                      value={formData.arrivalAirport}
+                      onChange={(e) =>
+                        handleInputChange('arrivalAirport', e.target.value)
+                      }
+                      error={errors.arrivalAirport}
+                      disabled={!arrivalCountry}
+                    />
+                  </div>
+                </div>
               </div>
-              {/* Airline */}
+            </div>{' '}
+            {/* Airline Selection - Auto-filtered by departure country */}
+            <div className="space-y-4 p-4 bg-orange-50 rounded-lg">
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-medium text-gray-700">Hãng bay</h4>
+                {selectedDepartureCountry && (
+                  <span className="text-xs text-gray-500 bg-white px-2 py-1 rounded">
+                    Lọc theo {selectedDepartureCountry.name} (
+                    {selectedDepartureCountry.code})
+                  </span>
+                )}
+              </div>
               <div>
                 <Select
                   label="Hãng bay *"
-                  placeholder="Chọn hãng bay"
-                  options={airlineOptions}
+                  placeholder={
+                    departureCountry
+                      ? 'Chọn hãng bay'
+                      : 'Vui lòng chọn quốc gia đi trước'
+                  }
+                  options={filteredAirlineOptions}
                   value={formData.airline}
                   onChange={(e) => handleInputChange('airline', e.target.value)}
                   error={errors.airline}
+                  disabled={!departureCountry}
                 />
+                {departureCountry && filteredAirlines.length === 0 && (
+                  <p className="text-xs text-amber-600 mt-1">
+                    Không có hãng bay nào từ {selectedDepartureCountry?.name} (
+                    {selectedDepartureCountry?.code}). Có thể chọn quốc gia
+                    khác.
+                  </p>
+                )}
               </div>
+            </div>
+            {/* Price and other fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Price */}
               <div>
                 <Input
@@ -343,7 +656,7 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
                   error={errors.seatClass}
                 />
               </div>
-            </div>{' '}
+            </div>
             {/* Date Selection */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Departure Date */}
@@ -394,14 +707,15 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
               </label>
               <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
                 {' '}
-                {selectedThumbnail ? (
+                {selectedThumbnail && selectedThumbnail.file?.url ? (
                   <div className="relative">
                     <div className="relative h-32 w-full rounded-lg overflow-hidden">
                       <Image
                         src={selectedThumbnail.file.url}
                         alt={
                           selectedThumbnail.file.alternativeText ||
-                          selectedThumbnail.file.name
+                          selectedThumbnail.file.name ||
+                          'Flight ticket thumbnail'
                         }
                         fill
                         className="object-cover"

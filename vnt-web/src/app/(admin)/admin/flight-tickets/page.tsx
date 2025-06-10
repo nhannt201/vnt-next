@@ -7,6 +7,7 @@ import {
 } from '@/actions/flightTickets';
 import { getAirports } from '@/actions/airports';
 import { getAirlines } from '@/actions/airlines';
+import { getCountries } from '@/actions/countries';
 import {
   adaptFlightTicketDocumentToFlightTicket,
   adaptCreateFlightTicketDto,
@@ -26,6 +27,8 @@ interface SearchParams {
   flightType?: string;
   seatClass?: string;
   status?: string;
+  continent?: string;
+  country?: string;
 }
 
 interface PageProps {
@@ -37,7 +40,6 @@ export default async function FlightTicketsAdminPage({
 }: PageProps) {
   // Await search parameters
   const params = await searchParams;
-
   // Parse search parameters
   const page = parseInt(params.page || '1', 10);
   const search = params.search || '';
@@ -47,70 +49,133 @@ export default async function FlightTicketsAdminPage({
   const flightType = params.flightType || '';
   const seatClass = params.seatClass || '';
   const status = params.status || '';
-
+  const continent = params.continent || '';
+  const country = params.country || '';
   try {
     // Fetch data
-    const [flightTicketsResult, airportsResult, airlinesResult] =
-      await Promise.all([
-        getFlightTickets({
-          page,
-          pageSize: 20,
-          search,
-          departureAirport,
-          arrivalAirport,
-          airline,
-          flightType,
-          seatClass,
-          isActive: status,
-        }),
-        getAirports({
-          page: 1,
-          pageSize: 1000, // Get all airports
-          isActive: 'true',
-        }),
-        getAirlines({
-          page: 1,
-          pageSize: 1000, // Get all airlines
-          status: 'active',
-        }),
-      ]);
+    const [
+      flightTicketsResult,
+      airportsResult,
+      airlinesResult,
+      countriesResult,
+    ] = await Promise.all([
+      getFlightTickets({
+        page,
+        pageSize: 20,
+        search,
+        departureAirport,
+        arrivalAirport,
+        airline,
+        flightType,
+        seatClass,
+        isActive: status,
+      }),
+      getAirports({
+        page: 1,
+        pageSize: 1000, // Get all airports
+        isActive: 'true',
+      }),
+      getAirlines({
+        page: 1,
+        pageSize: 1000, // Get all airlines
+        isActive: 'true',
+      }),
+      getCountries({
+        page: 1,
+        pageSize: 1000, // Get all countries
+      }),
+    ]);
 
     // Check for errors
     if (!flightTicketsResult.data) {
       throw new Error('Failed to fetch flight tickets');
     }
-
     if (!airportsResult.data) {
       throw new Error('Failed to fetch airports');
     }
-
     if (!airlinesResult.data) {
       throw new Error('Failed to fetch airlines');
+    }
+
+    if (!countriesResult.data) {
+      throw new Error('Failed to fetch countries');
     } // Transform data
     const flightTickets = flightTicketsResult.data.map(
       adaptFlightTicketDocumentToFlightTicket
-    );    const airports = airportsResult.data.map((airport) => ({
-      id: airport.id.toString(),
-      name: airport.name,
-      code: airport.code,
-      provinceName:
-        typeof airport.province === 'object' && airport.province
-          ? airport.province.name
-          : 'N/A',
-      countryName:
-        typeof airport.province === 'object' &&
-        airport.province &&
-        typeof airport.province.country === 'object' &&
-        airport.province.country
-          ? airport.province.country.name
-          : 'N/A',
-    }));
-
-    const airlines = airlinesResult.data.map((airline) => ({
-      id: airline.id.toString(),
-      name: airline.name,
-      short_name: airline.short_name,
-    }));
+    );
+    const airports = airportsResult.data
+      .filter(
+        (airport) =>
+          airport && airport.documentId && airport.code && airport.name
+      ) // Filter out invalid airports
+      .map((airport) => ({
+        id: airport.documentId,
+        name: airport.name,
+        code: airport.code,
+        provinceName:
+          typeof airport.province === 'object' && airport.province
+            ? airport.province.name
+            : 'N/A',
+        countryName:
+          typeof airport.province === 'object' &&
+          airport.province &&
+          typeof airport.province.country === 'object' &&
+          airport.province.country
+            ? airport.province.country.name
+            : 'N/A',
+      }));
+    const airlines = airlinesResult.data
+      .filter((airline) => airline && airline.documentId && airline.name) // Filter out invalid airlines
+      .map((airline) => ({
+        id: airline.documentId,
+        name: airline.name,
+        short_name: airline.short_name,
+        continent: airline.continent,
+        country:
+          airline.country &&
+          typeof airline.country === 'object' &&
+          airline.country.documentId
+            ? {
+                id: airline.country.documentId,
+                name: airline.country.name,
+                code: airline.country.code,
+                continent: airline.continent, // Use airline continent since country might not have it
+              }
+            : undefined,
+      }));
+    const countries = countriesResult.data
+      .filter(
+        (country) =>
+          country && country.documentId && country.name && country.code
+      ) // Filter out invalid countries
+      .map((country) => ({
+        id: country.documentId,
+        name: country.name,
+        code: country.code,
+        continent: country.continent,
+        // Add airlines from populated data
+        airlines: Array.isArray(country.airlines)
+          ? country.airlines
+              .filter(
+                (airline: {
+                  documentId?: string;
+                  name?: string;
+                  short_name?: string;
+                }) => airline && airline.documentId && airline.name
+              ) // Filter out invalid airlines within countries
+              .map(
+                (airline: {
+                  documentId: string;
+                  name: string;
+                  short_name: string;
+                }) => ({
+                  id: airline.documentId,
+                  name: airline.name,
+                  short_name: airline.short_name,
+                })
+              )
+          : [],
+      }));
 
     // Server actions
     const handleCreateFlightTicket = async (data: CreateFlightTicketDto) => {
@@ -134,7 +199,6 @@ export default async function FlightTicketsAdminPage({
       'use server';
       await deleteFlightTicket(id);
     };
-
     const handlePageChange = async (
       newPage: number,
       searchTerm?: string,
@@ -143,7 +207,9 @@ export default async function FlightTicketsAdminPage({
       airlineId?: string,
       flightTypeValue?: string,
       seatClassValue?: string,
-      statusValue?: string
+      statusValue?: string,
+      continentValue?: string,
+      countryValue?: string
     ) => {
       'use server';
       const { redirect } = await import('next/navigation');
@@ -158,6 +224,8 @@ export default async function FlightTicketsAdminPage({
       if (flightTypeValue) params.set('flightType', flightTypeValue);
       if (seatClassValue) params.set('seatClass', seatClassValue);
       if (statusValue) params.set('status', statusValue);
+      if (continentValue) params.set('continent', continentValue);
+      if (countryValue) params.set('country', countryValue);
 
       redirect(`/admin/flight-tickets?${params.toString()}`);
     };
@@ -175,8 +243,11 @@ export default async function FlightTicketsAdminPage({
         initialFlightType={flightType}
         initialSeatClass={seatClass}
         initialStatus={status}
+        initialContinent={continent}
+        initialCountry={country}
         airports={airports}
         airlines={airlines}
+        countries={countries}
         onCreateFlightTicket={handleCreateFlightTicket}
         onUpdateFlightTicket={handleUpdateFlightTicket}
         onDeleteFlightTicket={handleDeleteFlightTicket}

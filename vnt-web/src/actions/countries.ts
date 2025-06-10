@@ -49,7 +49,14 @@ export async function getCountries(
         pageSize: params?.pageSize || 20,
       },
       filters: Object.keys(filters).length > 0 ? filters : undefined,
-      populate: ['images'],
+      populate: {
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
+        },
+        airlines: {
+          fields: ['documentId', 'name', 'short_name'],
+        },
+      },
     });
 
     return response as CountryListResponse;
@@ -64,7 +71,14 @@ export async function getCountry(documentId: string): Promise<CountryResponse> {
   try {
     const countries = strapiClient.collection('countries');
     const response = await countries.findOne(documentId, {
-      populate: ['images'],
+      populate: {
+        images: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
+        },
+        airlines: {
+          fields: ['documentId', 'name', 'short_name'],
+        },
+      },
     });
 
     return response as CountryResponse;

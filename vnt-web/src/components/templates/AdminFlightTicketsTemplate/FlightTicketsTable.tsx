@@ -16,8 +16,8 @@ interface FlightTicketsTableProps {
   currentPage: number;
   totalPages: number;
   isLoading?: boolean;
-  onEdit: (flightTicket: FlightTicketTableData) => void;
-  onDelete: (flightTicket: FlightTicketTableData) => void;
+  onEdit: (flightTicketTableData: FlightTicketTableData) => void;
+  onDelete: (flightTicketTableData: FlightTicketTableData) => void;
   onPageChange: (page: number) => void;
 }
 
@@ -43,6 +43,7 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
       setSortDirection('asc');
     }
   };
+
   const sortedData = [...data].sort((a, b) => {
     const aValue = a[sortField];
     const bValue = b[sortField];
@@ -63,16 +64,6 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
       currency: currency,
       minimumFractionDigits: 0,
     }).format(price);
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Intl.DateTimeFormat('vi-VN', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date(dateString));
   };
 
   const renderPagination = () => {
@@ -135,65 +126,42 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
           </h3>
         </div>
       </div>
-
       {/* Table */}
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              {' '}
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Hình ảnh
-              </th>
               <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('route')}
               >
-                Tuyến đường
+                Tuyến bay
               </th>
               <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('airlineName')}
               >
                 Hãng bay
               </th>
               <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('departureDate')}
               >
-                Ngày đi
+                Ngày bay
               </th>
               <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('price')}
               >
                 Giá
               </th>
               <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                onClick={() => handleSort('flightType')}
-              >
-                Loại vé
-              </th>
-              <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                onClick={() => handleSort('seatClass')}
-              >
-                Hạng ghế
-              </th>
-              <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSort('isActive')}
               >
                 Trạng thái
               </th>
-              <th
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
-                onClick={() => handleSort('updatedAt')}
-              >
-                Cập nhật
-              </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Thao tác
               </th>
             </tr>
@@ -203,7 +171,6 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
               // Loading skeleton
               [...Array(5)].map((_, index) => (
                 <tr key={index}>
-                  {' '}
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="h-12 w-12 bg-gray-200 rounded animate-pulse"></div>
                   </td>
@@ -223,7 +190,7 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
             ) : sortedData.length === 0 ? (
               <tr>
                 <td
-                  colSpan={9}
+                  colSpan={6}
                   className="px-6 py-12 text-center text-gray-500"
                 >
                   <div className="flex flex-col items-center space-y-2">
@@ -235,44 +202,42 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
             ) : (
               sortedData.map((flightTicket) => (
                 <tr key={flightTicket.id} className="hover:bg-gray-50">
-                  {' '}
-                  {/* Thumbnail */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="h-12 w-12 relative rounded-lg overflow-hidden bg-gray-100">
-                      {flightTicket.thumbnail ? (
-                        <Image
-                          src={flightTicket.thumbnail}
-                          alt={`Flight ${flightTicket.route}`}
-                          fill
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center">
-                          <Plane className="h-6 w-6 text-gray-400" />
-                        </div>
-                      )}
-                    </div>
-                  </td>
-                  {/* Route */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center space-x-2">
-                      <div className="text-sm text-gray-900 font-mono font-semibold">
-                        {flightTicket.route}
+                  {/* Route with thumbnail */}
+                  <td className="px-4 py-4 whitespace-nowrap">
+                    <div className="flex items-center space-x-3">
+                      <div className="h-10 w-10 relative rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                        {flightTicket.thumbnail ? (
+                          <Image
+                            src={flightTicket.thumbnail}
+                            alt={`Flight ${flightTicket.route}`}
+                            fill
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center">
+                            <Plane className="h-5 w-5 text-gray-400" />
+                          </div>
+                        )}
                       </div>
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      {flightTicket.departureProvinceName} →{' '}
-                      {flightTicket.arrivalProvinceName}
+                      <div>
+                        <div className="text-sm text-gray-900 font-mono font-semibold">
+                          {flightTicket.route}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {flightTicket.departureProvinceName} →{' '}
+                          {flightTicket.arrivalProvinceName}
+                        </div>
+                      </div>
                     </div>
                   </td>
                   {/* Airline */}
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">
                       {flightTicket.airlineName}
                     </div>
                   </td>
                   {/* Departure Date */}
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">
                       {flightTicket.departureDate}
                     </div>
@@ -281,27 +246,23 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
                         Về: {flightTicket.returnDate}
                       </div>
                     )}
+                    <div className="text-xs text-gray-500 mt-1">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 mr-1">
+                        {getFlightTypeLabel(flightTicket.flightType)}
+                      </span>
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800">
+                        {getSeatClassLabel(flightTicket.seatClass)}
+                      </span>
+                    </div>
                   </td>
                   {/* Price */}
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-4 whitespace-nowrap">
                     <div className="text-sm font-semibold text-green-600">
                       {formatPrice(flightTicket.price, flightTicket.currency)}
                     </div>
                   </td>
-                  {/* Flight Type */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                      {getFlightTypeLabel(flightTicket.flightType)}
-                    </span>
-                  </td>
-                  {/* Seat Class */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                      {getSeatClassLabel(flightTicket.seatClass)}
-                    </span>
-                  </td>
                   {/* Status */}
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-4 py-4 whitespace-nowrap">
                     <span
                       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         flightTicket.isActive
@@ -312,12 +273,8 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
                       {flightTicket.isActive ? 'Hoạt động' : 'Không hoạt động'}
                     </span>
                   </td>
-                  {/* Updated At */}
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {formatDate(flightTicket.updatedAt)}
-                  </td>
                   {/* Actions */}
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                  <td className="px-4 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <div className="flex justify-end space-x-2">
                       <Button
                         variant="outline"
@@ -343,7 +300,6 @@ const FlightTicketsTable: React.FC<FlightTicketsTableProps> = ({
           </tbody>
         </table>
       </div>
-
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="px-6 py-3 border-t border-gray-200">
