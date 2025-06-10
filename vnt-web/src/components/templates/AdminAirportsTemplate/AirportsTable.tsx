@@ -38,7 +38,8 @@ const AirportsTable: React.FC<AirportsTableProps> = ({
   // Helper function to get continent for a country
   const getCountryContinent = (countryName: string): string => {
     const country = countries.find((c) => c.name === countryName);
-    return country?.continent || '';
+    // Đảm bảo luôn trả về giá trị hợp lệ cho continent, mặc định là 'asia'
+    return country?.continent || 'asia';
   };
   const [sortField, setSortField] = useState<keyof Airport>('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');

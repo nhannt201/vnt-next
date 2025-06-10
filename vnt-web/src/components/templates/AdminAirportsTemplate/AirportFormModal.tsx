@@ -15,11 +15,8 @@ import {
   UpdateAirportDto,
 } from '@/types/airportTemplate';
 import { MediaFile } from '@/types/media';
-import { CONTINENTS, ContinentValue } from '@/constants/continents';
-import {
-  getContinentByCountry,
-  getCountriesByContinent,
-} from '@/utils/countryHelpers';
+import { CONTINENTS } from '@/constants/continents';
+import { getContinentByCountry } from '@/utils/countryHelpers';
 
 interface AirportFormModalProps {
   isOpen: boolean;
@@ -58,12 +55,18 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
   const [selectedImages, setSelectedImages] = useState<MediaFile[]>([]);
   const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
   useEffect(() => {
     if (isOpen) {
       if (airport) {
+        // Tìm country trong danh sách countries để lấy thông tin continent
+        const selectedCountry = countries.find(
+          (c) => c.id === airport.country.id
+        );
         const detectedContinent =
-          getContinentByCountry(countries, airport.country.name) || '';
+          selectedCountry?.continent ||
+          getContinentByCountry(countries, airport.country.name) ||
+          'asia';
+
         setFormData({
           name: airport.name,
           code: airport.code,
@@ -74,13 +77,23 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
           status: airport.status,
         });
         setSelectedImages(airport.images || []);
+
+        // Log để debug
+        console.log('Mở form sửa sân bay:', {
+          airportName: airport.name,
+          countryId: airport.country.id,
+          countryName: airport.country.name,
+          provinceId: airport.province.id,
+          continent: detectedContinent,
+          selectedCountry,
+        });
       } else {
         setFormData({
           name: '',
           code: '',
           country: '',
           province: '',
-          continent: '',
+          continent: 'asia', // Mặc định chọn châu Á
           description: '',
           status: 'active',
         });
@@ -164,16 +177,16 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
       value: continent.value,
       label: continent.label,
     })),
-  ];
-
-  // Filter countries by selected continent
+  ]; // Filter countries by selected continent
   const filteredCountries = formData.continent
     ? countries.filter((country) => {
-        const continentCountries = getCountriesByContinent(
-          countries,
-          formData.continent as ContinentValue
-        );
-        return continentCountries.includes(country.name);
+        // Nếu đây là quốc gia hiện tại được chọn, luôn hiển thị nó
+        if (formData.country && country.id === formData.country) {
+          return true;
+        }
+
+        // Lọc theo châu lục
+        return country.continent === formData.continent;
       })
     : countries;
 
@@ -197,15 +210,24 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
       label: province.name,
     })),
   ];
-
   // Handle continent change - reset country and province when continent changes
   const handleContinentChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newContinent = e.target.value;
+
+    // Kiểm tra xem quốc gia hiện tại có thuộc châu lục mới không
+    let shouldResetCountry = true;
+    if (formData.country) {
+      const currentCountry = countries.find((c) => c.id === formData.country);
+      if (currentCountry && currentCountry.continent === newContinent) {
+        shouldResetCountry = false;
+      }
+    }
+
     setFormData({
       ...formData,
       continent: newContinent,
-      country: '',
-      province: '',
+      country: shouldResetCountry ? '' : formData.country,
+      province: shouldResetCountry ? '' : formData.province,
     });
   };
 

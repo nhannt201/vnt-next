@@ -11,11 +11,16 @@ export function adaptAirportDocumentToAirport(
   airportDoc: AirportDocument
 ): Airport {
   // Handle country data safely
-  let countryData = { id: '', name: '', code: '' };
+  let countryData = { id: '', name: '', code: '', continent: 'asia' }; // Default continent to 'asia'
 
   if (airportDoc.country) {
     if (typeof airportDoc.country === 'string') {
-      countryData = { id: airportDoc.country, name: '', code: '' };
+      countryData = {
+        id: airportDoc.country,
+        name: '',
+        code: '',
+        continent: 'asia',
+      };
     } else if (typeof airportDoc.country === 'object') {
       countryData = {
         id: String(
@@ -23,6 +28,22 @@ export function adaptAirportDocumentToAirport(
         ),
         name: String(airportDoc.country.name || ''),
         code: String(airportDoc.country.code || ''),
+        continent: airportDoc.country.continent || 'asia',
+      };
+    }
+  } else if (
+    airportDoc.province &&
+    typeof airportDoc.province === 'object' &&
+    airportDoc.province.country
+  ) {
+    // Nếu không có country trực tiếp, lấy từ province
+    const provinceCountry = airportDoc.province.country;
+    if (typeof provinceCountry === 'object') {
+      countryData = {
+        id: String(provinceCountry.documentId || provinceCountry.id || ''),
+        name: String(provinceCountry.name || ''),
+        code: String(provinceCountry.code || ''),
+        continent: provinceCountry.continent || 'asia',
       };
     }
   }

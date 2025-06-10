@@ -51,11 +51,14 @@ export async function getAirports(
     const response = await airports.find({
       sort: ['name:asc'],
       populate: {
+        country: {
+          fields: ['documentId', 'name', 'code', 'continent'],
+        },
         province: {
           fields: ['documentId', 'name'],
           populate: {
             country: {
-              fields: ['documentId', 'name', 'code'],
+              fields: ['documentId', 'name', 'code', 'continent'],
             },
           },
         },
