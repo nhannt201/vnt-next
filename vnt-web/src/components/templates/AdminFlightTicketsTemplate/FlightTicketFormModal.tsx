@@ -323,7 +323,7 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
 
       await onSubmit(submitData);
       onClose();
-    } catch (error) {
+    } catch {
       // Error handling is done in parent component
     }
   };
@@ -338,24 +338,18 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
         return continentCountries.includes(country.name);
       })
     : countries;
-
+  // Chỉ lọc sân bay theo quốc gia đã chọn
   const filteredDepartureAirportsByLocation = departureCountry
     ? airports.filter(
         (airport) =>
           airport.countryName &&
-          departureCountries.some(
-            (country) => country.name === airport.countryName
+          countries.find(
+            (country) =>
+              country.id === departureCountry &&
+              country.name === airport.countryName
           )
       )
-    : departureContinent
-      ? airports.filter(
-          (airport) =>
-            airport.countryName &&
-            departureCountries.some(
-              (country) => country.name === airport.countryName
-            )
-        )
-      : airports;
+    : [];
 
   const filteredDepartureAirports = filteredDepartureAirportsByLocation
     .filter((airport) => airport.id !== formData.arrivalAirport)
@@ -377,24 +371,18 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
         return continentCountries.includes(country.name);
       })
     : countries;
-
+  // Chỉ lọc sân bay theo quốc gia đã chọn
   const filteredArrivalAirportsByLocation = arrivalCountry
     ? airports.filter(
         (airport) =>
           airport.countryName &&
-          arrivalCountries.some(
-            (country) => country.name === airport.countryName
+          countries.find(
+            (country) =>
+              country.id === arrivalCountry &&
+              country.name === airport.countryName
           )
       )
-    : arrivalContinent
-      ? airports.filter(
-          (airport) =>
-            airport.countryName &&
-            arrivalCountries.some(
-              (country) => country.name === airport.countryName
-            )
-        )
-      : airports;
+    : [];
 
   const filteredArrivalAirports = filteredArrivalAirportsByLocation
     .filter((airport) => airport.id !== formData.departureAirport)

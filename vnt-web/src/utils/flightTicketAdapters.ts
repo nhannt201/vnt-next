@@ -103,7 +103,6 @@ export function adaptCreateFlightTicketDto(
     result.thumbnail = dto.thumbnail;
   }
 
-  console.log('Adapted data:', result);
   return result;
 }
 

@@ -315,7 +315,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         selectedContinent,
         selectedCountry
       );
-    } catch (error) {
+    } catch {
       toast.error('Lỗi khi tải dữ liệu');
     } finally {
       setIsLoading(false);
@@ -391,7 +391,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setIsDeleteModalOpen(false);
       setSelectedFlightTicket(null);
       toast.success('Xóa vé máy bay thành công');
-    } catch (error) {
+    } catch {
       toast.error('Lỗi khi xóa vé máy bay');
     } finally {
       setIsLoading(false);
