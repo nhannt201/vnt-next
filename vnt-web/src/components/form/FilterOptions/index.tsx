@@ -3,7 +3,10 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronDown, X } from 'lucide-react';
 import PassengerSelector from '../PassengerSelector';
-import { FLIGHT_TYPE_OPTIONS, SEAT_CLASS_OPTIONS } from './constants';
+import {
+  FLIGHT_TYPE_OPTIONS,
+  SEAT_CLASS_OPTIONS,
+} from '@/constants/flightFilters';
 
 type OptionItem = {
   code: string;
@@ -260,4 +263,4 @@ export {
   getSeatClassLabel,
   getFlightTypeCode,
   getSeatClassCode,
-} from './constants';
+} from '@/constants/flightFilters';

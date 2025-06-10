@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useEffect } from 'react';
 import { X, Check } from 'lucide-react';
-import { SEAT_CLASS_OPTIONS } from '../FilterOptions/constants';
+import { SEAT_CLASS_OPTIONS } from '@/constants/flightFilters';
 
 type SeatClassSelectorProps = {
   isOpen: boolean;
