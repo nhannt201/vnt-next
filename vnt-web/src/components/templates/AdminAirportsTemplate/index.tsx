@@ -423,18 +423,21 @@ const AdminAirportsTemplate: React.FC<AdminAirportsTemplateProps> = ({
             countries={countries}
           />
         </div>
-      </AdminPageHeader>
-
+      </AdminPageHeader>{' '}
       {/* Create Airport Modal */}
       <AirportFormModal
         isOpen={isCreateModalOpen}
         onClose={closeModals}
         onSubmit={handleCreateAirport}
         isLoading={isLoading}
-        countries={countries}
+        countries={countries
+          .filter((c) => c.continent)
+          .map((c) => ({
+            ...c,
+            continent: c.continent!,
+          }))}
         provinces={provinces}
       />
-
       {/* Edit Airport Modal */}
       <AirportFormModal
         isOpen={isEditModalOpen}
@@ -442,10 +445,14 @@ const AdminAirportsTemplate: React.FC<AdminAirportsTemplateProps> = ({
         onSubmit={handleUpdateAirport}
         airport={selectedAirport}
         isLoading={isLoading}
-        countries={countries}
+        countries={countries
+          .filter((c) => c.continent)
+          .map((c) => ({
+            ...c,
+            continent: c.continent!,
+          }))}
         provinces={provinces}
       />
-
       {/* Delete Airport Modal */}
       <AirportDeleteModal
         isOpen={isDeleteModalOpen}

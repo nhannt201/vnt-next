@@ -30,16 +30,13 @@
     "content": {
       "type": "richtext",
       "required": true
-    },
-    "custom_css": {
+    },    "custom_css": {
       "type": "text"
     },
     "thumbnail": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
+      "allowedTypes": ["images"]
     },
     "keywords": {
       "type": "string",
@@ -65,10 +62,7 @@
     "redirect_mode": {
       "type": "enumeration",
       "default": "redirect_301",
-      "enum": [
-        "redirect_301",
-        "redirect_302"
-      ]
+      "enum": ["redirect_301", "redirect_302"]
     },
     "redirect_url": {
       "type": "string",
@@ -78,10 +72,7 @@
       "type": "enumeration",
       "required": true,
       "default": "international",
-      "enum": [
-        "international",
-        "domestic"
-      ]
+      "enum": ["international", "domestic"]
     },
     "continent": {
       "type": "enumeration",
@@ -108,10 +99,7 @@
     "trip_type": {
       "type": "enumeration",
       "default": "round-trip",
-      "enum": [
-        "one-way",
-        "round-trip"
-      ]
+      "enum": ["one-way", "round-trip"]
     },
     "view_count": {
       "type": "integer",

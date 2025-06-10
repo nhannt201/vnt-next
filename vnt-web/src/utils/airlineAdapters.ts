@@ -45,7 +45,7 @@ export function adaptAirlineDocumentToAirline(
 // Convert Airline to AirlineTableData for table display
 export function adaptAirlineToTableData(airline: Airline): AirlineTableData {
   return {
-    id: parseInt(airline.id),
+    id: airline.id,
     name: airline.name,
     shortName: airline.shortName,
     continent: airline.continent,

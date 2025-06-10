@@ -18,10 +18,10 @@
     "docker:deploy": "yarn build --no-lint && yarn docker:build && yarn docker:tag && yarn docker:push"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-react": "^9.5.0",
     "@strapi/client": "^1.4.0",
-    "@tinymce/tinymce-react": "^6.2.1",
     "@types/react-world-flags": "^1.6.0",
-    "class-variance-authority": "^0.7.1",
+    "ckeditor5": "^45.2.0",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.15.0",
     "jose": "^6.0.11",

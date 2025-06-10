@@ -3,15 +3,10 @@ import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-interface DestinationItem {
-  name: string;
-  url: string;
-}
-
 const PopularDestinationsSection = () => {
   // Create an array of 20 destination items (4 columns x 5 rows)
   const destinations = useMemo(() => {
-    return Array.from({ length: 20 }, (_, i) => ({
+    return Array.from({ length: 20 }, () => ({
       name: 'Vé máy bay đi Hàn Quốc',
       url: '#',
     }));

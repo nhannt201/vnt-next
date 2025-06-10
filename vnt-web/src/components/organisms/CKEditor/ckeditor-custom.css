@@ -1,0 +1,236 @@
+/* Custom CSS cho CKEditor */
+
+/* Styling cho các heading trong editor */
+.ck-editor__editable h1,
+.ck-editor__editable .ck-heading_heading1 {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin: 1rem 0 !important;
+  line-height: 1.2 !important;
+  color: #1a1a1a !important;
+}
+
+.ck-editor__editable h2,
+.ck-editor__editable .ck-heading_heading2 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  margin: 0.875rem 0 !important;
+  line-height: 1.3 !important;
+  color: #2a2a2a !important;
+}
+
+.ck-editor__editable h3,
+.ck-editor__editable .ck-heading_heading3 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  margin: 0.75rem 0 !important;
+  line-height: 1.4 !important;
+  color: #3a3a3a !important;
+}
+
+.ck-editor__editable h4 {
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+  margin: 0.625rem 0 !important;
+  line-height: 1.4 !important;
+  color: #4a4a4a !important;
+}
+
+/* Styling cho paragraph */
+.ck-editor__editable p {
+  margin: 0.5rem 0 !important;
+  line-height: 1.6 !important;
+}
+
+/* Styling cho lists */
+.ck-editor__editable ul,
+.ck-editor__editable ol {
+  margin: 0.5rem 0 !important;
+  padding-left: 1.5rem !important;
+}
+
+.ck-editor__editable li {
+  margin: 0.25rem 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Styling cho blockquote */
+.ck-editor__editable blockquote {
+  border-left: 4px solid #e2e8f0 !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  font-style: italic !important;
+  color: #64748b !important;
+}
+
+/* Styling cho code */
+.ck-editor__editable code {
+  background-color: #f1f5f9 !important;
+  padding: 0.125rem 0.25rem !important;
+  border-radius: 0.25rem !important;
+  font-family: 'Courier New', monospace !important;
+  font-size: 0.875rem !important;
+  color: #dc2626 !important;
+}
+
+/* Styling cho code block */
+.ck-editor__editable pre {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  padding: 1rem !important;
+  border-radius: 0.5rem !important;
+  overflow-x: auto !important;
+  margin: 1rem 0 !important;
+}
+
+.ck-editor__editable pre code {
+  background: none !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+/* Styling cho tables */
+.ck-editor__editable table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 1rem 0 !important;
+}
+
+.ck-editor__editable table td,
+.ck-editor__editable table th {
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.5rem !important;
+  text-align: left !important;
+}
+
+.ck-editor__editable table th {
+  background-color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+/* Styling cho images */
+.ck-editor__editable img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Styling cho horizontal line */
+.ck-editor__editable hr {
+  border: none !important;
+  border-top: 2px solid #e2e8f0 !important;
+  margin: 1.5rem 0 !important;
+}
+
+/* Text alignment styles */
+.ck-editor__editable .text-left {
+  text-align: left !important;
+}
+
+.ck-editor__editable .text-center {
+  text-align: center !important;
+}
+
+.ck-editor__editable .text-right {
+  text-align: right !important;
+}
+
+.ck-editor__editable .text-justify {
+  text-align: justify !important;
+}
+
+/* Font family options */
+.ck-editor__editable .font-serif {
+  font-family: Georgia, 'Times New Roman', serif !important;
+}
+
+.ck-editor__editable .font-sans {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.ck-editor__editable .font-mono {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+/* Custom editor container styling */
+.ck-editor-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.ck-editor-wrapper .ck-editor__main {
+  min-height: 300px;
+}
+
+.ck-editor-wrapper .ck-editor__editable {
+  min-height: 300px;
+  padding: 1rem !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+}
+
+/* Toolbar styling - Force display */
+.ck-editor-wrapper .ck-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  padding: 0.5rem !important;
+  min-height: 44px !important;
+}
+
+.ck-editor-wrapper .ck-toolbar .ck-toolbar__items {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+/* Source editing styling */
+.ck-editor-wrapper .ck-source-editing-area {
+  min-height: 300px !important;
+  font-family: 'Courier New', monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.4 !important;
+  background-color: #1a1a1a !important;
+  color: #e5e5e5 !important;
+  padding: 1rem !important;
+  border: none !important;
+  border-radius: 0 !important;
+  resize: vertical !important;
+}
+
+.ck-editor-wrapper .ck-source-editing-area:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Focus state */
+.ck-editor-wrapper .ck-editor__editable:focus {
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px #3b82f6 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ck-editor-wrapper .ck-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .ck-editor__editable h1,
+  .ck-editor__editable .ck-heading_heading1 {
+    font-size: 1.75rem !important;
+  }
+
+  .ck-editor__editable h2,
+  .ck-editor__editable .ck-heading_heading2 {
+    font-size: 1.375rem !important;
+  }
+
+  .ck-editor__editable h3,
+  .ck-editor__editable .ck-heading_heading3 {
+    font-size: 1.125rem !important;
+  }
+}

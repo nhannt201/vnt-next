@@ -321,12 +321,13 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
       setIsLoading(false);
     }
   };
-
   // Handle create
-  const handleCreate = async (data: CreateFlightTicketDto) => {
+  const handleCreate = async (
+    data: CreateFlightTicketDto | UpdateFlightTicketDto
+  ) => {
     setIsLoading(true);
     try {
-      await onCreateFlightTicket(data);
+      await onCreateFlightTicket(data as CreateFlightTicketDto);
       setIsCreateModalOpen(false);
       toast.success('Tạo vé máy bay thành công');
     } catch (error) {
@@ -510,7 +511,7 @@ const AdminFlightTicketsTemplate: React.FC<AdminFlightTicketsTemplateProps> = ({
         onEdit={handleEdit}
         onDelete={handleDelete}
         onPageChange={handlePageChange}
-      />{' '}
+      />
       {/* Modals */}
       <FlightTicketFormModal
         isOpen={isCreateModalOpen}
