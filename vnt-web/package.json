@@ -19,7 +19,9 @@
   },
   "dependencies": {
     "@strapi/client": "^1.4.0",
+    "@tinymce/tinymce-react": "^6.2.1",
     "@types/react-world-flags": "^1.6.0",
+    "class-variance-authority": "^0.7.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.15.0",
     "jose": "^6.0.11",

@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
-import { debounce } from 'lodash';
+import debounce from 'lodash/debounce';
 import CountriesTable from './CountriesTable';
 import CountryFormModal from './CountryFormModal';
 import CountryDeleteModal from './CountryDeleteModal';

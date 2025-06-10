@@ -18,6 +18,7 @@ const navigation = [
   { name: 'Sân bay', href: '/admin/airports', icon: '🛬' },
   { name: 'Hãng bay', href: '/admin/airlines', icon: '✈️' },
   { name: 'Vé máy bay', href: '/admin/flight-tickets', icon: '🎫' },
+  { name: 'Chi tiết vé', href: '/admin/ticket-articles', icon: '📝' },
   { name: 'Quản lý Media', href: '/admin/media', icon: '📁' },
   { name: 'Cài đặt', href: '/admin/settings', icon: '⚙️' },
 ];
@@ -100,6 +101,7 @@ export default function AdminLayoutTemplate({
                         : {}
                     }
                     onClick={() => setSidebarOpen(false)}
+                    prefetch
                   >
                     <span className="mr-3 text-lg">{item.icon}</span>
                     {item.name}

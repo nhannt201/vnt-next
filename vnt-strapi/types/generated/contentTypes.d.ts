@@ -701,6 +701,103 @@ export interface ApiProvinceProvince extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiTicketArticleTicketArticle
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'ticket_articles';
+  info: {
+    description: 'Qu\u1EA3n l\u00FD chi ti\u1EBFt b\u00E0i vi\u1EBFt v\u1EC1 c\u00E1c lo\u1EA1i v\u00E9 m\u00E1y bay';
+    displayName: 'Ticket Article';
+    pluralName: 'ticket-articles';
+    singularName: 'ticket-article';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    article_type: Schema.Attribute.Enumeration<['international', 'domestic']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'international'>;
+    content: Schema.Attribute.RichText & Schema.Attribute.Required;
+    continent: Schema.Attribute.Enumeration<
+      [
+        'asia',
+        'europe',
+        'north_america',
+        'south_america',
+        'africa',
+        'oceania',
+        'antarctica',
+      ]
+    >;
+    country: Schema.Attribute.Relation<'manyToOne', 'api::country.country'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    custom_css: Schema.Attribute.Text;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    is_active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    is_featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    keywords: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ticket-article.ticket-article'
+    > &
+      Schema.Attribute.Private;
+    meta_description: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    meta_title: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    province: Schema.Attribute.Relation<'manyToOne', 'api::province.province'>;
+    publishedAt: Schema.Attribute.DateTime;
+    redirect_enabled: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    redirect_mode: Schema.Attribute.Enumeration<
+      ['redirect_301', 'redirect_302']
+    > &
+      Schema.Attribute.DefaultTo<'redirect_301'>;
+    redirect_url: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 500;
+      }>;
+    show_table_of_contents: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    thumbnail: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+        minLength: 1;
+      }>;
+    trip_type: Schema.Attribute.Enumeration<['one-way', 'round-trip']> &
+      Schema.Attribute.DefaultTo<'round-trip'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    view_count: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -1216,6 +1313,7 @@ declare module '@strapi/strapi' {
       'api::flight-ticket.flight-ticket': ApiFlightTicketFlightTicket;
       'api::media-virtual-folder.media-virtual-folder': ApiMediaVirtualFolderMediaVirtualFolder;
       'api::province.province': ApiProvinceProvince;
+      'api::ticket-article.ticket-article': ApiTicketArticleTicketArticle;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

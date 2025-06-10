@@ -193,7 +193,7 @@ export const createDefaultMultiCityLegs = (
     {
       id: 'leg-2',
       from: 'HAN', // Starts where the previous leg ends
-      to: 'ICN',
+      to: 'DAD',
       date: defaultDate,
     },
   ];

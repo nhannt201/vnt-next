@@ -53,7 +53,7 @@ const BookingFormMobile = ({
     DEFAULT_LOCATIONS.SGN
   );
   const [toLocationCode, setToLocationCode] = useState<string>(
-    DEFAULT_LOCATIONS.ICN
+    DEFAULT_LOCATIONS.HAN
   );
 
   // Initialize dates with current date in the correct format

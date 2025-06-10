@@ -57,7 +57,7 @@ const HorizontalDesktop = () => {
     DEFAULT_LOCATIONS.SGN
   );
   const [toLocationCode, setToLocationCode] = useState<string>(
-    DEFAULT_LOCATIONS.ICN
+    DEFAULT_LOCATIONS.HAN
   );
   const [departureDate, setDepartureDate] = useState(formattedCurrentDate);
   const [returnDate, setReturnDate] = useState(formattedCurrentDate);

@@ -1,0 +1,130 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ticket_articles",
+  "info": {
+    "singularName": "ticket-article",
+    "pluralName": "ticket-articles",
+    "displayName": "Ticket Article",
+    "description": "Quản lý chi tiết bài viết về các loại vé máy bay"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "content": {
+      "type": "richtext",
+      "required": true
+    },
+    "custom_css": {
+      "type": "text"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "keywords": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_table_of_contents": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_active": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "redirect_enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "redirect_mode": {
+      "type": "enumeration",
+      "default": "redirect_301",
+      "enum": [
+        "redirect_301",
+        "redirect_302"
+      ]
+    },
+    "redirect_url": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "article_type": {
+      "type": "enumeration",
+      "required": true,
+      "default": "international",
+      "enum": [
+        "international",
+        "domestic"
+      ]
+    },
+    "continent": {
+      "type": "enumeration",
+      "enum": [
+        "asia",
+        "europe",
+        "north_america",
+        "south_america",
+        "africa",
+        "oceania",
+        "antarctica"
+      ]
+    },
+    "country": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::country.country"
+    },
+    "province": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::province.province"
+    },
+    "trip_type": {
+      "type": "enumeration",
+      "default": "round-trip",
+      "enum": [
+        "one-way",
+        "round-trip"
+      ]
+    },
+    "view_count": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "meta_title": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "meta_description": {
+      "type": "string",
+      "maxLength": 160
+    }
+  }
+}

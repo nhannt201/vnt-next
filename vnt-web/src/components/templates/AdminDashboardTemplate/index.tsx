@@ -175,13 +175,10 @@ export default function AdminDashboardTemplate() {
           </div>
           <div className="bg-gray-50 px-4 py-3 sm:px-6">
             <div className="text-sm">
-              <a
-                href="/admin/bookings"
-                className="font-medium text-indigo-600 hover:text-indigo-500"
-              >
+              <div className="font-medium text-indigo-600 hover:text-indigo-500">
                 Xem tất cả đặt chỗ
                 <span aria-hidden="true"> &rarr;</span>
-              </a>
+              </div>
             </div>
           </div>
         </div>
@@ -218,13 +215,10 @@ export default function AdminDashboardTemplate() {
                 </div>
                 <div className="mt-8">
                   <h3 className="text-lg font-medium">
-                    <a
-                      href="/admin/bookings/new"
-                      className="focus:outline-none"
-                    >
+                    <div className="focus:outline-none">
                       <span className="absolute inset-0" aria-hidden="true" />
                       Tạo đặt chỗ mới
-                    </a>
+                    </div>
                   </h3>
                   <p className="mt-2 text-sm text-gray-500">
                     Tạo đặt chỗ mới cho khách hàng
@@ -252,10 +246,10 @@ export default function AdminDashboardTemplate() {
                 </div>
                 <div className="mt-8">
                   <h3 className="text-lg font-medium">
-                    <a href="/admin/reports" className="focus:outline-none">
+                    <div className="focus:outline-none">
                       <span className="absolute inset-0" aria-hidden="true" />
                       Xem báo cáo
-                    </a>
+                    </div>
                   </h3>
                   <p className="mt-2 text-sm text-gray-500">
                     Xem báo cáo chi tiết về doanh thu và hoạt động

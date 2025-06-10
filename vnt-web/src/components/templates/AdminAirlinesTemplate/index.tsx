@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
-import { debounce } from 'lodash';
+import debounce from 'lodash/debounce';
 import AirlinesTable from './AirlinesTable';
 import AirlineFormModal from './AirlineFormModal';
 import AirlineDeleteModal from './AirlineDeleteModal';
