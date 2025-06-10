@@ -52,7 +52,6 @@ export default function Modal({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
@@ -64,12 +63,12 @@ export default function Modal({
       {/* Modal */}
       <div className="flex min-h-full items-center justify-center p-4">
         <div
-          className={`relative w-full ${sizeClasses[size]} transform rounded-lg bg-white shadow-xl transition-all ${className}`}
+          className={`relative w-full ${sizeClasses[size]} max-h-[90vh] transform rounded-lg bg-white shadow-xl transition-all flex flex-col ${className}`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           {(title || showCloseButton) && (
-            <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4 flex-shrink-0">
               {title && (
                 <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
               )}
@@ -87,7 +86,7 @@ export default function Modal({
           )}
 
           {/* Content */}
-          <div className="px-6 py-4">{children}</div>
+          <div className="px-6 py-4 overflow-y-auto flex-1">{children}</div>
         </div>
       </div>
     </div>

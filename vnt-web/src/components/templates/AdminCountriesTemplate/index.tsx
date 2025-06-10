@@ -106,12 +106,17 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
   useEffect(() => {
     setIsSearching(false);
   }, [initialCountries]);
-
   // Handle page change
   const handlePageChange = async (page: number) => {
     setIsLoading(true);
     try {
-      await onPageChange(page, searchTerm, selectedContinent, selectedStatus);
+      const params = new URLSearchParams();
+      params.set('page', page.toString());
+      if (searchTerm) params.set('search', searchTerm);
+      if (selectedContinent) params.set('continent', selectedContinent);
+      if (selectedStatus) params.set('status', selectedStatus);
+
+      router.push(`/admin/countries?${params.toString()}`);
     } catch (error) {
       console.error('Error changing page:', error);
     } finally {
@@ -290,21 +295,17 @@ const AdminCountriesTemplate: React.FC<AdminCountriesTemplateProps> = ({
                   <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
                 </div>
               )}
-            </div>
-
+            </div>{' '}
             <Select
               value={selectedContinent}
               onChange={(e) => setSelectedContinent(e.target.value)}
               options={continentOptions}
-              placeholder="Lọc theo châu lục"
               disabled={isSearching}
             />
-
             <Select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               options={statusOptions}
-              placeholder="Lọc theo trạng thái"
               disabled={isSearching}
             />
           </div>

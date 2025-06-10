@@ -373,6 +373,111 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAirlineAirline extends Struct.CollectionTypeSchema {
+  collectionName: 'airlines';
+  info: {
+    displayName: 'Airline';
+    pluralName: 'airlines';
+    singularName: 'airline';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    continent: Schema.Attribute.Enumeration<
+      [
+        'africa',
+        'antarctica',
+        'asia',
+        'europe',
+        'north-america',
+        'oceania',
+        'south-america',
+      ]
+    > &
+      Schema.Attribute.Required;
+    country: Schema.Attribute.Relation<'manyToOne', 'api::country.country'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    images: Schema.Attribute.Media<'images' | 'files', true>;
+    is_active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::airline.airline'
+    > &
+      Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+        minLength: 1;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    short_name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 10;
+        minLength: 2;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiAirportAirport extends Struct.CollectionTypeSchema {
+  collectionName: 'airports';
+  info: {
+    displayName: 'Airport';
+    pluralName: 'airports';
+    singularName: 'airport';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 4;
+        minLength: 3;
+      }>;
+    country: Schema.Attribute.Relation<'manyToOne', 'api::country.country'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    images: Schema.Attribute.Media<'images' | 'files', true>;
+    is_active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::airport.airport'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+        minLength: 1;
+      }>;
+    province: Schema.Attribute.Relation<'manyToOne', 'api::province.province'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   collectionName: 'countries';
   info: {
@@ -384,6 +489,8 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    airlines: Schema.Attribute.Relation<'oneToMany', 'api::airline.airline'>;
+    airports: Schema.Attribute.Relation<'oneToMany', 'api::airport.airport'>;
     code: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
@@ -482,6 +589,7 @@ export interface ApiProvinceProvince extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    airports: Schema.Attribute.Relation<'oneToMany', 'api::airport.airport'>;
     country: Schema.Attribute.Relation<'manyToOne', 'api::country.country'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1020,6 +1128,8 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::airline.airline': ApiAirlineAirline;
+      'api::airport.airport': ApiAirportAirport;
       'api::country.country': ApiCountryCountry;
       'api::media-virtual-folder.media-virtual-folder': ApiMediaVirtualFolderMediaVirtualFolder;
       'api::province.province': ApiProvinceProvince;

@@ -15,8 +15,7 @@ import {
   CreateProvinceDto,
   UpdateProvinceDto,
 } from '@/types/provinceTemplate';
-import { CONTINENTS, ContinentValue } from '@/constants/continents';
-import { getCountriesByContinent } from '@/utils/continentCountryMapping';
+import { CONTINENTS } from '@/constants/continents';
 import { Search } from 'lucide-react';
 
 interface AdminProvincesTemplateProps {
@@ -28,7 +27,12 @@ interface AdminProvincesTemplateProps {
   initialCountry?: string;
   initialContinent?: string;
   initialStatus?: string;
-  countries: Array<{ id: string; name: string; code: string }>;
+  countries: Array<{
+    id: string;
+    name: string;
+    code: string;
+    continent?: string;
+  }>;
   onCreateProvince: (data: CreateProvinceDto) => Promise<Province>;
   onUpdateProvince: (id: string, data: UpdateProvinceDto) => Promise<Province>;
   onDeleteProvince: (id: string) => Promise<void>;
@@ -142,18 +146,18 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
   // Reset searching state when page loads new data
   useEffect(() => {
     setIsSearching(false);
-  }, [initialProvinces]);
-  // Handle page change
+  }, [initialProvinces]); // Handle page change
   const handlePageChange = async (page: number) => {
     setIsLoading(true);
     try {
-      await onPageChange(
-        page,
-        searchTerm,
-        selectedCountry,
-        selectedContinent,
-        selectedStatus
-      );
+      const params = new URLSearchParams();
+      params.set('page', page.toString());
+      if (searchTerm) params.set('search', searchTerm);
+      if (selectedCountry) params.set('country', selectedCountry);
+      if (selectedContinent) params.set('continent', selectedContinent);
+      if (selectedStatus) params.set('status', selectedStatus);
+
+      router.push(`/admin/provinces?${params.toString()}`);
     } catch (error) {
       console.error('Error changing page:', error);
     } finally {
@@ -273,8 +277,7 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
     setIsEditModalOpen(false);
     setIsDeleteModalOpen(false);
     setSelectedProvince(null);
-  };
-  // Filter options
+  }; // Filter options
   const countryOptions = [
     { value: '', label: 'Tất cả quốc gia' },
     ...countries.map((country) => ({
@@ -290,6 +293,19 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
       label: continent.label,
     })),
   ];
+
+  // Filter countries by selected continent using API data
+  const filteredCountryOptions = selectedContinent
+    ? [
+        { value: '', label: 'Tất cả quốc gia' },
+        ...countries
+          .filter((country) => country.continent === selectedContinent)
+          .map((country) => ({
+            value: country.id,
+            label: `${country.name} (${country.code})`,
+          })),
+      ]
+    : countryOptions;
 
   const statusOptions = [
     { value: '', label: 'Tất cả trạng thái' },
@@ -319,10 +335,8 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
               {searchTerm && (
                 <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               )}
-            </div>
-
+            </div>{' '}
             <Select
-              placeholder="Chọn châu lục"
               value={selectedContinent}
               onChange={(e) => {
                 setSelectedContinent(e.target.value);
@@ -334,36 +348,15 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
               options={continentOptions}
               className="w-full"
               disabled={isSearching}
-            />
-
+            />{' '}
             <Select
-              placeholder="Chọn quốc gia"
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              options={
-                selectedContinent
-                  ? [
-                      { value: '', label: 'Tất cả quốc gia trong châu lục' },
-                      ...countries
-                        .filter((country) => {
-                          const continentCountries = getCountriesByContinent(
-                            selectedContinent as ContinentValue
-                          );
-                          return continentCountries.includes(country.name);
-                        })
-                        .map((country) => ({
-                          value: country.id,
-                          label: `${country.name} (${country.code})`,
-                        })),
-                    ]
-                  : countryOptions
-              }
+              options={filteredCountryOptions}
               className="w-full"
               disabled={isSearching}
             />
-
             <Select
-              placeholder="Chọn trạng thái"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               options={statusOptions}
@@ -378,8 +371,7 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
               Đang tìm kiếm...
             </div>
           )}
-        </div>
-
+        </div>{' '}
         {/* Provinces Table */}
         <div className="px-6">
           <ProvincesTable
@@ -391,6 +383,7 @@ const AdminProvincesTemplate: React.FC<AdminProvincesTemplateProps> = ({
             onEdit={openEditModal}
             onDelete={openDeleteModal}
             onPageChange={handlePageChange}
+            countries={countries}
           />
         </div>
       </AdminPageHeader>

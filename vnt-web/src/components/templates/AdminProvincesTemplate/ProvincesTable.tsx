@@ -4,7 +4,6 @@ import Button from '@/components/atoms/Button';
 import { Province } from '@/types/provinceTemplate';
 import { getProvinceStatusLabel } from '@/utils/provinceHelpers';
 import { CONTINENTS } from '@/constants/continents';
-import { getContinentByCountry } from '@/utils/continentCountryMapping';
 
 const getContinentLabel = (continentValue: string) => {
   const continent = CONTINENTS.find((c) => c.value === continentValue);
@@ -21,6 +20,12 @@ interface ProvincesTableProps {
   onDelete: (province: Province) => void;
   onPageChange?: (page: number) => void;
   useExternalPagination?: boolean;
+  countries?: Array<{
+    id: string;
+    name: string;
+    code: string;
+    continent?: string;
+  }>;
 }
 
 const ProvincesTable: React.FC<ProvincesTableProps> = ({
@@ -33,7 +38,14 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
   onDelete,
   onPageChange,
   useExternalPagination = true,
+  countries = [],
 }) => {
+  // Helper function to get continent for a country
+  const getCountryContinent = (countryName: string): string => {
+    const country = countries.find((c) => c.name === countryName);
+    return country?.continent || '';
+  };
+
   const [sortField, setSortField] = useState<keyof Province>('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [internalCurrentPage, setInternalCurrentPage] = useState(1);
@@ -222,7 +234,7 @@ const ProvincesTable: React.FC<ProvincesTableProps> = ({
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
                     {getContinentLabel(
-                      getContinentByCountry(province.country.name) || ''
+                      getCountryContinent(province.country.name)
                     )}
                   </div>
                 </td>{' '}

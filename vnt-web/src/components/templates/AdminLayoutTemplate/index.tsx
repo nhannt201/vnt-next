@@ -15,6 +15,8 @@ const navigation = [
   { name: 'Tổng quan', href: '/admin', icon: '📊' },
   { name: 'Quốc gia', href: '/admin/countries', icon: '🌍' },
   { name: 'Tỉnh/Thành phố', href: '/admin/provinces', icon: '🏙️' },
+  { name: 'Sân bay', href: '/admin/airports', icon: '🛬' },
+  { name: 'Hãng bay', href: '/admin/airlines', icon: '✈️' },
   { name: 'Quản lý Media', href: '/admin/media', icon: '📁' },
   { name: 'Cài đặt', href: '/admin/settings', icon: '⚙️' },
 ];

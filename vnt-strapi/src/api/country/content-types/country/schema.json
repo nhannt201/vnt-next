@@ -52,13 +52,22 @@
       "target": "api::province.province",
       "mappedBy": "country"
     },
+    "airports": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::airport.airport",
+      "mappedBy": "country"
+    },
+    "airlines": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::airline.airline",
+      "mappedBy": "country"
+    },
     "images": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": [
-        "files",
-        "images"
-      ]
+      "allowedTypes": ["files", "images"]
     }
   }
 }

@@ -24,6 +24,12 @@
       "target": "api::country.country",
       "inversedBy": "provinces"
     },
+    "airports": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::airport.airport",
+      "mappedBy": "province"
+    },
     "is_active": {
       "type": "boolean",
       "required": true,
@@ -35,10 +41,7 @@
     "images": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": [
-        "images",
-        "files"
-      ]
+      "allowedTypes": ["images", "files"]
     }
   }
 }

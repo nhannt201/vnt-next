@@ -19,8 +19,6 @@ import {
   adaptCreateProvinceDto,
   adaptUpdateProvinceDto,
 } from '@/utils/provinceAdapters';
-import { getCountriesByContinent } from '@/utils/continentCountryMapping';
-import type { ContinentValue } from '@/constants/continents';
 
 interface ProvincesPageProps {
   searchParams: Promise<{
@@ -39,9 +37,7 @@ async function ProvincesContent({ searchParams }: ProvincesPageProps) {
   const search = params.search || '';
   const country = params.country || '';
   const continent = params.continent || '';
-  const status = params.status || '';
-
-  // Fetch all countries for dropdown
+  const status = params.status || ''; // Fetch all countries for dropdown with continent information
   const countriesData = await getCountries({
     pageSize: 1000, // Get all countries
   });
@@ -50,6 +46,7 @@ async function ProvincesContent({ searchParams }: ProvincesPageProps) {
     id: countryData.documentId,
     name: countryData.name,
     code: countryData.code,
+    continent: countryData.continent, // Include continent data
   }));
 
   // Fetch data with pagination and filters
@@ -60,12 +57,15 @@ async function ProvincesContent({ searchParams }: ProvincesPageProps) {
     ...(country && { country }),
     ...(status && { isActive: status }),
   });
+
   // Client-side filtering for continent selection when no specific country is chosen
   let filteredProvinces = initialData.data;
   if (!country && continent) {
-    const continentCountries = getCountriesByContinent(
-      continent as ContinentValue
-    );
+    // Filter provinces by countries in the selected continent
+    const continentCountries = countries
+      .filter((c) => c.continent === continent)
+      .map((c) => c.name);
+
     filteredProvinces = initialData.data.filter((province) => {
       // Handle both cases: country as object or as string
       const countryName =
@@ -73,13 +73,7 @@ async function ProvincesContent({ searchParams }: ProvincesPageProps) {
           ? province.country
           : province.country.name;
 
-      // Case-insensitive matching to handle Vietnam vs Việt Nam
-      return continentCountries.some(
-        (mappedCountry) =>
-          mappedCountry.toLowerCase() === countryName.toLowerCase() ||
-          (mappedCountry === 'Vietnam' &&
-            (countryName === 'Việt Nam' || countryName === 'Viet Nam'))
-      );
+      return continentCountries.includes(countryName);
     });
   }
 

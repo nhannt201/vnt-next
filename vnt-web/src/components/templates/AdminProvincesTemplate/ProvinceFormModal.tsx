@@ -15,11 +15,7 @@ import {
   UpdateProvinceDto,
 } from '@/types/provinceTemplate';
 import { MediaFile } from '@/types/media';
-import { CONTINENTS, ContinentValue } from '@/constants/continents';
-import {
-  getContinentByCountry,
-  getCountriesByContinent,
-} from '@/utils/continentCountryMapping';
+import { CONTINENTS } from '@/constants/continents';
 
 interface ProvinceFormModalProps {
   isOpen: boolean;
@@ -27,7 +23,12 @@ interface ProvinceFormModalProps {
   onSubmit: (data: CreateProvinceDto | UpdateProvinceDto) => Promise<void>;
   province?: Province | null;
   isLoading: boolean;
-  countries: Array<{ id: string; name: string; code: string }>;
+  countries: Array<{
+    id: string;
+    name: string;
+    code: string;
+    continent?: string;
+  }>;
 }
 
 const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
@@ -53,8 +54,11 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
     if (isOpen) {
       if (province) {
         // Auto-detect continent based on country when editing
-        const detectedContinent =
-          getContinentByCountry(province.country.name) || '';
+        const selectedCountry = countries.find(
+          (c) => c.id === province.country.id
+        );
+        const detectedContinent = selectedCountry?.continent || '';
+
         setFormData({
           name: province.name,
           country: province.country.id,
@@ -75,7 +79,7 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
       }
       setErrors({});
     }
-  }, [province, isOpen]);
+  }, [province, isOpen, countries]);
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) {
@@ -136,15 +140,9 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
       label: continent.label,
     })),
   ];
-
-  // Filter countries by selected continent
+  // Filter countries by selected continent using API data
   const filteredCountries = formData.continent
-    ? countries.filter((country) => {
-        const continentCountries = getCountriesByContinent(
-          formData.continent as ContinentValue
-        );
-        return continentCountries.includes(country.name);
-      })
+    ? countries.filter((country) => country.continent === formData.continent)
     : countries;
 
   const countryOptions = [
