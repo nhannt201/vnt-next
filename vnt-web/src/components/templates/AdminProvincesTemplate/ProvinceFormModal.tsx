@@ -193,7 +193,6 @@ const ProvinceFormModal: React.FC<ProvinceFormModalProps> = ({
             setFormData({ ...formData, country: e.target.value })
           }
           options={countryOptions}
-          placeholder="Chọn quốc gia"
           error={errors.country}
           required
         />

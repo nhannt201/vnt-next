@@ -252,7 +252,6 @@ const AirlineFormModal: React.FC<AirlineFormModalProps> = ({
               setFormData({ ...formData, country: e.target.value })
             }
             options={countryOptions}
-            placeholder="Chọn quốc gia"
             error={errors.country}
             disabled={!formData.continent}
             required

@@ -203,11 +203,9 @@ const BookingFormDesktop = () => {
                   <LocationSelector
                     isOpen={fromSelectorOpen}
                     onClose={() => {
-                      console.log('Closing from selector');
                       setFromSelectorOpen(false);
                     }}
                     onSelect={(locationCode) => {
-                      console.log('Selected location code:', locationCode);
                       setFromLocationCode(locationCode);
                       setFromSelectorOpen(false);
                     }}

@@ -461,7 +461,6 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
                   <div>
                     <Select
                       label="Quốc gia"
-                      placeholder="Chọn quốc gia"
                       options={[
                         { value: '', label: 'Chọn quốc gia...' },
                         ...departureCountries.map((country) => ({
@@ -513,7 +512,6 @@ const FlightTicketFormModal: React.FC<FlightTicketFormModalProps> = ({
                   <div>
                     <Select
                       label="Quốc gia"
-                      placeholder="Chọn quốc gia"
                       options={[
                         { value: '', label: 'Chọn quốc gia...' },
                         ...arrivalCountries.map((country) => ({

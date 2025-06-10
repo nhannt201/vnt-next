@@ -80,8 +80,23 @@ export const formatDateForUrl = (dateString: string): string => {
     return `${day}${month}${currentYear}`;
   }
 
-  // Fallback - return current date (June 6, 2025)
-  return '06062025';
+  // Format 3: "T7, 8 MMM" (e.g., "T7, 8 Thg7")
+  match = dateString.match(/[^,]*,\s*(\d+)\s+([^\s]+)/);
+  if (match) {
+    const day = match[1].padStart(2, '0');
+    // Try to match the month from the map, if not found use current month
+    const monthStr = match[2];
+    const month =
+      monthMap[monthStr] || String(new Date().getMonth() + 1).padStart(2, '0');
+    return `${day}${month}${currentYear}`;
+  }
+
+  // Fallback - return current date
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+  return `${day}${month}${year}`;
 };
 
 /**

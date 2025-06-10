@@ -261,7 +261,6 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
           value={formData.country}
           onChange={handleCountryChange}
           options={countryOptions}
-          placeholder="Chọn quốc gia"
           error={errors.country}
           required
         />
