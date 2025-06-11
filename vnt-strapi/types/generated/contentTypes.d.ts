@@ -714,6 +714,7 @@ export interface ApiTicketArticleTicketArticle
     draftAndPublish: true;
   };
   attributes: {
+    airline: Schema.Attribute.Relation<'manyToOne', 'api::airline.airline'>;
     article_type: Schema.Attribute.Enumeration<['international', 'domestic']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'international'>;
@@ -733,7 +734,7 @@ export interface ApiTicketArticleTicketArticle
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    custom_css: Schema.Attribute.Text;
+    custom_css: Schema.Attribute.RichText;
     description: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 500;

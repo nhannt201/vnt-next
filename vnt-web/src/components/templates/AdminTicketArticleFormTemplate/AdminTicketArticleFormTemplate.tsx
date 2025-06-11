@@ -1,804 +1,510 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Save, ArrowLeft, Eye, Globe, Settings, Code } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { debounce } from 'lodash';
+import { Globe, Settings, Code, FileText } from 'lucide-react';
 
-import {
-  TicketArticleDocument,
-  CreateTicketArticleData,
-  UpdateTicketArticleData,
-  ArticleType,
-  TripType,
-  Continent,
-  RedirectMode,
-} from '@/types/ticket-article';
+// Actions
+import { getProvinces } from '@/actions/provinces';
+import { getAirlines } from '@/actions/airlines';
+import { getCountries } from '@/actions/countries';
+import { checkSlugExists } from '@/actions/ticket-articles';
+
+// Types
+import { ArticleType, RedirectMode, TripType } from '@/types/ticket-article';
 import { CountryDocument } from '@/types/country';
 import { ProvinceDocument } from '@/types/province';
-import Button from '@/components/atoms/Button';
-import Input from '@/components/atoms/Input';
-import TextArea from '@/components/atoms/TextArea';
-import Switch from '@/components/atoms/Switch';
-import MediaSelectionModal, {
-  MediaSelectionResult,
-} from '@/components/organisms/MediaSelectionModal';
-import dynamic from 'next/dynamic';
+import { AirlineDocument } from '@/types/airline';
+import { MediaFile } from '@/types/media';
+import { MediaSelectionResult } from '@/components/organisms/MediaSelectionModal';
 
-const CKEditorWithMedia = dynamic(
-  () => import('@/components/organisms/CKEditor'),
-  {
-    ssr: false,
-    loading: () => <div>Đang tải editor...</div>,
-  }
-);
+// Components
+import MediaSelectionModal from '@/components/organisms/MediaSelectionModal';
+import { FormProvider } from './components/FormContext';
+import FormHeader from './components/FormHeader';
+import TabNavigation from './components/TabNavigation';
+import ContentTab from './components/ContentTab';
+import SEOTab from './components/SEOTab';
+import CategoryTab from './components/CategoryTab';
+import SettingsTab from './components/SettingsTab';
+import CustomCSSTab from './components/CustomCSSTab';
 
-interface AdminTicketArticleFormTemplateProps {
-  article?: TicketArticleDocument;
-  countries: CountryDocument[];
-  provinces: ProvinceDocument[];
-  onSave: (data: CreateTicketArticleData) => Promise<void>;
-  onPreview?: () => void;
-  loading?: boolean;
-  mode: 'create' | 'edit';
-}
-
-interface FormData {
-  title: string;
-  slug: string;
-  description: string;
-  content: string;
-  custom_css: string;
-  thumbnail?: string;
-  keywords: string;
-  is_featured: boolean;
-  show_table_of_contents: boolean;
-  is_active: boolean;
-  redirect_enabled: boolean;
-  redirect_mode: RedirectMode;
-  redirect_url: string;
-  article_type: ArticleType;
-  continent?: Continent;
-  country?: string;
-  province?: string;
-  trip_type: TripType;
-  meta_title: string;
-  meta_description: string;
-}
+// Types
+import {
+  AdminTicketArticleFormTemplateProps,
+  FormData,
+  TabConfig,
+} from './types';
 
 export default function AdminTicketArticleFormTemplate({
   article,
-  countries,
-  provinces,
+  countries = [],
+  provinces = [],
+  airlines = [],
   onSave,
   onPreview,
-  loading = false,
   mode,
 }: AdminTicketArticleFormTemplateProps) {
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState('content');
   const [showThumbnailModal, setShowThumbnailModal] = useState(false);
   const [slugGenerated, setSlugGenerated] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [isUnpublishing, setIsUnpublishing] = useState(false);
+  // Dynamic data states
+  const [dynamicProvinces, setDynamicProvinces] =
+    useState<ProvinceDocument[]>(provinces);
+  const [dynamicAirlines, setDynamicAirlines] =
+    useState<AirlineDocument[]>(airlines);
+  const [dynamicCountries, setDynamicCountries] = useState<CountryDocument[]>(
+    []
+  );
+  const [isLoadingProvinces, setIsLoadingProvinces] = useState(false);
+  const [isLoadingAirlines, setIsLoadingAirlines] = useState(false);
+  const [isLoadingCountries, setIsLoadingCountries] = useState(false);
+  // Slug checking states
+  const [isCheckingSlug, setIsCheckingSlug] = useState(false);
+  const [slugExists, setSlugExists] = useState(false);
+  const [slugError, setSlugError] = useState<string | null>(null);
 
+  // Thumbnail MediaFile state
+  const [thumbnailMediaFile, setThumbnailMediaFile] = useState<
+    MediaFile | undefined
+  >(article?.thumbnail);
+  // Form data
   const [formData, setFormData] = useState<FormData>({
     title: '',
     slug: '',
     description: '',
     content: '',
     custom_css: '',
+    thumbnail: undefined,
     keywords: '',
     is_featured: false,
-    show_table_of_contents: true,
-    is_active: true,
+    show_table_of_contents: false,
+    is_active: false,
     redirect_enabled: false,
-    redirect_mode: 'redirect_301',
+    redirect_mode: 'redirect_301' as RedirectMode,
     redirect_url: '',
-    article_type: 'international',
-    trip_type: 'round-trip',
+    article_type: 'international' as ArticleType,
+    continent: undefined,
+    country: '',
+    province: '',
+    airline: '',
+    trip_type: 'one-way' as TripType,
     meta_title: '',
     meta_description: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // Initialize form data
+  // Tab configuration
+  const tabs: TabConfig[] = [
+    { id: 'content', label: 'Nội dung', icon: FileText },
+    { id: 'seo', label: 'SEO & Meta', icon: Globe },
+    { id: 'category', label: 'Phân loại', icon: FileText },
+    { id: 'settings', label: 'Cài đặt', icon: Settings },
+    { id: 'css', label: 'Custom CSS', icon: Code },
+  ];
+  // Initialize form data from article
   useEffect(() => {
-    if (article) {
+    if (article && mode === 'edit') {
       setFormData({
         title: article.title || '',
         slug: article.slug || '',
         description: article.description || '',
         content: article.content || '',
         custom_css: article.custom_css || '',
-        thumbnail:
-          typeof article.thumbnail === 'object' && article.thumbnail
-            ? String(article.thumbnail.id || '')
-            : '',
+        thumbnail: article.thumbnail?.id || undefined,
         keywords: article.keywords || '',
         is_featured: article.is_featured || false,
-        show_table_of_contents: article.show_table_of_contents || true,
-        is_active: article.is_active || true,
+        show_table_of_contents: article.show_table_of_contents || false,
+        is_active: article.is_active || false,
         redirect_enabled: article.redirect_enabled || false,
         redirect_mode: article.redirect_mode || 'redirect_301',
         redirect_url: article.redirect_url || '',
         article_type: article.article_type || 'international',
-        continent: article.continent,
+        continent: article.continent || undefined,
         country:
           typeof article.country === 'string'
             ? article.country
-            : article.country && typeof article.country === 'object'
-              ? String(article.country.documentId || '')
-              : '',
+            : (
+                article.country?.documentId ||
+                article.country?.id ||
+                ''
+              ).toString(),
         province:
           typeof article.province === 'string'
             ? article.province
-            : article.province && typeof article.province === 'object'
-              ? String(article.province.documentId || '')
-              : '',
-        trip_type: article.trip_type || 'round-trip',
+            : (
+                article.province?.documentId ||
+                article.province?.id ||
+                ''
+              ).toString(),
+        airline:
+          typeof article.airline === 'string'
+            ? article.airline
+            : (
+                article.airline?.documentId ||
+                article.airline?.id ||
+                ''
+              ).toString(),
+        trip_type: article.trip_type || 'one-way',
         meta_title: article.meta_title || '',
         meta_description: article.meta_description || '',
       });
+      setSlugGenerated(true);
     }
-  }, [article]);
+  }, [article, mode]);
+  // Auto-populate logic removed - let users choose freely
+  // Fetch countries when continent changes
+  useEffect(() => {
+    const fetchCountriesByContinent = async () => {
+      if (!formData.continent) {
+        setDynamicCountries([]);
+        return;
+      }
 
-  // Auto-generate slug from title
-  const generateSlug = (title: string) => {
+      try {
+        setIsLoadingCountries(true);
+        const countriesResponse = await getCountries({
+          continent: formData.continent,
+          pageSize: 100,
+        });
+        setDynamicCountries(countriesResponse.data || []);
+      } catch (error) {
+        console.error('Error fetching countries:', error);
+        setDynamicCountries([]);
+      } finally {
+        setIsLoadingCountries(false);
+      }
+    };
+
+    fetchCountriesByContinent();
+  }, [formData.continent]);
+
+  // Fetch provinces and airlines when country changes
+  useEffect(() => {
+    const fetchDynamicData = async () => {
+      if (!formData.country) {
+        setDynamicProvinces([]);
+        setDynamicAirlines([]);
+        return;
+      } // Find the country to get its code
+      const selectedCountry = [...countries, ...dynamicCountries].find(
+        (country) =>
+          String(country.documentId || country.id || '') === formData.country
+      );
+
+      console.log('Main Component - Fetching Data Debug:', {
+        selectedCountryId: formData.country,
+        allCountries: countries.length,
+        dynamicCountries: dynamicCountries.length,
+        foundCountry: selectedCountry,
+        countryCode: selectedCountry?.code,
+      });
+
+      if (!selectedCountry) {
+        console.log('No country found for ID:', formData.country);
+        return;
+      }
+      try {
+        // Fetch provinces by country code
+        setIsLoadingProvinces(true);
+        console.log(
+          '🔍 Fetching provinces for country code:',
+          selectedCountry.code
+        );
+        const provincesResponse = await getProvinces({
+          country: selectedCountry.code,
+          pageSize: 100,
+        });
+        console.log('📍 Provinces API response:', provincesResponse);
+        setDynamicProvinces(provincesResponse.data || []);
+        console.log(
+          '✅ Provinces loaded:',
+          provincesResponse.data?.length || 0
+        );
+      } catch (error) {
+        console.error('❌ Error fetching provinces:', error);
+        setDynamicProvinces([]);
+      } finally {
+        setIsLoadingProvinces(false);
+      }
+
+      try {
+        // Fetch airlines by country ID (not code!)
+        setIsLoadingAirlines(true);
+        console.log('🔍 Fetching airlines for country ID:', formData.country);
+        const airlinesResponse = await getAirlines({
+          country: formData.country,
+          pageSize: 100,
+        });
+        console.log('✈️ Airlines API response:', airlinesResponse);
+        setDynamicAirlines(airlinesResponse.data || []);
+        console.log('✅ Airlines loaded:', airlinesResponse.data?.length || 0);
+      } catch (error) {
+        console.error('❌ Error fetching airlines:', error);
+        setDynamicAirlines([]);
+      } finally {
+        setIsLoadingAirlines(false);
+      }
+    };
+    fetchDynamicData();
+  }, [formData.country, countries, dynamicCountries]);
+  // Debounced slug checking
+  const debouncedCheckSlug = useCallback(
+    (slug: string) => {
+      const checkSlug = debounce(async (slugToCheck: string) => {
+        if (!slugToCheck.trim() || !slugGenerated) return;
+
+        setIsCheckingSlug(true);
+        setSlugError(null);
+
+        try {
+          const result = await checkSlugExists(
+            slugToCheck,
+            mode === 'edit' ? article?.documentId : undefined
+          );
+
+          if (result.error) {
+            setSlugError(result.error);
+          } else {
+            setSlugExists(result.exists);
+          }
+        } catch (error) {
+          console.error('Error checking slug:', error);
+          setSlugError('Có lỗi xảy ra khi kiểm tra slug');
+        } finally {
+          setIsCheckingSlug(false);
+        }
+      }, 500);
+
+      checkSlug(slug);
+    },
+    [mode, article?.documentId, slugGenerated]
+  );
+
+  // Check slug when it changes
+  useEffect(() => {
+    if (formData.slug && slugGenerated) {
+      debouncedCheckSlug(formData.slug);
+    }
+  }, [formData.slug, debouncedCheckSlug, slugGenerated]);
+
+  // Generate slug from title
+  const generateSlug = (title: string): string => {
     return title
       .toLowerCase()
-      .replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, 'a')
-      .replace(/[èéẹẻẽêềếệểễ]/g, 'e')
-      .replace(/[ìíịỉĩ]/g, 'i')
-      .replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, 'o')
-      .replace(/[ùúụủũưừứựửữ]/g, 'u')
-      .replace(/[ỳýỵỷỹ]/g, 'y')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd')
-      .replace(/[^a-z0-9 -]/g, '')
+      .replace(/[^a-z0-9\s-]/g, '')
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-')
-      .trim();
+      .trim()
+      .replace(/^-|-$/g, '');
   };
-  const updateFormData = (field: keyof FormData, value: string | boolean) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+  // Update form data
+  const updateFormData = (
+    field: keyof FormData,
+    value: string | boolean | number
+  ) => {
+    setFormData((prev) => {
+      const newData = { ...prev, [field]: value };
 
-    // Auto-generate slug when title changes (only for new articles)
-    if (
-      field === 'title' &&
-      mode === 'create' &&
-      !slugGenerated &&
-      typeof value === 'string'
-    ) {
-      const newSlug = generateSlug(value);
-      setFormData((prev) => ({
-        ...prev,
-        slug: newSlug,
-      }));
-    }
+      // Auto-generate slug from title if not manually edited
+      if (field === 'title' && !slugGenerated) {
+        newData.slug = generateSlug(value as string);
+      }
 
-    // Clear error when field is updated
+      // Reset dependent fields when parent fields change
+      if (field === 'article_type') {
+        newData.continent = undefined;
+        newData.country = '';
+        newData.province = '';
+        newData.airline = '';
+      } else if (field === 'continent') {
+        newData.country = '';
+        newData.province = '';
+        newData.airline = '';
+      } else if (field === 'country') {
+        newData.province = '';
+        newData.airline = '';
+      }
+
+      return newData;
+    });
+
+    // Clear field-specific errors
     if (errors[field]) {
-      setErrors((prev) => ({
-        ...prev,
-        [field]: '',
-      }));
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors[field];
+        return newErrors;
+      });
     }
   };
 
+  // Form validation
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
 
     if (!formData.title.trim()) {
-      newErrors.title = 'Tiêu đề không được để trống';
+      newErrors.title = 'Tiêu đề là bắt buộc';
     }
 
     if (!formData.slug.trim()) {
-      newErrors.slug = 'Slug không được để trống';
-    } else if (!/^[a-z0-9-]+$/.test(formData.slug)) {
-      newErrors.slug = 'Slug chỉ được chứa chữ thường, số và dấu gạch ngang';
+      newErrors.slug = 'Slug là bắt buộc';
+    } else if (slugExists) {
+      newErrors.slug = 'Slug này đã được sử dụng';
     }
 
     if (!formData.content.trim()) {
-      newErrors.content = 'Nội dung không được để trống';
+      newErrors.content = 'Nội dung là bắt buộc';
+    }
+
+    if (formData.article_type === 'international' && !formData.continent) {
+      newErrors.continent = 'Châu lục là bắt buộc cho bài viết quốc tế';
+    }
+
+    if (!formData.country) {
+      newErrors.country = 'Quốc gia là bắt buộc';
     }
 
     if (formData.redirect_enabled && !formData.redirect_url.trim()) {
       newErrors.redirect_url =
-        'URL chuyển hướng không được để trống khi bật chuyển hướng';
+        'URL chuyển hướng là bắt buộc khi bật chuyển hướng';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
+  // Handle form submission
+  const handleSubmit = async (publish = false) => {
+    if (!validateForm()) return;
+
+    const action = publish ? setIsPublishing : setIsPublishing;
+    action(true);
+
     try {
-      // Transform form data to match CreateTicketArticleData/UpdateTicketArticleData structure
-      const articleData: CreateTicketArticleData | UpdateTicketArticleData = {
-        title: formData.title,
-        slug: formData.slug,
-        description: formData.description || undefined,
+      await onSave({
+        title: formData.title.trim(),
+        slug: formData.slug.trim(),
+        description: formData.description.trim(),
         content: formData.content,
-        custom_css: formData.custom_css || undefined,
-        keywords: formData.keywords || undefined,
+        custom_css: formData.custom_css,
+        thumbnail: formData.thumbnail || undefined,
+        keywords: formData.keywords.trim(),
         is_featured: formData.is_featured,
         show_table_of_contents: formData.show_table_of_contents,
-        is_active: formData.is_active,
+        is_active: publish,
         redirect_enabled: formData.redirect_enabled,
         redirect_mode: formData.redirect_mode,
-        redirect_url: formData.redirect_url || undefined,
+        redirect_url: formData.redirect_url.trim(),
         article_type: formData.article_type,
         continent: formData.continent,
         country: formData.country || undefined,
         province: formData.province || undefined,
+        airline: formData.airline || undefined,
         trip_type: formData.trip_type,
-        meta_title: formData.meta_title || undefined,
-        meta_description: formData.meta_description || undefined,
-      };
-
-      // Only include thumbnail if it exists (as number ID)
-      if (formData.thumbnail) {
-        (articleData as CreateTicketArticleData).thumbnail = parseInt(
-          formData.thumbnail,
-          10
-        );
-      }
-
-      await onSave(articleData as CreateTicketArticleData);
-    } catch (error) {
-      console.error('Error saving article:', error);
+        meta_title: formData.meta_title.trim(),
+        meta_description: formData.meta_description.trim(),
+      });
+    } finally {
+      action(false);
     }
   };
+
+  // Handle publish/unpublish for edit mode
+  const handlePublish = () => handleSubmit(true);
+  const handleSaveDraft = () => handleSubmit(false);
+  const handleUnpublish = async () => {
+    setIsUnpublishing(true);
+    try {
+      await handleSubmit(false);
+    } finally {
+      setIsUnpublishing(false);
+    }
+  }; // Handle thumbnail selection
   const handleThumbnailSelect = (result: MediaSelectionResult) => {
-    updateFormData('thumbnail', String(result.file.id));
+    if (result.file) {
+      updateFormData('thumbnail', result.file.id);
+      setThumbnailMediaFile(result.file); // Update the MediaFile for display
+    }
     setShowThumbnailModal(false);
+  }; // Create form context value
+  const formContextValue = {
+    formData,
+    errors,
+    updateFormData,
+    validateForm,
+    mode,
+    countries,
+    provinces,
+    airlines,
+    dynamicProvinces,
+    dynamicAirlines,
+    dynamicCountries,
+    isLoadingProvinces,
+    isLoadingAirlines,
+    isLoadingCountries,
+    isCheckingSlug,
+    slugExists,
+    slugError,
+    thumbnailMediaFile, // Pass the current MediaFile for display
   };
 
-  const filteredProvinces = provinces.filter((province) =>
-    formData.country
-      ? typeof province.country === 'string'
-        ? province.country === formData.country
-        : province.country?.id === formData.country
-      : true
-  );
-
-  const tabs = [
-    { id: 'content', label: 'Nội dung', icon: Globe },
-    { id: 'seo', label: 'SEO & Meta', icon: Eye },
-    { id: 'settings', label: 'Cài đặt', icon: Settings },
-    { id: 'css', label: 'Custom CSS', icon: Code },
-  ];
-
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Quay lại
-          </Button>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">
-              {mode === 'create' ? 'Tạo bài viết mới' : 'Chỉnh sửa bài viết'}
-            </h1>{' '}
-            {mode === 'edit' && article && (
-              <p className="text-gray-600 mt-1">
-                ID: {article.documentId} • Tạo ngày{' '}
-                {new Date(article.createdAt).toLocaleDateString('vi-VN')}
-              </p>
+    <FormProvider value={formContextValue}>
+      <div className="max-w-7xl mx-auto p-6 space-y-6">
+        {/* Header */}
+        <FormHeader
+          mode={mode}
+          article={article}
+          formData={formData}
+          onPreview={onPreview}
+          onSaveDraft={handleSaveDraft}
+          onPublish={handlePublish}
+          onUnpublish={handleUnpublish}
+          isPublishing={isPublishing}
+          isUnpublishing={isUnpublishing}
+        />
+        {/* Form */}
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+          {/* Tab Navigation */}
+          <TabNavigation
+            tabs={tabs}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+          />
+
+          {/* Tab Content */}
+          <div className="min-h-[500px]">
+            {activeTab === 'content' && (
+              <ContentTab
+                onThumbnailSelect={() => setShowThumbnailModal(true)}
+                setSlugGenerated={setSlugGenerated}
+              />
             )}
+            {activeTab === 'seo' && <SEOTab />}
+            {activeTab === 'category' && <CategoryTab />}
+            {activeTab === 'settings' && <SettingsTab />}
+            {activeTab === 'css' && <CustomCSSTab />}
           </div>
-        </div>
-        <div className="flex items-center space-x-3">
-          {onPreview && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={onPreview}
-              className="inline-flex items-center gap-2"
-            >
-              <Eye className="w-4 h-4" />
-              Xem trước
-            </Button>
-          )}
-          <Button
-            type="submit"
-            form="article-form"
-            disabled={loading}
-            className="inline-flex items-center gap-2"
-          >
-            {loading && (
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-            )}
-            <Save className="w-4 h-4" />
-            {mode === 'create' ? 'Tạo bài viết' : 'Lưu thay đổi'}
-          </Button>
-        </div>
+        </div>{' '}
+        {/* Thumbnail Selection Modal */}
+        {showThumbnailModal && (
+          <MediaSelectionModal
+            isOpen={showThumbnailModal}
+            onClose={() => setShowThumbnailModal(false)}
+            onSelect={handleThumbnailSelect}
+            mediaType="image"
+            multiple={false}
+            title="Chọn ảnh đại diện"
+          />
+        )}
       </div>
-
-      <form id="article-form" onSubmit={handleSubmit} className="space-y-6">
-        {/* Tab Navigation */}
-        <div className="border-b border-gray-200">
-          <nav className="-mb-px flex space-x-8">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 py-2 px-1 border-b-2 font-medium text-sm ${
-                    activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Tab Content */}
-        <div className="bg-white rounded-lg border border-gray-200">
-          {/* Content Tab */}
-          {activeTab === 'content' && (
-            <div className="p-6 space-y-6">
-              {/* Basic Info */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Tiêu đề <span className="text-red-500">*</span>
-                    </label>
-                    <Input
-                      type="text"
-                      value={formData.title}
-                      onChange={(e) => updateFormData('title', e.target.value)}
-                      placeholder="Nhập tiêu đề bài viết"
-                      error={errors.title}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Slug <span className="text-red-500">*</span>
-                    </label>
-                    <Input
-                      type="text"
-                      value={formData.slug}
-                      onChange={(e) => {
-                        updateFormData('slug', e.target.value);
-                        setSlugGenerated(true);
-                      }}
-                      placeholder="url-bai-viet"
-                      error={errors.slug}
-                    />
-                    <p className="text-xs text-gray-500 mt-1">
-                      URL: /ve-may-bay/{formData.slug}
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Mô tả ngắn
-                    </label>{' '}
-                    <TextArea
-                      value={formData.description}
-                      onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                        updateFormData('description', e.target.value)
-                      }
-                      placeholder="Mô tả ngắn về bài viết..."
-                      rows={3}
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Ảnh đại diện
-                    </label>
-                    <div className="space-y-3">
-                      {formData.thumbnail && (
-                        <div className="border border-gray-200 rounded-lg p-3">
-                          <p className="text-sm text-gray-600">
-                            Đã chọn ảnh đại diện
-                          </p>
-                        </div>
-                      )}
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => setShowThumbnailModal(true)}
-                        className="w-full"
-                      >
-                        {formData.thumbnail
-                          ? 'Thay đổi ảnh đại diện'
-                          : 'Chọn ảnh đại diện'}
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Keywords (SEO)
-                    </label>{' '}
-                    <TextArea
-                      value={formData.keywords}
-                      onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                        updateFormData('keywords', e.target.value)
-                      }
-                      placeholder="Từ khóa SEO, phân cách bằng dấu phẩy"
-                      rows={2}
-                    />
-                  </div>
-
-                  {/* Quick Settings */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium text-gray-700">
-                        Bài viết nổi bật
-                      </label>{' '}
-                      <Switch
-                        checked={formData.is_featured}
-                        onChange={(checked: boolean) =>
-                          updateFormData('is_featured', checked)
-                        }
-                      />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium text-gray-700">
-                        Hiển thị mục lục
-                      </label>{' '}
-                      <Switch
-                        checked={formData.show_table_of_contents}
-                        onChange={(checked: boolean) =>
-                          updateFormData('show_table_of_contents', checked)
-                        }
-                      />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium text-gray-700">
-                        Kích hoạt bài viết
-                      </label>{' '}
-                      <Switch
-                        checked={formData.is_active}
-                        onChange={(checked: boolean) =>
-                          updateFormData('is_active', checked)
-                        }
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Content Editor */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-4">
-                  Nội dung bài viết <span className="text-red-500">*</span>
-                </label>{' '}
-                <CKEditorWithMedia
-                  data={formData.content}
-                  onChange={(content: string) =>
-                    updateFormData('content', content)
-                  }
-                  placeholder="Nhập nội dung bài viết..."
-                />
-                {errors.content && (
-                  <p className="text-red-500 text-sm mt-2">{errors.content}</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* SEO Tab */}
-          {activeTab === 'seo' && (
-            <div className="p-6 space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Meta Title
-                    </label>
-                    <Input
-                      type="text"
-                      value={formData.meta_title}
-                      onChange={(e) =>
-                        updateFormData('meta_title', e.target.value)
-                      }
-                      placeholder="Tiêu đề SEO (tối đa 60 ký tự)"
-                      maxLength={60}
-                    />
-                    <p className="text-xs text-gray-500 mt-1">
-                      {formData.meta_title.length}/60 ký tự
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Meta Description
-                    </label>{' '}
-                    <TextArea
-                      value={formData.meta_description}
-                      onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                        updateFormData('meta_description', e.target.value)
-                      }
-                      placeholder="Mô tả SEO (tối đa 160 ký tự)"
-                      rows={3}
-                      maxLength={160}
-                    />
-                    <p className="text-xs text-gray-500 mt-1">
-                      {formData.meta_description.length}/160 ký tự
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  {/* SEO Preview */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Xem trước kết quả tìm kiếm
-                    </label>
-                    <div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
-                      <div className="space-y-1">
-                        <h3 className="text-blue-600 text-lg font-medium">
-                          {formData.meta_title ||
-                            formData.title ||
-                            'Tiêu đề bài viết'}
-                        </h3>
-                        <p className="text-green-600 text-sm">
-                          vietnametickets.com/ve-may-bay/
-                          {formData.slug || 'slug'}
-                        </p>
-                        <p className="text-gray-600 text-sm">
-                          {formData.meta_description ||
-                            formData.description ||
-                            'Mô tả bài viết sẽ hiển thị ở đây...'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Settings Tab */}
-          {activeTab === 'settings' && (
-            <div className="p-6 space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-gray-900">
-                    Phân loại bài viết
-                  </h3>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Loại bài viết
-                    </label>
-                    <select
-                      value={formData.article_type}
-                      onChange={(e) =>
-                        updateFormData(
-                          'article_type',
-                          e.target.value as ArticleType
-                        )
-                      }
-                      className="w-full border border-gray-300 rounded-md px-3 py-2"
-                    >
-                      <option value="international">Quốc tế</option>
-                      <option value="domestic">Nội địa</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Loại chuyến bay
-                    </label>
-                    <select
-                      value={formData.trip_type}
-                      onChange={(e) =>
-                        updateFormData('trip_type', e.target.value as TripType)
-                      }
-                      className="w-full border border-gray-300 rounded-md px-3 py-2"
-                    >
-                      <option value="one-way">Một chiều</option>
-                      <option value="round-trip">Khứ hồi</option>
-                    </select>
-                  </div>
-
-                  {formData.article_type === 'international' && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Châu lục
-                      </label>
-                      <select
-                        value={formData.continent || ''}
-                        onChange={(e) =>
-                          updateFormData(
-                            'continent',
-                            e.target.value as Continent
-                          )
-                        }
-                        className="w-full border border-gray-300 rounded-md px-3 py-2"
-                      >
-                        <option value="">Chọn châu lục</option>
-                        <option value="asia">Châu Á</option>
-                        <option value="europe">Châu Âu</option>
-                        <option value="north_america">Bắc Mỹ</option>
-                        <option value="south_america">Nam Mỹ</option>
-                        <option value="africa">Châu Phi</option>
-                        <option value="oceania">Châu Đại Dương</option>
-                        <option value="antarctica">Nam Cực</option>
-                      </select>
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Quốc gia
-                    </label>
-                    <select
-                      value={formData.country || ''}
-                      onChange={(e) =>
-                        updateFormData('country', e.target.value)
-                      }
-                      className="w-full border border-gray-300 rounded-md px-3 py-2"
-                    >
-                      <option value="">Chọn quốc gia</option>{' '}
-                      {countries.map((country) => (
-                        <option
-                          key={String(country.documentId || country.id || '')}
-                          value={String(country.documentId || country.id || '')}
-                        >
-                          {(country as CountryDocument).name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {formData.country && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Tỉnh/Thành phố
-                      </label>
-                      <select
-                        value={formData.province || ''}
-                        onChange={(e) =>
-                          updateFormData('province', e.target.value)
-                        }
-                        className="w-full border border-gray-300 rounded-md px-3 py-2"
-                      >
-                        <option value="">Chọn tỉnh/thành phố</option>{' '}
-                        {filteredProvinces.map((province) => (
-                          <option
-                            key={String(
-                              province.documentId || province.id || ''
-                            )}
-                            value={String(
-                              province.documentId || province.id || ''
-                            )}
-                          >
-                            {(province as ProvinceDocument).name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-gray-900">
-                    Chuyển hướng
-                  </h3>
-
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700">
-                      Bật chuyển hướng
-                    </label>{' '}
-                    <Switch
-                      checked={formData.redirect_enabled}
-                      onChange={(checked: boolean) =>
-                        updateFormData('redirect_enabled', checked)
-                      }
-                    />
-                  </div>
-
-                  {formData.redirect_enabled && (
-                    <>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Loại chuyển hướng
-                        </label>
-                        <select
-                          value={formData.redirect_mode}
-                          onChange={(e) =>
-                            updateFormData(
-                              'redirect_mode',
-                              e.target.value as RedirectMode
-                            )
-                          }
-                          className="w-full border border-gray-300 rounded-md px-3 py-2"
-                        >
-                          <option value="redirect_301">301 - Permanent</option>
-                          <option value="redirect_302">302 - Temporary</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          URL chuyển hướng
-                        </label>
-                        <Input
-                          type="url"
-                          value={formData.redirect_url}
-                          onChange={(e) =>
-                            updateFormData('redirect_url', e.target.value)
-                          }
-                          placeholder="https://example.com"
-                          error={errors.redirect_url}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Custom CSS Tab */}
-          {activeTab === 'css' && (
-            <div className="p-6">
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Custom CSS
-                  </label>                  <p className="text-sm text-gray-600 mb-4">
-                    CSS tùy chỉnh sẽ được áp dụng chỉ cho bài viết này. Hãy cẩn
-                    thận khi chỉnh sửa.
-                  </p>
-                  <TextArea
-                    value={formData.custom_css || ''}
-                    onChange={(e) => updateFormData('custom_css', e.target.value)}
-                    placeholder="/* CSS tùy chỉnh cho bài viết này */
-.article-content {
-  /* Styles */
-}"
-                    rows={12}
-                    className="font-mono text-sm"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </form>
-
-      {/* Thumbnail Selection Modal */}
-      <MediaSelectionModal
-        isOpen={showThumbnailModal}
-        onClose={() => setShowThumbnailModal(false)}
-        onSelect={handleThumbnailSelect}
-        mediaType="image"
-        title="Chọn ảnh đại diện"
-        allowUpload={true}
-        allowSizeSelection={false}
-        mode="selection"
-      />
-    </div>
+    </FormProvider>
   );
 }

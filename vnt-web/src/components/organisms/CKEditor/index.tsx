@@ -58,9 +58,11 @@ export default function CKEditorComponentWithMedia({
       </div>
     );
   }
-
   return (
-    <div className="ck-editor-wrapper">
+    <div
+      className="ck-editor-wrapper"
+      style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}
+    >
       <CKEditorComponent
         ref={editorRef}
         data={data}

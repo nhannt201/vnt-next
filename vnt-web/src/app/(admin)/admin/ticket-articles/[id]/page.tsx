@@ -153,7 +153,7 @@ export default function TicketArticleDetailPage() {
           <Button
             variant="outline"
             onClick={() =>
-              router.push(`/admin/ticket-articles/${article.id}/edit`)
+              router.push(`/admin/ticket-articles/${article.documentId}/edit`)
             }
             className="inline-flex items-center gap-2"
           >

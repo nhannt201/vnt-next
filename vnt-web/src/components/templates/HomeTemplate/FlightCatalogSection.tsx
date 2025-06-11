@@ -522,10 +522,10 @@ const FlightCatalogSection = () => {
         </div>
       </div>
       {/* View More Button */}
-      <div className="flex justify-center mt-[25px] sm:mt-[30px]">
+      <div className="flex justify-center">
         <Link
           href="/danh-sach-bai-viet"
-          className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 py-2 cursor-pointer"
+          className="text-[#1D4DE1] text-[14px] sm:text-[16px] font-medium hover:underline px-4 cursor-pointer"
         >
           Xem thêm chuyến bay
         </Link>

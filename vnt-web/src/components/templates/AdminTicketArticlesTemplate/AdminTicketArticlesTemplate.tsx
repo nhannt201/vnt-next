@@ -92,9 +92,9 @@ export default function AdminTicketArticlesTemplate({
           </h1>
           <p className="text-gray-600 mt-1">
             Quản lý các bài viết hướng dẫn và thông tin về vé máy bay
-          </p>
+          </p>{' '}
         </div>
-        <Link href="/admin/ticket-articles/create">
+        <Link href="/admin/ticket-articles/new">
           <Button className="inline-flex items-center gap-2">
             <Plus className="w-4 h-4" />
             Tạo bài viết mới
@@ -280,15 +280,16 @@ export default function AdminTicketArticlesTemplate({
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-center space-x-2">
+                        {' '}
                         <Link
-                          href={`/admin/ticket-articles/${article.id}`}
+                          href={`/admin/ticket-articles/${article.documentId}`}
                           className="text-blue-600 hover:text-blue-800 p-1"
                           title="Xem chi tiết"
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
                         <Link
-                          href={`/admin/ticket-articles/${article.id}/edit`}
+                          href={`/admin/ticket-articles/${article.documentId}/edit`}
                           className="text-yellow-600 hover:text-yellow-800 p-1"
                           title="Chỉnh sửa"
                         >

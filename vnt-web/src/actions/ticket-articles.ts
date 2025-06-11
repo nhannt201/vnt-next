@@ -70,7 +70,6 @@ export async function getTicketArticles(
       const isActive = params.is_active === 'true';
       filters.is_active = { $eq: isActive };
     }
-
     const response = await ticketArticles.find({
       sort: ['createdAt:desc'],
       populate: {
@@ -81,6 +80,9 @@ export async function getTicketArticles(
           fields: ['documentId', 'name', 'code'],
         },
         province: {
+          fields: ['documentId', 'name'],
+        },
+        airline: {
           fields: ['documentId', 'name'],
         },
       },
@@ -115,6 +117,9 @@ export async function getTicketArticle(
         province: {
           fields: ['documentId', 'name'],
         },
+        airline: {
+          fields: ['documentId', 'name'],
+        },
       },
     });
 
@@ -132,7 +137,7 @@ export async function checkSlugUnique(
 ): Promise<{ isUnique: boolean; exists: boolean }> {
   try {
     const ticketArticles = strapiClient.collection('ticket-articles');
-    
+
     const filters: Record<string, unknown> = { slug: { $eq: slug } };
     if (excludeId) {
       filters.documentId = { $ne: excludeId };
@@ -154,6 +159,42 @@ export async function checkSlugUnique(
   }
 }
 
+// Check if slug already exists
+export async function checkSlugExists(
+  slug: string,
+  excludeId?: string
+): Promise<{ exists: boolean; error?: string }> {
+  try {
+    if (!slug.trim()) {
+      return { exists: false };
+    }
+
+    const ticketArticles = strapiClient.collection('ticket-articles');
+
+    const filters: Record<string, unknown> = {
+      slug: { $eq: slug.trim() },
+    };
+
+    // Exclude current article if editing
+    if (excludeId) {
+      filters.documentId = { $ne: excludeId };
+    }
+
+    const response = await ticketArticles.find({
+      filters,
+      pagination: { pageSize: 1 },
+    });
+
+    return { exists: response.data.length > 0 };
+  } catch (error) {
+    console.error('Error checking slug:', error);
+    return {
+      exists: false,
+      error: 'Có lỗi xảy ra khi kiểm tra slug',
+    };
+  }
+}
+
 // Get a single ticket article by slug
 export async function getTicketArticleBySlug(
   slug: string
@@ -170,6 +211,9 @@ export async function getTicketArticleBySlug(
           fields: ['documentId', 'name', 'code'],
         },
         province: {
+          fields: ['documentId', 'name'],
+        },
+        airline: {
           fields: ['documentId', 'name'],
         },
       },
@@ -260,11 +304,11 @@ export async function createTicketArticle(
       continent: data.continent || undefined,
       country: data.country,
       province: data.province || undefined,
+      airline: data.airline || undefined,
       trip_type: data.trip_type || 'round-trip',
       meta_title: data.meta_title?.trim() || undefined,
       meta_description: data.meta_description?.trim() || undefined,
     };
-
     const response = await ticketArticles.create(articleData, {
       populate: {
         thumbnail: {
@@ -274,6 +318,9 @@ export async function createTicketArticle(
           fields: ['documentId', 'name', 'code'],
         },
         province: {
+          fields: ['documentId', 'name'],
+        },
+        airline: {
           fields: ['documentId', 'name'],
         },
       },
@@ -387,9 +434,12 @@ export async function updateTicketArticle(
     if (data.country) {
       updateData.country = data.country;
     }
-
     if (data.province !== undefined) {
       updateData.province = data.province || null;
+    }
+
+    if (data.airline !== undefined) {
+      updateData.airline = data.airline || null;
     }
 
     if (data.trip_type) {
@@ -407,7 +457,6 @@ export async function updateTicketArticle(
     if (Object.keys(updateData).length === 0) {
       return { success: false, error: 'Không có dữ liệu để cập nhật' };
     }
-
     const response = await ticketArticles.update(documentId, updateData, {
       populate: {
         thumbnail: {
@@ -417,6 +466,9 @@ export async function updateTicketArticle(
           fields: ['documentId', 'name', 'code'],
         },
         province: {
+          fields: ['documentId', 'name'],
+        },
+        airline: {
           fields: ['documentId', 'name'],
         },
       },

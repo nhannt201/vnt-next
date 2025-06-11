@@ -30,8 +30,9 @@
     "content": {
       "type": "richtext",
       "required": true
-    },    "custom_css": {
-      "type": "text"
+    },
+    "custom_css": {
+      "type": "richtext"
     },
     "thumbnail": {
       "type": "media",
@@ -95,6 +96,11 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::province.province"
+    },
+    "airline": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::airline.airline"
     },
     "trip_type": {
       "type": "enumeration",

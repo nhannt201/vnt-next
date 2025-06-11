@@ -10,12 +10,14 @@ import {
 } from '@/types/ticket-article';
 import { CountryDocument } from '@/types/country';
 import { ProvinceDocument } from '@/types/province';
+import { AirlineDocument } from '@/types/airline';
 import {
   getTicketArticle,
   updateTicketArticle,
 } from '@/actions/ticket-articles';
 import { getCountries } from '@/actions/countries';
 import { getProvinces } from '@/actions/provinces';
+import { getAirlines } from '@/actions/airlines';
 import AdminTicketArticleEditTemplate from '@/components/templates/AdminTicketArticleFormTemplate/AdminTicketArticleEditTemplate';
 
 export default function EditTicketArticlePage() {
@@ -26,6 +28,7 @@ export default function EditTicketArticlePage() {
   const [dataLoading, setDataLoading] = useState(true);
   const [countries, setCountries] = useState<CountryDocument[]>([]);
   const [provinces, setProvinces] = useState<ProvinceDocument[]>([]);
+  const [airlines, setAirlines] = useState<AirlineDocument[]>([]);
 
   const articleId = params.id as string;
 
@@ -33,14 +36,18 @@ export default function EditTicketArticlePage() {
   useEffect(() => {
     const loadInitialData = async () => {
       try {
-        setDataLoading(true);
-        // Load article, countries and provinces in parallel
-        const [articleResponse, countriesResponse, provincesResponse] =
-          await Promise.all([
-            getTicketArticle(articleId),
-            getCountries({ populate: ['*'] }),
-            getProvinces({ populate: ['country'] }),
-          ]);
+        setDataLoading(true); // Load article, countries, provinces and airlines in parallel
+        const [
+          articleResponse,
+          countriesResponse,
+          provincesResponse,
+          airlinesResponse,
+        ] = await Promise.all([
+          getTicketArticle(articleId),
+          getCountries({ populate: ['*'], pageSize: 500 }),
+          getProvinces({ populate: ['country'], pageSize: 500 }),
+          getAirlines({ populate: ['country'], pageSize: 500 }),
+        ]);
 
         if (articleResponse.data) {
           setArticle(articleResponse.data);
@@ -53,9 +60,12 @@ export default function EditTicketArticlePage() {
         if (countriesResponse.data) {
           setCountries(countriesResponse.data);
         }
-
         if (provincesResponse.data) {
           setProvinces(provincesResponse.data);
+        }
+
+        if (airlinesResponse.data) {
+          setAirlines(airlinesResponse.data);
         }
       } catch (error) {
         console.error('Error loading initial data:', error);
@@ -122,6 +132,7 @@ export default function EditTicketArticlePage() {
       article={article}
       countries={countries}
       provinces={provinces}
+      airlines={airlines}
       onSave={handleSave}
       onPreview={handlePreview}
       loading={loading}

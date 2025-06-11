@@ -172,7 +172,16 @@
   line-height: 1.6 !important;
 }
 
-/* Toolbar styling - Force display */
+/* Toolbar styling - Force display and fix overflow */
+.ck-editor-wrapper {
+  position: relative;
+  overflow: visible !important;
+}
+
+.ck-editor-wrapper .ck-editor {
+  overflow: visible !important;
+}
+
 .ck-editor-wrapper .ck-toolbar {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -180,12 +189,45 @@
   background: #f8fafc !important;
   padding: 0.5rem !important;
   min-height: 44px !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 10 !important; /* Lower z-index to avoid conflicts with modals */
 }
 
 .ck-editor-wrapper .ck-toolbar .ck-toolbar__items {
   display: flex !important;
   flex-wrap: wrap !important;
   gap: 4px !important;
+  overflow: visible !important;
+}
+
+/* Fix dropdown và popover overflow */
+.ck-editor-wrapper .ck-dropdown,
+.ck-editor-wrapper .ck-dropdown__panel,
+.ck-editor-wrapper .ck-balloon-panel {
+  overflow: visible !important;
+  z-index: 1000 !important;
+}
+
+.ck-editor-wrapper .ck-dropdown__panel {
+  position: absolute !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Fix balloon panel positioning */
+.ck-balloon-panel {
+  z-index: 9999 !important;
+}
+
+/* Ensure color picker panels are visible */
+.ck-color-picker__panel,
+.ck-color-grid {
+  z-index: 1001 !important;
+  overflow: visible !important;
 }
 
 /* Source editing styling */
@@ -233,4 +275,26 @@
   .ck-editor__editable .ck-heading_heading3 {
     font-size: 1.125rem !important;
   }
+}
+
+/* Fix z-index issues with MediaSelectionModal */
+.ck-editor-wrapper .ck-toolbar {
+  z-index: 10 !important; /* Lower than modal z-index */
+}
+
+.ck-dropdown__panel,
+.ck-color-ui-dropdown__panel,
+.ck-font-size-dropdown__panel,
+.ck-font-family-dropdown__panel,
+.ck-balloon-panel {
+  z-index: 15 !important; /* Higher than toolbar but lower than modals */
+}
+
+/* MediaSelectionModal should have higher z-index */
+.modal-overlay {
+  z-index: 1000 !important;
+}
+
+.modal-content {
+  z-index: 1001 !important;
 }

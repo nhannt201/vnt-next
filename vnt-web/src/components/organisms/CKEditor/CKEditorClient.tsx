@@ -61,10 +61,11 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
       disabled = false,
       onImageInsertRequest,
     },
-    ref  ) => {
+    ref
+  ) => {
     const editorRef = useRef<CKEditor<ClassicEditor> | null>(null);
     const customImagePluginRef = useRef<unknown | null>(null);
-    
+
     const handleMediaInsert = (url: string, alt = '') => {
       if (editorRef.current?.editor) {
         const editor = editorRef.current.editor;
@@ -90,8 +91,10 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         handleMediaInsert,
       }),
       []
-    );    const editorConfiguration: EditorConfig = {
+    );
+    const editorConfiguration: EditorConfig = {
       licenseKey: 'GPL',
+      language: 'vi',
       plugins: [
         Essentials,
         Autoformat,
@@ -111,7 +114,8 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         Table,
         TableToolbar,
         Indent,
-        Alignment,        PasteFromOffice,
+        Alignment,
+        PasteFromOffice,
         Image,
         ImageUpload,
         ImageToolbar,
@@ -122,7 +126,8 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         GeneralHtmlSupport,
         // Custom plugin để thay thế ImageInsert
         CustomImageInsertPlugin,
-      ],toolbar: {
+      ],
+      toolbar: {
         items: [
           'undo',
           'redo',
@@ -142,7 +147,8 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
           'fontColor',
           'fontBackgroundColor',
           '|',
-          'alignment',          '|',
+          'alignment',
+          '|',
           'link',
           'customImageInsert',
           'blockQuote',
@@ -161,37 +167,43 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         options: [
           {
             model: 'paragraph',
-            title: 'Paragraph',
+            title: 'Đoạn văn',
             class: 'ck-heading_paragraph',
           },
           {
             model: 'heading1',
             view: 'h1',
-            title: 'Heading 1',
+            title: 'Tiêu đề 1',
             class: 'ck-heading_heading1',
           },
           {
             model: 'heading2',
             view: 'h2',
-            title: 'Heading 2',
+            title: 'Tiêu đề 2',
             class: 'ck-heading_heading2',
           },
           {
             model: 'heading3',
             view: 'h3',
-            title: 'Heading 3',
+            title: 'Tiêu đề 3',
             class: 'ck-heading_heading3',
           },
           {
             model: 'heading4',
             view: 'h4',
-            title: 'Heading 4',
+            title: 'Tiêu đề 4',
             class: 'ck-heading_heading4',
           },
         ],
       },
       fontSize: {
-        options: ['tiny', 'small', 'default', 'big', 'huge'],
+        options: [
+          { title: 'Rất nhỏ', model: 'tiny' },
+          { title: 'Nhỏ', model: 'small' },
+          { title: 'Mặc định', model: 'default' },
+          { title: 'Lớn', model: 'big' },
+          { title: 'Rất lớn', model: 'huge' },
+        ],
       },
       fontFamily: {
         options: [
@@ -210,64 +222,64 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         colors: [
           {
             color: 'hsl(0, 0%, 0%)',
-            label: 'Black',
+            label: 'Đen',
           },
           {
             color: 'hsl(0, 0%, 30%)',
-            label: 'Dim grey',
+            label: 'Xám đậm',
           },
           {
             color: 'hsl(0, 0%, 60%)',
-            label: 'Grey',
+            label: 'Xám',
           },
           {
             color: 'hsl(0, 0%, 90%)',
-            label: 'Light grey',
+            label: 'Xám nhạt',
           },
           {
             color: 'hsl(0, 0%, 100%)',
-            label: 'White',
+            label: 'Trắng',
             hasBorder: true,
           },
           {
             color: 'hsl(0, 75%, 60%)',
-            label: 'Red',
+            label: 'Đỏ',
           },
           {
             color: 'hsl(30, 75%, 60%)',
-            label: 'Orange',
+            label: 'Cam',
           },
           {
             color: 'hsl(60, 75%, 60%)',
-            label: 'Yellow',
+            label: 'Vàng',
           },
           {
             color: 'hsl(90, 75%, 60%)',
-            label: 'Light green',
+            label: 'Xanh lá nhạt',
           },
           {
             color: 'hsl(120, 75%, 60%)',
-            label: 'Green',
+            label: 'Xanh lá',
           },
           {
             color: 'hsl(150, 75%, 60%)',
-            label: 'Aquamarine',
+            label: 'Xanh ngọc',
           },
           {
             color: 'hsl(180, 75%, 60%)',
-            label: 'Turquoise',
+            label: 'Xanh lam nhạt',
           },
           {
             color: 'hsl(210, 75%, 60%)',
-            label: 'Light blue',
+            label: 'Xanh da trời',
           },
           {
             color: 'hsl(240, 75%, 60%)',
-            label: 'Blue',
+            label: 'Xanh dương',
           },
           {
             color: 'hsl(270, 75%, 60%)',
-            label: 'Purple',
+            label: 'Tím',
           },
         ],
       },
@@ -275,67 +287,68 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         colors: [
           {
             color: 'hsl(0, 0%, 100%)',
-            label: 'White',
+            label: 'Trắng',
             hasBorder: true,
           },
           {
             color: 'hsl(0, 0%, 90%)',
-            label: 'Light grey',
+            label: 'Xám nhạt',
           },
           {
             color: 'hsl(0, 0%, 60%)',
-            label: 'Grey',
+            label: 'Xám',
           },
           {
             color: 'hsl(0, 0%, 30%)',
-            label: 'Dim grey',
+            label: 'Xám đậm',
           },
           {
             color: 'hsl(0, 0%, 0%)',
-            label: 'Black',
+            label: 'Đen',
           },
           {
             color: 'hsl(0, 75%, 60%)',
-            label: 'Red',
+            label: 'Đỏ',
           },
           {
             color: 'hsl(30, 75%, 60%)',
-            label: 'Orange',
+            label: 'Cam',
           },
           {
             color: 'hsl(60, 75%, 60%)',
-            label: 'Yellow',
+            label: 'Vàng',
           },
           {
             color: 'hsl(90, 75%, 60%)',
-            label: 'Light green',
+            label: 'Xanh lá nhạt',
           },
           {
             color: 'hsl(120, 75%, 60%)',
-            label: 'Green',
+            label: 'Xanh lá',
           },
           {
             color: 'hsl(150, 75%, 60%)',
-            label: 'Aquamarine',
+            label: 'Xanh ngọc',
           },
           {
             color: 'hsl(180, 75%, 60%)',
-            label: 'Turquoise',
+            label: 'Xanh lam nhạt',
           },
           {
             color: 'hsl(210, 75%, 60%)',
-            label: 'Light blue',
+            label: 'Xanh da trời',
           },
           {
             color: 'hsl(240, 75%, 60%)',
-            label: 'Blue',
+            label: 'Xanh dương',
           },
           {
             color: 'hsl(270, 75%, 60%)',
-            label: 'Purple',
+            label: 'Tím',
           },
         ],
-      },      alignment: {
+      },
+      alignment: {
         options: ['left', 'center', 'right', 'justify'],
       },
       htmlSupport: {
@@ -344,25 +357,25 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
             name: /.*/,
             attributes: true,
             classes: true,
-            styles: true
-          }
-        ]
+            styles: true,
+          },
+        ],
       },
       image: {
         resizeOptions: [
           {
             name: 'resizeImage:original',
-            label: 'Default image width',
+            label: 'Kích thước gốc',
             value: null,
           },
           {
             name: 'resizeImage:50',
-            label: '50% page width',
+            label: '50% chiều rộng trang',
             value: '50',
           },
           {
             name: 'resizeImage:75',
-            label: '75% page width',
+            label: '75% chiều rộng trang',
             value: '75',
           },
         ],
@@ -378,6 +391,7 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
       },
       table: {
         contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
+        tableToolbar: ['bold', 'italic'],
       },
       link: {
         addTargetToExternalLinks: true,
@@ -397,14 +411,23 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
           const editorInstance = editor as { getData: () => string };
           const data = editorInstance.getData();
           onChange(data);
-        }}        onReady={(editor: unknown) => {
+        }}
+        onReady={(editor: unknown) => {
           console.log('Editor is ready to use!', editor);
-          
+
           // Setup custom image plugin callback
-          const editorInstance = editor as { plugins: { get: (name: string) => unknown } };
-          const customPlugin = editorInstance.plugins.get('CustomImageInsertPlugin') as { setImageInsertCallback?: (callback: () => void) => void };
-          
-          if (customPlugin && customPlugin.setImageInsertCallback && onImageInsertRequest) {
+          const editorInstance = editor as {
+            plugins: { get: (name: string) => unknown };
+          };
+          const customPlugin = editorInstance.plugins.get(
+            'CustomImageInsertPlugin'
+          ) as { setImageInsertCallback?: (callback: () => void) => void };
+
+          if (
+            customPlugin &&
+            customPlugin.setImageInsertCallback &&
+            onImageInsertRequest
+          ) {
             customPlugin.setImageInsertCallback(onImageInsertRequest);
             customImagePluginRef.current = customPlugin;
           }

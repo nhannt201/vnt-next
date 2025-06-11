@@ -6,6 +6,7 @@ import type {
 } from './strapi';
 import type { CountryDocument } from './country';
 import type { ProvinceDocument } from './province';
+import type { AirlineDocument } from './airline';
 
 // Ticket Article enums
 export type ArticleType = 'international' | 'domestic';
@@ -39,6 +40,7 @@ export interface TicketArticleDocument extends Document {
   continent?: Continent;
   country?: CountryDocument | string; // Relation to Country
   province?: ProvinceDocument | string; // Relation to Province
+  airline?: AirlineDocument | string; // Relation to Airline
   trip_type: TripType;
   view_count: number;
   meta_title?: string;
@@ -69,6 +71,7 @@ export interface CreateTicketArticleData {
   continent?: Continent;
   country?: string; // Country documentId
   province?: string; // Province documentId
+  airline?: string; // Airline documentId
   trip_type?: TripType;
   meta_title?: string;
   meta_description?: string;
@@ -85,6 +88,7 @@ export interface TicketArticleFilters {
   continent?: { $eq?: Continent };
   country?: string; // Country documentId
   province?: string; // Province documentId
+  airline?: string; // Airline documentId
   is_featured?: boolean;
   is_active?: boolean;
   trip_type?: { $eq?: TripType };

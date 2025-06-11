@@ -693,7 +693,7 @@
     "@ckeditor/ckeditor5-utils" "45.2.0"
     es-toolkit "1.32.0"
 
-"@ckeditor/ckeditor5-ui@45.2.0":
+"@ckeditor/ckeditor5-ui@45.2.0", "@ckeditor/ckeditor5-ui@^45.2.0":
   version "45.2.0"
   resolved "https://registry.yarnpkg.com/@ckeditor/ckeditor5-ui/-/ckeditor5-ui-45.2.0.tgz#4519f5f9c8d188a74dc72adc3f480b84b892f1e0"
   integrity sha512-nUyE4miGnBguqWpLkbtyQlGxmTq1Z9HndZ4J3r2+Db85CXVAQNvnBT62T1wdQlUp9hArEp16BgtYO8PwXTT6og==
