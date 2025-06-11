@@ -209,6 +209,7 @@ export default function TicketArticleDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Article Content */}
         <div className="lg:col-span-2 space-y-6">
+          {' '}
           {/* Basic Info */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <div className="space-y-4">
@@ -217,18 +218,7 @@ export default function TicketArticleDetailPage() {
                   {article.title}
                 </h2>
                 <p className="text-gray-600">/{article.slug}</p>
-              </div>{' '}
-              {article.description && (
-                <div>
-                  <h3 className="text-sm font-medium text-gray-700 mb-1">
-                    Mô tả
-                  </h3>
-                  <div
-                    className="text-gray-900 prose prose-sm max-w-none"
-                    dangerouslySetInnerHTML={{ __html: article.description }}
-                  />
-                </div>
-              )}{' '}
+              </div>
               {/* Badges */}
               <div className="flex flex-wrap gap-2">
                 {(() => {
@@ -258,7 +248,34 @@ export default function TicketArticleDetailPage() {
                 </Badge>
               </div>
             </div>
-          </div>{' '}
+          </div>
+          {/* Description */}
+          {article.description && (
+            <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                Mô tả ngắn
+              </h3>
+              <CKEditorContentRenderer
+                content={article.description}
+                customCss={article.custom_css}
+              />
+            </div>
+          )}
+          {/* Thumbnail */}
+          {article.thumbnail && (
+            <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                Ảnh đại diện
+              </h3>
+              <Image
+                src={article.thumbnail.url}
+                alt={article.title}
+                width={400}
+                height={300}
+                className="w-full rounded-lg object-cover"
+              />
+            </div>
+          )}
           {/* Content Preview */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -304,26 +321,9 @@ export default function TicketArticleDetailPage() {
               <div className="flex justify-between">
                 <span className="text-gray-600">Cập nhật:</span>
                 <span className="text-sm">{formatDate(article.updatedAt)}</span>
-              </div>
+              </div>{' '}
             </div>
           </div>
-
-          {/* Thumbnail */}
-          {article.thumbnail && (
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              {' '}
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                Ảnh đại diện
-              </h3>
-              <Image
-                src={article.thumbnail.url}
-                alt={article.title}
-                width={400}
-                height={300}
-                className="w-full rounded-lg object-cover"
-              />
-            </div>
-          )}
 
           {/* Location Info */}
           {(article.country || article.province) && (
