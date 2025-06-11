@@ -6,6 +6,9 @@ import {
   updateAirline,
   deleteAirline,
 } from '@/actions/airlines';
+
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
 import { getCountries } from '@/actions/countries';
 import {
   adaptAirlineDocumentToAirline,

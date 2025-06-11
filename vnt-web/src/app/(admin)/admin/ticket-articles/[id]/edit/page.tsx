@@ -1,5 +1,8 @@
 'use client';
 
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';

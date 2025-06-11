@@ -1,6 +1,10 @@
 import { Suspense } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { redirect } from 'next/navigation';
+
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import {
   getProvinces,
   createProvince,

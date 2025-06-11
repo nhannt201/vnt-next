@@ -1,3 +1,6 @@
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import AdminFlightTicketsTemplate from '@/components/templates/AdminFlightTicketsTemplate';
 import {
   getFlightTickets,

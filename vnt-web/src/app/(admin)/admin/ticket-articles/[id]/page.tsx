@@ -1,5 +1,8 @@
 'use client';
 
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -82,32 +85,32 @@ export default function TicketArticleDetailPage() {
       setDeleteLoading(false);
       setShowDeleteModal(false);
     }
-  };  // Function to get status info based on status_display
+  }; // Function to get status info based on status_display
   const getStatusInfo = (article: TicketArticleDocument) => {
     switch (article.status_display) {
       case 'published':
         return {
           badge: { variant: 'success', text: 'Đã xuất bản' },
-          description: 'Hoạt động'
+          description: 'Hoạt động',
         };
       case 'published_with_draft':
         return {
           badge: { variant: 'warning', text: 'Có bản nháp mới' },
-          description: 'Đã xuất bản nhưng có bản nháp mới hơn'
+          description: 'Đã xuất bản nhưng có bản nháp mới hơn',
         };
       case 'draft_only':
         return {
           badge: { variant: 'secondary', text: 'Chỉ bản nháp' },
-          description: 'Chưa xuất bản'
+          description: 'Chưa xuất bản',
         };
       default:
         // Fallback to original logic
         return {
-          badge: { 
-            variant: article.is_active ? 'success' : 'secondary', 
-            text: article.is_active ? 'Hoạt động' : 'Không hoạt động' 
+          badge: {
+            variant: article.is_active ? 'success' : 'secondary',
+            text: article.is_active ? 'Hoạt động' : 'Không hoạt động',
           },
-          description: ''
+          description: '',
         };
     }
   };
@@ -215,7 +218,6 @@ export default function TicketArticleDetailPage() {
                 </h2>
                 <p className="text-gray-600">/{article.slug}</p>
               </div>
-
               {article.description && (
                 <div>
                   <h3 className="text-sm font-medium text-gray-700 mb-1">
@@ -223,12 +225,21 @@ export default function TicketArticleDetailPage() {
                   </h3>
                   <p className="text-gray-900">{article.description}</p>
                 </div>
-              )}              {/* Badges */}
+              )}{' '}
+              {/* Badges */}
               <div className="flex flex-wrap gap-2">
                 {(() => {
                   const statusInfo = getStatusInfo(article);
                   return (
-                    <Badge variant={statusInfo.badge.variant as 'success' | 'warning' | 'secondary' | 'danger'}>
+                    <Badge
+                      variant={
+                        statusInfo.badge.variant as
+                          | 'success'
+                          | 'warning'
+                          | 'secondary'
+                          | 'danger'
+                      }
+                    >
                       {statusInfo.badge.text}
                     </Badge>
                   );

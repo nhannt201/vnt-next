@@ -7,6 +7,9 @@ import {
   updateCountry,
   deleteCountry,
 } from '@/actions/countries';
+
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
 import AdminCountriesTemplate from '@/components/templates/AdminCountriesTemplate';
 import {
   Country,

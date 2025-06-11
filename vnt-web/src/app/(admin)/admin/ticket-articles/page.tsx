@@ -1,5 +1,8 @@
 'use client';
 
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-hot-toast';
 
@@ -16,7 +19,7 @@ interface SearchFilters {
   trip_type?: 'one-way' | 'round-trip';
   is_active?: boolean;
   is_featured?: boolean;
-  status?: 'published' | 'published_with_draft' | 'draft_only' | 'unpublished' | 'all';
+  status?: 'published' | 'published_with_draft' | 'draft_only' | 'all';
 }
 
 export default function TicketArticlesPage() {
@@ -30,12 +33,12 @@ export default function TicketArticlesPage() {
     status: 'all', // Mặc định hiển thị tất cả (cả draft và published)
   });
 
-  const pageSize = 20;  // Load articles
+  const pageSize = 20; // Load articles
   const loadArticles = useCallback(
     async (page: number = 1, searchFilters: SearchFilters = filters) => {
       try {
         setLoading(true);
-        
+
         // Load filtered articles for display
         const response = await getAllTicketArticles({
           page,
@@ -68,7 +71,7 @@ export default function TicketArticlesPage() {
           setTotalCount(response.meta?.pagination?.total || 0);
           setCurrentPage(response.meta?.pagination?.page || 1);
         }
-        
+
         if (statsResponse.data) {
           setAllArticles(statsResponse.data);
         }
@@ -136,7 +139,8 @@ export default function TicketArticlesPage() {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
     loadArticles(page, filters);
-  };  return (
+  };
+  return (
     <AdminTicketArticlesTemplate
       articles={articles}
       allArticles={allArticles}

@@ -1,3 +1,6 @@
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 import AdminLoginTemplate from '@/components/templates/AdminLoginTemplate';
 import { getSession } from '@/actions/auth';
 import { redirect } from 'next/navigation';

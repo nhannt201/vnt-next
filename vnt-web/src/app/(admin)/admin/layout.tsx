@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import AdminLayoutTemplate from '@/components/templates/AdminLayoutTemplate';
 import { getSession } from '@/actions/auth';
 
+// Force dynamic rendering for admin routes that use cookies/session
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Admin Panel - Vietnam Tickets',
   description: 'Trang quản trị Vietnam Tickets',
