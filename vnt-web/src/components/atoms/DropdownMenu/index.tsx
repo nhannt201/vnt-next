@@ -48,13 +48,12 @@ export const DropdownMenuTrigger: React.FC<DropdownMenuTriggerProps> = ({
   const handleClick = () => {
     setIsOpen(!isOpen);
   };
-
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children, {
       onClick: handleClick,
       'aria-expanded': isOpen,
       'aria-haspopup': true,
-    } as any);
+    } as React.HTMLAttributes<HTMLElement>);
   }
 
   return (
