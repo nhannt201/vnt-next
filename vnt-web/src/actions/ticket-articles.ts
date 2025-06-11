@@ -638,16 +638,16 @@ export async function getAllTicketArticles({
     province?: string;
     airline?: string;
     trip_type?: string;
-    status?: 'published' | 'draft' | 'all';
+    status?: 'published' | 'published_with_draft' | 'draft_only' | 'all'; // This is for publication status (status_display)
     is_featured?: boolean;
-    is_active?: boolean;
+    is_active?: boolean; // This is for active/inactive status
   };
   sort?: string[];
 }): Promise<TicketArticleListResponse> {
   try {
     const ticketArticles = strapiClient.collection('ticket-articles');
 
-    // Prepare base query parameters
+    // Prepare base query parameters (excluding is_active filter for now)
     const baseQueryParams: Record<string, unknown> = {
       populate: {
         thumbnail: {
@@ -667,7 +667,7 @@ export async function getAllTicketArticles({
       sort,
     };
 
-    // Apply sorting based on filters
+    // Apply search filter
     if (filters?.searchTerm) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -679,7 +679,7 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply article type filter
+    // Apply other filters (NOT is_active - we'll handle that after processing)
     if (filters?.article_type) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -687,7 +687,6 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply continent filter
     if (filters?.continent) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -695,7 +694,6 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply country filter
     if (filters?.country) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -703,7 +701,6 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply province filter
     if (filters?.province) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -711,7 +708,6 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply airline filter
     if (filters?.airline) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -719,7 +715,6 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply trip type filter
     if (filters?.trip_type) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
@@ -727,31 +722,26 @@ export async function getAllTicketArticles({
       };
     }
 
-    // Apply featured filter
     if (filters?.is_featured !== undefined) {
       baseQueryParams.filters = {
         ...((baseQueryParams.filters as object) || {}),
         is_featured: { $eq: filters.is_featured },
       };
-    }
+    }    // Determine which status to fetch based on publication status filter
+    const fetchPublished = true;
+    const fetchDraft = true;
 
-    // Apply active filter
-    if (filters?.is_active !== undefined) {
-      baseQueryParams.filters = {
-        ...((baseQueryParams.filters as object) || {}),
-        is_active: { $eq: filters.is_active },
-      };
-    }
-
-    // Determine which status to fetch based on filters
-    let fetchPublished = true;
-    let fetchDraft = true;
-
+    // For specific status filters, we might still need both to determine the correct status_display
     if (filters?.status === 'published') {
-      fetchDraft = false;
-    } else if (filters?.status === 'draft') {
-      fetchPublished = false;
+      // For published filter, we need both to identify pure 'published' vs 'published_with_draft'
+      // Will filter in post-processing
+    } else if (filters?.status === 'draft_only') {
+      // For draft_only, we primarily need drafts but also published to compare
+      // Will filter in post-processing    } else if (filters?.status === 'published_with_draft') {
+      // Need both to identify published_with_draft status
+      // Will filter in post-processing
     }
+    // For 'all' or undefined, fetch both (default behavior)
 
     // Fetch articles based on status requirements
     const promises: Promise<TicketArticleListResponse>[] = [];
@@ -773,6 +763,7 @@ export async function getAllTicketArticles({
         }) as Promise<TicketArticleListResponse>
       );
     }
+
     const responses = await Promise.all(promises);
 
     // Combine responses and group by documentId
@@ -802,38 +793,70 @@ export async function getAllTicketArticles({
           }
         });
       }
-    }); // Process each group to determine final status
+    });    // Process each group to determine final status
     const finalArticles: TicketArticleDocument[] = [];
 
     for (const [, group] of articleGroups) {
-      const { published, draft } = group;
-
+      const { published, draft } = group;      // CASE 1: Có cả xuất bản và nháp => kiểm tra ngày
       if (published && draft) {
-        // Both versions exist - compare them
         const publishedDate = new Date(published.updatedAt);
         const draftDate = new Date(draft.updatedAt);
 
         if (publishedDate.getTime() === draftDate.getTime()) {
-          // Same update time = published version
-          finalArticles.push({ ...published, is_active: true });
-        } else if (draftDate > publishedDate) {
-          // Draft is newer = draft version
-          finalArticles.push({ ...draft, is_active: false });
+          // Same update time = xuất bản
+          finalArticles.push({ 
+            ...published, 
+            status_display: 'published'
+          });
         } else {
-          // Published is newer = published version
-          finalArticles.push({ ...published, is_active: true });
+          // Dates differ = có bản nháp mới hơn  
+          finalArticles.push({ 
+            ...published, // Dùng published để hiển thị, nhưng lấy is_active từ draft
+            is_active: draft.is_active, // Lấy trạng thái hoạt động từ draft
+            status_display: 'published_with_draft'
+          });
         }
-      } else if (published) {
-        // Only published version exists
-        finalArticles.push({ ...published, is_active: true });
-      } else if (draft) {
-        // Only draft version exists
-        finalArticles.push({ ...draft, is_active: false });
+        continue;
       }
+
+      // CASE 2: Có xuất bản không nháp => xuất bản
+      if (published && !draft) {
+        finalArticles.push({ 
+          ...published, 
+          status_display: 'published'
+        });
+        continue;
+      }
+
+      // CASE 3: Có bản nháp không có xuất bản => nháp
+      if (draft && !published) {
+        finalArticles.push({ 
+          ...draft,
+          status_display: 'draft_only'
+        });
+        continue;
+      }
+    }// Apply is_active filter AFTER processing status_display
+    let filteredArticles = finalArticles;
+    if (filters?.is_active !== undefined) {
+      filteredArticles = finalArticles.filter(article => article.is_active === filters.is_active);
+    }    // Apply status_display filter if specified
+    if (filters?.status && filters.status !== 'all') {
+      filteredArticles = filteredArticles.filter(article => {        switch (filters.status) {
+          case 'published':
+            return article.status_display === 'published';
+          case 'published_with_draft':
+            return article.status_display === 'published_with_draft';
+          case 'draft_only':
+            return article.status_display === 'draft_only';
+          default:
+            return true;
+        }
+      });
     }
 
-    // Sort final articles based on the sort parameter
-    finalArticles.sort((a, b) => {
+    // Sort filtered articles based on the sort parameter
+    filteredArticles.sort((a, b) => {
       if (sort[0] === 'updatedAt:desc') {
         return (
           new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
@@ -861,7 +884,7 @@ export async function getAllTicketArticles({
     // Paginate results manually since we've combined results from two queries
     const startIndex = (page - 1) * pageSize;
     const endIndex = startIndex + pageSize;
-    const paginatedArticles = finalArticles.slice(startIndex, endIndex);
+    const paginatedArticles = filteredArticles.slice(startIndex, endIndex);
 
     // Create a merged response
     const response: TicketArticleListResponse = {
@@ -870,8 +893,8 @@ export async function getAllTicketArticles({
         pagination: {
           page,
           pageSize,
-          total: finalArticles.length,
-          pageCount: Math.ceil(finalArticles.length / pageSize),
+          total: filteredArticles.length,
+          pageCount: Math.ceil(filteredArticles.length / pageSize),
         },
       },
     };

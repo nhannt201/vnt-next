@@ -44,7 +44,8 @@ export interface TicketArticleDocument extends Document {
   trip_type: TripType;
   view_count: number;
   meta_title?: string;
-  meta_description?: string;
+  meta_description?: string;  // Status display for template rendering
+  status_display?: 'published' | 'published_with_draft' | 'draft_only';
 }
 
 // Use the base types directly

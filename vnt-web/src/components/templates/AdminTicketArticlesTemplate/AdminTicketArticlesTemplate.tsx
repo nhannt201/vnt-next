@@ -9,7 +9,6 @@ import {
   Edit,
   Eye,
   Trash2,
-  FileText,
   Clock,
 } from 'lucide-react';
 
@@ -22,6 +21,7 @@ import TicketArticleDeleteModal from '@/components/organisms/TicketArticleDelete
 
 interface AdminTicketArticlesTemplateProps {
   articles: TicketArticleDocument[];
+  allArticles?: TicketArticleDocument[]; // For statistics calculation
   totalCount: number;
   currentPage: number;
   pageSize: number;
@@ -34,6 +34,7 @@ interface AdminTicketArticlesTemplateProps {
 
 export default function AdminTicketArticlesTemplate({
   articles,
+  allArticles = [],
   totalCount,
   currentPage,
   pageSize,
@@ -71,6 +72,34 @@ export default function AdminTicketArticlesTemplate({
       );
       setDeleteModal({ isOpen: false, article: null });
     }
+  };  // Function to get status info based on status_display
+  const getStatusInfo = (article: TicketArticleDocument) => {
+    switch (article.status_display) {
+      case 'published':
+        return {
+          badge: { variant: 'success', text: 'Đã xuất bản' },
+          description: 'Hoạt động'
+        };
+      case 'published_with_draft':
+        return {
+          badge: { variant: 'warning', text: 'Có bản nháp mới' },
+          description: 'Đã xuất bản nhưng có bản nháp mới hơn'
+        };
+      case 'draft_only':
+        return {
+          badge: { variant: 'secondary', text: 'Chỉ bản nháp' },
+          description: 'Chưa xuất bản'
+        };
+      default:
+        // Fallback to original logic
+        return {
+          badge: { 
+            variant: article.is_active ? 'success' : 'secondary', 
+            text: article.is_active ? 'Hoạt động' : 'Tạm dừng' 
+          },
+          description: ''
+        };
+    }
   };
 
   const getArticleTypeLabel = (type: string) => {
@@ -79,11 +108,17 @@ export default function AdminTicketArticlesTemplate({
 
   const getTripTypeLabel = (type: string) => {
     return type === 'round-trip' ? 'Khứ hồi' : 'Một chiều';
-  };
-  const totalPages = Math.ceil(totalCount / pageSize);
-  // Calculate statistics
-  const totalPublished = articles.filter((article) => article.is_active).length;
-  const totalDraft = articles.filter((article) => !article.is_active).length;
+  };  const totalPages = Math.ceil(totalCount / pageSize);  // Calculate statistics based on status_display from allArticles (unfiltered)
+  const statsArticles = allArticles.length > 0 ? allArticles : articles;
+  const totalPublished = statsArticles.filter((article) => 
+    article.status_display === 'published'
+  ).length;
+  const totalDraftOnly = statsArticles.filter((article) => 
+    article.status_display === 'draft_only'
+  ).length;
+  const totalWithDraft = statsArticles.filter((article) => 
+    article.status_display === 'published_with_draft'
+  ).length;
 
   return (
     <div className="space-y-6">
@@ -108,10 +143,9 @@ export default function AdminTicketArticlesTemplate({
       {/* Statistics Bar */}
       <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-6">
-            <div className="text-sm text-gray-600">
+          <div className="flex items-center space-x-6">            <div className="text-sm text-gray-600">
               Tổng cộng:{' '}
-              <span className="font-semibold text-gray-900">{totalCount}</span>{' '}
+              <span className="font-semibold text-gray-900">{statsArticles.length}</span>{' '}
               bài viết
             </div>
             <div className="flex items-center space-x-1">
@@ -122,13 +156,21 @@ export default function AdminTicketArticlesTemplate({
                   {totalPublished}
                 </span>
               </span>
+            </div>            <div className="flex items-center space-x-1">
+              <div className="w-3 h-3 bg-gray-500 rounded-full"></div>
+              <span className="text-sm text-gray-600">
+                Chỉ bản nháp:{' '}
+                <span className="font-semibold text-gray-600">
+                  {totalDraftOnly}
+                </span>
+              </span>
             </div>
             <div className="flex items-center space-x-1">
               <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
               <span className="text-sm text-gray-600">
-                Bản nháp:{' '}
+                Có bản nháp mới:{' '}
                 <span className="font-semibold text-orange-600">
-                  {totalDraft}
+                  {totalWithDraft}
                 </span>
               </span>
             </div>
@@ -162,16 +204,14 @@ export default function AdminTicketArticlesTemplate({
             <Filter className="w-4 h-4" />
             Bộ lọc
           </Button>
-        </div>{' '}
-        {/* Filter Panel */}
+        </div>{' '}        {/* Filter Panel */}
         {showFilters && (
           <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Trạng thái xuất bản
-                </label>
-                <select
+                </label>                <select
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                   onChange={(e) =>
                     onFilter({ status: e.target.value || 'all' })
@@ -179,7 +219,8 @@ export default function AdminTicketArticlesTemplate({
                 >
                   <option value="all">Tất cả</option>
                   <option value="published">Đã xuất bản</option>
-                  <option value="draft">Bản nháp</option>
+                  <option value="published_with_draft">Có bản nháp mới</option>
+                  <option value="draft_only">Chỉ bản nháp</option>
                 </select>
               </div>
               <div>
@@ -210,26 +251,6 @@ export default function AdminTicketArticlesTemplate({
                   <option value="">Tất cả</option>
                   <option value="one-way">Một chiều</option>
                   <option value="round-trip">Khứ hồi</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Trạng thái hoạt động
-                </label>
-                <select
-                  className="w-full border border-gray-300 rounded-md px-3 py-2"
-                  onChange={(e) =>
-                    onFilter({
-                      is_active:
-                        e.target.value === ''
-                          ? undefined
-                          : e.target.value === 'active',
-                    })
-                  }
-                >
-                  <option value="">Tất cả</option>
-                  <option value="active">Hoạt động</option>
-                  <option value="inactive">Không hoạt động</option>
                 </select>
               </div>
               <div>
@@ -320,18 +341,11 @@ export default function AdminTicketArticlesTemplate({
                             alt={article.title}
                             className="w-16 h-12 object-cover rounded"
                           />
-                        )}{' '}
-                        <div className="flex-1 min-w-0">
+                        )}{' '}                        <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="text-sm font-medium text-gray-900 truncate">
                               {article.title}
                             </p>
-                            {!article.is_active && (
-                              <div className="flex items-center gap-1 px-2 py-1 bg-orange-100 text-orange-700 text-xs rounded-full">
-                                <FileText className="w-3 h-3" />
-                                <span>Nháp</span>
-                              </div>
-                            )}
                           </div>
                           <p className="text-sm text-gray-500 truncate">
                             /{article.slug}
@@ -353,27 +367,29 @@ export default function AdminTicketArticlesTemplate({
                           {getTripTypeLabel(article.trip_type)}
                         </div>
                       </div>
-                    </td>{' '}
-                    <td className="px-6 py-4">
+                    </td>{' '}                    <td className="px-6 py-4">
                       <div className="space-y-1">
-                        {/* Publication Status */}
-                        <Badge
-                          variant={article.is_active ? 'success' : 'warning'}
-                          size="sm"
-                        >
-                          {article.is_active ? 'Đã xuất bản' : 'Bản nháp'}
-                        </Badge>
-                        {/* Active Status */}
-                        {article.is_active && (
-                          <div className="text-xs text-green-600">
-                            Hoạt động
-                          </div>
-                        )}
-                        {!article.is_active && (
-                          <div className="text-xs text-orange-600">
-                            Chưa xuất bản
-                          </div>
-                        )}
+                        {/* Publication Status - với logic cải tiến */}                        {(() => {
+                          const statusInfo = getStatusInfo(article);
+                          return (
+                            <>
+                              <Badge
+                                variant={statusInfo.badge.variant as 'success' | 'warning' | 'secondary' | 'danger'}
+                                size="sm"
+                              >
+                                {statusInfo.badge.text}
+                              </Badge>
+                              <div className={`text-xs ${
+                                statusInfo.badge.variant === 'success' ? 'text-green-600' :
+                                statusInfo.badge.variant === 'warning' ? 'text-orange-600' :
+                                statusInfo.badge.variant === 'danger' ? 'text-red-600' :
+                                'text-gray-600'
+                              }`}>
+                                {statusInfo.description}
+                              </div>
+                            </>
+                          );
+                        })()}
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-900">

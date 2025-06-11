@@ -82,6 +82,34 @@ export default function TicketArticleDetailPage() {
       setDeleteLoading(false);
       setShowDeleteModal(false);
     }
+  };  // Function to get status info based on status_display
+  const getStatusInfo = (article: TicketArticleDocument) => {
+    switch (article.status_display) {
+      case 'published':
+        return {
+          badge: { variant: 'success', text: 'Đã xuất bản' },
+          description: 'Hoạt động'
+        };
+      case 'published_with_draft':
+        return {
+          badge: { variant: 'warning', text: 'Có bản nháp mới' },
+          description: 'Đã xuất bản nhưng có bản nháp mới hơn'
+        };
+      case 'draft_only':
+        return {
+          badge: { variant: 'secondary', text: 'Chỉ bản nháp' },
+          description: 'Chưa xuất bản'
+        };
+      default:
+        // Fallback to original logic
+        return {
+          badge: { 
+            variant: article.is_active ? 'success' : 'secondary', 
+            text: article.is_active ? 'Hoạt động' : 'Không hoạt động' 
+          },
+          description: ''
+        };
+    }
   };
 
   // Utility functions
@@ -126,7 +154,9 @@ export default function TicketArticleDetailPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => router.back()}
+            onClick={() => {
+              router.push(`/admin/ticket-articles`);
+            }}
             className="inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -193,13 +223,16 @@ export default function TicketArticleDetailPage() {
                   </h3>
                   <p className="text-gray-900">{article.description}</p>
                 </div>
-              )}
-
-              {/* Badges */}
+              )}              {/* Badges */}
               <div className="flex flex-wrap gap-2">
-                <Badge variant={article.is_active ? 'success' : 'secondary'}>
-                  {article.is_active ? 'Hoạt động' : 'Không hoạt động'}
-                </Badge>
+                {(() => {
+                  const statusInfo = getStatusInfo(article);
+                  return (
+                    <Badge variant={statusInfo.badge.variant as 'success' | 'warning' | 'secondary' | 'danger'}>
+                      {statusInfo.badge.text}
+                    </Badge>
+                  );
+                })()}
                 {article.is_featured && (
                   <Badge variant="primary">Nổi bật</Badge>
                 )}

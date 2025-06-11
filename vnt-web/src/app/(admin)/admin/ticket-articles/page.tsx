@@ -16,12 +16,13 @@ interface SearchFilters {
   trip_type?: 'one-way' | 'round-trip';
   is_active?: boolean;
   is_featured?: boolean;
-  status?: 'draft' | 'published' | 'all';
+  status?: 'published' | 'published_with_draft' | 'draft_only' | 'unpublished' | 'all';
 }
 
 export default function TicketArticlesPage() {
   const [articles, setArticles] = useState<TicketArticleDocument[]>([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [allArticles, setAllArticles] = useState<TicketArticleDocument[]>([]); // For statistics
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<SearchFilters>({
@@ -29,11 +30,13 @@ export default function TicketArticlesPage() {
     status: 'all', // Mặc định hiển thị tất cả (cả draft và published)
   });
 
-  const pageSize = 20; // Load articles
+  const pageSize = 20;  // Load articles
   const loadArticles = useCallback(
     async (page: number = 1, searchFilters: SearchFilters = filters) => {
       try {
         setLoading(true);
+        
+        // Load filtered articles for display
         const response = await getAllTicketArticles({
           page,
           pageSize,
@@ -47,10 +50,27 @@ export default function TicketArticlesPage() {
           },
         });
 
+        // Load all articles for statistics (no filters except basic ones)
+        const statsResponse = await getAllTicketArticles({
+          page: 1,
+          pageSize: 1000, // Large number to get all
+          filters: {
+            // Only basic filters, no search/status filters for stats
+            article_type: searchFilters.article_type,
+            trip_type: searchFilters.trip_type,
+            is_featured: searchFilters.is_featured,
+            status: 'all', // Always get all for stats
+          },
+        });
+
         if (response.data) {
           setArticles(response.data);
           setTotalCount(response.meta?.pagination?.total || 0);
           setCurrentPage(response.meta?.pagination?.page || 1);
+        }
+        
+        if (statsResponse.data) {
+          setAllArticles(statsResponse.data);
         }
       } catch (error) {
         console.error('Error loading articles:', error);
@@ -116,10 +136,10 @@ export default function TicketArticlesPage() {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
     loadArticles(page, filters);
-  };
-  return (
+  };  return (
     <AdminTicketArticlesTemplate
       articles={articles}
+      allArticles={allArticles}
       totalCount={totalCount}
       currentPage={currentPage}
       pageSize={pageSize}

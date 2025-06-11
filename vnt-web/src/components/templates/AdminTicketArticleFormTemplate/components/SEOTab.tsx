@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Input from '@/components/atoms/Input';
 import TextArea from '@/components/atoms/TextArea';
@@ -5,6 +7,12 @@ import { useFormContext } from './FormContext';
 
 export default function SEOTab() {
   const { formData, updateFormData } = useFormContext();
+
+  // Lấy domain hiện tại phía client
+  let domain = '';
+  if (typeof window !== 'undefined') {
+    domain = window.location.host;
+  }
 
   return (
     <div className="p-4 space-y-4">
@@ -57,7 +65,7 @@ export default function SEOTab() {
                   {formData.meta_title || formData.title || 'Tiêu đề bài viết'}
                 </h3>
                 <p className="text-green-600 text-sm">
-                  vietnametickets.com/{formData.slug || 'slug'}
+                  {domain}/{formData.slug || 'slug'}
                 </p>
                 <p className="text-gray-600 text-sm">
                   {formData.meta_description ||

@@ -63,9 +63,7 @@ export default function ContentTab({
               error={errors.slug}
             />
             <div className="mt-1 space-y-1">
-              <p className="text-xs text-gray-500">
-                URL: vietnametickets.com/{formData.slug}
-              </p>
+              <p className="text-xs text-gray-500">URL: /{formData.slug}</p>
               {isCheckingSlug && (
                 <p className="text-xs text-blue-600">
                   <span className="inline-block animate-spin mr-1">⋯</span>
