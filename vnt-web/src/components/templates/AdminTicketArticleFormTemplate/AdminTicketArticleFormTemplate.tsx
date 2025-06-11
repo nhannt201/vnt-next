@@ -195,35 +195,17 @@ export default function AdminTicketArticleFormTemplate({
           String(country.documentId || country.id || '') === formData.country
       );
 
-      console.log('Main Component - Fetching Data Debug:', {
-        selectedCountryId: formData.country,
-        allCountries: countries.length,
-        dynamicCountries: dynamicCountries.length,
-        foundCountry: selectedCountry,
-        countryCode: selectedCountry?.code,
-      });
-
       if (!selectedCountry) {
-        console.log('No country found for ID:', formData.country);
         return;
       }
       try {
         // Fetch provinces by country code
         setIsLoadingProvinces(true);
-        console.log(
-          '🔍 Fetching provinces for country code:',
-          selectedCountry.code
-        );
         const provincesResponse = await getProvinces({
           country: selectedCountry.code,
           pageSize: 100,
         });
-        console.log('📍 Provinces API response:', provincesResponse);
         setDynamicProvinces(provincesResponse.data || []);
-        console.log(
-          '✅ Provinces loaded:',
-          provincesResponse.data?.length || 0
-        );
       } catch (error) {
         console.error('❌ Error fetching provinces:', error);
         setDynamicProvinces([]);
@@ -234,14 +216,11 @@ export default function AdminTicketArticleFormTemplate({
       try {
         // Fetch airlines by country ID (not code!)
         setIsLoadingAirlines(true);
-        console.log('🔍 Fetching airlines for country ID:', formData.country);
         const airlinesResponse = await getAirlines({
           country: formData.country,
           pageSize: 100,
         });
-        console.log('✈️ Airlines API response:', airlinesResponse);
         setDynamicAirlines(airlinesResponse.data || []);
-        console.log('✅ Airlines loaded:', airlinesResponse.data?.length || 0);
       } catch (error) {
         console.error('❌ Error fetching airlines:', error);
         setDynamicAirlines([]);

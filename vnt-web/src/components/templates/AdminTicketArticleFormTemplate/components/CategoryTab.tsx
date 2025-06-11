@@ -17,29 +17,8 @@ export default function CategoryTab() {
     isLoadingAirlines,
     isLoadingCountries,
   } = useFormContext();
-  // Debug: Log countries data
-  console.log('CategoryTab - FormData:', {
-    article_type: formData.article_type,
-    continent: formData.continent,
-    country: formData.country,
-  });
-
   // Use dynamicCountries for continent-filtered countries, or all countries for fallback
   const filteredCountries = formData.continent ? dynamicCountries : countries; // Show all countries only if no continent selected
-
-  // Debug provinces and airlines data
-  console.log('CategoryTab - Provinces Debug:', {
-    selectedCountry: formData.country,
-    allProvinces: dynamicProvinces,
-    provincesCount: dynamicProvinces?.length || 0,
-  });
-
-  console.log('CategoryTab - Airlines Debug:', {
-    selectedCountry: formData.country,
-    allAirlines: dynamicAirlines,
-    airlinesCount: dynamicAirlines?.length || 0,
-  });
-
   // Filter provinces based on selected country
   const filteredProvinces = (dynamicProvinces || []).filter((province) => {
     if (!formData.country) return false;
@@ -48,13 +27,6 @@ export default function CategoryTab() {
       typeof province.country === 'string'
         ? province.country
         : province.country?.documentId || province.country?.id;
-
-    console.log('Province filter check:', {
-      provinceName: province.name,
-      provinceCountryId,
-      selectedCountryId: formData.country,
-      match: provinceCountryId === formData.country,
-    });
 
     return provinceCountryId === formData.country;
   });
@@ -68,19 +40,7 @@ export default function CategoryTab() {
         ? airline.country
         : airline.country?.documentId || airline.country?.id;
 
-    console.log('Airline filter check:', {
-      airlineName: airline.name,
-      airlineCountryId,
-      selectedCountryId: formData.country,
-      match: airlineCountryId === formData.country,
-    });
-
     return airlineCountryId === formData.country;
-  });
-
-  console.log('CategoryTab - Filtered Results:', {
-    filteredProvinces: filteredProvinces.length,
-    filteredAirlines: filteredAirlines.length,
   });
 
   return (

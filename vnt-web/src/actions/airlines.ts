@@ -43,15 +43,9 @@ export async function getAirlines(
     if (params?.country) {
       // Check if it's a country code (2-3 chars) or documentId (longer)
       if (params.country.length <= 3) {
-        // It's a country code, need to filter by country.code
-        console.log('🔍 Filtering airlines by country code:', params.country);
         filters['country.code'] = { $eq: params.country };
       } else {
         // It's a documentId
-        console.log(
-          '🔍 Filtering airlines by country documentId:',
-          params.country
-        );
         filters.country = { $eq: params.country };
       }
     }
@@ -80,9 +74,6 @@ export async function getAirlines(
       },
       filters,
     })) as AirlineListResponse;
-
-    console.log('✈️ Airlines query filters:', filters);
-    console.log('✈️ Airlines response:', response.data?.length, 'items');
 
     return response;
   } catch (error) {

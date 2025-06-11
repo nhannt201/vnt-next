@@ -413,8 +413,6 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
           onChange(data);
         }}
         onReady={(editor: unknown) => {
-          console.log('Editor is ready to use!', editor);
-
           // Setup custom image plugin callback
           const editorInstance = editor as {
             plugins: { get: (name: string) => unknown };

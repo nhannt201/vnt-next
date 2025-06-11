@@ -59,18 +59,20 @@ export default function CKEditorComponentWithMedia({
     );
   }
   return (
-    <div
-      className="ck-editor-wrapper"
-      style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}
-    >
-      <CKEditorComponent
-        ref={editorRef}
-        data={data}
-        onChange={onChange}
-        placeholder={placeholder}
-        disabled={disabled}
-        onImageInsertRequest={handleImageInsertRequest}
-      />
+    <>
+      <div
+        className="ck-editor-wrapper"
+        style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}
+      >
+        <CKEditorComponent
+          ref={editorRef}
+          data={data}
+          onChange={onChange}
+          placeholder={placeholder}
+          disabled={disabled}
+          onImageInsertRequest={handleImageInsertRequest}
+        />
+      </div>
 
       {/* Media Selection Modal */}
       <MediaSelectionModal
@@ -83,6 +85,6 @@ export default function CKEditorComponentWithMedia({
         allowSizeSelection={true}
         mode="insertion"
       />
-    </div>
+    </>
   );
 }

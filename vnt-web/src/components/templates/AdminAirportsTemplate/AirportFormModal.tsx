@@ -77,16 +77,6 @@ const AirportFormModal: React.FC<AirportFormModalProps> = ({
           status: airport.status,
         });
         setSelectedImages(airport.images || []);
-
-        // Log để debug
-        console.log('Mở form sửa sân bay:', {
-          airportName: airport.name,
-          countryId: airport.country.id,
-          countryName: airport.country.name,
-          provinceId: airport.province.id,
-          continent: detectedContinent,
-          selectedCountry,
-        });
       } else {
         setFormData({
           name: '',
