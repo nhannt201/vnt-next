@@ -15,7 +15,7 @@
     "docker:compose:up": "docker compose up -d",
     "docker:compose:down": "docker compose down",
     "docker:compose:logs": "docker compose logs -f",
-    "docker:deploy": "yarn build --no-lint && yarn docker:build && yarn docker:tag && yarn docker:push"
+    "docker:deploy": "yarn build && yarn docker:build && yarn docker:tag && yarn docker:push"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-react": "^9.5.0",
