@@ -213,14 +213,14 @@
 }
 
 /* External links styling */
-.ck-editor__editable a[target="_blank"],
-.ck-content a[target="_blank"] {
+.ck-editor__editable a[target='_blank'],
+.ck-content a[target='_blank'] {
   position: relative !important;
 }
 
-.ck-editor__editable a[target="_blank"]::after,
-.ck-content a[target="_blank"]::after {
-  content: "↗" !important;
+.ck-editor__editable a[target='_blank']::after,
+.ck-content a[target='_blank']::after {
+  content: '↗' !important;
   display: inline-block !important;
   margin-left: 4px !important;
   font-size: 0.875em !important;
@@ -228,14 +228,20 @@
 }
 
 /* Special styling for nofollow links */
-.ck-editor__editable a[rel*="nofollow"],
-.ck-content a[rel*="nofollow"] {
+.ck-editor__editable a[rel*='nofollow'],
+.ck-content a[rel*='nofollow'] {
   opacity: 0.9 !important;
 }
 
 /* Links in different contexts */
-.ck-editor__editable h1 a, .ck-editor__editable h2 a, .ck-editor__editable h3 a, .ck-editor__editable h4 a,
-.ck-content h1 a, .ck-content h2 a, .ck-content h3 a, .ck-content h4 a {
+.ck-editor__editable h1 a,
+.ck-editor__editable h2 a,
+.ck-editor__editable h3 a,
+.ck-editor__editable h4 a,
+.ck-content h1 a,
+.ck-content h2 a,
+.ck-content h3 a,
+.ck-content h4 a {
   font-weight: inherit !important;
 }
 
@@ -490,3 +496,24 @@
 }
 
 /* Inline styles sẽ tự override tất cả - CSS engine sẽ tự handle priority */
+
+/* Description Editor - Limited height for short descriptions */
+.description-editor-wrapper .ck-editor-wrapper .ck-editor__main {
+  min-height: 120px !important;
+  max-height: 200px !important;
+}
+
+.description-editor-wrapper .ck-editor-wrapper .ck-editor__editable {
+  min-height: 120px !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+/* Ensure content editor maintains normal height */
+.content-editor-wrapper .ck-editor-wrapper .ck-editor__main {
+  min-height: 300px !important;
+}
+
+.content-editor-wrapper .ck-editor-wrapper .ck-editor__editable {
+  min-height: 300px !important;
+}

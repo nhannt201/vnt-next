@@ -22,6 +22,7 @@ interface CKEditorComponentProps {
   onChange: (data: string) => void;
   placeholder?: string;
   disabled?: boolean;
+  customCss?: string; // Add custom CSS prop
 }
 
 export default function CKEditorComponentWithMedia({
@@ -29,6 +30,7 @@ export default function CKEditorComponentWithMedia({
   onChange,
   placeholder = 'Nhập nội dung bài viết...',
   disabled = false,
+  customCss = '', // Add custom CSS prop
 }: CKEditorComponentProps) {
   const editorRef = useRef<{
     handleMediaInsert: (url: string, alt?: string) => void;
@@ -60,6 +62,9 @@ export default function CKEditorComponentWithMedia({
   }
   return (
     <>
+      {/* Inject custom CSS if provided */}
+      {customCss && <style dangerouslySetInnerHTML={{ __html: customCss }} />}
+
       <div
         className="ck-editor-wrapper"
         style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}

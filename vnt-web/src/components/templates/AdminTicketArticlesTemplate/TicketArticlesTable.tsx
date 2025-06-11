@@ -51,32 +51,33 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
   onDelete,
   onView,
   onPageChange,
-}) => {  // Function to get status info based on status_display
+}) => {
+  // Function to get status info based on status_display
   const getStatusInfo = (article: TicketArticleDocument) => {
     switch (article.status_display) {
       case 'published':
         return {
           badge: { variant: 'success', text: 'Đã xuất bản' },
-          description: 'Đã được xuất bản'
+          description: 'Đã được xuất bản',
         };
       case 'published_with_draft':
         return {
           badge: { variant: 'warning', text: 'Có bản nháp mới' },
-          description: 'Đã xuất bản nhưng có bản nháp mới hơn'
+          description: 'Đã xuất bản nhưng có bản nháp mới hơn',
         };
       case 'draft_only':
         return {
           badge: { variant: 'secondary', text: 'Chỉ bản nháp' },
-          description: 'Chưa xuất bản'
+          description: 'Chưa xuất bản',
         };
       default:
         // Fallback to original logic
         return {
-          badge: { 
-            variant: article.is_active ? 'success' : 'secondary', 
-            text: article.is_active ? 'Hoạt động' : 'Tạm dừng' 
+          badge: {
+            variant: article.is_active ? 'success' : 'secondary',
+            text: article.is_active ? 'Hoạt động' : 'Tạm dừng',
           },
-          description: ''
+          description: '',
         };
     }
   };
@@ -128,10 +129,19 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
       return '-';
     }
   };
-
   const truncateText = (text: string, maxLength: number = 100) => {
-    if (text.length <= maxLength) return text;
-    return text.substring(0, maxLength) + '...';
+    if (!text) return '';
+
+    // Strip HTML tags if text contains HTML
+    let cleanText = text;
+    if (text.includes('<') && text.includes('>')) {
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = text;
+      cleanText = tempDiv.textContent || tempDiv.innerText || '';
+    }
+
+    if (cleanText.length <= maxLength) return cleanText;
+    return cleanText.substring(0, maxLength) + '...';
   };
 
   if (isLoading) {
@@ -181,7 +191,8 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Địa điểm
-              </th>              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              </th>{' '}
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Trạng thái xuất bản
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -270,7 +281,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     </div>
                   </div>
                 </td>
-
                 {/* Article Type */}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="space-y-1">
@@ -286,7 +296,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     </div>
                   </div>
                 </td>
-
                 {/* Location */}
                 <td className="px-6 py-4">
                   <div className="text-sm text-gray-900 space-y-1">
@@ -312,14 +321,21 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                         </div>
                       )}
                   </div>
-                </td>                {/* Publication Status */}
+                </td>{' '}
+                {/* Publication Status */}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="space-y-2">
                     {(() => {
                       const statusInfo = getStatusInfo(article);
                       return (
                         <Badge
-                          variant={statusInfo.badge.variant as 'success' | 'warning' | 'secondary' | 'danger'}
+                          variant={
+                            statusInfo.badge.variant as
+                              | 'success'
+                              | 'warning'
+                              | 'secondary'
+                              | 'danger'
+                          }
                           size="sm"
                         >
                           {statusInfo.badge.text}
@@ -338,7 +354,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     )}
                   </div>
                 </td>
-
                 {/* Active Status */}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <Badge
@@ -348,7 +363,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     {article.is_active ? 'Hoạt động' : 'Không hoạt động'}
                   </Badge>
                 </td>
-
                 {/* Updated Date */}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
@@ -362,7 +376,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     </div>
                   </div>
                 </td>
-
                 {/* View Count */}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
@@ -372,7 +385,6 @@ const TicketArticlesTable: React.FC<TicketArticlesTableProps> = ({
                     </div>
                   </div>
                 </td>
-
                 {/* Actions */}
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                   <DropdownMenu>

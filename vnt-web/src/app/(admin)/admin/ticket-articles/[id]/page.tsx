@@ -217,13 +217,16 @@ export default function TicketArticleDetailPage() {
                   {article.title}
                 </h2>
                 <p className="text-gray-600">/{article.slug}</p>
-              </div>
+              </div>{' '}
               {article.description && (
                 <div>
                   <h3 className="text-sm font-medium text-gray-700 mb-1">
                     Mô tả
                   </h3>
-                  <p className="text-gray-900">{article.description}</p>
+                  <div
+                    className="text-gray-900 prose prose-sm max-w-none"
+                    dangerouslySetInnerHTML={{ __html: article.description }}
+                  />
                 </div>
               )}{' '}
               {/* Badges */}
@@ -261,7 +264,10 @@ export default function TicketArticleDetailPage() {
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Nội dung bài viết
             </h3>
-            <CKEditorContentRenderer content={article.content} />
+            <CKEditorContentRenderer
+              content={article.content}
+              customCss={article.custom_css}
+            />
           </div>
           {/* Custom CSS */}
           {article.custom_css && (

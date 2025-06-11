@@ -10,6 +10,7 @@ interface CKEditorContentRendererProps {
   className?: string;
   variant?: 'admin' | 'public';
   isPublic?: boolean;
+  customCss?: string; // Add custom CSS prop
 }
 
 const CKEditorContentRenderer: React.FC<CKEditorContentRendererProps> = ({
@@ -17,6 +18,7 @@ const CKEditorContentRenderer: React.FC<CKEditorContentRendererProps> = ({
   className = '',
   variant = 'admin',
   isPublic = false,
+  customCss = '', // Add custom CSS prop
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -34,16 +36,20 @@ const CKEditorContentRenderer: React.FC<CKEditorContentRendererProps> = ({
     `${baseClasses} ${variantClasses} ${className}`.trim();
 
   return (
-    <div
-      ref={contentRef}
-      className={combinedClasses}
-      dangerouslySetInnerHTML={{ __html: content }}
-      style={{
-        fontFamily: 'inherit',
-        fontSize: 'inherit',
-        lineHeight: 'inherit',
-      }}
-    />
+    <>
+      {/* Inject custom CSS if provided */}
+      {customCss && <style dangerouslySetInnerHTML={{ __html: customCss }} />}
+      <div
+        ref={contentRef}
+        className={combinedClasses}
+        dangerouslySetInnerHTML={{ __html: content }}
+        style={{
+          fontFamily: 'inherit',
+          fontSize: 'inherit',
+          lineHeight: 'inherit',
+        }}
+      />
+    </>
   );
 };
 

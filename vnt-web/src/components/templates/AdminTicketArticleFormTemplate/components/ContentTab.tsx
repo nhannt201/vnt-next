@@ -31,7 +31,6 @@ export default function ContentTab({
     slugError,
     thumbnailMediaFile,
   } = useFormContext();
-
   return (
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -47,7 +46,7 @@ export default function ContentTab({
               placeholder="Nhập tiêu đề bài viết"
               error={errors.title}
             />
-          </div>{' '}
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Slug <span className="text-red-500">*</span>
@@ -90,19 +89,6 @@ export default function ContentTab({
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Mô tả ngắn
-            </label>
-            <TextArea
-              value={formData.description}
-              onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                updateFormData('description', e.target.value)
-              }
-              placeholder="Mô tả ngắn về bài viết..."
-              rows={3}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
               Keywords (SEO)
             </label>
             <TextArea
@@ -113,11 +99,11 @@ export default function ContentTab({
               placeholder="Từ khóa SEO, phân cách bằng dấu phẩy"
               rows={2}
             />
-          </div>{' '}
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Ảnh đại diện
-            </label>{' '}
+            </label>
             <div className="space-y-3">
               {formData.thumbnail && (
                 <div className="border border-gray-200 rounded-lg p-3">
@@ -162,20 +148,47 @@ export default function ContentTab({
           </div>
         </div>
 
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-6">
+          {' '}
+          {/* Description Editor */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Mô tả ngắn
+            </label>
+            <div style={{ maxWidth: '840px', position: 'relative' }}>
+              {' '}
+              <div className="description-editor-wrapper">
+                <CKEditorWithMedia
+                  data={formData.description}
+                  onChange={(content: string) =>
+                    updateFormData('description', content)
+                  }
+                  placeholder="Nhập mô tả ngắn về bài viết..."
+                  customCss={formData.custom_css}
+                />
+              </div>
+            </div>
+            {errors.description && (
+              <p className="text-red-500 text-sm mt-2">{errors.description}</p>
+            )}
+          </div>{' '}
           {/* Content Editor */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Nội dung bài viết <span className="text-red-500">*</span>
             </label>
             <div style={{ maxWidth: '840px', position: 'relative' }}>
-              <CKEditorWithMedia
-                data={formData.content}
-                onChange={(content: string) =>
-                  updateFormData('content', content)
-                }
-                placeholder="Nhập nội dung bài viết..."
-              />
+              {' '}
+              <div className="content-editor-wrapper">
+                <CKEditorWithMedia
+                  data={formData.content}
+                  onChange={(content: string) =>
+                    updateFormData('content', content)
+                  }
+                  placeholder="Nhập nội dung bài viết..."
+                  customCss={formData.custom_css}
+                />
+              </div>
             </div>
             {errors.content && (
               <p className="text-red-500 text-sm mt-2">{errors.content}</p>

@@ -14,6 +14,17 @@ export default function SEOTab() {
     domain = window.location.host;
   }
 
+  // Hàm để strip HTML tags từ richtext description
+  const stripHtmlTags = (html: string) => {
+    if (typeof window !== 'undefined') {
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = html;
+      return tempDiv.textContent || tempDiv.innerText || '';
+    }
+    // Fallback for SSR - simple regex replace
+    return html.replace(/<[^>]*>/g, '');
+  };
+
   return (
     <div className="p-4 space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -66,10 +77,10 @@ export default function SEOTab() {
                 </h3>
                 <p className="text-green-600 text-sm">
                   {domain}/{formData.slug || 'slug'}
-                </p>
+                </p>{' '}
                 <p className="text-gray-600 text-sm">
                   {formData.meta_description ||
-                    formData.description ||
+                    stripHtmlTags(formData.description) ||
                     'Mô tả bài viết sẽ hiển thị ở đây...'}
                 </p>
               </div>
