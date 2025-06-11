@@ -40,7 +40,10 @@ export interface AdminTicketArticleFormTemplateProps {
   countries: CountryDocument[];
   provinces: ProvinceDocument[];
   airlines: AirlineDocument[];
-  onSave: (data: CreateTicketArticleData) => Promise<void>;
+  onSave: (
+    data: CreateTicketArticleData,
+    status?: 'draft' | 'published'
+  ) => Promise<void>;
   onPreview?: () => void;
   mode: 'create' | 'edit';
 }

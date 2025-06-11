@@ -58,9 +58,19 @@ export default function FormHeader({
       </div>
 
       <div className="flex items-center space-x-3">
+        {' '}
         {/* Draft/Publish buttons for edit mode */}
         {mode === 'edit' && article && (
           <>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onSaveDraft}
+              className="inline-flex items-center gap-2"
+            >
+              <Save className="w-4 h-4" />
+              Lưu nháp
+            </Button>
             {formData.is_active ? (
               <Button
                 type="button"
@@ -85,12 +95,12 @@ export default function FormHeader({
                 {isPublishing && (
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
                 )}
+                <Save className="w-4 h-4" />
                 Xuất bản
               </Button>
             )}
           </>
         )}
-
         {/* Draft/Publish buttons for create mode */}
         {mode === 'create' && (
           <>
@@ -118,7 +128,6 @@ export default function FormHeader({
             </Button>
           </>
         )}
-
         {onPreview && (
           <Button
             type="button"

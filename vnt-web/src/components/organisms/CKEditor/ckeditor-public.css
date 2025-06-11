@@ -1,0 +1,204 @@
+/* CKEditor Content Display cho Public Pages */
+
+/* Load fonts để đảm bảo hiển thị đúng */
+@import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap');
+
+/* Base styling cho content hiển thị công khai */
+.ck-content-public {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  background: transparent;
+  word-wrap: break-word;
+  max-width: none;
+}
+
+/* Đảm bảo tất cả inline styles được preserve - CHỈ inherit font-family */
+.ck-content-public * {
+  font-family: inherit;
+  /* REMOVED: Tất cả inherit khác để inline styles hoạt động tự nhiên */
+}
+
+/* Specific font families support */
+.ck-content-public [style*='Arial'] {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.ck-content-public [style*='Courier'] {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+.ck-content-public [style*='Georgia'] {
+  font-family: Georgia, serif !important;
+}
+
+.ck-content-public [style*='Lucida'] {
+  font-family: 'Lucida Sans Unicode', 'Lucida Grande', sans-serif !important;
+}
+
+.ck-content-public [style*='Tahoma'] {
+  font-family: Tahoma, Geneva, sans-serif !important;
+}
+
+.ck-content-public [style*='Times'] {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.ck-content-public [style*='Trebuchet'] {
+  font-family: 'Trebuchet MS', Helvetica, sans-serif !important;
+}
+
+.ck-content-public [style*='Verdana'] {
+  font-family: Verdana, Geneva, sans-serif !important;
+}
+
+/* Headings */
+.ck-content-public h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.ck-content-public h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.875rem 0;
+  line-height: 1.3;
+  color: #2a2a2a;
+}
+
+.ck-content-public h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.75rem 0;
+  line-height: 1.4;
+  color: #3a3a3a;
+}
+
+.ck-content-public h4 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0.625rem 0;
+  line-height: 1.4;
+  color: #4a4a4a;
+}
+
+/* Paragraphs */
+.ck-content-public p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+/* Lists */
+.ck-content-public ul,
+.ck-content-public ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.ck-content-public li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+/* Images */
+.ck-content-public img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+/* Tables */
+.ck-content-public table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.ck-content-public table td,
+.ck-content-public table th {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ck-content-public table th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+/* Table cells preserve inline styles automatically cho public */
+
+/* Strong/Bold text trong table cho public */
+.ck-content-public table td strong,
+.ck-content-public table th strong,
+.ck-content-public table td b,
+.ck-content-public table th b {
+  font-weight: bold !important;
+}
+
+/* Italic text trong table cho public */
+.ck-content-public table td em,
+.ck-content-public table th em,
+.ck-content-public table td i,
+.ck-content-public table th i {
+  font-style: italic !important;
+}
+
+/* Underline text trong table cho public */
+.ck-content-public table td u,
+.ck-content-public table th u {
+  text-decoration: underline !important;
+}
+
+/* Strikethrough text trong table cho public */
+.ck-content-public table td s,
+.ck-content-public table th s,
+.ck-content-public table td del,
+.ck-content-public table th del {
+  text-decoration: line-through !important;
+}
+
+/* Table styling cho public được để CKEditor inline styles tự override */
+
+/* Blockquotes */
+.ck-content-public blockquote {
+  border-left: 4px solid #e2e8f0;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #64748b;
+}
+
+/* Horizontal line */
+.ck-content-public hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 1.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ck-content-public {
+    font-size: 14px;
+  }
+
+  .ck-content-public h1 {
+    font-size: 1.75rem;
+  }
+
+  .ck-content-public h2 {
+    font-size: 1.375rem;
+  }
+
+  .ck-content-public h3 {
+    font-size: 1.125rem;
+  }
+}

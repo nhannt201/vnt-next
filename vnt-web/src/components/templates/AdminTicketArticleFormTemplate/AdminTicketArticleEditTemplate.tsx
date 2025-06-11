@@ -16,7 +16,10 @@ interface AdminTicketArticleEditTemplateProps {
   countries: CountryDocument[];
   provinces: ProvinceDocument[];
   airlines: AirlineDocument[];
-  onSave: (data: UpdateTicketArticleData) => Promise<void>;
+  onSave: (
+    data: UpdateTicketArticleData,
+    status?: 'draft' | 'published'
+  ) => Promise<void>;
   onPreview?: () => void;
   loading?: boolean;
 }
@@ -24,12 +27,15 @@ interface AdminTicketArticleEditTemplateProps {
 export default function AdminTicketArticleEditTemplate(
   props: AdminTicketArticleEditTemplateProps
 ) {
-  const handleSave = async (data: CreateTicketArticleData) => {
+  const handleSave = async (
+    data: CreateTicketArticleData,
+    status?: 'draft' | 'published'
+  ) => {
     // Convert CreateTicketArticleData to UpdateTicketArticleData
     const updateData: UpdateTicketArticleData = {
       ...data,
     };
-    await props.onSave(updateData);
+    await props.onSave(updateData, status);
   };
   return (
     <AdminTicketArticleFormTemplate

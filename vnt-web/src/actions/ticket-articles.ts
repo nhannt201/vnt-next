@@ -100,13 +100,76 @@ export async function getTicketArticles(
   }
 }
 
-// Get a single ticket article by documentId
+// Get a single ticket article by documentId with status support
 export async function getTicketArticle(
-  documentId: string
+  documentId: string,
+  status?: 'draft' | 'published' | 'all'
 ): Promise<TicketArticleResponse> {
   try {
     const ticketArticles = strapiClient.collection('ticket-articles');
-    const response = await ticketArticles.findOne(documentId, {
+
+    // If status is 'all', try both draft and published, return the most recent
+    if (status === 'all') {
+      const promises = [
+        ticketArticles
+          .findOne(documentId, {
+            populate: {
+              thumbnail: {
+                fields: ['name', 'alternativeText', 'url', 'width', 'height'],
+              },
+              country: {
+                fields: ['documentId', 'name', 'code'],
+              },
+              province: {
+                fields: ['documentId', 'name'],
+              },
+              airline: {
+                fields: ['documentId', 'name'],
+              },
+            },
+            status: 'published',
+          })
+          .catch(() => null),
+        ticketArticles
+          .findOne(documentId, {
+            populate: {
+              thumbnail: {
+                fields: ['name', 'alternativeText', 'url', 'width', 'height'],
+              },
+              country: {
+                fields: ['documentId', 'name', 'code'],
+              },
+              province: {
+                fields: ['documentId', 'name'],
+              },
+              airline: {
+                fields: ['documentId', 'name'],
+              },
+            },
+            status: 'draft',
+          })
+          .catch(() => null),
+      ];
+
+      const [publishedResponse, draftResponse] = await Promise.all(promises);
+      // Return the most recently updated version
+      if (publishedResponse?.data && draftResponse?.data) {
+        const publishedDate = new Date(publishedResponse.data.updatedAt);
+        const draftDate = new Date(draftResponse.data.updatedAt);
+        return draftDate > publishedDate
+          ? (draftResponse as TicketArticleResponse)
+          : (publishedResponse as TicketArticleResponse);
+      } else if (publishedResponse?.data) {
+        return publishedResponse as TicketArticleResponse;
+      } else if (draftResponse?.data) {
+        return draftResponse as TicketArticleResponse;
+      } else {
+        throw new Error('Article not found');
+      }
+    }
+
+    // For specific status or default behavior
+    const queryOptions: Record<string, unknown> = {
       populate: {
         thumbnail: {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],
@@ -121,8 +184,15 @@ export async function getTicketArticle(
           fields: ['documentId', 'name'],
         },
       },
-    });
+    };
 
+    if (status === 'draft') {
+      queryOptions.status = 'draft';
+    } else if (status === 'published') {
+      queryOptions.status = 'published';
+    }
+
+    const response = await ticketArticles.findOne(documentId, queryOptions);
     return response as TicketArticleResponse;
   } catch (error) {
     console.error('Error fetching ticket article:', error);
@@ -236,7 +306,8 @@ export async function getTicketArticleBySlug(
 
 // Create a new ticket article
 export async function createTicketArticle(
-  data: CreateTicketArticleData
+  data: CreateTicketArticleData,
+  status?: 'draft' | 'published'
 ): Promise<{ success: boolean; data?: TicketArticleDocument; error?: string }> {
   try {
     // Validate required fields
@@ -324,6 +395,7 @@ export async function createTicketArticle(
           fields: ['documentId', 'name'],
         },
       },
+      status: status || 'draft',
     });
 
     // Revalidate the ticket articles pages
@@ -355,7 +427,8 @@ export async function createTicketArticle(
 // Update an existing ticket article
 export async function updateTicketArticle(
   documentId: string,
-  data: UpdateTicketArticleData
+  data: UpdateTicketArticleData,
+  status?: 'draft' | 'published'
 ): Promise<{ success: boolean; data?: TicketArticleDocument; error?: string }> {
   try {
     const ticketArticles = strapiClient.collection('ticket-articles');
@@ -453,11 +526,11 @@ export async function updateTicketArticle(
     if (data.meta_description !== undefined) {
       updateData.meta_description = data.meta_description?.trim() || null;
     }
-
     if (Object.keys(updateData).length === 0) {
       return { success: false, error: 'Không có dữ liệu để cập nhật' };
     }
-    const response = await ticketArticles.update(documentId, updateData, {
+
+    const updateOptions: Record<string, unknown> = {
       populate: {
         thumbnail: {
           fields: ['name', 'alternativeText', 'url', 'width', 'height'],
@@ -472,7 +545,18 @@ export async function updateTicketArticle(
           fields: ['documentId', 'name'],
         },
       },
-    });
+    };
+
+    // Add status if provided
+    if (status) {
+      updateOptions.status = status;
+    }
+
+    const response = await ticketArticles.update(
+      documentId,
+      updateData,
+      updateOptions
+    );
 
     // Revalidate the ticket articles pages
     revalidatePath('/admin/ticket-articles');
@@ -534,5 +618,267 @@ export async function deleteTicketArticle(
       success: false,
       error: 'Có lỗi xảy ra khi xóa bài viết',
     };
+  }
+}
+
+// Get all ticket articles including both draft and published with advanced filtering
+export async function getAllTicketArticles({
+  page = 1,
+  pageSize = 20,
+  filters,
+  sort = ['updatedAt:desc'],
+}: {
+  page?: number;
+  pageSize?: number;
+  filters?: {
+    searchTerm?: string;
+    article_type?: string;
+    continent?: string;
+    country?: string;
+    province?: string;
+    airline?: string;
+    trip_type?: string;
+    status?: 'published' | 'draft' | 'all';
+    is_featured?: boolean;
+    is_active?: boolean;
+  };
+  sort?: string[];
+}): Promise<TicketArticleListResponse> {
+  try {
+    const ticketArticles = strapiClient.collection('ticket-articles');
+
+    // Prepare base query parameters
+    const baseQueryParams: Record<string, unknown> = {
+      populate: {
+        thumbnail: {
+          fields: ['name', 'alternativeText', 'url', 'width', 'height'],
+        },
+        country: {
+          fields: ['documentId', 'name', 'code'],
+        },
+        province: {
+          fields: ['documentId', 'name'],
+        },
+        airline: {
+          fields: ['documentId', 'name'],
+        },
+      },
+      pagination: { limit: 500 }, // Get enough records for potential filtering
+      sort,
+    };
+
+    // Apply sorting based on filters
+    if (filters?.searchTerm) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        $or: [
+          { title: { $containsi: filters.searchTerm } },
+          { description: { $containsi: filters.searchTerm } },
+          { keywords: { $containsi: filters.searchTerm } },
+        ],
+      };
+    }
+
+    // Apply article type filter
+    if (filters?.article_type) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        article_type: { $eq: filters.article_type },
+      };
+    }
+
+    // Apply continent filter
+    if (filters?.continent) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        continent: { $eq: filters.continent },
+      };
+    }
+
+    // Apply country filter
+    if (filters?.country) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        country: { $eq: filters.country },
+      };
+    }
+
+    // Apply province filter
+    if (filters?.province) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        province: { $eq: filters.province },
+      };
+    }
+
+    // Apply airline filter
+    if (filters?.airline) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        airline: { $eq: filters.airline },
+      };
+    }
+
+    // Apply trip type filter
+    if (filters?.trip_type) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        trip_type: { $eq: filters.trip_type },
+      };
+    }
+
+    // Apply featured filter
+    if (filters?.is_featured !== undefined) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        is_featured: { $eq: filters.is_featured },
+      };
+    }
+
+    // Apply active filter
+    if (filters?.is_active !== undefined) {
+      baseQueryParams.filters = {
+        ...((baseQueryParams.filters as object) || {}),
+        is_active: { $eq: filters.is_active },
+      };
+    }
+
+    // Determine which status to fetch based on filters
+    let fetchPublished = true;
+    let fetchDraft = true;
+
+    if (filters?.status === 'published') {
+      fetchDraft = false;
+    } else if (filters?.status === 'draft') {
+      fetchPublished = false;
+    }
+
+    // Fetch articles based on status requirements
+    const promises: Promise<TicketArticleListResponse>[] = [];
+
+    if (fetchPublished) {
+      promises.push(
+        ticketArticles.find({
+          ...baseQueryParams,
+          status: 'published',
+        }) as Promise<TicketArticleListResponse>
+      );
+    }
+
+    if (fetchDraft) {
+      promises.push(
+        ticketArticles.find({
+          ...baseQueryParams,
+          status: 'draft',
+        }) as Promise<TicketArticleListResponse>
+      );
+    }
+    const responses = await Promise.all(promises);
+
+    // Combine responses and group by documentId
+    const articleGroups = new Map<
+      string,
+      {
+        published?: TicketArticleDocument;
+        draft?: TicketArticleDocument;
+      }
+    >();
+
+    responses.forEach((response, index) => {
+      if (response?.data) {
+        const isPublished =
+          (fetchPublished && index === 0) || (!fetchDraft && index === 0);
+
+        response.data.forEach((article: TicketArticleDocument) => {
+          if (!articleGroups.has(article.documentId)) {
+            articleGroups.set(article.documentId, {});
+          }
+
+          const group = articleGroups.get(article.documentId)!;
+          if (isPublished) {
+            group.published = article;
+          } else {
+            group.draft = article;
+          }
+        });
+      }
+    }); // Process each group to determine final status
+    const finalArticles: TicketArticleDocument[] = [];
+
+    for (const [, group] of articleGroups) {
+      const { published, draft } = group;
+
+      if (published && draft) {
+        // Both versions exist - compare them
+        const publishedDate = new Date(published.updatedAt);
+        const draftDate = new Date(draft.updatedAt);
+
+        if (publishedDate.getTime() === draftDate.getTime()) {
+          // Same update time = published version
+          finalArticles.push({ ...published, is_active: true });
+        } else if (draftDate > publishedDate) {
+          // Draft is newer = draft version
+          finalArticles.push({ ...draft, is_active: false });
+        } else {
+          // Published is newer = published version
+          finalArticles.push({ ...published, is_active: true });
+        }
+      } else if (published) {
+        // Only published version exists
+        finalArticles.push({ ...published, is_active: true });
+      } else if (draft) {
+        // Only draft version exists
+        finalArticles.push({ ...draft, is_active: false });
+      }
+    }
+
+    // Sort final articles based on the sort parameter
+    finalArticles.sort((a, b) => {
+      if (sort[0] === 'updatedAt:desc') {
+        return (
+          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+        );
+      } else if (sort[0] === 'updatedAt:asc') {
+        return (
+          new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()
+        );
+      } else if (sort[0] === 'createdAt:desc') {
+        return (
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      } else if (sort[0] === 'createdAt:asc') {
+        return (
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+        );
+      } else if (sort[0] === 'title:asc') {
+        return a.title.localeCompare(b.title);
+      } else if (sort[0] === 'title:desc') {
+        return b.title.localeCompare(a.title);
+      }
+      return 0;
+    });
+
+    // Paginate results manually since we've combined results from two queries
+    const startIndex = (page - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedArticles = finalArticles.slice(startIndex, endIndex);
+
+    // Create a merged response
+    const response: TicketArticleListResponse = {
+      data: paginatedArticles,
+      meta: {
+        pagination: {
+          page,
+          pageSize,
+          total: finalArticles.length,
+          pageCount: Math.ceil(finalArticles.length / pageSize),
+        },
+      },
+    };
+
+    return response;
+  } catch (error) {
+    console.error('Error getting all ticket articles:', error);
+    throw new Error('Không thể tải danh sách bài viết');
   }
 }

@@ -5,7 +5,7 @@ import { toast } from 'react-hot-toast';
 
 import { TicketArticleDocument } from '@/types/ticket-article';
 import {
-  getTicketArticles,
+  getAllTicketArticles,
   deleteTicketArticle,
 } from '@/actions/ticket-articles';
 import AdminTicketArticlesTemplate from '@/components/templates/AdminTicketArticlesTemplate/AdminTicketArticlesTemplate';
@@ -16,6 +16,7 @@ interface SearchFilters {
   trip_type?: 'one-way' | 'round-trip';
   is_active?: boolean;
   is_featured?: boolean;
+  status?: 'draft' | 'published' | 'all';
 }
 
 export default function TicketArticlesPage() {
@@ -25,6 +26,7 @@ export default function TicketArticlesPage() {
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<SearchFilters>({
     query: '',
+    status: 'all', // Mặc định hiển thị tất cả (cả draft và published)
   });
 
   const pageSize = 20; // Load articles
@@ -32,28 +34,18 @@ export default function TicketArticlesPage() {
     async (page: number = 1, searchFilters: SearchFilters = filters) => {
       try {
         setLoading(true);
-
-        const params = {
+        const response = await getAllTicketArticles({
           page,
           pageSize,
-          ...(searchFilters.query && { search: searchFilters.query }),
-          ...(searchFilters.article_type && {
+          filters: {
+            searchTerm: searchFilters.query || undefined,
             article_type: searchFilters.article_type,
-          }),
-          ...(searchFilters.trip_type && {
             trip_type: searchFilters.trip_type,
-          }),
-          ...(searchFilters.is_active !== undefined && {
-            is_active: searchFilters.is_active.toString(),
-          }),
-          ...(searchFilters.is_featured !== undefined && {
-            is_featured: searchFilters.is_featured.toString(),
-          }),
-          // Add populate parameters
-          populate: ['thumbnail', 'country', 'province'],
-        };
-
-        const response = await getTicketArticles(params);
+            is_active: searchFilters.is_active,
+            is_featured: searchFilters.is_featured,
+            status: searchFilters.status || 'all',
+          },
+        });
 
         if (response.data) {
           setArticles(response.data);

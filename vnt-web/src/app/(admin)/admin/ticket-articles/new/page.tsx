@@ -54,10 +54,13 @@ export default function CreateTicketArticlePage() {
 
     loadInitialData();
   }, []); // Handle form submission
-  const handleSave = async (data: CreateTicketArticleData) => {
+  const handleSave = async (
+    data: CreateTicketArticleData,
+    status?: 'draft' | 'published'
+  ) => {
     try {
       // Create the article
-      const response = await createTicketArticle(data);
+      const response = await createTicketArticle(data, status);
       if (response.success && response.data) {
         toast.success('Tạo bài viết thành công');
         router.push('/admin/ticket-articles');

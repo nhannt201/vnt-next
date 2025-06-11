@@ -21,6 +21,7 @@ import {
 import Button from '@/components/atoms/Button';
 import Badge from '@/components/atoms/Badge';
 import TicketArticleDeleteModal from '@/components/organisms/TicketArticleDeleteModal';
+import CKEditorContentRenderer from '@/components/molecules/CKEditorContentRenderer';
 
 export default function TicketArticleDetailPage() {
   const params = useParams();
@@ -37,7 +38,7 @@ export default function TicketArticleDetailPage() {
     const loadArticle = async () => {
       try {
         setLoading(true);
-        const response = await getTicketArticle(articleId);
+        const response = await getTicketArticle(articleId, 'all'); // Lấy cả draft và published
 
         if (response.data) {
           setArticle(response.data);
@@ -144,7 +145,7 @@ export default function TicketArticleDetailPage() {
         <div className="flex items-center space-x-3">
           <Button
             variant="outline"
-            onClick={() => window.open(`/ve-may-bay/${article.slug}`, '_blank')}
+            onClick={() => window.open(`/${article.slug}`, '_blank')}
             className="inline-flex items-center gap-2"
           >
             <ExternalLink className="w-4 h-4" />
@@ -210,19 +211,14 @@ export default function TicketArticleDetailPage() {
                 </Badge>
               </div>
             </div>
-          </div>
-
+          </div>{' '}
           {/* Content Preview */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Nội dung bài viết
             </h3>
-            <div
-              className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
+            <CKEditorContentRenderer content={article.content} />
           </div>
-
           {/* Custom CSS */}
           {article.custom_css && (
             <div className="bg-white rounded-lg border border-gray-200 p-6">

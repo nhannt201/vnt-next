@@ -191,16 +191,16 @@ export default function AdminTicketArticleFormTemplate({
       try {
         // Set loading states for both provinces and airlines
         setIsLoadingProvinces(true);
-        setIsLoadingAirlines(true);
-
-        // Fetch country data which includes both provinces and airlines
+        setIsLoadingAirlines(true); // Fetch country data which includes both provinces and airlines
         const countryResponse = await getCountry(formData.country);
-        console.log('Country response:', countryResponse);
-        console.log('Selected country:', formData.country);
 
         // Update both provinces and airlines from the single response
-        setDynamicProvinces(countryResponse.data.provinces || []);
-        setDynamicAirlines(countryResponse.data.airlines || []);
+        setDynamicProvinces(
+          (countryResponse.data?.provinces || []) as ProvinceDocument[]
+        );
+        setDynamicAirlines(
+          (countryResponse.data?.airlines || []) as AirlineDocument[]
+        );
       } catch (error) {
         console.error('❌ Error fetching country data:', error);
         setDynamicProvinces([]);
@@ -340,7 +340,6 @@ export default function AdminTicketArticleFormTemplate({
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
   // Handle form submission
   const handleSubmit = async (publish = false) => {
     if (!validateForm()) return;
@@ -349,29 +348,33 @@ export default function AdminTicketArticleFormTemplate({
     action(true);
 
     try {
-      await onSave({
-        title: formData.title.trim(),
-        slug: formData.slug.trim(),
-        description: formData.description.trim(),
-        content: formData.content,
-        custom_css: formData.custom_css,
-        thumbnail: formData.thumbnail || undefined,
-        keywords: formData.keywords.trim(),
-        is_featured: formData.is_featured,
-        show_table_of_contents: formData.show_table_of_contents,
-        is_active: publish,
-        redirect_enabled: formData.redirect_enabled,
-        redirect_mode: formData.redirect_mode,
-        redirect_url: formData.redirect_url.trim(),
-        article_type: formData.article_type,
-        continent: formData.continent,
-        country: formData.country || undefined,
-        province: formData.province || undefined,
-        airline: formData.airline || undefined,
-        trip_type: formData.trip_type,
-        meta_title: formData.meta_title.trim(),
-        meta_description: formData.meta_description.trim(),
-      });
+      const status = publish ? 'published' : 'draft';
+      await onSave(
+        {
+          title: formData.title.trim(),
+          slug: formData.slug.trim(),
+          description: formData.description.trim(),
+          content: formData.content,
+          custom_css: formData.custom_css,
+          thumbnail: formData.thumbnail || undefined,
+          keywords: formData.keywords.trim(),
+          is_featured: formData.is_featured,
+          show_table_of_contents: formData.show_table_of_contents,
+          is_active: publish,
+          redirect_enabled: formData.redirect_enabled,
+          redirect_mode: formData.redirect_mode,
+          redirect_url: formData.redirect_url.trim(),
+          article_type: formData.article_type,
+          continent: formData.continent,
+          country: formData.country || undefined,
+          province: formData.province || undefined,
+          airline: formData.airline || undefined,
+          trip_type: formData.trip_type,
+          meta_title: formData.meta_title.trim(),
+          meta_description: formData.meta_description.trim(),
+        },
+        status
+      );
     } finally {
       action(false);
     }

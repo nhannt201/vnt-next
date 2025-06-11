@@ -198,12 +198,14 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
       },
       fontSize: {
         options: [
-          { title: 'Rất nhỏ', model: 'tiny' },
-          { title: 'Nhỏ', model: 'small' },
-          { title: 'Mặc định', model: 'default' },
-          { title: 'Lớn', model: 'big' },
-          { title: 'Rất lớn', model: 'huge' },
+          { title: 'Rất nhỏ', model: '10px' },
+          { title: 'Nhỏ', model: '12px' },
+          { title: 'Mặc định', model: '14px' },
+          { title: 'Lớn', model: '18px' },
+          { title: 'Rất lớn', model: '24px' },
+          { title: 'Cực lớn', model: '36px' },
         ],
+        supportAllValues: true,
       },
       fontFamily: {
         options: [
@@ -217,6 +219,7 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
           'Trebuchet MS, Helvetica, sans-serif',
           'Verdana, Geneva, sans-serif',
         ],
+        supportAllValues: true,
       },
       fontColor: {
         colors: [
@@ -282,6 +285,8 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
             label: 'Tím',
           },
         ],
+        columns: 5,
+        documentColors: 10,
       },
       fontBackgroundColor: {
         colors: [
@@ -347,10 +352,10 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
             label: 'Tím',
           },
         ],
+        columns: 5,
+        documentColors: 10,
       },
-      alignment: {
-        options: ['left', 'center', 'right', 'justify'],
-      },
+      alignment: { options: ['left', 'center', 'right', 'justify'] },
       htmlSupport: {
         allow: [
           {

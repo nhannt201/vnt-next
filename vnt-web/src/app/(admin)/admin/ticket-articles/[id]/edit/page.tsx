@@ -36,14 +36,16 @@ export default function EditTicketArticlePage() {
   useEffect(() => {
     const loadInitialData = async () => {
       try {
-        setDataLoading(true); // Load article, countries, provinces and airlines in parallel
+        setDataLoading(true);
+
+        // Load article, countries, provinces and airlines in parallel
         const [
           articleResponse,
           countriesResponse,
           provincesResponse,
           airlinesResponse,
         ] = await Promise.all([
-          getTicketArticle(articleId),
+          getTicketArticle(articleId, 'all'), // Lấy cả draft và published
           getCountries({ populate: ['*'], pageSize: 500 }),
           getProvinces({ populate: ['country'], pageSize: 500 }),
           getAirlines({ populate: ['country'], pageSize: 500 }),
@@ -79,16 +81,22 @@ export default function EditTicketArticlePage() {
     if (articleId) {
       loadInitialData();
     }
-  }, [articleId, router]);
-  // Handle form submission
-  const handleSave = async (data: UpdateTicketArticleData) => {
+  }, [articleId, router]); // Handle form submission
+  const handleSave = async (
+    data: UpdateTicketArticleData,
+    status?: 'draft' | 'published'
+  ) => {
     if (!article) return;
 
     try {
       setLoading(true);
 
       // Update the article
-      const response = await updateTicketArticle(article.documentId, data);
+      const response = await updateTicketArticle(
+        article.documentId,
+        data,
+        status
+      );
 
       if (response.success && response.data) {
         setArticle(response.data);
@@ -109,7 +117,7 @@ export default function EditTicketArticlePage() {
   const handlePreview = () => {
     if (article) {
       // Open preview in new tab
-      window.open(`/ve-may-bay/${article.slug}`, '_blank');
+      router.push(`/admin/ticket-articles/${article.documentId}`);
     }
   };
 
