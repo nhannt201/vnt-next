@@ -39,15 +39,11 @@ export async function getAirlines(
     // Add continent filter
     if (params?.continent) {
       filters.continent = { $eq: params.continent };
-    } // Add country filter
+    }
+
+    // Add country filter
     if (params?.country) {
-      // Check if it's a country code (2-3 chars) or documentId (longer)
-      if (params.country.length <= 3) {
-        filters['country.code'] = { $eq: params.country };
-      } else {
-        // It's a documentId
-        filters.country = { $eq: params.country };
-      }
+      filters.country = { $eq: params.country };
     }
 
     // Add active status filter

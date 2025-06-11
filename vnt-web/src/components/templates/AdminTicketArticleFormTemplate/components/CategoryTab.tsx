@@ -16,32 +16,12 @@ export default function CategoryTab() {
     isLoadingProvinces,
     isLoadingAirlines,
     isLoadingCountries,
-  } = useFormContext();
-  // Use dynamicCountries for continent-filtered countries, or all countries for fallback
+  } = useFormContext(); // Use dynamicCountries for continent-filtered countries, or all countries for fallback
   const filteredCountries = formData.continent ? dynamicCountries : countries; // Show all countries only if no continent selected
-  // Filter provinces based on selected country
-  const filteredProvinces = (dynamicProvinces || []).filter((province) => {
-    if (!formData.country) return false;
 
-    const provinceCountryId =
-      typeof province.country === 'string'
-        ? province.country
-        : province.country?.documentId || province.country?.id;
-
-    return provinceCountryId === formData.country;
-  });
-
-  // Filter airlines based on selected country
-  const filteredAirlines = (dynamicAirlines || []).filter((airline) => {
-    if (!formData.country) return false;
-
-    const airlineCountryId =
-      typeof airline.country === 'string'
-        ? airline.country
-        : airline.country?.documentId || airline.country?.id;
-
-    return airlineCountryId === formData.country;
-  });
+  // Use dynamicProvinces and dynamicAirlines directly since they're already filtered by country from the API
+  const filteredProvinces = dynamicProvinces || [];
+  const filteredAirlines = dynamicAirlines || [];
 
   return (
     <div className="p-4 space-y-4">

@@ -170,7 +170,7 @@ export default function ContentTab({
             <label className="block text-sm font-medium text-gray-700 mb-4">
               Nội dung bài viết <span className="text-red-500">*</span>
             </label>
-            <div style={{ maxWidth: '840px', zIndex: 1, position: 'relative' }}>
+            <div style={{ maxWidth: '840px', position: 'relative' }}>
               <CKEditorWithMedia
                 data={formData.content}
                 onChange={(content: string) =>

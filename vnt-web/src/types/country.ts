@@ -5,6 +5,7 @@ import type {
   DocumentResponseCollection,
 } from './strapi';
 import type { MediaFile } from './media';
+import { AirlineDocument } from './airline';
 
 // Country specific interfaces - extends Strapi Document
 export interface CountryDocument extends Document {
@@ -14,6 +15,7 @@ export interface CountryDocument extends Document {
   is_active: boolean;
   description?: string;
   images?: MediaFile[];
+  airlines?: AirlineDocument[];
 }
 
 // Use the base types directly instead of empty interfaces

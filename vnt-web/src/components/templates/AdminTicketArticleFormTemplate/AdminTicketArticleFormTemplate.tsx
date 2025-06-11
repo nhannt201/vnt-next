@@ -5,9 +5,7 @@ import { debounce } from 'lodash';
 import { Globe, Settings, Code, FileText } from 'lucide-react';
 
 // Actions
-import { getProvinces } from '@/actions/provinces';
-import { getAirlines } from '@/actions/airlines';
-import { getCountries } from '@/actions/countries';
+import { getCountries, getCountry } from '@/actions/countries';
 import { checkSlugExists } from '@/actions/ticket-articles';
 
 // Types
@@ -181,7 +179,6 @@ export default function AdminTicketArticleFormTemplate({
 
     fetchCountriesByContinent();
   }, [formData.continent]);
-
   // Fetch provinces and airlines when country changes
   useEffect(() => {
     const fetchDynamicData = async () => {
@@ -189,42 +186,27 @@ export default function AdminTicketArticleFormTemplate({
         setDynamicProvinces([]);
         setDynamicAirlines([]);
         return;
-      } // Find the country to get its code
-      const selectedCountry = [...countries, ...dynamicCountries].find(
-        (country) =>
-          String(country.documentId || country.id || '') === formData.country
-      );
-
-      if (!selectedCountry) {
-        return;
       }
+
       try {
-        // Fetch provinces by country code
+        // Set loading states for both provinces and airlines
         setIsLoadingProvinces(true);
-        const provincesResponse = await getProvinces({
-          country: selectedCountry.code,
-          pageSize: 100,
-        });
-        setDynamicProvinces(provincesResponse.data || []);
-      } catch (error) {
-        console.error('❌ Error fetching provinces:', error);
-        setDynamicProvinces([]);
-      } finally {
-        setIsLoadingProvinces(false);
-      }
-
-      try {
-        // Fetch airlines by country ID (not code!)
         setIsLoadingAirlines(true);
-        const airlinesResponse = await getAirlines({
-          country: formData.country,
-          pageSize: 100,
-        });
-        setDynamicAirlines(airlinesResponse.data || []);
+
+        // Fetch country data which includes both provinces and airlines
+        const countryResponse = await getCountry(formData.country);
+        console.log('Country response:', countryResponse);
+        console.log('Selected country:', formData.country);
+
+        // Update both provinces and airlines from the single response
+        setDynamicProvinces(countryResponse.data.provinces || []);
+        setDynamicAirlines(countryResponse.data.airlines || []);
       } catch (error) {
-        console.error('❌ Error fetching airlines:', error);
+        console.error('❌ Error fetching country data:', error);
+        setDynamicProvinces([]);
         setDynamicAirlines([]);
       } finally {
+        setIsLoadingProvinces(false);
         setIsLoadingAirlines(false);
       }
     };

@@ -78,6 +78,9 @@ export async function getCountry(documentId: string): Promise<CountryResponse> {
         airlines: {
           fields: ['documentId', 'name', 'short_name'],
         },
+        provinces: {
+          fields: ['documentId', 'name', 'is_active'],
+        },
       },
     });
 
