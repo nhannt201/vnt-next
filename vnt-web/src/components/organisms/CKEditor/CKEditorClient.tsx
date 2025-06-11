@@ -37,8 +37,9 @@ import {
 
 import 'ckeditor5/ckeditor5.css';
 import './ckeditor-custom.css';
-// Import custom plugin
+// Import custom plugins
 import CustomImageInsertPlugin from './CustomImageInsertPlugin.js';
+import EnhancedLinkPlugin from './EnhancedLinkPlugin.js';
 
 interface CKEditorClientProps {
   data: string;
@@ -94,8 +95,7 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
     );
     const editorConfiguration: EditorConfig = {
       licenseKey: 'GPL',
-      language: 'vi',
-      plugins: [
+      language: 'vi',      plugins: [
         Essentials,
         Autoformat,
         Bold,
@@ -124,8 +124,9 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         HorizontalLine,
         SourceEditing,
         GeneralHtmlSupport,
-        // Custom plugin để thay thế ImageInsert
+        // Custom plugins
         CustomImageInsertPlugin,
+        EnhancedLinkPlugin,
       ],
       toolbar: {
         items: [
@@ -355,14 +356,17 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
         columns: 5,
         documentColors: 10,
       },
-      alignment: { options: ['left', 'center', 'right', 'justify'] },
-      htmlSupport: {
+      alignment: { options: ['left', 'center', 'right', 'justify'] },      htmlSupport: {
         allow: [
           {
             name: /.*/,
             attributes: true,
             classes: true,
             styles: true,
+          },
+          {
+            name: 'a',
+            attributes: ['href', 'target', 'rel', 'title'],
           },
         ],
       },
@@ -397,10 +401,26 @@ const CKEditorClient = forwardRef<CKEditorClientRef, CKEditorClientProps>(
       table: {
         contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
         tableToolbar: ['bold', 'italic'],
-      },
-      link: {
+      },      link: {
         addTargetToExternalLinks: true,
         defaultProtocol: 'https://',
+        decorators: {
+          isExternal: {
+            mode: 'manual',
+            label: 'Mở ở tab mới',
+            attributes: {
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            }
+          },
+          isNofollow: {
+            mode: 'manual',
+            label: 'No Follow',
+            attributes: {
+              rel: 'nofollow'
+            }
+          }
+        }
       },
       placeholder,
     };

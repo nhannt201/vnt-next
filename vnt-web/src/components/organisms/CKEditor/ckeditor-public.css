@@ -177,6 +177,63 @@
   color: #64748b;
 }
 
+/* Links */
+.ck-content-public a {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-decoration-color: #3b82f6;
+  text-underline-offset: 2px;
+  transition: all 0.2s ease-in-out;
+}
+
+.ck-content-public a:hover {
+  color: #1d4ed8;
+  text-decoration-color: #1d4ed8;
+  text-decoration-thickness: 2px;
+}
+
+.ck-content-public a:visited {
+  color: #7c3aed;
+  text-decoration-color: #7c3aed;
+}
+
+.ck-content-public a:active {
+  color: #1e40af;
+}
+
+/* External links styling */
+.ck-content-public a[target="_blank"] {
+  position: relative;
+}
+
+.ck-content-public a[target="_blank"]::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.875em;
+  opacity: 0.7;
+}
+
+/* Special styling for nofollow links */
+.ck-content-public a[rel*="nofollow"] {
+  opacity: 0.9;
+}
+
+/* Links in different contexts */
+.ck-content-public h1 a, .ck-content-public h2 a, .ck-content-public h3 a, .ck-content-public h4 a {
+  font-weight: inherit;
+}
+
+.ck-content-public blockquote a {
+  color: #60a5fa;
+  text-decoration-color: #60a5fa;
+}
+
+/* Links in tables */
+.ck-content-public table a {
+  word-break: break-all;
+}
+
 /* Horizontal line */
 .ck-content-public hr {
   border: none;

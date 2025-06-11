@@ -184,6 +184,73 @@
   margin: 0.5rem 0 !important;
 }
 
+/* Styling cho links */
+.ck-editor__editable a,
+.ck-content a {
+  color: #3b82f6 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #3b82f6 !important;
+  text-underline-offset: 2px !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.ck-editor__editable a:hover,
+.ck-content a:hover {
+  color: #1d4ed8 !important;
+  text-decoration-color: #1d4ed8 !important;
+  text-decoration-thickness: 2px !important;
+}
+
+.ck-editor__editable a:visited,
+.ck-content a:visited {
+  color: #7c3aed !important;
+  text-decoration-color: #7c3aed !important;
+}
+
+.ck-editor__editable a:active,
+.ck-content a:active {
+  color: #1e40af !important;
+}
+
+/* External links styling */
+.ck-editor__editable a[target="_blank"],
+.ck-content a[target="_blank"] {
+  position: relative !important;
+}
+
+.ck-editor__editable a[target="_blank"]::after,
+.ck-content a[target="_blank"]::after {
+  content: "↗" !important;
+  display: inline-block !important;
+  margin-left: 4px !important;
+  font-size: 0.875em !important;
+  opacity: 0.7 !important;
+}
+
+/* Special styling for nofollow links */
+.ck-editor__editable a[rel*="nofollow"],
+.ck-content a[rel*="nofollow"] {
+  opacity: 0.9 !important;
+}
+
+/* Links in different contexts */
+.ck-editor__editable h1 a, .ck-editor__editable h2 a, .ck-editor__editable h3 a, .ck-editor__editable h4 a,
+.ck-content h1 a, .ck-content h2 a, .ck-content h3 a, .ck-content h4 a {
+  font-weight: inherit !important;
+}
+
+.ck-editor__editable blockquote a,
+.ck-content blockquote a {
+  color: #60a5fa !important;
+  text-decoration-color: #60a5fa !important;
+}
+
+/* Links in tables */
+.ck-editor__editable table a,
+.ck-content table a {
+  word-break: break-all !important;
+}
+
 /* Styling cho horizontal line */
 .ck-editor__editable hr,
 .ck-content hr {
@@ -364,6 +431,33 @@
 .ck-font-family-dropdown__panel,
 .ck-balloon-panel {
   z-index: 15 !important; /* Higher than toolbar but lower than modals */
+}
+
+/* Enhanced styling for Link form with decorators */
+.ck-link-form {
+  min-width: 280px !important;
+}
+
+.ck-link-form .ck-link-form__decorators {
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #e0e0e0 !important;
+}
+
+.ck-link-form .ck-link-form__decorators .ck-button {
+  margin: 2px 0 !important;
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+}
+
+.ck-link-form .ck-link-form__decorators .ck-button.ck-on {
+  background-color: #e3f2fd !important;
+  border-color: #2196f3 !important;
+  color: #1976d2 !important;
+}
+
+.ck-link-form .ck-link-form__decorators .ck-button:hover {
+  background-color: #f5f5f5 !important;
 }
 
 /* MediaSelectionModal should have higher z-index */

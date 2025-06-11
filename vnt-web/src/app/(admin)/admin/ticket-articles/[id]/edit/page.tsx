@@ -114,12 +114,13 @@ export default function EditTicketArticlePage() {
   };
 
   // Handle preview
-  const handlePreview = () => {
-    if (article) {
-      // Open preview in new tab
-      router.push(`/admin/ticket-articles/${article.documentId}`);
-    }
-  };
+  // const handlePreview = () => {
+  //   if (article) {
+  //     // Open preview in new tab
+  //     // router.push(`/admin/ticket-articles/${article.documentId}`);
+  //     toast.error('Chức năng xem trước đang phát triển');
+  //   }
+  // };
 
   if (dataLoading) {
     return (
@@ -142,7 +143,7 @@ export default function EditTicketArticlePage() {
       provinces={provinces}
       airlines={airlines}
       onSave={handleSave}
-      onPreview={handlePreview}
+      // onPreview={handlePreview}
       loading={loading}
     />
   );
